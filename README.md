@@ -54,6 +54,10 @@ cat /root/.gl-monitor.state
 genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-clarke
 ```
 
+## Failover (optional)
+
+`failover/` adds active/standby failover with **fencing**: the standby only takes over after the primary is confirmed stopped, so the operator key never signs from two places. It comes with simulation tests. See [failover/README.md](failover/README.md).
+
 ## Troubleshooting
 
 See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the real errors hit during setup and how the kit fixes each one.
