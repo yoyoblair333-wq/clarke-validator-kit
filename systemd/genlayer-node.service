@@ -1,0 +1,13 @@
+[Unit]
+Description=GenLayer validator node (Clarke)
+After=network-online.target docker.service
+Wants=network-online.target
+[Service]
+WorkingDirectory=/opt/genlayer/current
+EnvironmentFile=/opt/genlayer/node.env
+ExecStart=/opt/genlayer/current/bin/genlayernode run -c /opt/genlayer/current/configs/node/config.yaml
+Restart=always
+RestartSec=10
+LimitNOFILE=65535
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,69 @@
+# clarke-validator-kit
+
+One-command setup, self-healing and phone alerts for a **GenLayer Clarke testnet validator** on a fresh Ubuntu server.
+
+Built from the scripts used to bring two Clarke validators online on Hetzner Cloud (December 2026), with every fix those setups needed baked in. It turns hours of manual setup and troubleshooting into one command plus four short prompts.
+
+## What it does
+
+| Piece | What it handles |
+|---|---|
+| `install.sh` | Installs Docker, `python3-yaml` and `patchelf`, adds swap and an SSH-only firewall, downloads the node release and **verifies its SHA256 checksum**, runs the GenVM setup correctly, writes a complete Clarke `config.yaml`, starts the GenVM webdriver container, and installs a systemd service that **auto-starts on boot and restarts on crash**. |
+| `scripts/webdriver-watchdog.sh` | Runs every 5 minutes. It restarts the webdriver container if it turns unhealthy or disappears. The headless Chrome inside can hang without the container restarting, which shows up as `WEBDRIVER_UNAVAILABLE` / `GenVM internal error`. |
+| `scripts/gl-monitor.sh` | Runs every 5 minutes. It sends a push alert to your phone through [ntfy](https://ntfy.sh) when the node goes **down**, **stalls** (no log output for 15 minutes) or **recovers**, plus one alert when your self-stake reaches 42,000 GEN. |
+| `scripts/setkey.sh`, `setllm.sh`, `setnodepass.sh` | Save the Conduit RPC key, the LLM key and the node password into `/opt/genlayer/node.env` (mode 600). Input is hidden and **secrets are never printed**. |
+| `scripts/import-operator.sh` | Imports your operator keystore into the node wallet. |
+
+## Before you start
+
+1. You need an Ubuntu 22.04/24.04 server with at least 8 vCPU and 16 GB RAM, logged in as root.
+2. Install the [GenLayer CLI](https://docs.genlayer.com), then create an `owner` wallet and an `operator` wallet with `genlayer account create`.
+3. Register: `genlayer staking validator-join --operator <OPERATOR> --amount <GEN> --account owner --network testnet-clarke`. Note the **validator wallet** address it prints.
+4. Create a Conduit API key at app.conduit.xyz → Nodes, and get an LLM key (for example from OpenRouter).
+
+## Install
+
+```bash
+git clone https://github.com/yoyoblair333-wq/clarke-validator-kit.git
+cd clarke-validator-kit
+sudo bash install.sh <VALIDATOR_WALLET_ADDRESS> <OPERATOR_ADDRESS>
+```
+
+Then run these in order. Each prompt hides what you type:
+
+```bash
+bash /root/setkey.sh        # Conduit RPC key
+bash /root/setllm.sh        # OpenRouter (or other LLM) key
+bash /root/setnodepass.sh   # node keystore password
+bash /root/import-operator.sh /root/.genlayer/keystores/operator.json
+systemctl start genlayer-node && journalctl -u genlayer-node -f
+```
+
+Phone alerts (optional): install the ntfy app, subscribe to a long random topic name, then run:
+
+```bash
+echo your-random-topic-name > /root/.ntfy_topic
+```
+
+## Check on it
+
+```bash
+systemctl status genlayer-node
+journalctl -u genlayer-node -n 50 --no-pager
+cat /root/.gl-monitor.state
+genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-clarke
+```
+
+## Troubleshooting
+
+See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the real errors hit during setup and how the kit fixes each one.
+
+## Security notes
+
+- No keys or passwords live in this repo. Every secret goes into `/opt/genlayer/node.env` (root-only, mode 600).
+- Node RPC/ops ports are not opened in the firewall, and the webdriver binds to `127.0.0.1` only.
+- Back up `/root/.genlayer/keystores/` and your passwords off the server. CLI wallets have **no seed phrase**: the keystore file plus its password is the only way to recover a wallet.
+
+## License
+
+MIT
