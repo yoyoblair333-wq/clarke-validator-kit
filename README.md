@@ -58,6 +58,11 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 
 `failover/` adds active/standby failover with **fencing**: the standby only takes over after the primary is confirmed stopped, so the operator key never signs from two places. It comes with simulation tests. See [failover/README.md](failover/README.md).
 
+## Research
+
+- [`research/greyboxing/`](research/greyboxing/): audit of GenVM's stock LLM-module script (6 gaps, incl. prompt-section breakout) and a drop-in greyboxing layer with 16 tests.
+- [`research/fee-simulator/`](research/fee-simulator/): replication of the Labs fee-distribution simulator test suite.
+
 ## Troubleshooting
 
 See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the real errors hit during setup and how the kit fixes each one.
