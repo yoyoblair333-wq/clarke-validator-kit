@@ -1,0 +1,26 @@
+diff --git a/src/fee_simulator/specification/invariants/definitions/appeal_bond_consistency.py b/src/fee_simulator/specification/invariants/definitions/appeal_bond_consistency.py
+index 75cbceb..d0ffc81 100644
+--- a/src/fee_simulator/specification/invariants/definitions/appeal_bond_consistency.py
++++ b/src/fee_simulator/specification/invariants/definitions/appeal_bond_consistency.py
+@@ -34,7 +34,7 @@ def check_appeal_bond_consistency(
+             if appealant_events:
+                 actual_bond = appealant_events[0].cost
+ 
+-                if is_timeout_appeal:
++                if True:  # every appeal type is priced by the canonical quote
+                     # Leader-timeout appeal: the bond is quoted from the
+                     # round-size table at the appealed round's index, not
+                     # from the appeal size schedule
+diff --git a/src/fee_simulator/specification/invariants/definitions/appellant_consistency.py b/src/fee_simulator/specification/invariants/definitions/appellant_consistency.py
+index 0258841..20fd9f0 100644
+--- a/src/fee_simulator/specification/invariants/definitions/appellant_consistency.py
++++ b/src/fee_simulator/specification/invariants/definitions/appellant_consistency.py
+@@ -52,7 +52,7 @@ def check_appellant_consistency(
+         round_idx = event.round_index
+         label = round_labels[round_idx]
+ 
+-        if label.startswith("APPEAL_LEADER_TIMEOUT"):
++        if True:  # every appeal type is priced by the canonical quote
+             # Leader-timeout appeal: the bond is quoted from the round-size
+             # table at the appealed round's index, not from the appeal size
+             # schedule (FeeManagerHelpers._leaderTimeoutAppealBond); mirror
