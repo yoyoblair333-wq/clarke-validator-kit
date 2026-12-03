@@ -134,11 +134,12 @@ Over all its 806 validator seats it agreed 806 times (786 with code 1, 20 with c
 - The payment table covers 53 Bradbury transactions. Event meanings are inferred from structure and amounts; the consensus contracts' source is not public.
 - The always-agree validator is one case, on a retired test network, and its name suggests it was run on purpose.
 - Rounds are not independent. A few contracts account for much of the traffic, so the permutation and sign tests overstate the effective sample; I did not cluster by contract.
-- Rounds with missing reveals are excluded. Block timestamps have one-second resolution.
+- Both networks are testnets with test tokens and partly test traffic. Validator behaviour under real stakes may differ.
+- Rounds with missing reveals are excluded, so stalled or incomplete rounds are not represented. Block timestamps have one-second resolution.
 
 ## How this was reviewed
 
-Drafted from the data in `data/`, then reviewed by a second Claude instance with access to the files, the GenLayer docs and the SDK source. That review recomputed the sign tests and the 5.8% figure from the CSVs and led to 15 changes, the main ones being: the lead no longer says lateness means checking; the docs' rule that validator errors count as disagree was added as a limit; the vote-code mapping is marked as an inference; the differences from the vote-independence round counts are explained; and the claim about appeals was withdrawn as unmeasured.
+Drafted from the data in `data/`, then reviewed by a second Claude instance with access to the files, the GenLayer docs and the SDK source. That review recomputed the sign tests and the 5.8% figure from the CSVs and led to 15 changes, the main ones being: the lead no longer says lateness means checking; the docs' rule that validator errors count as disagree was added as a limit; the vote-code mapping is marked as an inference; the differences from the vote-independence round counts are explained; and the claim about appeals was withdrawn as unmeasured. Gemini could not open the repository and gave only general advice, from which I added the testnet and incomplete-round limits. A ChatGPT review had not been run when this version was published.
 
 ## Sources
 
