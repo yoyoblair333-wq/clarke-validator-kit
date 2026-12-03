@@ -4,6 +4,8 @@
 
 Snapshot: block **807,042**, 2026-12-03. Raw numbers: [`data/snapshot.json`](data/snapshot.json). Every figure is re-checkable live in the [Clarke Explorer](https://yoyoblair333-wq.github.io/clarke-network-dashboard/explorer.html) (`window.clarkeExplorer` in the browser console).
 
+> **Update (Dec 3):** the [full-history study](../full-history/) shows what the third deployment is: a network that ran from Oct 22 to Nov 30 (55,452 transactions) and stopped when Bradbury took over. That explains its quarantined validators. Its weight exponent was β = 0.4, not the documented 0.5.
+
 ---
 
 ## TL;DR
