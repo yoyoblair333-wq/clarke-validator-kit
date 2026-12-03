@@ -1,6 +1,6 @@
 # One chain, three GenLayer networks: a field survey of chain 4221
 
-> **Update, Dec 3:** a chain-wide scan for the strike event `SlashedFromIdleness` finds it emitted by five contracts, not three, including two with 1,193 and 204 strikes that belong to none of the deployments below. I have not identified those two: they could be further deployments or earlier slashing contracts of the known ones. See the [idleness-bans study](../idleness-bans/), section 5.
+> **Correction, Dec 3:** this survey undercounts. A chain-wide scan by event signature finds 17 staking deployments on chain 4221, two of which processed more transactions than Bradbury, and one of which is still running. "Three networks" and "Bradbury does all the work" below describe only the networks this survey found. See the [chain census](../chain-census/).
 
 **GenLayer's testnet RPC (`rpc.testnet-chain.genlayer.com`, chain ID 4221) hosts three separate GenLayer deployments: Clarke, Bradbury, and a third one that isn't in `genlayer-js`. This report maps all three from on-chain reads, compares their validator sets, economics and contract registries, and lists what that means for validators, builders and tooling.**
 
