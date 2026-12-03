@@ -62,6 +62,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 
 - [`research/greyboxing/`](research/greyboxing/): audit of GenVM's stock LLM-module script (6 gaps, incl. prompt-section breakout) and a drop-in greyboxing layer with 16 tests.
 - [`research/adversarial/recallwatch/`](research/adversarial/recallwatch/): adversarial test pack (16 attacks, 7 findings with fixes) against the RecallWatch Intelligent Contract.
+- [`research/benchmarks/`](research/benchmarks/): benchmarks for greyboxing effectiveness, contract cost profiles and RecallWatch accuracy.
 - [`research/fee-simulator/`](research/fee-simulator/): replication of the Labs fee-distribution simulator test suite.
 
 ## Troubleshooting
