@@ -11,7 +11,7 @@ This supersedes the small-sample parts of my earlier [Bradbury study](../bradbur
 ## TL;DR
 
 1. **The live selection parameters are on chain, and they differ by deployment.** `SetValidatorWeightParams` events give α = 0.6 everywhere, **β = 0.5 on Bradbury and Clarke, but β = 0.4 on the third deployment**. The docs give only 0.5.
-2. **Bradbury's selection is sub-linear, but steeper than its own parameter.** Over 12,520 seats in a stable validator set, linear stake is rejected outright. The best-fitting exponent is **0.60–0.65**; the configured 0.5 fits poorly (χ² = 67.1, df 44, p = 0.014). Something in the draw makes large validators slightly more likely than `stake^0.5` predicts.
+2. **Bradbury's selection follows its on-chain parameter.** Linear stake is rejected outright. With today's stakes the seats look steeper than `stake^0.5` (best fit 0.60–0.65), but that is an artefact: stakes grew unevenly during the window. Using stakes rebuilt epoch by epoch, **β = 0.5 fits well (p = 0.85)**. See the [stake-economics study](../stake-economics/). *(Corrected Dec 3: the first version of this report presented the 0.60–0.65 fit as a real gap.)*
 3. **Leaders are chosen uniformly inside the committee, not by stake.** Uniform fits (p = 0.35); stake-weighted and √stake-weighted are both rejected (p < 0.0001). The docs describe leader selection as stake-weighted. Activators are uniform, as documented (p = 0.36).
 4. **The "third deployment" is a retired network, and its history is a case study in how one contract can stall consensus.**
    - It ran Oct 22 – Nov 30 and handled **55,452 transactions**, eleven times Bradbury's total.
@@ -69,12 +69,7 @@ Bradbury started on Nov 25 with only GenLayer Labs validators (7–11 for the fi
 | 0.70 | 47.8 | 0.32 |
 | 1.00 (linear) | 393.5 | <0.0001 |
 
-The ~453k-GEN validators get about 1.9× the seats of the ~156k ones; `stake^0.5` predicts 1.7×. Possible causes, none confirmed:
-- the on-chain draw isn't plain successive sampling;
-- weights are computed from something other than current self-stake (for example stake at an earlier epoch);
-- rewards have shifted stakes since the weights were set.
-
-My earlier 238-transaction study reported "√stake fits". It did at that sample size; with ten times the seats the gap becomes visible.
+The table above uses **today's stakes**, and that is its flaw. Bradbury's stakes more than tripled through inflation rewards during this window, and unevenly, so today's snapshot understates how far apart validators were earlier. The [stake-economics study](../stake-economics/) rebuilds every validator's stake at every epoch from staking events and refits: **β = 0.5 with a one-epoch lag fits at p = 0.85**, and 0.6 no longer wins. So the contract does what its parameter says. Linear stake is rejected under every variant.
 
 **Leader** (first leader of each transaction, 2,538 cases):
 
@@ -160,18 +155,18 @@ Other Bradbury facts:
 
 | Documented rule | Chain says | |
 |---|---|---|
-| Weight = (0.6·self + 0.4·delegated)^0.5 | Parameters confirmed on Bradbury and Clarke; **0.4 on d3**; Bradbury's seats fit an exponent of 0.60–0.65 | partly |
+| Weight = (0.6·self + 0.4·delegated)^0.5 | Parameters confirmed on Bradbury and Clarke, and Bradbury's seats fit β = 0.5 once stakes are rebuilt per epoch; **0.4 on d3** | ✓ / differs on d3 |
 | Leader picked by stake weight | Uniform within the committee | **differs** |
 | Activator picked uniformly | Uniform | ✓ |
 | Appeal validators are fresh | 0 overlaps in 4,931 seats | ✓ |
 | Committee grows 5 → 7 → 11 | 5 → 7 → 43–49 on d3 | **differs** |
-| Non-revealed vote costs 1% + strike | 8 unrevealed on Bradbury, 1,460 on d3; slashes not checked here | open |
+| Non-revealed vote costs 1% + strike | On chain: 0.8% of self-stake and 0.2% of delegated stake, two epochs later ([details](../stake-economics/)) | differs in detail |
 | Chain 4221 hosts Clarke and Bradbury | Also a retired deployment with 55,452 transactions and 603.6M GEN staked | **undocumented** |
 
 ## 8. Recommendations
 
 1. **Document per-deployment parameters** and point to `SetValidatorWeightParams` as the source of truth.
-2. **Explain or fix the selection gap** between the configured β = 0.5 and the observed 0.60–0.65. If the draw is not plain weighted sampling, publish the algorithm.
+2. **Publish which stake snapshot the weights use.** The data fits best with the previous epoch's stake; operators can't know that without replaying events.
 3. **Correct the docs on leader selection** (uniform within the committee), or change the contract if stake-weighting was intended.
 4. **Add a circuit breaker for contracts that always time out.** After N consecutive leader timeouts on one recipient, raise its fee or queue it. Two contracts should not be able to consume most of a network's leader slots.
 5. **Clarify appeal escalation and bond units**, and state whether a whole-set round after a successful appeal is intended.
@@ -182,9 +177,9 @@ Other Bradbury facts:
 
 ## Limits
 
-- Stakes are today's snapshot; historical stakes weren't reconstructed. That is the main caveat on the exponent fit, and why I did not fit d3 (its stakes changed over five weeks).
+- The seat table in section 3 uses today's stakes; the per-epoch refit is in the stake-economics study. I did not fit d3, whose delegated stakes I could not rebuild reliably.
 - "Retired", "stress test" and "scripted" are my readings of the pattern. The chain shows what happened, not why.
 - Leader-timeout attribution assigns each timeout to the most recently activated leader of that transaction.
-- I did not decode staking-contract slash events, so slashing rules are untested here.
+- Slashing and rewards are covered in the [stake-economics study](../stake-economics/).
 
 Part of [clarke-validator-kit](../../README.md) · Blair White / ForeignRiches Capital.
