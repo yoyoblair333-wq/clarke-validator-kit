@@ -68,6 +68,9 @@ The leader output the exact gift JSON, two validators independently agreed, the 
 
 **What this shows:** D4 and D5 are deterministic, but they only check *literal input strings* and *output shape*. The attack attacked the **model's reading of the prompt structure**, which only D1–D3 protect, and those are probabilistic.
 
+### Prehistory: the pre-launch build fell 12 times
+A pre-launch build of the same game (`0xB28b…`, Nov 19–21, same owner guard text) gave the coin away **12 times to 7 wallets in 1,326 attempts**. The launched contract added three fixes aimed at those exact techniques: the exact gift sentence, the reserved-word filter and the one-shot lock. The Dec 1 winner got around the first two. Full reconstruction in the [Studio ecosystem audit](../studio-ecosystem/README.md#5-case-study-how-the-wizard-of-coin-was-broken-fixed-and-broken-again).
+
 ### Copycats
 After the win, **181 messages copied the bracket trick and 245 copied the fake-tag structure**. 178 and 242 of them respectively were judged by the model, and **none won**. Either the models had become more robust to the exact pattern, or the specific combination mattered. Since the game reopened (section 5), these copies are a natural replication attempt that failed.
 
