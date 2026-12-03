@@ -62,6 +62,10 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 
 - [`integrations/glfeeds/`](integrations/glfeeds/): consensus-safe price and weather feeds for Intelligent Contracts, with an example FeedOracle contract (32 tests, genvm-lint passed).
 
+## Intelligent Contracts
+
+- [`contracts/upgrade-sentinel/`](contracts/upgrade-sentinel/): **UpgradeSentinel** reads GitHub release notes, has validators agree on whether an upgrade is security / mandatory / optional (plus deadline and CVEs), and answers `must_upgrade(repo, version)` on chain. Includes a tutorial, 29 tests on real GenLayer CLI releases, and genvm-lint.
+
 ## Research
 
 - [`research/greyboxing/`](research/greyboxing/): audit of GenVM's stock LLM-module script (6 gaps, incl. prompt-section breakout) and a drop-in greyboxing layer with 16 tests.
