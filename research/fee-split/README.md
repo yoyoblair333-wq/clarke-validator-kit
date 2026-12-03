@@ -1,6 +1,6 @@
 # Where transaction fees go on Bradbury: the 85/10/5 split, checked payout by payout
 
-**GenLayer's economic model says time-unit fees are split 85% to validators, 10% to the contract's developer and 5% to the DeepThought DAO. This report checks that against every fee event in 238 settled Bradbury transactions, and measures how much of what a sender pays actually enters that split.**
+**GenLayer's economic model says time-unit fees are split 85% to validators, 10% to the contract's developer and 5% to the DeepThought DAO. This report checks that against every fee event in a sample of 238 settled Bradbury transactions (every transaction in blocks 797,145 to 801,104, about nine hours and roughly 5% of Bradbury's 4,988 transactions to date), and measures how much of what a sender pays actually enters that split.**
 
 Data: [`data/stats.json`](data/stats.json). The transactions are the settlement set from my [fee-simulator comparison](../gas-simulator-testnet/) (blocks 797,452–801,374).
 
@@ -11,7 +11,7 @@ Data: [`data/stats.json`](data/stats.json). The transactions are the settlement 
 1. **The developer and DAO amounts are exactly 10/85 and 5/85 of validator payouts.** In 235 of 238 transactions they match a simple rule to the unit: gross = validator payouts ÷ 0.85, DAO = 5% rounded down, developer = the remainder. (I can't observe the gross pool independently, so the validators' 85% is implied by the rule, not separately tested.)
 2. **The three exceptions are the appealed transactions.** There the developer and DAO shares are 10% and 5% of the first round's pool only; appeal-round payouts carry no overlay.
 3. **The split applies to a sliver of the fee.** Time-unit fees were **0.23%** of what senders paid. The other 99.8% is the receipt/storage bucket, which the 85/10/5 rule doesn't cover.
-4. **Fees are negligible next to inflation.** All 238 transactions together paid 0.00069 GEN in fees. Validators on the same network receive about 880,000 GEN of inflation per epoch ([stake-economics study](../stake-economics/)).
+4. **Fees are negligible next to inflation.** The 238 sampled transactions together paid 0.00069 GEN in fees over about nine hours. Validators on the same network receive about 880,000 GEN of inflation per epoch ([stake-economics study](../stake-economics/)).
 5. **A developer share was recorded on every transaction,** including all 57 deployments. That is expected: the docs say a Developer NFT is minted automatically at a developer's first deployment. The refund branch for unlinked contracts never came up.
 6. **38 transactions settled a zero time-unit fee,** so their validators' units were worth nothing. I don't know the cause; the docs describe zero prices only for gasless Studio deployments.
 
@@ -82,7 +82,7 @@ So on Bradbury today, validators, developers and the DAO divide a pool that is a
 
 ## 6. Limits
 
-- 238 transactions over about nine hours on one deployment.
+- 238 transactions over about nine hours on one deployment, about 5% of Bradbury's history. Fee events exist for the whole history; I have not yet run the audit over all of it.
 - Event meanings are inferred from structure and from amounts that match the documented percentages; the contracts' source isn't public. In particular, the split of each transaction's fee into a time-unit part and a receipt/storage part rests on my reading of two fields in the settlement event (they sum to the amount the sender was charged). The 0.23% figure should be confirmed against the receipt's documented `fees` object.
 - "Units" are raw payout amounts. Their price in GEN varies per transaction, which is why I compare shares, not GEN.
 
