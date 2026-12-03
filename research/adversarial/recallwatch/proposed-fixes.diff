@@ -1,0 +1,115 @@
+--- target_recall_watch.py	2026-12-02 17:10:22.851250099 -0800
++++ patched_recall_watch.py	2026-12-02 17:12:06.750411644 -0800
+@@ -180,6 +180,8 @@
+ 
+ 
+ _DROP_RE = re.compile(r"<(script|style|noscript|svg|template)\b[^>]*>.*?</\1\s*>", re.S | re.I)
++# [patch C3] elements hidden with inline CSS / the hidden attribute are not part of the visible notice
++_HIDDEN_RE = re.compile(r"<(div|span|p|section|li|td)\b[^>]*(?:display\s*:\s*none|visibility\s*:\s*hidden|\shidden(?:\s|>|=))[^>]*>.*?</\1\s*>", re.S | re.I)
+ _TAG_RE = re.compile(r"<[^>]+>")
+ _ENT = {"&nbsp;": " ", "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&#x27;": "'",
+         "&ndash;": "-", "&mdash;": "-", "&rsquo;": "'", "&lsquo;": "'", "&ldquo;": '"', "&rdquo;": '"'}
+@@ -187,6 +189,7 @@
+ 
+ def html_text(html: str) -> str:
+     t = _DROP_RE.sub(" ", html)
++    t = _HIDDEN_RE.sub(" ", t)
+     t = re.sub(r"<(br|p|li|h[1-6]|div|tr|td|th|dt|dd)\b[^>]*>", "\n", t, flags=re.I)
+     t = _TAG_RE.sub(" ", t)
+     for k, v in _ENT.items():
+@@ -195,6 +198,7 @@
+     return clean_text(t)
+ 
+ 
++_HEADLINE_RE = re.compile(r"\b[A-Z][\w&.,'-]*\s+Recalls\s+[A-Z0-9]")
+ _RELATED_RE = re.compile(r"\b(related recalls|more recalls|similar recalls|other recalls|recent recalls)\b", re.I)
+ 
+ 
+@@ -202,8 +206,13 @@
+     """Recall pages list OTHER recalls (with their model numbers) under 'Related
+     Recalls'. Cut the page there so another product's model is never 'listed'.
+     Deterministic; applied before both the model match and the model prompt."""
+-    m = _RELATED_RE.search(text, 800)
+-    return text[: m.start()] if m else text
++    # [patch C4] cut at a section heading ("Related Recalls", title case) or where a list of
++    # 2+ "X Recalls Y" headlines follows; ordinary prose ("announced more recalls") is kept
++    for m in _RELATED_RE.finditer(text, 800):
++        heading = all(w[:1].isupper() for w in m.group(0).split())
++        if heading or len(_HEADLINE_RE.findall(text[m.end(): m.end() + 2500])) >= 2:
++            return text[: m.start()]
++    return text
+ 
+ 
+ def focus(text: str, budget: int = CONTEXT_BUDGET) -> str:
+@@ -287,6 +296,31 @@
+             "recall_number": clean_text(raw.get("recall_number") or "")[:40]}
+ 
+ 
++MIN_STATUS_QUOTE = 16
++NOTICE_CUES = ("remedy", "hazard", "consequence", "recall number", "recall date", "consumer contact",
++               "units", "sold at", "manufactured in")
++REMEDY_WORDS = {"REFUND": ("refund", "money back", "reimburs"),
++                "REPLACE": ("replac", "exchange"),
++                "REPAIR": ("repair", "fix", "kit", "retrofit", "rework", "inspect and correct")}
++
++
++def notice_shaped(page_sq: str) -> bool:
++    """[patch B1] An official notice carries at least two of the standard fields."""
++    return sum(1 for c in NOTICE_CUES if c in page_sq) >= 2
++
++
++def status_quote_ok(quote: str, page_sq: str) -> bool:
++    """[patch B1/B4] The status quote must be on the page, be a real phrase, and say 'recall'."""
++    q = squash(quote)
++    return len(q) >= MIN_STATUS_QUOTE and "recall" in q and q in page_sq
++
++
++def remedy_quote_supports(remedy: str, quote: str) -> bool:
++    """[patch B2] The quote must use a word for the remedy it is cited for."""
++    words = REMEDY_WORDS.get(remedy)
++    return True if words is None else any(w in squash(quote) for w in words)
++
++
+ def quote_on_page(quote: str, page_sq: str) -> bool:
+     q = squash(quote)
+     return len(q) >= MIN_QUOTE and q in page_sq
+@@ -300,14 +334,14 @@
+     sq = squash(page_text)
+     listed = model_listed(model, page_text)
+     det = {}
+-    if reply["status"] == "RECALL" and not quote_on_page(reply["status_quote"], sq):
++    if reply["status"] == "RECALL" and not (status_quote_ok(reply["status_quote"], sq) and notice_shaped(sq)):
+         # a RECALL label must be backed by the page itself
+         return {"status": "NOT_RECALL", "remedy": "", "listed": listed}, {"unverified": ["status"]}
+     if reply["status"] == "NOT_RECALL":
+         return {"status": "NOT_RECALL", "remedy": "", "listed": listed}, det
+     remedy = reply["remedy"]
+     if remedy != "UNCLEAR":
+-        if quote_on_page(reply["remedy_quote"], sq):
++        if quote_on_page(reply["remedy_quote"], sq) and remedy_quote_supports(remedy, reply["remedy_quote"]):
+             det["remedy_quote"] = reply["remedy_quote"]
+         else:
+             det["unverified"] = ["remedy"]
+@@ -370,7 +404,6 @@
+         return ""
+ 
+ 
+-_HEADLINE_RE = re.compile(r"\b[A-Z][\w&.,'-]*\s+Recalls\s+[A-Z0-9]")
+ LIST_MIN_HEADLINES = 5
+ 
+ 
+@@ -477,9 +510,11 @@
+         """Consensus reading of the notice. Anyone may call it, once per entry every 24 h."""
+         e = self._entry(entry_id)
+         now = self._now()
+-        if e.last_check and now < tx_time(e.last_check) + timedelta(hours=CHECK_GAP_HOURS):
+-            _fail(f"one check per {CHECK_GAP_HOURS} h; next after "
+-                  f"{iso(tx_time(e.last_check) + timedelta(hours=CHECK_GAP_HOURS))}")
++        # [patch D1] a failed (UNREADABLE) reading only blocks a retry for 1 h
++        gap = 1 if e.last_status == "UNREADABLE" else CHECK_GAP_HOURS
++        if e.last_check and now < tx_time(e.last_check) + timedelta(hours=gap):
++            _fail(f"one check per {gap} h; next after "
++                  f"{iso(tx_time(e.last_check) + timedelta(hours=gap))}")
+         url, model = str(e.url), str(e.model)
+         fence = sha256_hex(f"{int(e.id)}|{int(e.checks)}|{url}")[:10]
+ 
