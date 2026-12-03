@@ -1,5 +1,7 @@
 # One chain, three GenLayer networks: a field survey of chain 4221
 
+> **Update, Dec 3:** a chain-wide scan for the strike event `SlashedFromIdleness` finds it emitted by five contracts, not three, including two with 1,193 and 204 strikes that belong to none of the deployments below. There were probably more deployments on this chain than this survey found. See the [idleness-bans study](../idleness-bans/), section 5.
+
 **GenLayer's testnet RPC (`rpc.testnet-chain.genlayer.com`, chain ID 4221) hosts three separate GenLayer deployments: Clarke, Bradbury, and a third one that isn't in `genlayer-js`. This report maps all three from on-chain reads, compares their validator sets, economics and contract registries, and lists what that means for validators, builders and tooling.**
 
 Snapshot: block **807,042**, 2026-12-03. Raw numbers: [`data/snapshot.json`](data/snapshot.json). Every figure is re-checkable live in the [Clarke Explorer](https://yoyoblair333-wq.github.io/clarke-network-dashboard/explorer.html) (`window.clarkeExplorer` in the browser console).

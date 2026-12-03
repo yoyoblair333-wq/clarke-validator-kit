@@ -66,7 +66,7 @@ Bradbury, in GEN:
 - The second value of `0xc37acea6` equals the bitwise OR of the two `0x9fc1c62f` codes in 122 of 129 slashes. It is 17 (1 and 16) in 111 of them; the retired deployment also shows 18, 23, 24, 28, 33, 34, 37 and 43.
 - Its first value is 1% of the `ValidatorSlash` amount in 123 of 129. That matches the documented 1% incentive paid to whoever calls `validatorPrime()` to enforce a slash, so this is probably the caller-reward event.
 - What the codes mean is unknown. Since 111 of 129 slashes carry the same pair, they don't distinguish one slash from another. They could be reasons (the docs name idleness and failing to reveal) or the two pools a slash is drawn from (80% self-stake, 20% delegated).
-- The older SDK source also defines a separate `SlashedFromIdleness` event with a different shape; it is not one of these.
+- The older SDK source also defines a separate `SlashedFromIdleness` event; it is not one of these. *Update, Dec 3:* that event is emitted by a separate slashing contract, once per strike, with a fifth field for the kind of missed duty. See the [idleness-bans study](../idleness-bans/).
 
 ### Epoch recorded at join (`0x068faee6`)
 
