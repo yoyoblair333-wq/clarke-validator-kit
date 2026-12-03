@@ -1,0 +1,608 @@
+{
+ "note": "Events emitted by the three staking contracts on chain 4221 whose topic0 is not in the genlayer-js ABI. counts = [Clarke, Bradbury, retired third deployment]. Scan head block 807,573.",
+ "staking": {
+  "Clarke": "0x711d111510Af2Bb35c3929b709677a1E9f8ffce2",
+  "Bradbury": "0xcE16862EAf10B97A0619BeBb662991fb4a52e346",
+  "retired": "0xD8fBa96C0dBB0257028dBc0107060b958e5c7113"
+ },
+ "events": [
+  {
+   "topic0": "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+   "indexed": 1,
+   "data_words": 0,
+   "counts": [
+    1,
+    1,
+    3
+   ],
+   "reading": "Upgraded(address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+   "indexed": 2,
+   "data_words": 0,
+   "counts": [
+    2,
+    2,
+    3
+   ],
+   "reading": "OwnershipTransferred(address,address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0x38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e22700",
+   "indexed": 2,
+   "data_words": 0,
+   "counts": [
+    1,
+    1,
+    2
+   ],
+   "reading": "OwnershipTransferStarted(address,address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+   "indexed": 3,
+   "data_words": 0,
+   "counts": [
+    5,
+    4,
+    6
+   ],
+   "reading": "RoleGranted(bytes32,address,address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+   "indexed": 3,
+   "data_words": 0,
+   "counts": [
+    1,
+    1,
+    2
+   ],
+   "reading": "RoleRevoked(bytes32,address,address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    1,
+    1,
+    1
+   ],
+   "reading": "Initialized(uint64)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0x7e644d79422f17c01e4894b5f4f588d331ebfa28653d42ae832dc59e38c9798f",
+   "indexed": 0,
+   "data_words": 2,
+   "counts": [
+    1,
+    1,
+    1
+   ],
+   "reading": "AdminChanged(address,address)",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0xa730c19ce8d967dc1d8a5f5ca85e2a607ce6bb270368f1ad107fc377db46a8c0",
+   "indexed": 1,
+   "data_words": 1,
+   "counts": [
+    261,
+    260,
+    254
+   ],
+   "reading": "FacetSet(bytes4,address): one per function selector, 7 distinct facet addresses per deployment",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0xe4bdef48d9506df478b26f07b53e8fe43f098a2efbb70465e9a2ba8a821925ba",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    0,
+    1,
+    0
+   ],
+   "reading": "IncentivePercentageSet(uint256), value 0",
+   "confidence": "signature match"
+  },
+  {
+   "topic0": "0x8e1aeb4e126f4fed512da4dfb7434d113fca94bb1b82cafb15bf335b9aad2ae6",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    7,
+    7,
+    7
+   ],
+   "reading": "Facet batch: its value sums exactly to the FacetSet count on each deployment (261, 260, 254)",
+   "confidence": "high"
+  },
+  {
+   "topic0": "0x068faee66832bbf2898d56c78d5f3bee3d074205a80146996c0071bad9850298",
+   "indexed": 1,
+   "data_words": 1,
+   "counts": [
+    33,
+    49,
+    0
+   ],
+   "reading": "Emitted at validator join: (validator; epoch number). Bradbury: joins in epoch 0 give 2; joins in epochs 3,4,5,7,8 give the next epoch (4,5,6,8,9). Reads as the epoch the validator becomes active",
+   "confidence": "medium"
+  },
+  {
+   "topic0": "0xf9914349b4c01bd9f7f376a306ed83e38f925095d907946144dc7b4cde553d6d",
+   "indexed": 2,
+   "data_words": 1,
+   "counts": [
+    0,
+    11,
+    28
+   ],
+   "reading": "Once per epoch at EpochAdvance: (epoch, 32-byte value; count). Bradbury counts 0,0,11,11,38,46,47,46,47,48,48, matching the active validator set size",
+   "confidence": "medium"
+  },
+  {
+   "topic0": "0xe58f9f711915f0cd0062fe2a74629657f818ce6b8c276ecb2099c94dc4c10b2f",
+   "indexed": 0,
+   "data_words": 2,
+   "counts": [
+    0,
+    20,
+    143
+   ],
+   "reading": "Epoch pot: (amount, bucket). Bucket 1 is ~99,84x GEN every epoch, falling ~2 GEN per epoch. Bucket 0 starts at exactly 9x bucket 1 and shrinks as validators are paid; bucket 0 plus that epoch's ValidatorPrime rewards is within 1% of 9x bucket 1 in all seven Bradbury epochs checked (3 to 9), and within 0.001% in three",
+   "confidence": "medium"
+  },
+  {
+   "topic0": "0x5f768440578f7f79af4b06a4b178908825eaa80bd3c265072bd0f619b05a0015",
+   "indexed": 1,
+   "data_words": 2,
+   "counts": [
+    0,
+    381,
+    1169
+   ],
+   "reading": "Fires with ValidatorPrime (1,547 of 1,550): (validator; code, flag). Code is mostly 1-4 or 18; flag is 1 except three events (64,0) on the retired deployment",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x177a45795b8a12c5567809d9fa9a4e3539b5f61a9220fcbd9df9b6060be88f3f",
+   "indexed": 2,
+   "data_words": 1,
+   "counts": [
+    0,
+    7,
+    446
+   ],
+   "reading": "(validator, epoch; amount). Amount is 10/85 of that ValidatorPrime's fee rewards on the retired deployment (445 of 446) and 15/85 on Bradbury (7 of 7)",
+   "confidence": "medium on the ratio, unknown on the purpose"
+  },
+  {
+   "topic0": "0x9fc1c62fd74ba52be2f5b9e901f2786a365db05e1fa51b37f10684f142dd0ea2",
+   "indexed": 3,
+   "data_words": 1,
+   "counts": [
+    0,
+    24,
+    238
+   ],
+   "reading": "Two per slash: (validator, epoch, 32-byte id; code). Codes are almost always 1 and 16",
+   "confidence": "medium"
+  },
+  {
+   "topic0": "0xc37acea6f7a2cc81ea0b4226c8e4eca273ae88f65b6d880bc7cd8845ea02e5f6",
+   "indexed": 2,
+   "data_words": 2,
+   "counts": [
+    0,
+    12,
+    117
+   ],
+   "reading": "One per slash: (validator, epoch; amount, code). Code equals the bitwise OR of the 0x9fc1c62f codes for that slash in 122 of 129 (17 = 1|16 in 111). Amount is exactly 1% of the ValidatorSlash total in 123 of 129",
+   "confidence": "medium"
+  },
+  {
+   "topic0": "0x06c1e6453c79033d0e2171a2e3287256aafb5795cf9d0c4f9b40ca94827f7fba",
+   "indexed": 1,
+   "data_words": 2,
+   "counts": [
+    0,
+    2,
+    86
+   ],
+   "reading": "(validator; epoch, value). Values are round numbers (200, 300, 600, ... up to 29,700). Fires beside ValidatorPrime mid-epoch",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xdb0ff06b4c813fddb3ccb818aaa760274b01ce8b1012d3876febbb370c7eac3d",
+   "indexed": 2,
+   "data_words": 2,
+   "counts": [
+    0,
+    1,
+    0
+   ],
+   "reading": "Once on Bradbury (block 741,160, epoch 6) with a slash: (validator, 0; 7, 1)",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xe7d2d73458de93e7b345c207f9c1a5f98ffdec6a9b1b86a8f0aea8bd102fb5c6",
+   "indexed": 2,
+   "data_words": 7,
+   "counts": [
+    2,
+    1,
+    2
+   ],
+   "reading": "Setup: 7 values including 42,000 GEN (the validator minimum stake) and a second stake figure (42,000 GEN on Bradbury, 0.01 GEN on the retired deployment)",
+   "confidence": "medium that it is a config event"
+  },
+  {
+   "topic0": "0x147672ab3a0c8e736253cf118d1c9ae96a8d7122ee06f2f25e5dfd85886f608a",
+   "indexed": 1,
+   "data_words": 4,
+   "counts": [
+    2,
+    1,
+    9
+   ],
+   "reading": "Setup/config, 4 values",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xc24aeb848a5d12366e346e8f3bcb105a8507c7772e25979e2921f300facc6027",
+   "indexed": 1,
+   "data_words": 1,
+   "counts": [
+    4,
+    2,
+    4
+   ],
+   "reading": "Setup/config, fires beside SetValidatorMinimumStake",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xd67bd3c1fe864af8ba7eb19b8f445e3c7c3cd486f89853d04ed844029b918f90",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    2,
+    1,
+    1
+   ],
+   "reading": "Setup/config, value 500",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x3c99e451a8eb2f5d62734a816191fe4067a35ecec091842f5d54117c61377c9f",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    2,
+    1,
+    2
+   ],
+   "reading": "Setup/config, value 1,176 (retired) or 1,765 (Bradbury)",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xea7d71eae6db1c7964b259beae0af80f32f463375d26be5317e4511a47432264",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    3,
+    0,
+    2
+   ],
+   "reading": "Setup: sets an address",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x08427317518de0292c4845a29770387b94595d07ee357736f44eb5f07928e0ed",
+   "indexed": 0,
+   "data_words": 1,
+   "counts": [
+    3,
+    0,
+    2
+   ],
+   "reading": "Setup: sets an address",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x5a00ef254ce9829cff4c2930aee3a924246391c96d1275b78f235744e05e2a68",
+   "indexed": 0,
+   "data_words": 2,
+   "counts": [
+    1,
+    1,
+    1
+   ],
+   "reading": "Setup, fires in the block before InflationInitiated",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x9ecea2bfe8a2dcd9f6d348343fef249222340bf5a3d3ddf604cb916bfd393294",
+   "indexed": 1,
+   "data_words": 0,
+   "counts": [
+    1,
+    1,
+    1
+   ],
+   "reading": "Setup, same block as above",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x1ec82e2534bc0dd1fc4b00acbe9acdac9d384dca7045b15a580b0f7d7f7c0253",
+   "indexed": 3,
+   "data_words": 1,
+   "counts": [
+    1,
+    1,
+    1
+   ],
+   "reading": "Setup, same block as above; three addresses and a hash",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xbc431d0e30614364feafa0c1fa5a7c43ef1b34a768cef1c8c1550d9116c438f7",
+   "indexed": 0,
+   "data_words": 4,
+   "counts": [
+    0,
+    0,
+    2
+   ],
+   "reading": "Retired deployment only",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x254aef78ab3f94771c17ad15d2765d19e01db562b4470c0a5c6960185ab529b2",
+   "indexed": 1,
+   "data_words": 2,
+   "counts": [
+    0,
+    0,
+    4
+   ],
+   "reading": "Retired deployment only, epochs 26-29: (epoch; 50,000,000,000, 10,000,000)",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xdc266ba516a056451a813820434802a1bc04295345933d4e34718ba8cc521744",
+   "indexed": 1,
+   "data_words": 2,
+   "counts": [
+    0,
+    0,
+    5
+   ],
+   "reading": "Retired deployment only: (validator; epoch, amount)",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xca616db6f75018bda29b14b53c9a5934f5f2b18baa84d345c864f5a4ecd56283",
+   "indexed": 1,
+   "data_words": 0,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xa497a55fb9702dffa6585f501d53dc851ff2582fb3053fe1074b6936ec12724e",
+   "indexed": 2,
+   "data_words": 0,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xe68e44cad336d96d907f08b5bffdca3eeb5885aae3a39e0190a7ec87be86a06c",
+   "indexed": 1,
+   "data_words": 2,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x01d4fdabb001dc31d6ee0d0a348567975cc4ce8a12598e49effac04ed2619d04",
+   "indexed": 1,
+   "data_words": 5,
+   "counts": [
+    0,
+    0,
+    2
+   ],
+   "reading": "Retired deployment only",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x0ca478d3a6d73018da8e4b7f3642b70248c690b8b6d492b9a0e224f4229527fa",
+   "indexed": 1,
+   "data_words": 0,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0x5ca92dd81e7f13192c8f642e792becc9e2800764e09dc1b427b43a219773cac2",
+   "indexed": 1,
+   "data_words": 1,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once",
+   "confidence": "unknown"
+  },
+  {
+   "topic0": "0xb768a6ae649417a5118357ac0736fd64d73ed6d8ae26ebdefed8c2f8615bf8c8",
+   "indexed": 1,
+   "data_words": 1,
+   "counts": [
+    0,
+    0,
+    1
+   ],
+   "reading": "Retired deployment only, once, in the same block as its last Upgraded event",
+   "confidence": "unknown"
+  }
+ ],
+ "checks": {
+  "facet_batch_sum_equals_FacetSet": {
+   "Clarke": [
+    261,
+    261
+   ],
+   "Bradbury": [
+    260,
+    260
+   ],
+   "retired": [
+    254,
+    254
+   ]
+  },
+  "activation_epoch_bradbury": {
+   "join0->2": 11,
+   "join3->4": 27,
+   "join4->5": 8,
+   "join5->6": 1,
+   "join7->8": 1,
+   "join8->9": 1
+  },
+  "epoch_pot_bradbury_GEN": [
+   [
+    705571,
+    898630,
+    99847
+   ],
+   [
+    714238,
+    898611,
+    99845
+   ],
+   [
+    722660,
+    326760,
+    99843
+   ],
+   [
+    731994,
+    334664,
+    99841
+   ],
+   [
+    741010,
+    19862,
+    99839
+   ],
+   [
+    754166,
+    16417,
+    99837
+   ],
+   [
+    776528,
+    13900,
+    99835
+   ],
+   [
+    794664,
+    823,
+    99833
+   ],
+   [
+    804836,
+    15714,
+    99830
+   ]
+  ],
+  "validator_prime_rewards_by_epoch_bradbury_GEN": {
+   "3": 571831,
+   "4": 571819,
+   "5": 878691,
+   "6": 883115,
+   "7": 884616,
+   "8": 898497,
+   "9": 883446,
+   "10": 883369
+  },
+  "slash_amount_is_1pct_of_ValidatorSlash": {
+   "Bradbury": [
+    12,
+    12
+   ],
+   "retired": [
+    111,
+    117
+   ]
+  },
+  "slash_code_is_OR": {
+   "Bradbury": [
+    12,
+    12
+   ],
+   "retired": [
+    110,
+    117
+   ]
+  },
+  "slash_code_values_retired": {
+   "17": 99,
+   "18": 5,
+   "23": 4,
+   "24": 1,
+   "28": 1,
+   "33": 2,
+   "34": 1,
+   "37": 1,
+   "43": 3
+  },
+  "x177_ratio_to_fee_rewards": {
+   "Bradbury": {
+    "15/85": 7
+   },
+   "retired": {
+    "10/85": 445,
+    "other": 1
+   }
+  },
+  "x5f76_codes_bradbury": {
+   "2": 134,
+   "1": 104,
+   "3": 94,
+   "4": 35,
+   "18": 12,
+   "6": 1,
+   "8": 1
+  }
+ }
+}
