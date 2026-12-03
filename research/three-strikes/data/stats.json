@@ -1,0 +1,155 @@
+{
+ "note": "Chain 4221 to block 807,573. Strikes are SlashedFromIdleness(address,bytes32,uint256,uint256,uint8) events from each deployment's slashing contract; bans are ValidatorBannedIdleness events from its staking contract; epochs are that staking contract's EpochAdvance events. 'Current epoch' of a strike or ban is the latest EpochAdvance at or before its block. Slashing and staking contracts are paired by overlapping blocks and by every ban sharing a block with a strike from the paired contract.",
+ "deployments": {
+  "Bradbury": {
+   "staking": "0xce16862eaf10b97a0619bebb662991fb4a52e346",
+   "slashing": "0x3927c3a6ced5de740f02f29c59eb9c253c735b6d",
+   "epoch_advances": 10,
+   "strikes": 24,
+   "validators_with_strikes": 11,
+   "bans": 6,
+   "bans_in_same_block_as_a_strike": 6,
+   "validator_epochs_with_a_ban": 6,
+   "strikes_at_first_ban": {
+    "3": 6
+   },
+   "unbanned_validator_epochs_by_strikes": {
+    "1": 6
+   },
+   "validator_epochs_where_bans_equal_strikes_minus_2": 6,
+   "strikes_whose_epoch_field_is_one_behind": 0,
+   "types": {
+    "1": 6,
+    "2": 4,
+    "3": 11,
+    "4": 3
+   },
+   "max_strikes_in_a_validator_epoch": 3
+  },
+  "Retired third deployment": {
+   "staking": "0xd8fba96c0dbb0257028dbc0107060b958e5c7113",
+   "slashing": "0x9c30189686b7d6ec5e525ea6f155b57987d2086f",
+   "epoch_advances": 27,
+   "strikes": 702,
+   "validators_with_strikes": 58,
+   "bans": 224,
+   "bans_in_same_block_as_a_strike": 224,
+   "validator_epochs_with_a_ban": 149,
+   "strikes_at_first_ban": {
+    "3": 149
+   },
+   "unbanned_validator_epochs_by_strikes": {
+    "1": 69,
+    "2": 18
+   },
+   "validator_epochs_where_bans_equal_strikes_minus_2": 111,
+   "strikes_whose_epoch_field_is_one_behind": 9,
+   "types": {
+    "1": 159,
+    "2": 232,
+    "3": 268,
+    "4": 4,
+    "9": 3,
+    "10": 2,
+    "13": 34
+   },
+   "max_strikes_in_a_validator_epoch": 8
+  },
+  "0x46c7eab0 (Nov 9-25)": {
+   "staking": "0x46c7eab0705691f3ed54d8541a6d0ceb00be03fd",
+   "slashing": "0x8ded63c3bcdddaaef03b3274254340e7329f9e42",
+   "epoch_advances": 308,
+   "strikes": 1193,
+   "validators_with_strikes": 60,
+   "bans": 567,
+   "bans_in_same_block_as_a_strike": 567,
+   "validator_epochs_with_a_ban": 250,
+   "strikes_at_first_ban": {
+    "3": 250
+   },
+   "unbanned_validator_epochs_by_strikes": {
+    "1": 66,
+    "2": 30
+   },
+   "validator_epochs_where_bans_equal_strikes_minus_2": 250,
+   "strikes_whose_epoch_field_is_one_behind": 71,
+   "types": {
+    "1": 189,
+    "2": 140,
+    "3": 698,
+    "4": 149,
+    "13": 17
+   },
+   "max_strikes_in_a_validator_epoch": 12
+  },
+  "0xb1b7981c (Nov 26-)": {
+   "staking": "0xb1b7981c5c470a9445a9c05afb1d68f343f768ef",
+   "slashing": "0x1c51d2924fe00f4dd0c379bfd8c451cb781881d7",
+   "epoch_advances": 157,
+   "strikes": 204,
+   "validators_with_strikes": 28,
+   "bans": 115,
+   "bans_in_same_block_as_a_strike": 115,
+   "validator_epochs_with_a_ban": 36,
+   "strikes_at_first_ban": {
+    "3": 36
+   },
+   "unbanned_validator_epochs_by_strikes": {
+    "1": 7,
+    "2": 5
+   },
+   "validator_epochs_where_bans_equal_strikes_minus_2": 36,
+   "strikes_whose_epoch_field_is_one_behind": 0,
+   "types": {
+    "1": 8,
+    "2": 43,
+    "3": 124,
+    "4": 23,
+    "13": 6
+   },
+   "max_strikes_in_a_validator_epoch": 10
+  }
+ },
+ "totals": {
+  "strikes": 2123,
+  "bans": 912,
+  "validator_epochs_with_a_ban": 441,
+  "first_bans_on_exactly_the_third_strike": 441,
+  "unbanned_validator_epochs": 201,
+  "unbanned_with_three_or_more_strikes": 0,
+  "strikes_with_epoch_field_one_behind": 80
+ },
+ "counting_by_the_event_epoch_field_instead": {
+  "Retired third deployment": {
+   "first_ban_at": {
+    "2": 2,
+    "3": 147
+   },
+   "unbanned_with_3": 1
+  },
+  "0x46c7eab0": {
+   "first_ban_at": {
+    "1": 13,
+    "2": 21,
+    "3": 220,
+    "4": 4,
+    "5": 1
+   },
+   "unbanned": {
+    "1": 65,
+    "2": 32,
+    "3": 5,
+    "4": 1
+   }
+  }
+ },
+ "not_covered": {
+  "0x5aa4ec50 (Sep 24-25)": {
+   "bans": 79
+  },
+  "0x29cd04d3 (Oct 5-8)": {
+   "bans": 25
+  },
+  "reason": "no strike events found for these; the strike scan started at block 48,000 and they predate it"
+ }
+}
