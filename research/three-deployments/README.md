@@ -81,7 +81,17 @@ Matching validator monikers across networks:
 
 The 19 on all three include established staking teams (e.g. fairstaking, 5elementsnodes, itrocket, stakely, 01node) and the GenLayer Foundation's own validators. **No validator wallet is reused across deployments**, so on-chain data alone treats them as unrelated. For decentralisation metrics this matters: per-network Gini and top-10 figures understate how concentrated the operator base is across the testnet.
 
-## 6. Implications
+## 6. What the docs say vs what the chain says
+
+| Claim in GenLayer's docs | On chain | Verdict |
+|---|---|---|
+| Chain 4221 hosts Clarke and Bradbury, told apart by AddressManager ([networks](https://docs.genlayer.com/developers/networks)) | **Three** AddressManagers; the third holds 98% of all stake | **Undocumented deployment** |
+| Epoch 0 lasts at least 14 days ([staking guide](https://docs.genlayer.com/developers/staking-guide)) | Clarke: 14 days ✓ · d3: 6.8 days · **Bradbury: 17.5 hours** | Holds only on Clarke |
+| Validator minimum 42,000 GEN, delegator minimum 42 GEN | 42,000 / 42 on all three ✓ | Holds, but 32 validators sit below 42,000 |
+| Parameters are "governance-configurable" | Governance, voting, Security Council and L1-bridge contracts registered on Clarke and d3; **none named anywhere in the docs**; absent on Bradbury | Governance exists on chain but not in the docs |
+| Quarantined validators are never selected | d3: 52 validators are both quarantined and selectable | Contradiction (see section 3) |
+
+## 7. Implications
 
 **For validators**
 - Check *which* staking contract your node registered on. A node set up from `genlayer-js` defaults joins Clarke or Bradbury; d3 is invisible to the SDK.
@@ -95,12 +105,12 @@ The 19 on all three include established staking teams (e.g. fairstaking, 5elemen
 - An explorer that assumes one GenLayer per chain ID will mislabel contracts. The Clarke Explorer now resolves every address through all three AddressManagers and tags each with its deployment.
 - Read quarantine and selectable lists together; don't trust either alone on d3.
 
-## 7. Recommendations to the GenLayer team
+## 8. Recommendations to the GenLayer team
 
 1. **Name d3 publicly and add it to `genlayer-js`** (or document that it's internal). It holds 98% of the stake on chain 4221.
 2. **Remove or update `testnetAsimov`** in `genlayer-js`: its RPC no longer resolves, yet it still claims chain 4221.
 3. **Fix or explain the d3 quarantine/selectable overlap** (52 validators on both lists).
-4. **Publish each network's epoch-0 length and start date.** Clarke's 14-day wait is invisible to validators unless they read the contract.
+4. **Reconcile epoch-0 lengths with the docs.** The docs promise at least 14 days; Bradbury used 17.5 hours and d3 6.8 days. Either the docs or the deployments should change, and each network's epoch-0 start date should be published.
 5. **Decide Bradbury's governance story**: either deploy the governance suite there or document that its parameters are changed off chain.
 6. **Enforce or surface the 42,000 GEN minimum.** 32 validators across the three networks sit below it.
 

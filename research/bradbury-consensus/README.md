@@ -10,7 +10,7 @@ Data: [`data/stats.json`](data/stats.json) (aggregates), [`data/validators.json`
 
 1. **Bradbury works.** All 238 transactions finalized; 233 (97.9%) ended `MAJORITY_AGREE` (230 in the first round, 3 after an appeal), and 96.1% of all validator votes were *agree*.
 2. **Selection is not proportional to stake.** Seats track **roughly the square root of stake**. A linear-stake model is rejected (χ² = 76.0, df 46, p = 0.0035; still p = 0.024 after modelling 5 seats drawn without replacement). A √stake model fits well (p = 0.65). Validators with ~2.9× the stake got only ~2.0× the seats.
-3. **This dilutes the largest holder.** The 11 *GenLayer Labs* validators hold 43.8% of stake but filled 36.6% of seats and 32.4% of leader slots. Whether by design or not, the behaviour isn't documented, and it changes reward expectations for every operator.
+3. **This dilutes the largest holder.** The 11 *GenLayer Labs* validators hold 43.8% of stake but filled 36.6% of seats and 32.4% of leader slots. This is by design: GenLayer's staking docs give the weight as (0.6·self + 0.4·delegated)^0.5. This dataset is, as far as I know, the first on-chain confirmation that Bradbury actually runs it, and the first measurement of what it does to the biggest operator.
 4. **Faults are concentrated.** 26 timeouts, 15 missed votes and 6 disagreements out of 1,196 seats. One validator (blockscope) timed out on **29% of its seats**; three others were between 13% and 23%.
 5. **Finality is fast at the median and slow in the tail:** creation → last vote takes 19 s at the median, 73 s at p90 and up to 998 s.
 6. **Traffic is narrow.** 26 senders; the top four sent **66%** of transactions. 57 deploys and 181 calls touched 62 contracts.
@@ -61,7 +61,7 @@ Leader slots are too few (238) to tell the models apart: linear p = 0.07, √sta
 **Why it matters**
 - An operator estimating rewards from stake share will **overestimate** for large stakes and **underestimate** for small ones.
 - Sub-linear selection is a reasonable anti-concentration choice, but it also changes the security model: an attacker's seat share grows slower than their stake, while a Sybil who splits stake across many validators gains seats. Splitting 450k GEN into three 150k validators would, on this data, earn about **1.5× the seats** (3 × 22 vs 45).
-- If it's intended, it should be documented; if not, it's a bug worth checking in the selection code.
+- **It matches the documented design.** The [staking docs](https://docs.genlayer.com/understand-genlayer-protocol/core-concepts/optimistic-democracy/staking) define validator weight as `(0.6·self + 0.4·delegated)^0.5`, and `genlayer-js` exposes `setValidatorWeightParams(alpha, beta)`. Every Bradbury validator here is self-staked only, so the formula reduces to √stake, which is exactly what fits. The docs don't discuss the Sybil consequence below.
 
 ## 4. Who misses votes
 
@@ -101,13 +101,13 @@ Three transactions went to a second round. Each appeal round seated **7** valida
 ## 8. Recommendations
 
 **To GenLayer**
-1. **Document the selection weight.** If it's √stake (or similar), say so in the validator docs and the staking ABI comments; reward calculators depend on it.
-2. **Consider Sybil effects.** If seats scale with √stake, splitting stake across validators pays. A per-operator cap or identity link would close that.
+1. **Publish the live weight parameters.** The docs give α = 0.6 and β = 0.5 as defaults, and they're governance-configurable. Expose the current values with a view function (the newer ABI has `activeWeights()`, which reverts on all three deployments today), so reward calculators don't have to infer them from data like this.
+2. **Address the Sybil incentive.** With β = 0.5, splitting stake across validators pays: on this data, three 150k validators earn about 1.5× the seats of one 450k validator. The docs present the damping as anti-concentration but don't mention this. A per-operator identity link, or a minimum stake high enough to make splitting expensive, would close it.
 3. **Publish per-validator timeout rates.** A small set of nodes causes most timeouts; surfacing it lets operators fix their setups before it costs a round.
 
 **To validators**
 4. Watch your own timeout rate. Anything above a few percent is far outside the network norm (0.6%).
-5. Model rewards on √stake, not stake share, until the team says otherwise.
+5. Model your expected selection on (0.6·self + 0.4·delegated)^0.5, not on raw stake share.
 
 **To builders**
 6. Design front-ends for a ~75-second p90 and occasional multi-minute finality.
