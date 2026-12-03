@@ -8,12 +8,12 @@ Data: [`data/stats.json`](data/stats.json). The transactions are the settlement 
 
 ## TL;DR
 
-1. **The 85/10/5 split is implemented exactly.** In 235 of 238 transactions the developer and DAO amounts match a simple rule to the unit: gross = validator payouts ÷ 0.85, DAO = 5% rounded down, developer = the remainder.
+1. **The developer and DAO amounts are exactly 10/85 and 5/85 of validator payouts.** In 235 of 238 transactions they match a simple rule to the unit: gross = validator payouts ÷ 0.85, DAO = 5% rounded down, developer = the remainder. (I can't observe the gross pool independently, so the validators' 85% is implied by the rule, not separately tested.)
 2. **The three exceptions are the appealed transactions.** There the developer and DAO shares are 10% and 5% of the first round's pool only; appeal-round payouts carry no overlay.
 3. **The split applies to a sliver of the fee.** Time-unit fees were **0.23%** of what senders paid. The other 99.8% is the receipt/storage bucket, which the 85/10/5 rule doesn't cover.
-4. **Fees are negligible next to inflation.** All 238 transactions together paid 0.00069 GEN in fees. Validators on the same network receive about 880,000 GEN of inflation per epoch.
-5. **A developer share was recorded on every transaction,** including all 57 deployments. The docs say it accrues only for contracts linked to a Developer NFT and is otherwise refunded; I could not see those refunds.
-6. **38 transactions priced time units at zero,** so their validators earned fee units worth nothing.
+4. **Fees are negligible next to inflation.** All 238 transactions together paid 0.00069 GEN in fees. Validators on the same network receive about 880,000 GEN of inflation per epoch ([stake-economics study](../stake-economics/)).
+5. **A developer share was recorded on every transaction,** including all 57 deployments. That is expected: the docs say a Developer NFT is minted automatically at a developer's first deployment. The refund branch for unlinked contracts never came up.
+6. **38 transactions settled a zero time-unit fee,** so their validators' units were worth nothing. I don't know the cause; the docs describe zero prices only for gasless Studio deployments.
 
 ---
 
@@ -28,9 +28,9 @@ Fee units paid out across the 238 transactions:
 | DeepThought DAO | 22,353 | 4.7% |
 | Burned | 14,510 | 3.1% |
 
-The shares are slightly under 85/10/5 only because of burns. Burns appear in rounds where a validator was idle or timed out: its share is destroyed, and the developer and DAO amounts are then computed on what validators were actually paid.
+The shares are slightly under 85/10/5 because of burns and because the three appealed transactions' appeal rounds carry no overlay. Burns appear in rounds where a validator was idle or timed out: its share is destroyed, and the developer and DAO amounts are then computed on what validators were actually paid.
 
-In the 217 transactions with no burn, validators received 85.0–85.2% in 215.
+In the 217 transactions with no burn, validators' share of the units paid out was 85.0–85.2% in 215.
 
 **The rounding rule.** With V = total validator payouts:
 
@@ -45,11 +45,11 @@ Example: V = 1,800 gives G = 2,117, DAO = 105, developer = 212. This reproduces 
 | Leader's part of validator payouts | Transactions | Meaning |
 |---|---:|---|
 | 1/6 | 186 | Five validators plus one extra share for the leader |
-| 1/11 | 25 | Rounds paid in eleven shares (rotated or enlarged rounds), one of them the leader's |
+| 1/11 | 25 | Leader's part was one eleventh; cause not established |
 | All of it | 3 | Every validator idle; only the leader was paid |
 | Other | 24 | Mostly rounds with burns or appeals |
 
-In an ordinary round the leader earns two shares of six (one as a validator, one as leader), so twice what each other validator earns.
+In an ordinary round the leader earns two shares of six (one as a validator, one as leader), so twice what each other validator earns. This is an observed regularity; the docs define separate leader and validator time-unit allocations and don't state a ratio.
 
 ## 3. How big is the pool being split?
 
@@ -69,8 +69,8 @@ So on Bradbury today, validators, developers and the DAO divide a pool that is a
 ## 4. Open questions
 
 1. **Who receives the receipt/storage bucket?** It is 99.8% of fees and is outside the documented split.
-2. **Is the developer share refunded when no Developer NFT is linked?** An accrual event names the recipient contract on all 238 transactions; I found no matching refund event.
-3. **Why do some transactions carry a zero time-unit price?** If it reflects a price floor of zero during quiet periods, validators are doing consensus work for inflation alone.
+2. **Do idle validators' shares get burned by design?** The docs describe burns for inflation and slashing, not for fees.
+3. **Why did 38 transactions settle a zero time-unit fee?**
 4. **Should appeal rounds pay the developer and DAO overlay?** Today they don't.
 
 ## 5. Recommendations
@@ -83,7 +83,7 @@ So on Bradbury today, validators, developers and the DAO divide a pool that is a
 ## 6. Limits
 
 - 238 transactions over about nine hours on one deployment.
-- Event meanings are inferred from structure and from amounts that match the documented percentages; the contracts' source isn't public.
+- Event meanings are inferred from structure and from amounts that match the documented percentages; the contracts' source isn't public. In particular, the split of each transaction's fee into a time-unit part and a receipt/storage part rests on my reading of two fields in the settlement event (they sum to the amount the sender was charged). The 0.23% figure should be confirmed against the receipt's documented `fees` object.
 - "Units" are raw payout amounts. Their price in GEN varies per transaction, which is why I compare shares, not GEN.
 
 Part of [clarke-validator-kit](../../README.md) · Blair White / ForeignRiches Capital.
