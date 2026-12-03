@@ -91,6 +91,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/appeal-window/`](research/appeal-window/): **what an appeal does to finality time:** in 29 upheld appeals the window paused for the vote and was neither restarted nor shortened by more than a few seconds.
 - [`research/chain-census/`](research/chain-census/): **a census of GenLayer contracts on chain 4221:** 17 staking contracts and 8 consensus contracts with transactions, ten sharing Bradbury's owner, including two large ones no public document names.
 - [`research/three-strikes/`](research/three-strikes/): **the three-strike ban rule tested on four deployments:** 441 of 441 first bans fall on exactly the third strike, once strikes are counted by the epoch they land in.
+- [`research/slash-enforcement/`](research/slash-enforcement/): **who enforces a slash:** every slash on two deployments was applied by the slashed validator itself, two epochs late as documented; no outside keeper ever acted, and 479 of 702 strikes on the retired deployment were never charged.
 
 ## Troubleshooting
 
