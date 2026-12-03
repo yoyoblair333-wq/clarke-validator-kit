@@ -4,7 +4,7 @@
 
 Data: [`data/stats.json`](data/stats.json) (aggregates), [`data/validators.json`](data/validators.json) (per-validator table). Statistics: [`analyze.py`](analyze.py). The transactions are the same settlement set used in my [fee-simulator comparison](../gas-simulator-testnet/), decoded in the [Clarke Explorer](https://yoyoblair333-wq.github.io/clarke-network-dashboard/explorer.html).
 
-> **Update (Dec 3):** a [full-history study](../full-history/) with ten times the seats refines this report. The on-chain parameter is confirmed as β = 0.5, but Bradbury's seats fit an exponent of 0.60–0.65 better; leaders are chosen uniformly within the committee; and the same validators lead the timeout list over the whole history.
+> **Update (Dec 3):** two later studies refine this report. The [full-history study](../full-history/) shows leaders are chosen uniformly within the committee and that the same validators lead the timeout list over the whole history. The [stake-economics study](../stake-economics/) rebuilds stakes per epoch and confirms selection follows the on-chain β = 0.5; it also shows rewards scale with √stake, so the splitting incentive below applies to rewards as well as seats.
 
 ---
 
