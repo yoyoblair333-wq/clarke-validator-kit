@@ -87,7 +87,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/validator-reliability/`](research/validator-reliability/): **a fair reliability score**: timeouts minus what round-mates' behaviour predicts; five Bradbury validators stand out, three of them repeat cases from the retired deployment, while most operators' problems don't carry over.
 - [`research/staking-events/`](research/staking-events/): **catalogue of 39 staking events missing from the SDK's staking ABI,** with evidence for what several record: facet setup, the per-epoch inflation pot, slash codes and the caller reward, the epoch recorded at join and a per-epoch validator count.
 - [`research/idleness-bans/`](research/idleness-bans/): **230 idleness bans checked against the documented three-strike rule:** ban length matches in every case, slash sizes confirm three strikes per ban, and one-strike validators got exactly one 0.8% slash.
-- [`research/consensus-timing/`](research/consensus-timing/): **consensus timed phase by phase on 4,829 Bradbury transactions:** 17 seconds median to acceptance, a 30-minute appeal window, and which validators set the pace.
+- [`research/consensus-timing/`](research/consensus-timing/): **consensus timed on 4,678 Bradbury transactions:** 17 seconds median to acceptance, a 30-minute appeal window, and committees with outside validators taking twice as long as all-Labs ones.
 
 ## Troubleshooting
 

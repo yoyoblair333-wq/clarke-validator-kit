@@ -1,5 +1,7 @@
 # Bradbury consensus in practice: 238 settled transactions, 1,196 validator seats
 
+> **Correction, Dec 3:** what this report calls finality (creation to last vote, median 19 s) is time to *acceptance*. Finality is about 30.5 minutes because of the appeal window. See the [consensus-timing study](../consensus-timing/).
+
 **An empirical look at how GenLayer's Bradbury testnet actually runs Optimistic Democracy: who gets selected, who leads, how validators vote, how long finality takes and who sends the traffic. Built from every consensus `finalize` call on chain 4221 between blocks 797,452 and 801,374 (2026-12-02 16:41 → 2026-12-03 01:34 UTC).**
 
 Data: [`data/stats.json`](data/stats.json) (aggregates), [`data/validators.json`](data/validators.json) (per-validator table). Statistics: [`analyze.py`](analyze.py). The transactions are the same settlement set used in my [fee-simulator comparison](../gas-simulator-testnet/), decoded in the [Clarke Explorer](https://yoyoblair333-wq.github.io/clarke-network-dashboard/explorer.html).
