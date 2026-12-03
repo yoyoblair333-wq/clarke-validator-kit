@@ -88,7 +88,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/staking-events/`](research/staking-events/): **catalogue of 39 staking events missing from the SDK's staking ABI,** with evidence for what several record: facet setup, the per-epoch inflation pot, slash codes and the caller reward, the epoch recorded at join and a per-epoch validator count.
 - [`research/idleness-bans/`](research/idleness-bans/): **230 idleness bans checked against the three-strike rule** using the on-chain strike event: every Bradbury ban fired on exactly the third strike, 147 of 149 first bans on the retired deployment did, and each strike is one 0.8% slash.
 - [`research/consensus-timing/`](research/consensus-timing/): **consensus timed on 4,678 Bradbury transactions:** 17 seconds median to acceptance, a 30-minute appeal window, and committees with outside validators taking twice as long as all-Labs ones.
-- [`research/appeal-window/`](research/appeal-window/): **what an appeal does to finality time:** in 30 failed appeals the window paused for the vote and was neither shortened nor restarted.
+- [`research/appeal-window/`](research/appeal-window/): **what an appeal does to finality time:** in 29 upheld appeals the window paused for the vote and was neither restarted nor shortened by more than a few seconds.
 
 ## Troubleshooting
 
