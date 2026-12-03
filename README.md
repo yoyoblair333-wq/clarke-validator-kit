@@ -71,7 +71,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 
 ## Troubleshooting
 
-See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the real errors hit during setup and how the kit fixes each one.
+See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the real errors hit during setup and how the kit fixes each one, and the **[Clarke Validator FAQ](docs/FAQ.md)** for the questions new operators keep asking (staking, activation in epoch 0, wallets, alerts, portal linking).
 
 ## Security notes
 
