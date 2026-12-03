@@ -1,6 +1,6 @@
 # How long does consensus take on Bradbury? 4,829 transactions timed phase by phase
 
-**This study times every step of GenLayer's consensus on Bradbury, from submission to finality, using block timestamps for 4,678 ordinary transactions. It finds how fast acceptance is, how long the appeal window really is, and which part of a round sets the pace.**
+**This study times GenLayer's consensus on Bradbury from submission to acceptance to finality, using block timestamps for 4,678 ordinary transactions, and orders the steps in between by block. It measures how long acceptance takes, how long the appeal window is in practice, and which validators a round waits for.**
 
 Data: [`data/stats.json`](data/stats.json). Events come from the scan used in the [full-history study](../full-history/), head block 807,454.
 
@@ -8,12 +8,12 @@ Data: [`data/stats.json`](data/stats.json). Events come from the scan used in th
 
 ## TL;DR
 
-1. **Acceptance is fast:** a median of 17 seconds from submission to an accepted result, 36 seconds at the 90th percentile and 108 at the 99th.
-2. **The appeal window is 30 minutes, and finalization follows it within seconds.** Accepted-to-finalized is between 1,800 and 1,820 seconds in 98.4% of transactions (median 1,814). The docs describe the window but I couldn't find its length in them.
-3. **So finality takes about 30.5 minutes, and consensus speed barely matters to it.** The 17 seconds of consensus is under 1% of the wait.
-4. **Acceptance got slower when outside operators joined:** a median of 7 to 8 seconds in epochs 2 and 3, when only the 11 GenLayer Labs validators were voting, and 18 to 19 seconds in every epoch since.
-5. **The slowest validator in a round sets its pace, and it is rarely a Labs validator.** Labs validators are the last to commit in 5% of their rounds; other validators are last in 30% of theirs, and a few in more than half.
-6. **Blocks are not a clock on this chain.** The same 30-minute window spans anywhere from 112 to 2,824 blocks, so any rule or dashboard that counts blocks will mislead.
+1. **Acceptance takes a median of 17 seconds** from submission, 36 seconds at the 90th percentile and 108 at the 99th.
+2. **The timing fits a 1,800-second (30-minute) appeal window, with finalization usually within 20 seconds of it closing.** Accepted-to-finalized is between 1,800 and 1,820 seconds in 4,601 of 4,678 transactions (98.4%), never less than 1,801, and more than 100 seconds late in 9. The docs say the length is set by protocol configuration and don't give the number.
+3. **So for an ordinary transaction at this load, finality takes about 30.5 minutes** and the 17 seconds of consensus is under 1% of the wait.
+4. **Committees with outside validators take about twice as long as all-Labs committees.** In epochs 2 and 3 only GenLayer Labs validators voted and the median was 7 to 8 seconds; since epoch 4 it has been 18 to 19. Within epochs 4 to 10, the few all-Labs committees still took 8 seconds, and one outside validator in the committee was enough to make it 15.
+5. **The last validator to commit is almost always an outside one.** In mixed committees with a single last committer, it was an outside validator in 3,070 of 3,094 rounds (99.2%). When a committee had four Labs validators and one outside validator, the outside one was last in 168 of 172.
+6. **Block counts are not a measure of time on this chain.** The same 30-minute wait spans from 112 blocks (10th percentile) to 2,824, so block counts are good for ordering events and poor for durations.
 
 ---
 
@@ -43,7 +43,20 @@ By epoch (median / 90th / 99th percentile, seconds):
 | 9 | 563 | 19 | 42 | 109 |
 | 10 (partial) | 124 | 19 | 42 | 138 |
 
-The step from about 8 to about 18 seconds happens at epoch 4, when validators outside GenLayer Labs first earned seats ([stake-economics study](../stake-economics/)). It has been flat since, so adding more validators after that did not slow things further.
+Epochs 2 and 3 had only GenLayer Labs validators committing (11 and 7 of them). From epoch 4 there were 37 to 48 validators, with Labs casting 31% to 42% of commits. The median has been flat since epoch 4.
+
+Time alone could explain a step like that (a software release, heavier contracts), so I also compared committees inside epochs 4 to 10, by how many of the five validators were outside Labs:
+
+| Outside validators in the committee | Rounds | Median seconds to accept | 90th pct |
+|---:|---:|---:|---:|
+| 0 | 15 | 8 | 14 |
+| 1 | 170 | 15 | 24 |
+| 2 | 700 | 16 | 33 |
+| 3 | 1,251 | 19 | 38 |
+| 4 | 1,051 | 20 | 44 |
+| 5 | 316 | 21 | 45 |
+
+All-Labs committees in the later epochs are as fast as they were in epochs 2 and 3, so the step is about who is in the committee, not about when. Only 15 rounds were all-Labs, so that row is thin. Rounds led by a Labs validator took a median of 14 seconds, others 20.
 
 ## 3. Acceptance to finality
 
@@ -55,19 +68,28 @@ The step from about 8 to about 18 seconds happens at epoch 4, when validators ou
 | 1,831 – 1,900 | 13 |
 | Over 1,900 | 9 |
 
-- The minimum is 1,801 seconds and the median 1,814. The window is 1,800 seconds, and someone finalizes within about 15 seconds of it closing almost every time.
+- The minimum is 1,801 seconds and the median 1,814. That fits a window of 1,800 seconds with someone calling the finalization within 20 seconds of it closing in 98.4% of cases. I measure when finalization happened, not when it became possible.
 - The slowest finalization came 2,390 seconds after acceptance, about 10 minutes late.
 - Submission to finality: median 1,832 seconds (30 minutes 32 seconds), 99th percentile 1,925.
-- The 159 transactions that were not ordinary (33 with an appeal, 30 with a leader rotation, 11 with a validator replaced) still finalized in a median of 1,844 seconds and a maximum of 2,421, for the 147 I could time.
+- The 159 transactions that were not ordinary are: 33 with an appeal, 30 with a leader rotation, 11 with a validator replaced and 3 with an activator replaced (these overlap), 73 that ended in a leader timeout with no rotation, 5 accepted but not yet finalized at the scan, and 4 others. The 147 of them I could time finalized in a median of 1,844 seconds and a maximum of 2,421.
 
-## 4. Which validator sets the pace
+## 4. Which validator a round waits for
 
-A round is accepted only after all five validators commit and reveal, so the last one to commit holds everyone up. For each validator with at least 150 ordinary rounds (46 validators) I counted how often it was the only one in the last commit block. With five validators, an even share is 20%.
+In every ordinary round all five validators committed before the reveal phase began, so the commit phase lasts as long as its slowest member. In 4,007 of the 4,829 rounds (83%) one validator alone was in the last commit block; the rest are ties and are left out. For each validator with at least 150 ordinary rounds (46 validators) I counted how often it was that last one. If the five were interchangeable the share would be near 20%.
 
 | Group | Validators | Last to commit | First to commit |
 |---|---:|---:|---:|
 | GenLayer Labs | 11 | 5.1% | 32.5% |
 | All others | 35 | 29.6% | 4.0% |
+
+Mixed committees make the cleanest test, because every validator there sits beside both kinds. Among rounds with a single last committer:
+
+| Outside validators in the committee | Rounds | Last committer was an outside validator | Share if interchangeable |
+|---:|---:|---:|---:|
+| 1 | 172 | 168 (97.7%) | 20% |
+| 2 | 709 | 702 (99.0%) | 40% |
+| 3 | 1,235 | 1,224 (99.1%) | 60% |
+| 4 | 978 | 976 (99.8%) | 80% |
 
 Most often last:
 
@@ -79,8 +101,8 @@ Most often last:
 | Blocmates X Firstset | 317 | 49.2% |
 | P-OPS Team | 337 | 49.0% |
 
-- The one outside validator that keeps pace with Labs is AuroraX Labs (last in 0.6% of rounds, first in 36.9%), so outside operators can match it.
-- Being last is not a fault. These validators answered correctly and in time. It reflects how long their node and LLM provider take, and possibly where they are hosted.
+- One outside validator, AuroraX Labs, has the same profile as the Labs validators (last in 0.6% of rounds, first in 36.9%).
+- Being last is not a fault: these validators committed and revealed within the protocol's time limits. I did not measure why they take longer. Model, LLM provider, hardware and hosting region are all candidates, and so is anything the Labs validators share that others don't.
 - The leader is last to commit in only 7.7% of rounds.
 
 ## 5. Blocks are not a clock
@@ -94,25 +116,26 @@ Most often last:
 | Submission → accepted | 13 | 28 | 62 | 460 |
 | Accepted → finalized | 185 | 431 | 1,706 | 2,824 |
 
-The accepted-to-finalized row is the same fixed 1,800 seconds in every case, yet it ranges from 112 blocks (10th percentile) to 2,824. The chain produces blocks when there is activity, not on a timer. My earlier reports quote some latencies in blocks; they should be read as ordering, not time.
+The accepted-to-finalized row is about 1,810 seconds in nearly every case, yet it ranges from 112 blocks (10th percentile) to 2,824. Block production on this chain is uneven; the docs describe it as an Arbitrum Orbit chain, where blocks follow activity. My earlier reports quote some latencies in blocks; they should be read as ordering, not time.
 
 ## 6. Why this matters
 
-- **For builders:** an app that waits for finality waits half an hour whatever the contract does. An app that can act on acceptance waits about 17 seconds. The docs already offer both modes for messages; these are the numbers behind that choice.
-- **For the team:** shaving consensus time has almost no effect on finality. The appeal window is the lever.
-- **For operators:** time to commit is measurable from public events, and a validator that is last in half its rounds is the one setting the network's acceptance time.
+- **For builders:** at Bradbury's current settings an app that waits for finality waits about half an hour for an ordinary transaction. An app that can act on acceptance waits about 17 seconds. The docs already offer both modes for messages; these are the numbers behind that choice.
+- **For the team:** at this load, time to finality is almost entirely the appeal window, which is a security setting and not something this study can advise on. Time to acceptance is set by the slowest committee member.
+- **For operators:** commit order is visible in public events, and a validator that is last in half its rounds is the one its committees wait for.
 
 ## 7. Recommendations
 
 1. **Document the appeal window length** (1,800 seconds on Bradbury) next to the finality explanation.
-2. **Publish time-to-commit per validator** on the portal, as information, not as a penalty.
+2. **Publish commit timing per validator** on the portal, as information, not as a penalty. Seconds would be better than the block order I could measure.
 3. **Quote latencies in seconds, not blocks,** in docs and dashboards.
 
 ## 8. Limits
 
-- One testnet deployment, eight epochs, light load of about 600 transactions per epoch.
-- 151 ordinary transactions (3%) lack a timestamp because of RPC rate limits; they are spread across the scan and I have no reason to think they differ.
-- "Last to commit" is measured in blocks, so two validators in the same block tie and neither is counted. It depends on who else is in the round: a validator that mostly sits with Labs validators will be last more often.
+- One testnet deployment, nine epochs (the last partial), light load of about 600 transactions per epoch. None of this says how timing behaves under congestion.
+- 151 ordinary transactions (3%) lack a timestamp because of RPC rate limits. Coverage is 94% to 99% in every epoch.
+- "Last to commit" is measured in blocks, so two validators in the same block tie and neither is counted (17% of rounds). Block order is when a commit was included, which may differ slightly from when it was sent.
+- The Labs-versus-outside comparison is observational. The mixed-committee table controls for time and committee make-up, not for workload or infrastructure.
 - I did not measure why some validators are slower (model, provider, hardware, region).
 - Block timestamps have one-second resolution and are set by the sequencer.
 - The appeal window is inferred from the timing, not read from the contract.
