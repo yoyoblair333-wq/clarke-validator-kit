@@ -49,7 +49,7 @@
     f.strict_eq = has(src, /strict_eq\s*\(/);
     f.comparative = has(src, /prompt_comparative\s*\(/);
     f.non_comparative = has(src, /prompt_non_comparative\s*\(/);
-    f.run_nondet = has(src, /run_nondet\s*\(/);
+    f.run_nondet = has(src, /run_nondet\s*\(|run_nondet_default\s*\(/);
     f.run_nondet_unsafe = has(src, /run_nondet_unsafe\s*\(/);
     f.custom_validator = has(src, /def\s+\w*validator\w*\s*\(/) && f.run_nondet;
     f.nondet = f.llm || f.web;
