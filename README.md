@@ -73,6 +73,9 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/benchmarks/`](research/benchmarks/): benchmarks for greyboxing effectiveness, contract cost profiles and RecallWatch accuracy.
 - [`research/fee-simulator/`](research/fee-simulator/): replication of the Labs fee-distribution simulator test suite.
 - [`research/gas-simulator-testnet/`](research/gas-simulator-testnet/): the fee simulator checked against **236 real testnet settlements**, address by address: 233 exact matches (all appeals and burns included), plus two findings (leader fee in all-idle rounds, rotation payouts) and the undocumented fee-event ABIs.
+- [`research/three-deployments/`](research/three-deployments/): field survey of chain 4221's **three GenLayer deployments** (Clarke, Bradbury and an unnamed third holding 98% of the stake): economics, epoch timing, registries, the d3 quarantine contradiction and shared operators.
+- [`research/bradbury-consensus/`](research/bradbury-consensus/): **238 settled Bradbury transactions** analysed: validator selection fits √stake rather than stake (χ² test), timeout concentration, finality latency, traffic and appeals.
+- [`research/wizard-of-coin/`](research/wizard-of-coin/): AI-security case study of **4,423 attacks** on the Wizard of Coin contract: how the one win worked, why the named-model validators never voted, and fixes.
 
 ## Troubleshooting
 
