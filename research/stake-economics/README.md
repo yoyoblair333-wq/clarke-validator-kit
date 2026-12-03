@@ -1,5 +1,7 @@
 # GenLayer's economic model, verified on chain to four digits, and what it implies
 
+> **Scope note, Dec 3:** this report covers the deployments I knew about when I wrote it. A later scan found 17 staking contracts on chain 4221, not three. See the [chain census](../chain-census/).
+
 **Abstract.** I decoded all 7,370 events emitted by the three staking contracts on chain 4221, joined them to the chain's 738,244 consensus events, and rebuilt every Bradbury validator's stake at every epoch (the rebuild matches the live contract for every validator). I then tested the rules in GenLayer's economic-model, staking and slashing docs.
 
 **The contracts do what the docs say, with remarkable precision:**

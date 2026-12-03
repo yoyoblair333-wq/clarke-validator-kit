@@ -1,5 +1,7 @@
 # 39 staking events missing from the SDK's staking ABI: a catalogue with evidence
 
+> **Scope note, Dec 3:** this report covers the deployments I knew about when I wrote it. A later scan found 17 staking contracts on chain 4221, not three. See the [chain census](../chain-census/).
+
 **The three staking contracts on chain 4221 emit 39 kinds of event that are not in the genlayer-js staking ABI (checked against versions 1.1.8 and 2.2.0): 3,679 logs in total. Five of them are standard OpenZeppelin events that the SDK does carry in its consensus-contract ABIs. This report lists every one, says what the data shows it to be, and marks how sure I am. Nine match public signatures. For seven more the numbers show what the event measures, with varying certainty. The rest are listed with their shape and counts so the team can label them.**
 
 Data: [`data/catalogue.json`](data/catalogue.json) (full topic hashes, counts and every check below). Logs come from the scan used in the [full-history study](../full-history/), head block 807,573. Names for the nine known signatures come from the public OpenChain signature database.

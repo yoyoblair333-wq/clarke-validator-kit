@@ -1,6 +1,8 @@
 # Idleness bans on chain: 230 bans checked against the three-strike rule
 
-**GenLayer's docs say a validator is banned after three idleness strikes in an epoch, for the current and the following epoch. This study checks every ban event on chain 4221 against that rule: 6 on Bradbury and 224 on the retired third deployment. The rule holds for every ban on Bradbury and for 147 of 149 first bans on the retired deployment, and strikes are on chain as their own event.**
+> **Scope note, Dec 3:** this report covers the deployments I knew about when I wrote it. A later scan found 17 staking contracts on chain 4221, not three. See the [chain census](../chain-census/).
+
+**GenLayer's docs say a validator is banned after three idleness strikes in an epoch, for the current and the following epoch. This study checks every ban event on two deployments of chain 4221 against that rule: 6 on Bradbury and 224 on the retired third deployment. (The chain has 1,016 ban events in all; the others are on contracts I found later.) The rule holds for every ban on Bradbury and for 147 of 149 first bans on the retired deployment, and strikes are on chain as their own event.**
 
 > **Updated Dec 3 (second version).** The first version counted strikes indirectly, from replacement events and slash sizes, and recommended that the protocol emit a strike event. One already exists: the slashing contract emits `SlashedFromIdleness` for every strike. This version uses it. The earlier conclusions hold, and the Bradbury strikes the first version couldn't see are now identified.
 
