@@ -1,8 +1,8 @@
 # Idleness bans on chain: 230 bans checked against the three-strike rule
 
-**GenLayer's docs say a validator is banned after three idleness strikes in an epoch, for the current and the following epoch. This study checks every ban event on chain 4221 against that rule: 6 on Bradbury and 224 on the retired third deployment. The rule holds, and every strike is on chain as its own event.**
+**GenLayer's docs say a validator is banned after three idleness strikes in an epoch, for the current and the following epoch. This study checks every ban event on chain 4221 against that rule: 6 on Bradbury and 224 on the retired third deployment. The rule holds for every ban on Bradbury and for 147 of 149 first bans on the retired deployment, and strikes are on chain as their own event.**
 
-> **Updated Dec 3 (second version).** The first version counted strikes indirectly, from replacement events and slash sizes, and recommended that the protocol emit a strike event. One already exists: the slashing contract emits `SlashedFromIdleness` for every strike. This version uses it. The earlier conclusions hold; the open questions about "invisible" strikes are answered.
+> **Updated Dec 3 (second version).** The first version counted strikes indirectly, from replacement events and slash sizes, and recommended that the protocol emit a strike event. One already exists: the slashing contract emits `SlashedFromIdleness` for every strike. This version uses it. The earlier conclusions hold, and the Bradbury strikes the first version couldn't see are now identified.
 
 Data: [`data/stats.json`](data/stats.json). Ban and consensus events come from the scan used in the [full-history study](../full-history/), head block 807,573. Strike events are a separate scan of the whole chain for the `SlashedFromIdleness` topic.
 
@@ -10,13 +10,13 @@ Data: [`data/stats.json`](data/stats.json). Ban and consensus events come from t
 
 ## TL;DR
 
-1. **Every strike is an on-chain event.** The slashing contract emits `SlashedFromIdleness(validator, txId, epoch, percentage, type)` once per strike. The published SDK ABI (genlayer-js 1.1.8) lists it with four fields; the deployed contracts emit five. The fifth is the kind of duty that was missed.
+1. **Strikes are emitted as on-chain events.** The slashing contract emits `SlashedFromIdleness(validator, txId, epoch, percentage, type)` and on Bradbury the count of these events matches the slashes exactly. The published SDK ABI (genlayer-js 1.1.8) lists it with four fields; the deployed contracts emit five. The fifth appears to be the kind of duty that was missed.
 2. **On Bradbury, all six bans fired on exactly the third strike of the epoch,** in the same block as that strike and naming its transaction.
 3. **On the retired deployment, 147 of 149 first bans fired on exactly the third strike.** The other two fired on the second. All 224 bans there are in the same block as a strike and name its transaction.
-4. **One strike is one 0.8% slash.** Bradbury has 24 strike events and 12 slashes: six validators with three strikes paid 2.4%, and six validator-epochs with one strike paid 0.8%. That accounts for every slash on the network.
+4. **On Bradbury, each strike cost 0.8% of self-stake** (the documented 1%, of which 80% comes from self-stake). There are 24 strike events and 12 slashes: six validator-epochs with three strikes paid 2.4% and six with one strike paid 0.8%. That accounts for every slash applied on Bradbury up to the scan.
 5. **The strikes my first version couldn't see were missed activations.** Three of the six banned validators had a strike for failing to activate a transaction, which the idleness contract records but the consensus contract's events don't show.
-6. **The exclusion is enforced.** The four validators banned in Bradbury's epoch 2 had 35 to 52 commits or leader activations before the ban, one between them after it, and none in epoch 3, when the network recorded 3,733. All were back in epoch 4.
-7. **The same strike event is emitted by two more contracts on this chain,** with 1,193 and 204 strikes. That points to at least two deployments beyond the three in my earlier survey. I have not examined them.
+6. **Banned validators stopped appearing.** The four validators banned in Bradbury's epoch 2 had 35 to 52 commits or leader activations before the ban, one between them after it, and none in epoch 3, when the network recorded 3,733. All were back in epoch 4.
+7. **The same strike event is emitted by two more contracts on this chain,** with 1,193 and 204 strikes. They may be further deployments, replacement modules or test contracts. I have not examined them.
 
 ---
 
@@ -63,8 +63,8 @@ Every ban is in the block of the validator's third strike and carries that strik
 | …c14449 | 6 | 746,893: no reveal | no | 0.8% |
 | …84ad2d | 7 | 774,218: no reveal | no | 0.8% |
 
-- These 12 rows are all of Bradbury's strikes (24) and all of its slashes (12). Slash size is 0.8% of self-stake per strike in every case.
-- No validator on Bradbury has had exactly two strikes in an epoch.
+- These two tables hold all 24 of Bradbury's strikes (six rows of three, six rows of one) and correspond to all 12 of its slashes. Slash size is 0.8% of self-stake per strike in every case.
+- Up to block 807,573, no validator on Bradbury has had exactly two strikes in an epoch.
 - The first four rows are the slashes my [stake-economics study](../stake-economics/) listed as having no known cause.
 - Three strikes in the first table (blocks 706,411, 706,738 and 706,841) are missed activations with no event from the consensus contract in that block. The idleness contract records the replacement. That is why the first version of this report saw only two incidents before those bans.
 
@@ -103,9 +103,9 @@ Commits plus leader activations per epoch for each banned validator (the network
 | 3 | 1 |
 
 - So the three-strike rule describes 147 of 149 first bans, and 83 of the 84 validator-epochs without a ban stayed under three.
-- The three exceptions (two bans on a second strike, one validator with three strikes and no ban) are all on this older deployment. I haven't explained them; a strike credited to a neighbouring epoch would produce exactly this.
-- Later bans in the same epoch came on a fourth to eighth strike (74 ban events). A ban event did not follow every further strike: the number of bans equals strikes minus two in 106 of the 149 validator-epochs.
-- Strike types on this deployment: 268 replaced-before-commit, 232 leader idle, 159 missed activation, 4 no reveal, and 39 with values 9, 10 and 13 that Bradbury has never emitted.
+- The three exceptions (two bans on a second strike, one validator with three strikes and no ban) are all on this older deployment. I haven't explained them. Candidates: a strike credited to a neighbouring epoch, a different threshold or a reset on that deployment, the node bugs noted in Limits, or my block-level join missing the order of events inside a block.
+- The other 75 ban events came later in an epoch that already had a ban: one on a third strike and 74 on a fourth to eighth. A ban event did not follow every further strike: the number of bans equals strikes minus two in 106 of the 149 validator-epochs.
+- Strike types on this deployment: 268 replaced-before-commit, 232 leader idle, 159 missed activation, 4 no reveal, and 39 with values 9, 10 and 13 that Bradbury has not emitted. I apply Bradbury's type mapping to this older deployment without independent confirmation.
 - All 56 validators ever banned there were banned at least once in its final epoch (115 bans), which spans the second half of the timeout storm in the [full-history study](../full-history/) and the period after it.
 - For the 93 bans before epoch 24, no banned validator shows a commit or leader activation in the epoch after its ban (0 of 93), and in 59 the validator was active again in the epoch the ban ended.
 
@@ -119,11 +119,11 @@ The chain-wide scan found the same event from three more contracts:
 | `0x1c51d292…` | 204 | 757,754 – 764,988 |
 | `0x0450e955…` | 10 | 539,714 – 542,690 |
 
-My [three-deployments survey](../three-deployments/) found three consensus deployments on this chain. These contracts suggest there were more. I have not looked at them beyond counting strikes.
+My [three-deployments survey](../three-deployments/) found three consensus deployments on this chain. These contracts may belong to further deployments, or be replacement modules or test contracts; I have not looked at them beyond counting strikes.
 
 ## 6. Questions for the team
 
-1. **What do strike types 9, 10 and 13 mean?** They appear only on the retired deployment.
+1. **What do strike types 9, 10 and 13 mean?** Of the two deployments I examined, they appear only on the retired one. They may be flags or combinations and not simple codes.
 2. **Is a repeat ban event in the same epoch intended?** It happened in 12 validator-epochs outside the final epoch.
 3. **Why does a missed activation emit no event from the consensus contract,** when a missed commit emits `ValidatorReplaced`?
 
@@ -137,6 +137,8 @@ My [three-deployments survey](../three-deployments/) found three consensus deplo
 
 - Bradbury has only six bans, four of them in its first active epoch when about 11 validators shared all the work.
 - The meaning of the type field is inferred from 24 events.
+- I join bans to strikes by validator, epoch and block, and did not check log order inside a block.
+- An event count can't prove that every internal strike emits an event. On Bradbury the event count matches slash sizes exactly, which is the evidence that none are missing there.
 - "Activity" in the enforcement table means commits and leader activations; other duties are not counted.
 - The changelog notes that node versions before v0.6.0 could earn strikes wrongly for leaders and for validators seated by a rotation. Some strikes here, especially on the retired deployment, may come from those bugs and not from operator idleness.
 - The retired deployment ran older code and scripted test traffic.
