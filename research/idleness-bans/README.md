@@ -8,11 +8,11 @@ Data: [`data/stats.json`](data/stats.json). Events come from the scan used in th
 
 ## TL;DR
 
-1. **Ban length matches the docs in all 230 cases:** the ban starts in the current epoch and ends two epochs later.
-2. **No ban needed more than three visible incidents.** Counting the idleness events the chain shows (validator replaced, activator replaced, leader idle), the first ban a validator received in an epoch came after 0 to 3 of them, never 4 or more, in all 99 cases outside the retired deployment's final epoch.
-3. **Many bans came with fewer than three.** On Bradbury, four of the six bans fired on the validator's second visible incident. So either some strikes leave no event, or the threshold on Bradbury isn't three. I can't tell which from events.
-4. **On Bradbury the practical line is two.** Every validator with two or more visible incidents in an epoch was banned (6 of 6). The four validators with exactly one were not.
-5. **Bans work on Bradbury.** None of the six banned validators committed a vote or was activated as leader again before its ban ended, and all six were later slashed.
+1. **Ban length matches the docs in all 230 cases.** Each ban event gives a start epoch equal to the current epoch and an end epoch two later, and the vote record shows what that means: the validator is out for the rest of the current epoch and all of the next, and is back in the end epoch.
+2. **No first ban was preceded by more than three visible incidents.** Counting the idleness events the chain shows (validator replaced, activator replaced, leader idle), the first ban a validator received in an epoch came after 0 to 3 of them, never 4 or more, in all 99 cases outside the retired deployment's final epoch.
+3. **Many bans came after fewer than three.** On Bradbury, four of the six bans fired on the validator's second visible incident. Visible incidents are not the same as strikes, so this has several possible explanations (section 5), and events alone can't choose between them.
+4. **On Bradbury so far, two visible incidents in an epoch has always meant a ban** (6 of 6), and one has not (0 of 4). That is ten validator-epochs, so it is an observation, not a rule.
+5. **The exclusion is enforced.** The four validators banned in Bradbury's epoch 2 had 35 to 52 commits or leader activations in that epoch before the ban, one between them after it, and none in epoch 3, when the network recorded 3,733. All four were back in epoch 4. On the retired deployment, none of 93 bans before epoch 24 shows any activity in the epoch after the ban.
 6. **The retired deployment's final epoch is a separate story:** 115 bans across 56 validators in one two-week epoch, during the timeout storm described in my earlier reports.
 
 ---
@@ -49,12 +49,26 @@ From the slashing page:
 - Four other validators had exactly one visible incident in an epoch (blocks 706,391, 706,563, 706,809 and 706,916) and were not banned.
 - No validator had two visible incidents in an epoch without a ban.
 
-After the ban:
+### Was the exclusion enforced?
 
-- none of the six committed a vote or was activated as leader between the ban and the start of the epoch in which it ended;
-- five were slashed for the epoch of the ban, with the slash applied two epochs later, which matches the documented two-epoch delay. The sixth was slashed for the epoch before its ban.
+Commits plus leader activations per epoch for each banned validator (the network total was 3,200 to 3,900 per full epoch):
 
-Six of Bradbury's 12 slashes so far belong to these validators.
+| Validator | Ban epoch | Before the ban, same epoch | After the ban, same epoch | Next epoch | Epoch the ban ends |
+|---|---:|---:|---:|---:|---:|
+| …78a75e | 2 | 35 | 1 | 0 | 128 |
+| …89d3cf | 2 | 35 | 0 | 0 | 118 |
+| …afc13a | 2 | 52 | 0 | 0 | 110 |
+| …8ba4e3 | 2 | 43 | 0 | 0 | 121 |
+| …d12821 | 4 | 0 | 0 | 0 | 1 |
+| …84ad2d | 8 | 12 | 0 | 0 | 28 |
+
+- A ban recorded as "epoch 2 until epoch 4" therefore covers the rest of epoch 2 and all of epoch 3. The validator is selectable again from epoch 4. This is the docs' "current and following epoch".
+- The single event after a ban (…78a75e) is probably a duty on a transaction it was already assigned to.
+- …d12821 never responded in epoch 4 at all: its three replacements were its only appearances.
+
+### Slashes
+
+Each of the six was later slashed. For five, the slash is recorded for the epoch of the ban and applied two epochs later, which matches the documented two-epoch delay. The sixth was slashed for the epoch before its ban. Bradbury has 12 slashes so far; the other six belong to validators that were not banned, and I haven't linked those to specific incidents. I am not claiming the ban caused the slash: both follow from the same idleness.
 
 ## 4. The retired deployment
 
@@ -68,10 +82,11 @@ Outside its final epoch (109 bans, 93 distinct validator-epochs), the first ban 
 | 3 | 30 |
 | 4 or more | 0 |
 
-- Three is the most common value and the ceiling, which fits a three-strike rule in which some strikes are not visible.
+- Three is the most common value and the ceiling. That is what a three-strike rule with some invisible strikes would produce, but it does not prove one.
 - Among validators that were not banned in an epoch, 36 had one visible incident, 8 had two and none had three.
-- Twelve validator-epochs had more than one ban (up to four). A ban did not stop further ban events for the same validator in the same epoch, probably because it still held duties on transactions it had already been assigned.
-- 22 of the 224 banned validators show a commit or leader activation more than 50 blocks after the ban and before it ended. I can't tell whether those were new selections or duties assigned before the ban.
+- Twelve of these 93 validator-epochs had more than one ban event (up to four), which accounts for the other 16 bans. I don't know whether those are new strike sequences, late consequences of duties assigned before the first ban, or repeat events.
+- For the 93 bans before epoch 24, no banned validator shows a commit or leader activation in the epoch after its ban (0 of 93), and 59 of the 93 were active again in the epoch the ban ended.
+- Across all 224, 22 show some activity more than 50 blocks after the ban and before it ended, all within the ban's own epoch. I can't tell whether those were duties assigned before the ban.
 
 What the ban event coincided with, across all 224:
 
@@ -83,7 +98,7 @@ What the ban event coincided with, across all 224:
 | Leader rotation, banned validator was not the leader | 19 |
 | No replacement or rotation naming the validator | 71 |
 
-The last two rows are bans whose trigger I can't see in events. They are most likely reveal or commit failures recorded when a round closed.
+The last two rows are bans whose trigger I can't see in events. The SDK's staking ABI lists both `idlenessBan` and `idlenessBanBatch` functions, so some bans may be applied in batches away from the triggering incident; reveal or commit failures recorded when a round closes are another candidate. I haven't confirmed either.
 
 ### The final epoch
 
@@ -91,7 +106,7 @@ Epoch 25 ran from block 446,826 to 736,562, about two weeks, and contains 115 of
 
 ## 5. Questions for the team
 
-1. **Is the Bradbury strike threshold three?** Four of six bans fired on the second visible incident. If reveal failures count as strikes without emitting an event naming the validator, that would explain it, and an event would help operators see their own strike count.
+1. **How do strikes map to events on Bradbury?** Four of six bans fired on the second visible incident. Possible explanations: a strike with no event naming the validator (a missed reveal, for example); one failure counting as more than one strike; strikes carried over from an earlier epoch; a ban condition other than the strike counter; or a threshold below three on this deployment. A strike event would settle it and would let operators see their own count.
 2. **Should a banned validator be able to collect further bans in the same epoch?** It happened in 12 validator-epochs on the retired deployment.
 3. **What do the 71 bans with no visible trigger correspond to?**
 
@@ -103,7 +118,9 @@ Epoch 25 ran from block 446,826 to 736,562, about two weeks, and contains 115 of
 
 ## 7. Limits
 
-- Bradbury has only six bans, four of them in its first active epoch. The "two is the line" observation rests on ten validator-epochs.
+- Bradbury has only six bans, four of them in its first active epoch, when about 11 validators were sharing all the work. The "two visible incidents" observation rests on ten validator-epochs that are not independent.
+- "Activity" means commits and leader activations. Other duties (activator, for example) are not counted in the enforcement table.
+- I join bans to incidents by block and transaction id. I did not check log order inside a block.
 - Strikes themselves are not visible, only some of the events that cause them. Every count here is a lower bound on strikes.
 - The retired deployment ran older code and scripted test traffic.
 - "Leader idle" is one incident per block even when two events record it.
