@@ -127,7 +127,7 @@ My [three-deployments survey](../three-deployments/) found three consensus deplo
 
 ## 6. Questions for the team
 
-1. **What do strike types 9, 10 and 13 mean?** Of the two deployments I examined, they appear only on the retired one. They may be flags or combinations and not simple codes.
+1. **Is the strike type the transaction's status code?** The seven values seen (1, 2, 3, 4, 9, 10, 13) match the documented status codes for phases in which someone owes a duty; see the [three-strikes study](../three-strikes/).
 2. **Is a repeat ban event in the same epoch intended?** It happened in 12 validator-epochs outside the final epoch.
 3. **What distinguishes the two kinds of type-1 strike?** Three of the six on Bradbury coincide with `ActivatorReplaced` and three have no consensus event in their block.
 

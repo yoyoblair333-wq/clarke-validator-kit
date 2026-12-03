@@ -1,6 +1,6 @@
 # Three strikes, tested on four deployments: 441 of 441 first bans fall on the third strike
 
-**My idleness-ban study checked GenLayer's three-strike rule on Bradbury and one retired deployment and was left with three unexplained exceptions. The chain census then turned up two more deployments with most of the chain's bans. This study runs the check on all four and resolves the exceptions: the rule holds in every case once strikes are counted by the epoch they land in.**
+**My idleness-ban study checked GenLayer's three-strike rule on Bradbury and one retired deployment and was left with three unexplained exceptions. The chain census then turned up two more deployments with most of the chain's bans. This study runs the check on all four. Counting strikes by the epoch they are recorded in, all 441 first bans on the four deployments fall on the third strike, and the earlier exceptions disappear. Only 6 of the 441 are on Bradbury; the rest are on a retired deployment and two unlisted ones that are probably test networks.**
 
 Data: [`data/stats.json`](data/stats.json). Builds on the [idleness-bans study](../idleness-bans/) and the [chain census](../chain-census/).
 
@@ -11,9 +11,10 @@ Data: [`data/stats.json`](data/stats.json). Builds on the [idleness-bans study](
 1. **Every first ban came on exactly the third strike of the epoch:** 441 of 441 validator-epochs across four deployments, 912 ban events and 2,123 strike events.
 2. **No validator reached three strikes in an epoch without a ban:** the 201 validator-epochs with strikes and no ban all have one or two.
 3. **Every ban event shares its block with a strike** (912 of 912).
-4. **The strike event's epoch field is not the epoch the strike counts toward.** In 80 of 2,123 strikes the field is one epoch behind the epoch in which the strike was recorded. The ban counter follows the epoch in which the strike is recorded. Counting by the field is what produced the three "exceptions" in my earlier study, and it produces 39 false exceptions on a deployment with short epochs.
+4. **These results depend on which epoch a strike is assigned to.** The strike event carries an epoch field, and in 80 of 2,123 strikes it is one epoch behind the epoch in which the strike was recorded. Counting by the recording epoch gives 441 of 441. Counting by the field gives 409 of 450, with 41 misfit first bans and 7 unbanned validator-epochs with three or more strikes, all on two deployments. I chose the recording epoch after seeing those misfits on one deployment; it then also removed the three on a second, which I had not used to choose it.
 5. **On the three newer deployments, every strike from the third onward emits a ban event** (bans = strikes − 2 in 292 of 292 validator-epochs). On the older retired deployment that held in 111 of 149.
-6. **A ban does not stop the strikes.** Banned validators went on collecting strikes in the same epoch, up to 12 in one case. If each strike is a 1% slash, as it is on Bradbury, a validator can lose far more than the 2.4% I described earlier.
+6. **On three deployments (not Bradbury), banned validators kept collecting strikes in the same epoch,** up to 12 in one case. On the retired deployment, slashes of 3.2% to 4.8% of self-stake show that strikes after the third were charged too.
+7. **The strike's type field matches the documented transaction-status codes,** which suggests it records the phase in which the duty was missed.
 
 ---
 
@@ -37,9 +38,9 @@ Data: [`data/stats.json`](data/stats.json). Builds on the [idleness-bans study](
 
 No first ban came on a second or a fourth strike, and no validator-epoch without a ban has three.
 
-## 3. Why my earlier study saw exceptions
+## 3. Which epoch does a strike count toward?
 
-The strike event carries an epoch number. I had assumed it was the epoch the strike counts toward. It is one epoch behind the recording epoch in 80 strikes:
+The strike event carries an epoch number. My earlier study assumed that was the epoch the strike counts toward. It is one epoch behind the recording epoch in 80 strikes:
 
 | Deployment | Strikes | Epoch field one behind |
 |---|---:|---:|
@@ -48,14 +49,26 @@ The strike event carries an epoch number. I had assumed it was the epoch the str
 | `0x46c7eab0…` | 1,193 | 71 |
 | `0xb1b7981c…` | 204 | 0 |
 
-The likeliest reading is that the field is the epoch of the transaction, and a strike for a transaction that started just before an epoch boundary is recorded just after it. The ban's own start epoch always equals the epoch current at its block (912 of 912), so the counter follows the recording epoch.
+In the other 2,043 strikes the field equals the recording epoch; it is never ahead and never two behind. One reading is that the field is the transaction's epoch; another is a stale epoch value in the slashing contract. I did not check whether the 80 cluster just after an epoch boundary, and I don't know why two deployments show no lag at all (one of them also has short epochs).
 
-Counting by the field instead:
+The two rules side by side:
 
-- on the retired deployment, 2 first bans appear to come on a second strike and one validator appears to have three strikes with no ban, which is what my earlier study reported;
-- on `0x46c7eab0…`, with 75-minute epochs, 39 of 259 first bans appear to come on the wrong strike.
+| | By recording epoch | By the event's epoch field |
+|---|---:|---:|
+| Retired: first bans on the third strike | 149 of 149 | 147 of 149 |
+| Retired: unbanned validator-epochs with 3+ strikes | 0 | 1 |
+| `0x46c7eab0…`: first bans on the third strike | 250 of 250 | 220 of 259 |
+| `0x46c7eab0…`: unbanned validator-epochs with 3+ strikes | 0 | 6 |
+| Bradbury and `0xb1b7981c…` | 42 of 42 | 42 of 42 |
 
-Counting by the recording epoch, every one of them is a third strike.
+(The number of validator-epochs differs between the columns on `0x46c7eab0…` because moving a strike to another epoch changes which groups exist.)
+
+**How I arrived at the rule, and what supports it.** I first counted by the field, saw the misfits on `0x46c7eab0…`, and tried the recording epoch there. That is a rule chosen after seeing the data. Two things support it beyond the fit on that deployment:
+
+- I then applied it unchanged to the retired deployment, where it removed all three exceptions my earlier study had reported.
+- A ban's own start epoch equals the epoch current at its block in all 912 bans, including bans triggered by a strike whose field says the previous epoch. That definition comes from `EpochAdvance` and the ban event, not from how strikes are counted.
+
+Bradbury and `0xb1b7981c…` have no lagging strikes, so they can't tell the two rules apart. Reading the contract's counter would settle it; I can't do that from events.
 
 ## 4. After the ban
 
@@ -66,9 +79,10 @@ Counting by the recording epoch, every one of them is a third strike.
 | `0x46c7eab0…` | 250 | 250 | 12 |
 | `0xb1b7981c…` | 36 | 36 | 10 |
 
-- On the three newer deployments a ban event is emitted on the third strike and on every strike after it. The retired deployment, which ran older code, did not always emit one.
-- A banned validator can keep being struck in the same epoch: 471 of the 912 bans are repeats. My idleness study found banned Bradbury validators absent from new work, so these later strikes are probably for duties assigned before the ban. I have not confirmed that for the unlisted deployments.
-- Every strike event carries a 1% percentage. On Bradbury each strike became a slash of 0.8% of self-stake. If the same holds elsewhere, a validator with 12 strikes in an epoch was slashed about 9.6% of self-stake for it. I have not checked slash amounts on the unlisted deployments.
+- On the three newer deployments a ban event is emitted on the third strike and on every strike after it. On the retired deployment that held in 111 of 149 validator-epochs (106 in my earlier study, which counted by the epoch field). I have not identified why; older code is one candidate.
+- A banned validator can keep being struck in the same epoch: 471 of the 912 ban events are repeats. Bradbury has no strike after a ban. Elsewhere these may be duties assigned before the ban, or the ban may not have removed the validator from selection there; I can't tell from events. The docs say a ban prevents new selection and are silent on duties already assigned.
+- Every strike event carries a percentage of 100 basis points. On Bradbury each strike became a slash of 0.8% of self-stake (the documented 1%, of which 80% comes from self-stake). On the retired deployment my stake-economics study found 8 slashes of 3.2% to 4.8% of self-stake, so strikes four to six were charged at 0.8% each; 4.8% is the largest slash I have seen. At that rate 12 strikes would cost 9.6%, but I have not checked amounts on the unlisted deployments, and `0x46c7eab0…` logged only 192 slashes for 346 validator-epochs with strikes.
+- The docs' 10% per-epoch cap is stated for deterministic-violation slashes. Whether any cap applies to idleness slashes is not documented.
 
 ## 5. Strike types
 
@@ -82,27 +96,30 @@ Counting by the recording epoch, every one of them is a third strike.
 | 10 | | 2 | | |
 | 13 | | 34 | 17 | 6 |
 
-On Bradbury, types 1 to 4 line up with a missed activation, an idle leader, a validator replaced before committing and a commit with no reveal. Type 13 appears on three deployments, including the newest, and never on Bradbury. I don't know what it is.
+The seven values are exactly the documented transaction-status codes in which someone owes a duty: 1 Pending, 2 Proposing, 3 Committing, 4 Revealing, 9 AppealRevealing, 10 AppealCommitting and 13 LeaderRevealing. No status without a duty appears. That reproduces the mapping I inferred on Bradbury for 1 to 4 (missed activation, idle leader, no commit, no reveal) and suggests the field is the transaction's status when the duty was missed. On that reading 13 is a leader that did not reveal and 9 and 10 are missed appeal reveals and commits. The docs give the status codes, not this use of them, so it is an inference. Credit to the independent reviewer of this report for spotting the match.
 
 ## 6. Why this matters
 
-- **For operators:** the rule is exact. Two strikes in an epoch is safe from a ban; the third is not. Strikes are counted in the epoch they are recorded, so a missed duty on a transaction that straddles an epoch boundary counts toward the new epoch.
-- **For anyone building a strike counter:** use the block's epoch, not the event's epoch field. With the field, a monitor would be wrong about 4% of the time and much more often on short epochs.
+- **For operators:** at the current threshold, no validator in this data was banned on fewer than three strikes in an epoch and none escaped a ban on the third. Two strikes still cost 1.6% of self-stake. A strike recorded after an epoch boundary appears to count toward the new epoch (seen on two deployments, not on Bradbury).
+- **For anyone building a strike counter:** use the block's epoch, not the event's epoch field. The field disagrees with the block's epoch for 3.8% of strikes overall (0% on Bradbury and `0xb1b7981c…`, 1.3% on the retired deployment, 6.0% on `0x46c7eab0…`), and on `0x46c7eab0…` that misjudges 15% of first bans.
 - **For the team:** a ban is not the end of the penalty within an epoch. Whether repeat strikes after a ban are intended is worth stating in the docs.
 
 ## 7. Recommendations
 
 1. **Document what the epoch field of `SlashedFromIdleness` means,** and that the strike counter uses the recording epoch.
 2. **Document what happens to duties already assigned when a validator is banned,** and whether strikes on them are intended.
-3. **Document strike type 13.**
+3. **Confirm that the type field is the transaction status,** and add it to the event's documentation.
 
 ## 8. Limits
 
 - Slashing and staking contracts are paired by overlapping blocks. Every ban sharing a block with a strike from the paired contract (912 of 912) supports the pairing, but I did not read the registries.
-- Two early deployments with bans (79 and 25) are not covered: I found no strike events for them, and they predate the block where my strike scan starts.
+- Two early deployments with bans (79 and 25) are untested: my strike scan starts at block 48,000, after both ended, and they may also use an older form of the event.
+- A fifth contract emitted 10 strikes to 10 validators with no bans, which is consistent with the rule; I did not analyse it.
+- The recording-epoch finding rests on the retired deployment and `0x46c7eab0…` only.
 - "Current epoch" is derived from `EpochAdvance` events. A strike in the same block as an epoch advance is assigned to the new epoch; I did not check log order inside blocks.
 - The reading of the epoch field as the transaction's epoch is an inference from the one-epoch lag.
-- I did not check slash amounts outside Bradbury, so the cost of repeat strikes elsewhere is an extrapolation.
+- The recording-epoch rule was chosen after seeing misfits, as section 3 explains. The 441 of 441 is agreement within this data, not a prediction tested on new events.
+- I did not check slash amounts on the two unlisted deployments, so the cost of repeat strikes there is an extrapolation.
 - The unlisted deployments are probably staging or test networks, where idleness may be induced on purpose.
 
 Part of [clarke-validator-kit](../../README.md) · Blair White / ForeignRiches Capital.
