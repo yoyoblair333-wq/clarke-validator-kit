@@ -80,7 +80,7 @@ Commits plus leader activations per epoch for each banned validator (the network
 | …84ad2d | 8 | 12 | 0 | 0 | 28 |
 
 - A ban recorded as "epoch 2 until epoch 4" covers the rest of epoch 2 and all of epoch 3. The validator votes again from epoch 4. This is the docs' "current and following epoch".
-- Rewards are a separate matter. The stake-economics study found banned validators still earning nothing in the epoch they return, because rewards follow stake from two epochs earlier.
+- Rewards are a separate matter. The stake-economics study found a validator banned in epoch 2 earning nothing in epochs 3 and 4, so rewards resume an epoch later than voting does.
 - The single event after a ban (…78a75e) is probably a duty on a transaction it was already assigned to.
 - …d12821 never responded in epoch 4: its three replacements were its only appearances.
 - All six slashes were applied two epochs after the offence epoch, as documented.
