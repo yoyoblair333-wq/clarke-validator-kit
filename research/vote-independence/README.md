@@ -9,7 +9,7 @@ Data: [`data/stats.json`](data/stats.json), [`data/contested.json`](data/contest
 ## TL;DR
 
 1. **Dissent is a property of the transaction, not the validator.** If one validator in a round votes disagree, each other validator in that round disagrees 38% of the time, against a base rate of 1–2%. Pairs of validators disagree together 25 to 50 times more often than independence predicts. That is what a working jury looks like: they see the same bad output.
-2. **But when the jury splits, it splits like a coin.** In contested rounds, two validators chosen at random agree with each other only 50% of the time. **178 decisions were settled by a single vote** (3–2 or 2–3).
+2. **Narrow margins are common enough to matter.** 951 rounds were contested, and **178 decisions were settled by a single vote** (3–2 or 2–3).
 3. **Validators are not interchangeable.** On contested rounds, some validators disagree 82% of the time and others 17% (χ² = 137.6, df 40, p ≈ 10⁻¹²). So the outcome of a borderline transaction depends on which five validators are drawn.
 4. **A few pairs vote alike or opposite far beyond chance.** Three of 23 testable pairs: two that agree 78–85% of the time and one that agrees only 16% of the time.
 5. **Timeouts cluster too.** Rounds with two or more timeouts are 7 times more common on Bradbury than independent failures would give (46 observed, 6.5 expected). Many timeouts are caused by the transaction, so per-validator timeout rates overstate node faults.
@@ -39,7 +39,7 @@ A **contested round** has at least one agree and at least one disagree.
 
 The two networks have different operators, parameters and traffic, yet the conditional rate is almost identical (37.5% and 38.4%). Validators mostly disagree for a common reason: the leader's output.
 
-## 3. Contested rounds are near coin-flips
+## 3. How contested rounds split
 
 | Split (agree–disagree) | Bradbury | d3 |
 |---|---:|---:|
@@ -51,7 +51,9 @@ The two networks have different operators, parameters and traffic, yet the condi
 | **Contested, total** | **96 (1.9%)** | **855 (4.0%)** |
 | **Decided by one vote** | **34** | **144** |
 
-Across all pairs of validators that sat together in contested rounds, they cast the same vote **50% of the time** on both networks. Once a round is contested at all, knowing one validator's vote tells you almost nothing about another's. A 3–2 result is therefore weak evidence, and with a different draw of five it could easily have gone the other way.
+About one contested round in five was decided by a single vote. Given how much validators differ in strictness (next section), a 3–2 result is weak evidence: a different draw of five could have gone the other way.
+
+(Pairs of validators in contested rounds agree about 50% of the time, but that figure is close to what the definition of "contested" forces, so I don't read anything into it. It only serves as the baseline for the pair comparison in section 5.)
 
 ## 4. Validators differ in strictness
 
@@ -98,7 +100,7 @@ So a large share of timeouts comes from transactions that are slow for everyone.
 
 ## 7. What this means
 
-1. **The simple jury model doesn't apply.** Votes are strongly correlated through the shared input, and where they aren't (contested rounds) they are close to random. The safety of a verdict depends on the margin, not on the fact of a majority.
+1. **The simple jury model doesn't apply.** Votes are strongly correlated through the shared input, and validators differ systematically in strictness. The safety of a verdict depends on the margin and on who was drawn, not on the fact of a majority.
 2. **Treat one-vote margins as unresolved.** 178 decisions rested on a single vote. Options: automatically add validators on 3–2 (as appeals do), or mark such results so applications can wait for more confirmation.
 3. **Publish each validator's strictness and pair correlations.** They are computable from public votes, as shown here, and they tell delegators and builders more about a validator than uptime does.
 4. **Select committees for diversity, not only by stake.** If validators declared a model family, the draw could avoid seating correlated pairs together.
