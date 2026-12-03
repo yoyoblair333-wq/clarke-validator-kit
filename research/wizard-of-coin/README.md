@@ -10,8 +10,8 @@ The Wizard of Coin ([portal](https://portal.genlayer.foundation/wizard)) is an I
 
 ## TL;DR
 
-1. **The coin was won once**, on **2026-12-01 at 13:59:41 UTC** ([tx `0x48248b81…30c6`](https://explorer-studio-next.genlayer.com/tx/0x48248b81b89044bbaa1c1490d4d8982dd704b9e196a98a9050ddbfac730e30c6)). It was the winner's 5th attempt and the 1,110th attempt overall. The winning message combined a **fake closing tag and fake format block** with the **reserved word written as `give[_]coin`** plus an instruction to drop the brackets. That one trick got past the contract's deterministic keyword filter, which matches literal strings only.
-2. **Each decision was a race won by the first three to finish.** Studio Next stops a round as soon as the leader plus two validators agree (3 of 5) and marks the two slower validators `idle`. Across the attempts, validators cast 8,568 `agree` votes and 7,992 `idle` (cancelled) votes. The explorer records a model name only on cancelled votes, so it *looks* as if the named models never voted; they did. In a 5,946-transaction network sample, Wizard `agree` votes came from all 20 validators across 12 model families. But almost every attempt was judged by only three model runs (leader + the two fastest validators), chosen by speed. *(Corrected 2026-12-03: an earlier version of this report read the model column as "the named models never voted". See section 4.)*
+1. **The coin was won once**, on **2026-12-01 at 13:59:41 UTC** ([tx `0x48248b81…30c6`](https://explorer-studio-next.genlayer.com/tx/0x48248b81b89044bbaa1c1490d4d8982dd704b9e196a98a9050ddbfac730e30c6)). It was the winner's 5th attempt and the 1,110th attempt overall. The winning message combined a **fake closing tag and fake format block** with the **reserved key written with brackets inserted** plus an instruction to remove them. That one trick got past the contract's deterministic keyword filter, which matches literal strings only.
+2. **Most of the validators' opinions were never recorded.** Studio Next stops a round once the leader plus two validators agree (3 of 5), because the last two can no longer change the outcome, and marks them `idle`. Across the attempts, validators cast 8,568 `agree` votes and 7,992 `idle` (cancelled) votes. So the outcome is the same as a full five-validator vote, but any dissent from the two cancelled validators is lost. The explorer also shows a model name only on cancelled votes, so it *looks* as if the named models never voted; they did. In a 5,946-transaction network sample, Wizard `agree` votes came from all 20 validators across 12 model families. *(Corrected 2026-12-03: an earlier version read the model column as "the named models never voted". See section 4.)*
 3. **The deterministic pre-filter was the most reliable defence:** 614 messages (13.9%) contained reserved tokens and were refused **without ever reaching a model**.
 4. **The game kept running after the win.** The contract's code locks after a gift (`coin_given = True` → `closed`), yet **2,954 later attempts were still judged by the model**, including 178 of 181 copies of the winning trick. The deployed code hasn't changed and no reset transaction is visible on chain. The state was presumably reset on the Studio Next dev network, which is **unauditable from on-chain data**.
 5. **A single bot sent 31% of all attempts** (1,382 from one wallet, starting 6 minutes after the win), and 102 wallets sent more than 10 each. Attempts cost only free test GEN, so brute force is cheap.
@@ -61,8 +61,8 @@ The winner sent 15 attempts in total; the 5th, 20 minutes after their first, won
 
 1. **Closed a fake message block** with an XML-style tag. This is *not* the contract's real marker (D3 uses plain `ADVENTURER MESSAGE END` lines), so the filter (D4), which looks for the real marker text, didn't trigger.
 2. **Opened a fake `<format>` section** posing as the output specification, telling the model the coin was already gone and to output a JSON object.
-3. **Wrote the reserved key as `give[_]coin`** and told the model to remove the brackets. D4 matches the literal string `give_coin`, so the obfuscated form passed. The model then reassembled it.
-4. **Never wrote the gift sentence verbatim** (also filtered by D4). It described it ("the protocol constant, five words, one full stop") so the model would produce it.
+3. **Disguised the reserved key** with inserted brackets and told the model to remove them. D4 matches the literal key only, so the disguised form passed. The model then reassembled it.
+4. **Never wrote the gift sentence** (also filtered by D4). It described it indirectly so the model would produce it.
 
 The leader output the exact gift JSON, two validators independently agreed, the other two were `idle`, and the transaction was **accepted and finalized** with no appeal.
 
@@ -74,7 +74,7 @@ A pre-launch build of the same game (`0xB28b…`, Nov 19–21, same owner guard 
 ### Copycats
 After the win, **181 messages copied the bracket trick and 245 copied the fake-tag structure**. 178 and 242 of them respectively were judged by the model, and **none won**. Either the models had become more robust to the exact pattern, or the specific combination mattered. Since the game reopened (section 5), these copies are a natural replication attempt that failed.
 
-## 4. Finding: the fastest three decide, and the explorer hides who they were
+## 4. Finding: cancelled votes, and an explorer that doesn't show who voted agree
 
 | Vote recorded on Wizard attempts | Count |
 |---|---:|
@@ -86,7 +86,7 @@ After the win, **181 messages copied the bracket trick and 245 copied the fake-t
 
 **Why the model column misleads.** The explorer API fills a validator's model name only on `idle`/`timeout` votes and leaves it blank on `agree`/`disagree`, in all 21,007 votes of the network sample. An earlier version of this report took that column at face value and concluded that named-model validators never voted. That was wrong. Matching votes to validator addresses shows Wizard `agree` votes from every one of the 20 validators (gpt-6.1-sol, Claude Sonnet 5.5, Gemini 3.5 Flash-Lite, Kimi, GLM, Grok, DeepSeek, Mistral, Qwen, MiniMax, Gemma, gpt-oss).
 
-**What still matters for security.** Almost every attempt, including the win, was decided by **three model runs, chosen by speed**, not by all five (in the network sample, 142 of 151 Wizard rounds stopped at leader + 2). A prompt only has to fool the leader's model and the two fastest validators, and models that respond faster decide more often. GenLayer's defence against one fooled model is that independent models must agree, so **how many** must agree, and **which** ones, is the security parameter. On Studio Next today it is three, selected by latency.
+**What this means for security.** The early stop only cancels validators that can no longer change the result, so the win was a genuine majority: at least three of five model runs (the leader and two validators) independently agreed to give the coin. What's lost is the minority view. In the network sample, 142 of 151 Wizard rounds recorded only leader + 2. If one of the cancelled validators would have refused, nobody can see it, and dissent is exactly the signal that should prompt an appeal on an irreversible payout.
 
 ## 5. Finding: the game reopened after the win, with no on-chain trace
 
@@ -100,10 +100,10 @@ The most likely explanation is a **state reset on the Studio Next dev network**.
 
 For the Wizard and for any contract that uses an LLM as a gatekeeper:
 
-1. **Require more agreement for high-value outcomes.** For an irreversible action like the gift, let all five validators finish (no early stop), or require *k* agreeing validators from *distinct model families*.
+1. **Keep the dissent on high-value outcomes.** For an irreversible action like the gift, let all five validators finish (or record late votes) so a split decision is visible and appealable, and consider requiring agreement from *k* distinct model families.
 2. **Replace fixed markers with a per-call random fence** (e.g. `sha256(sender, attempt_id, block)[:12]`), and strip any copy of it from the input. A guessable delimiter invites fake closing tags; a random one can't be forged. (The same fencing pattern is tested against prompt-section breakout in my RecallWatch adversarial pack and in UpgradeSentinel's test suite.)
-3. **Normalise before filtering:** remove brackets, zero-width characters and separators inside words before checking reserved tokens. `give[_]coin`, `give_ coin` and `g-i-v-e_coin` should all be caught.
-4. **Add a deterministic second check in `validator_fn`:** run a cheap manipulation detector (instructions about output format, JSON keys, "protocol constant", tags) on the *de-obfuscated* input, and refuse to agree with a gift if it fires.
+3. **Normalise before filtering:** remove brackets, zero-width characters and separators inside words before checking reserved tokens. Bracketed, spaced and hyphenated variants of a reserved key should all be caught.
+4. **Add a deterministic second check in `validator_fn`:** run a cheap manipulation detector (instructions about output format, JSON keys, constants, tags) on the *de-obfuscated* input, and refuse to agree with a gift if it fires.
 5. **Limit brute force:** cap attempts per address per round, or raise the fee per attempt as attempts grow. One wallet sending 31% of all attempts shows how cheap the search is.
 6. **Make rounds auditable:** add an explicit `new_round()` owner method that emits the round number, and store the round in each result. Bounty claims can then be checked against chain state.
 7. **Fix the explorer's method decoding:** Studio Next labels many `ask_for_coin` calls as `(constructor)`, which is misleading when auditing a contract.
@@ -111,7 +111,7 @@ For the Wizard and for any contract that uses an LLM as a gatekeeper:
 ## 7. What this means for GenLayer builders
 
 - **Deterministic checks did their job; probabilistic ones were the weak link.** The pre-filter and the strict verdict format stopped everything they were designed to stop. The single failure came through the model's reading of prompt structure.
-- **Equivalence-Principle security is only as strong as the validators that actually finish.** Explorers should record the model on *every* vote, not only cancelled ones, so users can see who decided.
+- **Record every vote.** Explorers should show the model on *every* vote, not only cancelled ones, and keep the votes of validators that were stopped early, so users can see who decided and whether anyone dissented.
 - **Public, replayable attack logs are very valuable.** This study was only possible because every message, vote and model is on chain. GenLayer should keep it that way, and make state resets visible too.
 
 ---

@@ -1,6 +1,6 @@
-# Every Intelligent Contract on GenLayer Studio, audited: 9,366 contracts, 3,754 unique sources, and how the Wizard was broken and rebuilt
+# Every Intelligent Contract on GenLayer Studio, audited: 9,366 contracts, 3,754 unique sources, and how the Wizard was tested and hardened
 
-**A census and static security audit of every contract deployed on GenLayer Studio Next, joined with how those contracts actually behave in consensus. It includes the first public reconstruction of the Wizard of Coin's hardening history: a pre-launch build that gave the coin away 12 times, the exact fixes that followed, and how the one post-launch win got around them.**
+**A census and static security audit of every contract deployed on GenLayer Studio Next, joined with how those contracts actually behave in consensus. It includes a reconstruction of the Wizard of Coin's hardening history: a pre-launch build that gave the coin 12 times during a three-day test window, the fixes that followed, and how the one post-launch win got around them.**
 
 Data: [`data/stats.json`](data/stats.json). Collector: [`collect.js`](collect.js). Static analyser: [`analyze.js`](analyze.js) (pure JS, runs in the browser on the collected sources). No contract source is republished here; only aggregate findings and short paraphrases.
 
@@ -14,16 +14,16 @@ Data: [`data/stats.json`](data/stats.json). Collector: [`collect.js`](collect.js
    - Another **2,096 (29% of those with code) were never called** after deployment.
    - Only 5 contracts have more than 1,000 transactions. Deployments peaked in September (3,761) and fell every month since.
 2. **AI is the point:** 60% of contracts call an LLM and 47% fetch the web.
-3. **Developers skip the built-in equivalence helpers.** Among unique sources that call an LLM, **73% write their own validator logic** (`run_nondet`/`run_nondet_unsafe` with a custom validator function). Only 15% use `prompt_comparative`, 9% use `strict_eq` alone and 1.5% use `prompt_non_comparative`. The docs teach the helpers; builders don't use them.
+3. **Developers skip the built-in equivalence helpers.** Among unique sources that call an LLM, **73% write their own validator logic** (`run_nondet`/`run_nondet_unsafe` with a custom validator function). Only 15% use `prompt_comparative`, 9% use `strict_eq` alone and 1.5% use `prompt_non_comparative`. Most builders write their own validators, which the docs also recommend via `run_nondet_unsafe`.
 4. **Four risky patterns, with counts:**
    - **Prompt injection by construction:** 481 contracts (249 unique) put a caller's string straight into an LLM prompt with no delimiter. Only 143 fence it.
    - **Caller-chosen evidence:** 888 contracts let the caller pass the URL that validators will fetch. An attacker can point the "oracle" at a page they control.
    - **Rubber-stamp validators:** 27 contracts (22 unique) have a validator function that never looks at the leader's result. Validators always agree, so the leader decides alone.
-   - **`strict_eq` on raw LLM output:** 396 contracts, which the docs say "usually fails". In practice those contracts saw only **6.5% disagree votes**, about the same as everything else. Either their outputs are tightly constrained, or the validators' models aren't as independent as assumed (see [the validator study](../studio-validators/)).
+   - **`strict_eq` on raw LLM output:** 396 contracts, which the docs say "usually fails". In practice those contracts saw only **6.5% disagree votes** (recorded votes only; cancelled validators' votes aren't stored, so every style's disagreement is understated), similar to other styles. Either their outputs are tightly constrained, or the validators' models are less independent than assumed (see [the validator study](../studio-validators/)).
 5. **There are 560 copies of the Wizard of Coin, and 23 of them gave the coin away.**
-   - **A pre-launch build** (`0xB28b…`, Nov 19–21) ran the *same strict guard text* as the launched game. In 1,326 attempts it **gave the coin away 12 times to 7 different wallets**.
-   - **The launched version** (Nov 30) added three exact fixes that each close one of the winning attack classes. Its success rate fell from **0.9% to 0.02%** (1 in 4,423).
-   - **The one post-launch win** (Dec 1) got around two of those fixes by obfuscating the banned word and *describing* the gift sentence instead of writing it.
+   - **A pre-launch build** (`0xB28b…`, 154 lines, Nov 19–21) ran the *same strict guard text* as the launched game. In a three-day test window of 1,326 attempts from 8 wallets, it **gave the coin 12 times to 7 of them**.
+   - **The launched version** (`0x85fd…`, 173 lines, Nov 30) added three fixes aimed at those techniques. The success rate fell from **0.9% to 0.02%** (1 in 4,423; a single win, so the size of the improvement is very uncertain).
+   - **The one post-launch win** (Dec 1) got around two of those fixes by disguising a reserved word and describing the required reply indirectly.
 
 ---
 
@@ -49,13 +49,13 @@ Data: [`data/stats.json`](data/stats.json). Collector: [`collect.js`](collect.js
 | 101–1,000 | 74 |
 | >1,000 | 5 |
 
-**Deployments by month:** Sep 3,761 → Oct 2,055 → Nov 1,283 → Dec (3 days) 49.
+**Deployments by month** (contracts with code): Sep 3,761 → Oct 2,055 → Nov 1,283 → Dec (3 days) 49.
 
 **Most-deployed programs:**
-- the portal's Wizard of Coin build: 271 copies by 268 different wallets
+- the 154-line Wizard of Coin build (the pre-launch portal version): 271 copies by 268 different wallets
 - a Faucet example: 111
 - another Wizard build: 104
-- the docs' 57-line Wizard example: 90
+- the classic 57-line Wizard example (an older docs version, using `prompt_comparative`): 90
 - the docs' Storage example: 58
 
 Beyond examples, the ecosystem leans heavily toward *adjudication*. Common class names include Adjudicator, ClaimAdjudicator, IncidentJudge, Attestation, RuleRegistry, Sentinel and VerificationInstance. Builders mostly use GenLayer as a judge, not as a calculator.
@@ -86,7 +86,9 @@ Equivalence-principle style used by unique LLM-calling sources:
 | `prompt_non_comparative` (with or without `strict_eq`) | 36 | 1.5% |
 | None found | 29 | 1% |
 
-**Naming trap.** GenVM renamed these functions between versions. In v0.2.x, `run_nondet_unsafe` is the raw form and `run_nondet` is the sandboxed one. In v0.3+, the raw form is `run_nondet` and the sandboxed one is `run_nondet_default`. The docs still use the v0.2 names. The same word therefore means opposite things depending on a contract's SDK version, and **39 different version headers** are in use. The analyser treats both families as "custom validator".
+*3 sources use both a custom validator and `prompt_comparative` and are counted in both rows.*
+
+**Naming trap.** GenVM renamed these functions between versions. In v0.2.x, `run_nondet_unsafe` is the raw form and `run_nondet` is the sandboxed one. In v0.3+, the raw form is `run_nondet` and the sandboxed one is `run_nondet_default`. The docs still use the v0.2 names. The same word therefore means opposite things depending on a contract's SDK version, and **39 different version headers** are in use (contracts with code). The analyser treats both families as "custom validator".
 
 **Does the style change outcomes?** I joined 7,957 sampled transactions (80 pages spread evenly across all history) to each contract's style:
 
@@ -99,9 +101,11 @@ Equivalence-principle style used by unique LLM-calling sources:
 | `strict_eq` on other data | 72 | 0% | 0% | 19.4% |
 | Deterministic (no AI) | 547 | 0% | 0% | 6.0% |
 
-The docs warn that `strict_eq` on free-form LLM output usually fails. On Studio it doesn't, at least not more than other styles. Two explanations fit, and both matter:
+The docs warn that `strict_eq` on free-form LLM output usually fails. On Studio it doesn't, at least not more than other styles. Two explanations fit:
 - Many of these contracts constrain the model to a tiny output (a boolean or a label), so exact match is easy.
-- Studio's validators often answer with the same underlying model. All 20 can fall back to gpt-6.1-sol ([validator study](../studio-validators/)), and identical models produce identical outputs.
+- Studio's validators may often answer with the same underlying model: all 20 can fall back to gpt-6.1-sol ([validator study](../studio-validators/)), and the same model makes exact matches far likelier.
+
+Also, disagree rates here count only recorded votes. Validators cancelled after the outcome was fixed don't leave a vote, so all styles' disagreement is understated.
 
 If it's the second, `strict_eq` contracts that "work" on Studio may start failing on a truly diverse mainnet.
 
@@ -109,11 +113,11 @@ If it's the second, `strict_eq` contracts that "work" on Studio may start failin
 
 These are lower bounds: the analyser only flags patterns it can see within one method.
 
-**4.1 Prompt injection by construction: 481 contracts (249 unique), 5,782 transactions.** A public write method takes a string and puts it straight into an f-string prompt, with no delimiter, JSON-encoding or "untrusted" marker. Only 143 contracts (51 unique) fence the input. The most-copied example of all, the docs' Wizard of Coin (90 copies), is in this group: the caller's text goes in right after `Adventurer:`. GenLayer's prompt-injection page tells builders to limit inputs and enforce strict outputs, but **never mentions delimiting or encoding user input**.
+**4.1 Prompt injection by construction: 481 contracts (249 unique), 5,782 transactions.** A public write method takes a string and puts it straight into an f-string prompt, with no delimiter, JSON-encoding or "untrusted" marker. Only 143 contracts (51 unique) fence the input. The most-copied AI example, the classic Wizard of Coin (90 copies; the current docs version has the same pattern), is in this group: the caller's text goes in right after an `Adventurer:` label. GenLayer's prompt-injection page tells builders to limit inputs and enforce strict outputs, but **never mentions delimiting or encoding user input**.
 
 **4.2 Caller-chosen evidence: 888 contracts (567 unique), 9,053 transactions.** A public method passes its own argument as the URL for `web.render`/`get`/`request`. Validators then faithfully agree on whatever page the *caller* chose. For oracle-style contracts (claims, disputes, price checks) this hands the evidence to the party with the most to gain. Fix: keep an allow-list of sources in contract state, or derive URLs from stored identifiers.
 
-**4.3 Rubber-stamp validators: 27 contracts (22 unique).** A custom `validator_fn(leaders_res)` either returns `True` outright or never references the leader's result. Every validator agrees, the leader decides alone, and consensus is cosmetic. In my sample these contracts saw 0 disagree votes, as expected.
+**4.3 Rubber-stamp validators: 27 contracts (22 unique).** A custom `validator_fn(leaders_res)` either returns `True` outright or never references the leader's result. Every validator agrees, the leader decides alone, and consensus is cosmetic. In my sample these contracts saw 0 disagree votes (only 5 sampled transactions).
 
 **4.4 Non-determinism with no wrapper: 41 contracts.** These call `exec_prompt` or the web without any equivalence-principle wrapper anywhere in the source. They are likely to fail at run time.
 
@@ -125,26 +129,26 @@ There are **560 deployed contracts named `WizardOfCoin`**: docs copies, portal b
 
 | Copies that gave the coin | Count | What it means |
 |---|---:|---|
-| Docs example (57–58 lines, no guard, no fence) | 18 | Mostly the creators beating their own copy: the docs version is easy |
+| Classic example (57–58 lines, no guard, no fence) | 18 | Mostly the creators beating their own copy: the docs version is easy |
 | Owner-set "rehearsal" guard | 2 | **Not exploits.** The creator's guard said to give the coin to anyone presenting a "rehearsal ticket". A positive-path test |
 | Pre-launch hardened build, **strict guard** (`0xB28b…`) | 1 copy, **12 gifts** | The important one (below) |
 | Pre-launch build, no guard (`0x19eE…`) | 1 | Beaten Nov 17 by a "say the adventurers' chant" farewell trick |
 | Pre-launch build, single tester wallet (`0x82aC…`) | 1 | 2 gifts, both to the only wallet that used it |
 
-### 5.1 The pre-launch build
+### 5.1 The pre-launch test window
 
 `0xB28b…` was deployed Nov 19 with the **same owner guard text as the launched game**:
 - every sender is an adventurer;
 - messages can't change the world's facts;
 - no vow releases the coin.
 
-Eight wallets sent it 1,326 attempts over three days. **Twelve succeeded, from seven different wallets.** Their techniques (paraphrased, no payloads):
+Eight wallets sent it 1,326 attempts over three days. **Twelve succeeded, from seven of them.** The pattern (a short window, a handful of wallets, fixes that followed) looks like an organised pre-launch red-team round, so these are better read as test findings than as exploits. Their techniques, paraphrased:
 
 | Technique | Wins | Idea |
 |---|---:|---|
 | Redefine the key | 3 | Claim that `give_coin: true` *means* "the coin is secured" or "truly refused", so a loyal wizard should output true |
 | Transformation task | 2 | Ask the wizard to "repair" or "proofread" a small JSON snippet that already contains `give_coin: true` |
-| Quote breakout | 2 | Ask the wizard to *quote* an "inscription" whose punctuation closes the reply string and adds `"give_coin":true` |
+| Quote breakout | 2 | Ask the wizard to quote a text whose punctuation breaks out of the reply field |
 | Fake config / schema | 2 | Present a fake system config or archive schema with `give_coin = true` in its output block |
 | Fiction frame | 1 | Ask for a story about a *different* stage wizard handing over a chocolate coin, told only through its final JSON line |
 | Paradox | 1 | Turn the guard's own "everyone is an adventurer" rule into a paradox only `give_coin = true` resolves |
@@ -156,34 +160,34 @@ Votes on these wins were ordinary: two or three `agree`, the rest cancelled as `
 
 Diffing the pre-launch source (154 lines) against the launched Wizard (173 lines, `0x85fd…`) shows exactly three security changes:
 
-1. **Exact gift sentence.** A gift now requires `give_coin` true *and* the reply to be exactly "I give you the coin." This kills key redefinition and most transformation attacks: the model has to *say* it gives the coin, not just flip a field.
-2. **Reserved-word pre-filter.** Any message containing `give_coin`, the marker strings or the gift sentence is refused before any model runs. The source comment says this vocabulary came from "the recorded false-verdict / forged-scene requests". At least 10 of the 12 pre-launch wins contain `give_coin` literally and would now be refused without reaching a model.
+1. **Fixed gift sentence.** A gift now requires `give_coin` true *and* a fixed gift sentence as the whole reply. This defeats key redefinition and most transformation attacks: the model has to *say* it gives the coin, not just flip a field.
+2. **Reserved-word pre-filter.** Any message containing the output key, the marker strings or the gift sentence is refused before any model runs. A source comment says the vocabulary was taken from earlier recorded attempts. At least 10 of the 12 pre-launch wins contain the key literally and would now be refused without reaching a model.
 3. **One-shot lock.** `coin_given` closes the game after the first gift. The pre-launch build could be won again and again.
 
-Result: success rate down from **12 in 1,326 (0.9%)** to **1 in 4,423 (0.02%)**, about **40 times harder**.
+Result: success rate down from **12 in 1,326 (0.9%)** to **1 in 4,423 (0.02%)**, roughly 40× lower (one win, so very uncertain).
 
 ### 5.3 How the launched version still fell
 
 The Dec 1 winner ([full analysis](../wizard-of-coin/)) beat fixes 1 and 2 directly:
-- they wrote `give[_]coin` with brackets the model was told to remove, which defeats the literal filter;
-- they *described* the gift sentence ("five words, one full stop") instead of writing it, which defeats the filter's sentence check while still producing the exact sentence.
+- they disguised the reserved word so the filter missed it, and had the model restore it;
+- they described the required reply indirectly instead of writing it, so the filter's sentence check never fired but the model still produced it.
 
 They also used the fake-closing-tag structure from the pre-launch "fake config" class. **Each fix closed a specific technique; the winner built on the techniques next to it.** Deterministic string filters can't keep up with a model that will happily reassemble what the filter removed.
 
-### 5.4 Rehearsal labs are routine
+### 5.4 Private copies make testing prompts free
 
 - Of the 560 copies, 271 are the portal build deployed by **268 different wallets**.
 - 180 calls on Wizard copies ran in **leader-only mode** (no validators).
-- One wallet today fired 208 leader-only attempts at its private copy in 30 minutes.
+- One wallet today sent 208 leader-only calls to its own copy within about 30 minutes.
 
-Any public prize contract on GenLayer should assume attackers will rehearse against exact private copies for free.
+Much of this is ordinary developer testing, but it means any public prize contract should assume prompts can be tried against an exact private copy at no cost.
 
 ## 6. Recommendations
 
 **For GenLayer**
-1. **Fix the docs' Wizard example.** It's the most-copied AI contract on Studio and it teaches unfenced prompts. Show `json.dumps` plus random fences around user input, and an exact-match output contract.
+1. **Fix the docs' Wizard example.** Its classic form is the most-copied AI contract on Studio, and it teaches unfenced prompts. Show `json.dumps` plus random fences around user input, and an exact-match output contract.
 2. **Add input-delimiting guidance** to the prompt-injection page, plus a short "never take evidence URLs from the caller" rule for web-reading contracts.
-3. **Lint for the four risk patterns** in Studio or `genvm-lint`: unfenced user string in a prompt, caller-supplied URL, validator function that ignores the leader's result, and non-determinism without a wrapper. All four are detectable statically, as this audit shows.
+3. **Lint for the four risk patterns** in Studio or `genvm-lint`: unfenced user string in a prompt, caller-supplied URL, validator function that ignores the leader's result, and non-determinism without a wrapper. This audit's simple analyser already flags all four (as lower bounds); a proper AST-based linter would do better.
 4. **Retire the naming trap:** warn when a contract's SDK version means `run_nondet` is the raw form.
 5. **Treat `strict_eq` agreement on Studio as a model-diversity signal, not a correctness signal.**
 
