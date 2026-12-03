@@ -58,6 +58,10 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 
 `failover/` adds active/standby failover with **fencing**: the standby only takes over after the primary is confirmed stopped, so the operator key never signs from two places. It comes with simulation tests. See [failover/README.md](failover/README.md).
 
+## Integrations
+
+- [`integrations/glfeeds/`](integrations/glfeeds/): consensus-safe price and weather feeds for Intelligent Contracts, with an example FeedOracle contract (32 tests, genvm-lint passed).
+
 ## Research
 
 - [`research/greyboxing/`](research/greyboxing/): audit of GenVM's stock LLM-module script (6 gaps, incl. prompt-section breakout) and a drop-in greyboxing layer with 16 tests.
