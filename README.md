@@ -89,6 +89,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/idleness-bans/`](research/idleness-bans/): **230 idleness bans checked against the three-strike rule** using the on-chain strike event: every Bradbury ban fired on exactly the third strike, 147 of 149 first bans on the retired deployment did, and each strike is one 0.8% slash.
 - [`research/consensus-timing/`](research/consensus-timing/): **consensus timed on 4,678 Bradbury transactions:** 17 seconds median to acceptance, a 30-minute appeal window, and committees with outside validators taking twice as long as all-Labs ones.
 - [`research/appeal-window/`](research/appeal-window/): **what an appeal does to finality time:** in 29 upheld appeals the window paused for the vote and was neither restarted nor shortened by more than a few seconds.
+- [`research/chain-census/`](research/chain-census/): **a census of GenLayer networks on chain 4221:** 17 staking deployments and 8 consensus contracts with transactions, including two large networks no public document names.
 
 ## Troubleshooting
 
