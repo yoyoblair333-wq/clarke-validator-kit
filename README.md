@@ -92,6 +92,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/chain-census/`](research/chain-census/): **a census of GenLayer contracts on chain 4221:** 17 staking contracts and 8 consensus contracts with transactions, ten sharing Bradbury's owner, including two large ones no public document names.
 - [`research/three-strikes/`](research/three-strikes/): **the three-strike ban rule tested on four deployments:** 441 of 441 first bans fall on exactly the third strike, once strikes are counted by the epoch they land in.
 - [`research/slash-enforcement/`](research/slash-enforcement/): **who enforces a slash:** every applied slash on two deployments was sent by the validator's own registering address, two epochs late as documented; no third party ever applied one, and a simulation shows 116 slashes (1.07M GEN from validators, 6.50M from delegators) still pending on the retired deployment.
+- [`research/speed-vs-dissent/`](research/speed-vs-dissent/): **does it pay to check:** dissenting votes commit later than agreeing ones on two deployments (44 of 49 validators are slower when they dissent), a minority dissenter forfeits the round's fee, and a validator that agreed 806 times out of 806 was never penalized for it.
 
 ## Troubleshooting
 
