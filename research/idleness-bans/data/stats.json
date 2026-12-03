@@ -1,5 +1,5 @@
 {
- "note": "ValidatorBannedIdleness events on chain 4221 joined to consensus events by transaction id and block. Scan head 807,573. 'Visible incident' = ValidatorReplaced or ActivatorReplaced naming the validator as the one replaced, or a leader-idle event (TransactionLeaderIdle / leader replaced, counted once per block). Incidents are counted once per block and transaction. Slash percentages are of self-stake, from the stake-economics study.",
+ "note": "ValidatorBannedIdleness events on chain 4221 joined to SlashedFromIdleness strike events by validator, epoch and block. Scan head 807,573. Fields under legacy_first_version_* come from the first version of the report, which counted replacement events; bans_per_validator_epoch there includes Bradbury's six.",
  "bans": {
   "Bradbury": 6,
   "retired": 224
@@ -15,142 +15,6 @@
   230,
   230
  ],
- "bradbury_bans": [
-  {
-   "block": 706494,
-   "validator": "…78a75e",
-   "epoch": 2,
-   "trigger": "validator replaced",
-   "visible_incidents_in_epoch_at_ban": 2,
-   "incidents": [
-    [
-     706485,
-     "leader idle"
-    ],
-    [
-     706494,
-     "validator replaced"
-    ]
-   ]
-  },
-  {
-   "block": 706670,
-   "validator": "…89d3cf",
-   "epoch": 2,
-   "trigger": "validator replaced",
-   "visible_incidents_in_epoch_at_ban": 3,
-   "incidents": [
-    [
-     706647,
-     "leader idle"
-    ],
-    [
-     706655,
-     "leader idle"
-    ],
-    [
-     706670,
-     "validator replaced"
-    ]
-   ]
-  },
-  {
-   "block": 706761,
-   "validator": "…afc13a",
-   "epoch": 2,
-   "trigger": "validator replaced",
-   "visible_incidents_in_epoch_at_ban": 2,
-   "incidents": [
-    [
-     706751,
-     "validator replaced"
-    ],
-    [
-     706761,
-     "validator replaced"
-    ]
-   ]
-  },
-  {
-   "block": 706858,
-   "validator": "…8ba4e3",
-   "epoch": 2,
-   "trigger": "activator replaced",
-   "visible_incidents_in_epoch_at_ban": 2,
-   "incidents": [
-    [
-     706851,
-     "validator replaced"
-    ],
-    [
-     706858,
-     "activator replaced"
-    ]
-   ]
-  },
-  {
-   "block": 723137,
-   "validator": "…d12821",
-   "epoch": 4,
-   "trigger": "validator replaced",
-   "visible_incidents_in_epoch_at_ban": 3,
-   "incidents": [
-    [
-     722724,
-     "validator replaced"
-    ],
-    [
-     722752,
-     "validator replaced"
-    ],
-    [
-     723137,
-     "validator replaced"
-    ]
-   ]
-  },
-  {
-   "block": 780743,
-   "validator": "…84ad2d",
-   "epoch": 8,
-   "trigger": "activator replaced",
-   "visible_incidents_in_epoch_at_ban": 2,
-   "incidents": [
-    [
-     780507,
-     "leader idle"
-    ],
-    [
-     780743,
-     "activator replaced"
-    ]
-   ]
-  }
- ],
- "bradbury_unbanned_validator_epochs_by_visible_incidents": {
-  "1": 4
- },
- "bradbury_incident_events": {
-  "validator replaced": 11,
-  "activator replaced": 3,
-  "leader idle": 4
- },
- "first_ban_per_validator_epoch_visible_incidents": {
-  "Bradbury": {
-   "2": 4,
-   "3": 2
-  },
-  "retired_excluding_final_epoch": {
-   "0": 19,
-   "1": 21,
-   "2": 23,
-   "3": 30
-  }
- },
- "retired_unbanned_validator_epochs_by_visible_incidents": {
-  "1": 36,
-  "2": 8
- },
  "retired_bans_by_epoch": {
   "2": 3,
   "4": 6,
@@ -187,12 +51,6 @@
   "leader rotation, banned validator was the leader": 40,
   "leader rotation, other": 19,
   "no replacement or rotation naming the validator": 71
- },
- "bans_per_validator_epoch_excluding_retired_final_epoch": {
-  "1": 87,
-  "2": 9,
-  "3": 2,
-  "4": 1
  },
  "activity_after_ban_before_ban_end": {
   "Bradbury": [
@@ -344,18 +202,6 @@
    "banned"
   ]
  ],
- "bradbury_single_incident_blocks": [
-  706391,
-  706563,
-  706809,
-  706916
- ],
- "retired_first_ban_final_epoch_visible_incidents": {
-  "0": 32,
-  "1": 13,
-  "2": 5,
-  "3": 6
- },
  "retired_distinct_banned_validators": 56,
  "ban_event_data_words": 4,
  "strike_event": {
@@ -595,5 +441,167 @@
    106,
    149
   ]
- }
+ },
+ "legacy_first_version_visible_incident_counts": {
+  "bradbury_bans": [
+   {
+    "block": 706494,
+    "validator": "…78a75e",
+    "epoch": 2,
+    "trigger": "validator replaced",
+    "visible_incidents_in_epoch_at_ban": 2,
+    "incidents": [
+     [
+      706485,
+      "leader idle"
+     ],
+     [
+      706494,
+      "validator replaced"
+     ]
+    ]
+   },
+   {
+    "block": 706670,
+    "validator": "…89d3cf",
+    "epoch": 2,
+    "trigger": "validator replaced",
+    "visible_incidents_in_epoch_at_ban": 3,
+    "incidents": [
+     [
+      706647,
+      "leader idle"
+     ],
+     [
+      706655,
+      "leader idle"
+     ],
+     [
+      706670,
+      "validator replaced"
+     ]
+    ]
+   },
+   {
+    "block": 706761,
+    "validator": "…afc13a",
+    "epoch": 2,
+    "trigger": "validator replaced",
+    "visible_incidents_in_epoch_at_ban": 2,
+    "incidents": [
+     [
+      706751,
+      "validator replaced"
+     ],
+     [
+      706761,
+      "validator replaced"
+     ]
+    ]
+   },
+   {
+    "block": 706858,
+    "validator": "…8ba4e3",
+    "epoch": 2,
+    "trigger": "activator replaced",
+    "visible_incidents_in_epoch_at_ban": 2,
+    "incidents": [
+     [
+      706851,
+      "validator replaced"
+     ],
+     [
+      706858,
+      "activator replaced"
+     ]
+    ]
+   },
+   {
+    "block": 723137,
+    "validator": "…d12821",
+    "epoch": 4,
+    "trigger": "validator replaced",
+    "visible_incidents_in_epoch_at_ban": 3,
+    "incidents": [
+     [
+      722724,
+      "validator replaced"
+     ],
+     [
+      722752,
+      "validator replaced"
+     ],
+     [
+      723137,
+      "validator replaced"
+     ]
+    ]
+   },
+   {
+    "block": 780743,
+    "validator": "…84ad2d",
+    "epoch": 8,
+    "trigger": "activator replaced",
+    "visible_incidents_in_epoch_at_ban": 2,
+    "incidents": [
+     [
+      780507,
+      "leader idle"
+     ],
+     [
+      780743,
+      "activator replaced"
+     ]
+    ]
+   }
+  ],
+  "bradbury_unbanned_validator_epochs_by_visible_incidents": {
+   "1": 4
+  },
+  "bradbury_incident_events": {
+   "validator replaced": 11,
+   "activator replaced": 3,
+   "leader idle": 4
+  },
+  "first_ban_per_validator_epoch_visible_incidents": {
+   "Bradbury": {
+    "2": 4,
+    "3": 2
+   },
+   "retired_excluding_final_epoch": {
+    "0": 19,
+    "1": 21,
+    "2": 23,
+    "3": 30
+   }
+  },
+  "retired_unbanned_validator_epochs_by_visible_incidents": {
+   "1": 36,
+   "2": 8
+  },
+  "retired_first_ban_final_epoch_visible_incidents": {
+   "0": 32,
+   "1": 13,
+   "2": 5,
+   "3": 6
+  },
+  "bans_per_validator_epoch_excluding_retired_final_epoch": {
+   "1": 87,
+   "2": 9,
+   "3": 2,
+   "4": 1
+  },
+  "bradbury_single_incident_blocks": [
+   706391,
+   706563,
+   706809,
+   706916
+  ]
+ },
+ "idleness_contract_bradbury": "0xb33ddcdf61bd941293e82e09e68bc91bf638cd02",
+ "type1_strikes_without_consensus_event": [
+  706411,
+  706738,
+  706841
+ ]
 }
