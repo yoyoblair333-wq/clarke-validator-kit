@@ -1,33 +1,455 @@
 {
- "scan": {"chain": 4221, "blocks": [0, 807573], "staking_events": 7370, "date": "2026-12-03"},
+ "scan": {
+  "chain": 4221,
+  "blocks": [
+   0,
+   807573
+  ],
+  "staking_events": 7370,
+  "date": "2026-12-03"
+ },
  "bradbury": {
-  "epochs_start_block": {"1": 705571, "3": 714238, "4": 722660, "5": 731994, "6": 741010, "7": 754166, "8": 776528, "9": 794664, "10": 804836},
-  "deposits_GEN": 2976513, "validator_rewards_GEN": 6455388, "slashed_GEN": 12571, "live_total_stake_GEN": 9376830, "reward_share_of_stake": 0.685,
-  "inflation_received": {"amount_GEN": 99733698, "inflation_epochs": 100},
-  "validator_reward_pool_per_epoch": {"3": 571830, "4": 571823, "5": 878692, "6": 883116, "7": 884616, "8": 898497, "9": 883446, "10": 883369},
-  "reward_vs_stake_loglog": {"cols": ["validators", "exponent", "r2"], "5": [37, 0.337, 0.993], "6": [45, 0.446, 0.953], "7": [46, 0.459, 0.995], "8": [46, 0.457, 1.0], "9": [46, 0.44, 0.994], "10": [47, 0.436, 0.994]},
-  "example_epoch7": {"GenLayer Labs 1": {"stake_before": 332459, "reward": 31760}, "GenLayer Labs 4": {"stake_before": 148057, "reward": 21752}, "5ElementsNodes": {"stake_before": 86953, "reward": 17059}},
-  "labs_reward_history": {"GenLayer Labs 1": {"deposits": [42000, 58000], "rewards_by_epoch": {"3": 81690, "4": 81689, "5": 35364, "6": 33716, "7": 31760, "8": 31131, "9": 29827, "10": 28760}},
-                          "GenLayer Labs 4": {"deposits": [42000, 58000], "banned_epochs": [2, 4], "slash": 1008, "rewards_by_epoch": {"3": 0, "4": 0, "5": 27135, "6": 21930, "7": 21752, "8": 21858, "9": 21377, "10": 20972}}},
-  "selection_refit": {"model": "5 distinct validators per proposal, weight = stake[epoch - lag]^beta, epochs 5-9, chi-square summed over epochs",
-   "lag0": {"0.4": [320.4, 0.0], "0.5": [235.6, 0.2996], "0.6": [248.3, 0.1374], "1.0": [1268.7, 0.0], "df": 225},
-   "lag1": {"0.4": [270.8, 0.0197], "0.5": [202.7, 0.8541], "0.6": [240.8, 0.224], "1.0": [1516.5, 0.0], "df": 225},
-   "lag2": {"0.4": [303.5, 0.0002], "0.5": [236.9, 0.2199], "0.6": [302.2, 0.0002], "1.0": [1609.2, 0.0], "df": 221}},
+  "epochs_start_block": {
+   "1": 705571,
+   "3": 714238,
+   "4": 722660,
+   "5": 731994,
+   "6": 741010,
+   "7": 754166,
+   "8": 776528,
+   "9": 794664,
+   "10": 804836
+  },
+  "deposits_GEN": 2976513,
+  "validator_rewards_GEN": 6455388,
+  "slashed_GEN": 12571,
+  "live_total_stake_GEN": 9376830,
+  "reward_share_of_stake": 0.688,
+  "inflation_received": {
+   "amount_GEN": 99733698,
+   "inflation_epochs": 100
+  },
+  "validator_reward_pool_per_epoch": {
+   "3": 571830,
+   "4": 571823,
+   "5": 878692,
+   "6": 883116,
+   "7": 884616,
+   "8": 898497,
+   "9": 883446,
+   "10": 883369
+  },
+  "reward_vs_stake_loglog": {
+   "cols": [
+    "validators",
+    "exponent",
+    "r2"
+   ],
+   "5": [
+    37,
+    0.337,
+    0.993
+   ],
+   "6": [
+    45,
+    0.446,
+    0.953
+   ],
+   "7": [
+    46,
+    0.459,
+    0.995
+   ],
+   "8": [
+    46,
+    0.457,
+    1.0
+   ],
+   "9": [
+    46,
+    0.44,
+    0.994
+   ],
+   "10": [
+    47,
+    0.436,
+    0.994
+   ]
+  },
+  "example_epoch7": {
+   "GenLayer Labs 1": {
+    "stake_before": 332459,
+    "reward": 31760
+   },
+   "GenLayer Labs 4": {
+    "stake_before": 148057,
+    "reward": 21752
+   },
+   "5ElementsNodes": {
+    "stake_before": 86953,
+    "reward": 17059
+   }
+  },
+  "labs_reward_history": {
+   "GenLayer Labs 1": {
+    "deposits": [
+     42000,
+     58000
+    ],
+    "rewards_by_epoch": {
+     "3": 81690,
+     "4": 81689,
+     "5": 35364,
+     "6": 33716,
+     "7": 31760,
+     "8": 31131,
+     "9": 29827,
+     "10": 28760
+    }
+   },
+   "GenLayer Labs 4": {
+    "deposits": [
+     42000,
+     58000
+    ],
+    "banned_epochs": [
+     2,
+     4
+    ],
+    "slash": 1008,
+    "rewards_by_epoch": {
+     "3": 0,
+     "4": 0,
+     "5": 27135,
+     "6": 21930,
+     "7": 21752,
+     "8": 21858,
+     "9": 21377,
+     "10": 20972
+    }
+   }
+  },
+  "selection_refit": {
+   "model": "5 distinct validators per proposal, weight = stake[epoch - lag]^beta, epochs 5-9, chi-square summed over epochs",
+   "lag0": {
+    "0.4": [
+     320.4,
+     0.0
+    ],
+    "0.5": [
+     235.6,
+     0.2996
+    ],
+    "0.6": [
+     248.3,
+     0.1374
+    ],
+    "1.0": [
+     1268.7,
+     0.0
+    ],
+    "df": 225
+   },
+   "lag1": {
+    "0.4": [
+     270.8,
+     0.0197
+    ],
+    "0.5": [
+     202.7,
+     0.8541
+    ],
+    "0.6": [
+     240.8,
+     0.224
+    ],
+    "1.0": [
+     1516.5,
+     0.0
+    ],
+    "df": 225
+   },
+   "lag2": {
+    "0.4": [
+     303.5,
+     0.0002
+    ],
+    "0.5": [
+     236.9,
+     0.2199
+    ],
+    "0.6": [
+     302.2,
+     0.0002
+    ],
+    "1.0": [
+     1609.2,
+     0.0
+    ],
+    "df": 221
+   }
+  },
   "slashes": [
-   {"block": 722886, "offence_epoch": 2, "validators": ["GenLayer Labs 4", "GenLayer Labs 7", "GenLayer Labs 8", "GenLayer Labs 10"], "amount": 1008, "active_stake": 42000, "rate": 0.024, "ban": "epochs 2-4, validator/activator replaced for idleness"},
-   {"block": 722886, "offence_epoch": 2, "validators": ["GenLayer Labs 3", "GenLayer Labs 5", "GenLayer Labs 9", "GenLayer Labs 11"], "amount": 989.5217, "active_stake": 123690, "rate": 0.008, "ban": null, "cause": "not found in consensus logs"},
-   {"block": 741160, "offence_epoch": 4, "validators": ["Nodes.Guru"], "amount": 1008.024, "active_stake": 42001, "rate": 0.024, "ban": "epochs 4-6"},
-   {"block": 776863, "offence_epoch": 6, "validators": ["PathrockNetwork"], "amount": 832.0962, "active_stake": 104012, "rate": 0.008, "cause": "committed vote not revealed, block 746871"},
-   {"block": 794792, "offence_epoch": 7, "validators": ["(no moniker)"], "amount": 689.2765, "active_stake": 86160, "rate": 0.008, "cause": "committed vote not revealed, block 774189"},
-   {"block": 805197, "offence_epoch": 8, "validators": ["(no moniker)"], "amount": 2051.2871, "active_stake": 85470, "rate": 0.024, "ban": "epochs 8-10; also an unrevealed vote at block 780631"}],
-  "bans": 6, "ban_length_epochs": 2,
-  "pending_unrevealed_epoch10": {"tx": "0x0d720050…", "blocks": [804956, 804961], "validators": {"GenLayer Labs 11": 452621, "GenLayer Labs 10": 234016, "FairStaking": 190078}, "predicted": "0.8% slash each when epoch 12 starts"}},
+   {
+    "block": 722886,
+    "offence_epoch": 2,
+    "validators": [
+     "GenLayer Labs 4",
+     "GenLayer Labs 7",
+     "GenLayer Labs 8",
+     "GenLayer Labs 10"
+    ],
+    "amount": 1008,
+    "active_stake": 42000,
+    "rate": 0.024,
+    "ban": "epochs 2-4, validator/activator replaced for idleness"
+   },
+   {
+    "block": 722886,
+    "offence_epoch": 2,
+    "validators": [
+     "GenLayer Labs 3",
+     "GenLayer Labs 5",
+     "GenLayer Labs 9",
+     "GenLayer Labs 11"
+    ],
+    "amount": 989.5217,
+    "active_stake": 123690,
+    "rate": 0.008,
+    "ban": null,
+    "cause": "not found in consensus logs"
+   },
+   {
+    "block": 741160,
+    "offence_epoch": 4,
+    "validators": [
+     "Nodes.Guru"
+    ],
+    "amount": 1008.024,
+    "active_stake": 42001,
+    "rate": 0.024,
+    "ban": "epochs 4-6"
+   },
+   {
+    "block": 776863,
+    "offence_epoch": 6,
+    "validators": [
+     "PathrockNetwork"
+    ],
+    "amount": 832.0962,
+    "active_stake": 104012,
+    "rate": 0.008,
+    "cause": "committed vote not revealed, block 746871"
+   },
+   {
+    "block": 794792,
+    "offence_epoch": 7,
+    "validators": [
+     "(no moniker)"
+    ],
+    "amount": 689.2765,
+    "active_stake": 86160,
+    "rate": 0.008,
+    "cause": "committed vote not revealed, block 774189"
+   },
+   {
+    "block": 805197,
+    "offence_epoch": 8,
+    "validators": [
+     "(no moniker)"
+    ],
+    "amount": 2051.2871,
+    "active_stake": 85470,
+    "rate": 0.024,
+    "ban": "epochs 8-10; also an unrevealed vote at block 780631"
+   }
+  ],
+  "bans": 6,
+  "ban_length_epochs": 2,
+  "pending_unrevealed_epoch10": {
+   "tx": "0x0d720050\u2026",
+   "blocks": [
+    804956,
+    804961
+   ],
+   "validators": {
+    "GenLayer Labs 11": 452621,
+    "GenLayer Labs 10": 234016,
+    "FairStaking": 190078
+   },
+   "predicted": "0.8% slash each when epoch 12 starts"
+  },
+  "exited_GEN": 42500,
+  "reward_formula_fit": {
+   "model": "reward = a + b*sqrt(stake two epochs earlier)",
+   "cols": [
+    "validators",
+    "flat_per_validator",
+    "flat_share_of_pool",
+    "max_rel_error"
+   ],
+   "5": [
+    37,
+    4002,
+    0.169,
+    0.003
+   ],
+   "6": [
+    45,
+    3256,
+    0.166,
+    0.0001
+   ],
+   "7": [
+    46,
+    3186,
+    0.166,
+    0.0001
+   ],
+   "8": [
+    46,
+    3215,
+    0.165,
+    0.0487
+   ],
+   "9": [
+    46,
+    3184,
+    0.166,
+    0.0032
+   ],
+   "10": [
+    46,
+    3120,
+    0.165,
+    0.0
+   ],
+   "lag1_max_rel_error_range": [
+    0.0105,
+    0.1184
+   ]
+  },
+  "split_gain_largest_validator": {
+   "2": 1.46,
+   "3": 1.82,
+   "note": "reviewer's renormalised estimate; zero-sum"
+  }
+ },
  "d3": {
-  "deposits_GEN": 4936007, "validator_rewards_GEN": 17086111, "validators_slashed_GEN": 375019, "delegators_slashed_GEN": 66371, "slashes": 117,
-  "slash_rate_of_self_stake": {"0.8%": 63, "1.6%": 11, "2.4%": 32, "3.2%": 4, "4.0%": 2, "4.8%": 2, "other": 3},
-  "delegator_rate_examples": {"0.2% when validator 0.8%": 5, "0.6% when validator 2.4%": 6, "exact": "Brightlystake epoch 4: 581.1288 on 72,641 self (0.8%), 95.0156 on 47,508 delegated (0.2%)"},
-  "bans": 224, "banned_validators": 52, "ban_length_epochs": 2, "quarantine_events": 224, "validator_replaced": 138, "activator_replaced": 154, "commit_reveal_gap": 1460,
-  "epoch_start_blocks": {"3": 58066, "4": 99337, "5": 134859, "6": 170614, "7": 185377, "8": 190072, "9": 193284, "10": 197659, "11": 200441, "12": 203612, "13": 206817, "14": 211614, "15": 213845, "16": 218928, "17": 221326, "18": 242345, "19": 252747, "20": 264212, "21": 288311, "22": 332302, "23": 368479, "24": 409212, "25": 446826, "26": 736562, "27": 755148},
-  "inflation_received_GEN_millions": [[48395, 14.975, 15], [214449, 13.972, 29], [370428, 248.548, 279], [377490, 245.525, 529], [379722, 239.569, 779], [382631, 228.643, 1029], [384166, 210.946, 1279], [385467, 187.282, 1529], [386796, 162.529, 1779], [387283, 44.533, 1854]], "inflation_total_GEN_millions": 1596.5},
- "clarke": {"inflation_received": {"amount_GEN": 14974946, "inflation_epochs": 15}, "primes": 63, "slashes": 0}
+  "deposits_GEN": 4936007,
+  "validator_rewards_GEN": 17086111,
+  "validators_slashed_GEN": 375019,
+  "delegators_slashed_GEN": 66371,
+  "slashes": 117,
+  "slash_rate_of_self_stake": {
+   "0.8%": 63,
+   "1.6%": 11,
+   "2.4%": 32,
+   "3.2%": 4,
+   "4.0%": 2,
+   "4.8%": 2,
+   "other": 3
+  },
+  "delegator_rate_examples": {
+   "0.2% when validator 0.8%": 5,
+   "0.6% when validator 2.4%": 6,
+   "exact": "Brightlystake epoch 4: 581.1288 on 72,641 self (0.8%), 95.0156 on 47,508 delegated (0.2%)"
+  },
+  "bans": 224,
+  "banned_validators": 52,
+  "ban_length_epochs": 2,
+  "quarantine_events": 224,
+  "validator_replaced": 138,
+  "activator_replaced": 154,
+  "commit_reveal_gap": 1460,
+  "epoch_start_blocks": {
+   "3": 58066,
+   "4": 99337,
+   "5": 134859,
+   "6": 170614,
+   "7": 185377,
+   "8": 190072,
+   "9": 193284,
+   "10": 197659,
+   "11": 200441,
+   "12": 203612,
+   "13": 206817,
+   "14": 211614,
+   "15": 213845,
+   "16": 218928,
+   "17": 221326,
+   "18": 242345,
+   "19": 252747,
+   "20": 264212,
+   "21": 288311,
+   "22": 332302,
+   "23": 368479,
+   "24": 409212,
+   "25": 446826,
+   "26": 736562,
+   "27": 755148
+  },
+  "inflation_received_GEN_millions": [
+   [
+    48395,
+    14.975,
+    15
+   ],
+   [
+    214449,
+    13.972,
+    29
+   ],
+   [
+    370428,
+    248.548,
+    279
+   ],
+   [
+    377490,
+    245.525,
+    529
+   ],
+   [
+    379722,
+    239.569,
+    779
+   ],
+   [
+    382631,
+    228.643,
+    1029
+   ],
+   [
+    384166,
+    210.946,
+    1279
+   ],
+   [
+    385467,
+    187.282,
+    1529
+   ],
+   [
+    386796,
+    162.529,
+    1779
+   ],
+   [
+    387283,
+    44.533,
+    1854
+   ]
+  ],
+  "inflation_total_GEN_millions": 1596.5,
+  "brightlystake_blended_rate": 0.0056
+ },
+ "clarke": {
+  "inflation_received": {
+   "amount_GEN": 14974946,
+   "inflation_epochs": 15
+  },
+  "primes": 63,
+  "slashes": 0
+ }
 }

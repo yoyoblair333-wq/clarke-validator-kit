@@ -69,7 +69,7 @@ Bradbury started on Nov 25 with only GenLayer Labs validators (7–11 for the fi
 | 0.70 | 47.8 | 0.32 |
 | 1.00 (linear) | 393.5 | <0.0001 |
 
-The table above uses **today's stakes**, and that is its flaw. Bradbury's stakes more than tripled through inflation rewards during this window, and unevenly, so today's snapshot understates how far apart validators were earlier. The [stake-economics study](../stake-economics/) rebuilds every validator's stake at every epoch from staking events and refits: **β = 0.5 with a one-epoch lag fits at p = 0.85**, and 0.6 no longer wins. So the contract does what its parameter says. Linear stake is rejected under every variant.
+The table above uses **today's stakes**, and that is its flaw. Bradbury's stakes more than tripled through inflation rewards during this window, and unevenly, so today's snapshot understates how far apart validators were earlier. The [stake-economics study](../stake-economics/) rebuilds every validator's stake at every epoch from staking events and refits: **β = 0.5 fits (best p = 0.85)** and 0.6 no longer wins, though it isn't excluded. The seats are consistent with the configured parameter. Linear stake is rejected under every variant.
 
 **Leader** (first leader of each transaction, 2,538 cases):
 
@@ -160,13 +160,13 @@ Other Bradbury facts:
 | Activator picked uniformly | Uniform | ✓ |
 | Appeal validators are fresh | 0 overlaps in 4,931 seats | ✓ |
 | Committee grows 5 → 7 → 11 | 5 → 7 → 43–49 on d3 | **differs** |
-| Non-revealed vote costs 1% + strike | On chain: 0.8% of self-stake and 0.2% of delegated stake, two epochs later ([details](../stake-economics/)) | differs in detail |
+| Non-revealed vote costs 1%, split 80/20, after a two-epoch delay | 0.8% of self-stake and 0.2% of delegated stake, two epochs later ([details](../stake-economics/)) | ✓ |
 | Chain 4221 hosts Clarke and Bradbury | Also a retired deployment with 55,452 transactions and 603.6M GEN staked | **undocumented** |
 
 ## 8. Recommendations
 
 1. **Document per-deployment parameters** and point to `SetValidatorWeightParams` as the source of truth.
-2. **Publish which stake snapshot the weights use.** The data fits best with the previous epoch's stake; operators can't know that without replaying events.
+2. **Expose stake by epoch.** Weights use stake from two epochs back (rewards confirm this to four digits); operators can't check their weight without replaying events.
 3. **Correct the docs on leader selection** (uniform within the committee), or change the contract if stake-weighting was intended.
 4. **Add a circuit breaker for contracts that always time out.** After N consecutive leader timeouts on one recipient, raise its fee or queue it. Two contracts should not be able to consume most of a network's leader slots.
 5. **Clarify appeal escalation and bond units**, and state whether a whole-set round after a successful appeal is intended.
