@@ -76,6 +76,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/three-deployments/`](research/three-deployments/): field survey of chain 4221's **three GenLayer deployments** (Clarke, Bradbury and an unnamed third holding 98% of the stake): economics, epoch timing, registries, the d3 quarantine contradiction and shared operators.
 - [`research/bradbury-consensus/`](research/bradbury-consensus/): **238 settled Bradbury transactions** analysed: validator selection fits √stake rather than stake (χ² test), timeout concentration, finality latency, traffic and appeals.
 - [`research/wizard-of-coin/`](research/wizard-of-coin/): AI-security case study of **4,423 attacks** on the Wizard of Coin contract: how the one win worked, why the named-model validators never voted, and fixes.
+- [`research/studio-validators/`](research/studio-validators/): **who really decides on GenLayer Studio**: 'idle' votes are validators cancelled after a 3-of-5 quorum (confirmed in Studio source), so decisions are speed races; the explorer hides the winners' models; all 20 validators can fall back to the same model; a live Wizard 'rehearsal lab' using leader-only mode.
 
 ## Troubleshooting
 
