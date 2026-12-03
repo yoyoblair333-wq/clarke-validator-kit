@@ -68,6 +68,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/adversarial/recallwatch/`](research/adversarial/recallwatch/): adversarial test pack (16 attacks, 7 findings with fixes) against the RecallWatch Intelligent Contract.
 - [`research/benchmarks/`](research/benchmarks/): benchmarks for greyboxing effectiveness, contract cost profiles and RecallWatch accuracy.
 - [`research/fee-simulator/`](research/fee-simulator/): replication of the Labs fee-distribution simulator test suite.
+- [`research/gas-simulator-testnet/`](research/gas-simulator-testnet/): the fee simulator checked against **236 real testnet settlements**, address by address: 233 exact matches (all appeals and burns included), plus two findings (leader fee in all-idle rounds, rotation payouts) and the undocumented fee-event ABIs.
 
 ## Troubleshooting
 
