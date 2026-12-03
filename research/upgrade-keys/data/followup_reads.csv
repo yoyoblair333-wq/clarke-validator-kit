@@ -1,0 +1,22 @@
+fact,value,how_read,where
+ERC-1967 admin slot (correct constant 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103),equals the AdminChanged admin in 30 of 30 proxies,eth_getStorageAt by hand in a browser console at about block 811300,contracts.csv column admin_slot_equals_proxy_admin
+proxy admin address embedded in proxy runtime code,30 of 30,eth_getCode and substring search,contracts.csv column proxy_admin_address_in_proxy_code
+runtime code size of each proxy admin,1063 bytes (30 of 30),eth_getCode,README step 1
+owner() of each proxy admin,equals the proxy's owner() in 30 of 30,eth_call 0x8da5cb5b,contracts.csv column proxy_admin_owner_and_contract_owner
+reference build sizes,TransparentUpgradeableProxy 1159 bytes and ProxyAdmin 1063 bytes,OpenZeppelin Contracts 5.0.2 compiled with solc 0.8.24 optimizer 200 runs evmVersion paris (done by the reviewer; sizes compared not bytecode),README step 1
+FacetSet events on the 17 staking contracts,239 to 261 per contract; 7 distinct blocks each; none later than 1404 blocks after creation,eth_getLogs topic0 0xa730c19ce8d967dc1d8a5f5ca85e2a607ce6bb270368f1ad107fc377db46a8c0 over blocks 0..head with no failed chunks,facets.csv
+FacetSet on consensus and strike contracts,not scanned,,README limits
+Bradbury staking first 400 blocks,7 events with unidentified topic 0x8e1aeb4e and one RoleRevoked,eth_getLogs,README step 4
+hasRole(0x155e7f76c52e49fe8308e62eabe3ce449c978443b7d8beb86992427229ec386f) for the deployer,true on 17 of 17 staking contracts,eth_call hasRole(bytes32;address),role_holders.csv
+hasRole(same role) for the current owner,true on 17 of 17 staking contracts,eth_call hasRole(bytes32;address),role_holders.csv
+transaction count of the 17 staking deployers,3 (two deployers) or 4 (fifteen deployers),eth_getTransactionCount,README step 4
+role-name candidates hashed against 0x155e7f76,66 by the author plus about 500 by the reviewer; no match,keccak-256 of candidate strings,README step 4
+transaction count of 0x913c8ca13923bff9f6459e1f2630c39a1e15a2ee,7498 (0x1d4a) at block 811175,eth_getTransactionCount,README step 4
+executor 0xf4fbb5c9 implementation,0x49498172d49eac571b26953650fd86d1f03437f5,eth_getStorageAt implementation slot,controller_contracts.csv
+executor 0xf4fbb5c9 logs,86 logs; first at block 48269,eth_getLogs by address,controller_contracts.csv
+getMinDelay() on executor 0xf4fbb5c9,reverted,eth_call 0xf27a0c92 (only controller tested),README step 4
+selector of the two upgrade calls,0xfe0d94c1 = execute(uint256); arguments 7 and 8,transaction input,upgrades.csv
+OwnershipTransferStarted to accepting OwnershipTransferred,0 to 92 blocks,logs,README step 4
+creation to first handover,59 to 1336 blocks (1336 is staking 0x4910dc: 587812 to 589148),logs,README step 4
+controller and executor proxy admins and their owners,see file,correct admin slot then owner() and eth_getCode of the owner,controller_contracts.csv
+owner-history query for one proxy admin,failed on rate limits; current owner still read directly,eth_getLogs,README limits
