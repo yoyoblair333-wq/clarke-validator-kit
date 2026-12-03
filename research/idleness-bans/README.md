@@ -141,7 +141,7 @@ My [three-deployments survey](../three-deployments/) found three consensus deplo
 
 - Bradbury has only six bans, four of them in its first active epoch when about 11 validators shared all the work.
 - The meaning of the type field is inferred from 24 events, and type 4 from three.
-- On the retired deployment the strikes and slashes are not reconciled: 702 strike events against 117 slashes worth about 219 strikes at 0.8% each. Slashes for the final epoch that were never applied probably explain much of the gap; I haven't checked.
+- On the retired deployment the strikes and slashes are not reconciled: 702 strike events against 117 slashes worth about 219 strikes at 0.8% each. (Resolved Dec 3 in the [slash-enforcement study](../slash-enforcement/): the 117 slashes cover 223 strikes, and the other 479 are still pending because slashes are applied lazily at priming.) Slashes for the final epoch that were never applied probably explain much of the gap; I haven't checked.
 - My other studies count more commits without a reveal than there are type-4 strikes (8 against 3 on Bradbury). Three of those are in epoch 10 and had no strike event by block 807,573; that transaction was appealed.
 - On the retired deployment, 22 of the 224 bans show some activity between the ban and its end epoch, all within the ban's own epoch.
 - I join bans to strikes by validator, epoch and block, and did not check log order inside a block.

@@ -145,19 +145,67 @@
   "by_recording_epoch_instead": {
    "slashes_without_strikes": 3,
    "primed_validator_epochs_without_slash": 5
-  }
+  },
+  "pending_simulated": {
+   "method": "eth_simulateV1 at latest block, validatorPrime(v) repeated from 0x000000000000000000000000000000000000dEaD",
+   "validators": 55,
+   "slashes": 116,
+   "strikes": 479,
+   "self_stake_gen": 1071269.26,
+   "delegator_gen": 6498470.48,
+   "strike_epochs_2_to_22": {
+    "slashes": 42,
+    "strikes": 121,
+    "self_stake_gen": 33178.25,
+    "delegator_gen": 329.83
+   },
+   "strike_epochs_23_to_25": {
+    "slashes": 74,
+    "strikes": 358,
+    "self_stake_gen": 1038091.0,
+    "delegator_gen": 6498140.65
+   },
+   "calls_to_catch_up": {
+    "0xd27ed8f2": 15,
+    "0xf00f26f5": 16,
+    "0x4f6ed768": 17
+   },
+   "owner_vs_third_party_call_identical": true,
+   "transfers_to_caller": 0
+  },
+  "applied_delegator_gen": 66370
  },
  "balance_check": {
-  "txs": 6,
+  "txs": 123,
   "all_equal_minus_gas": true,
   "gas_gen_range": [
-   1.74373e-05,
-   2.07307e-05
+   1.112304e-05,
+   2.204304e-05
   ]
  },
- "event_c37acea6_exactly_1pct": {
-  "bradbury": "12 of 12",
-  "retired": "73 of 111"
+ "selector": "0xfe276137 validatorPrime(address)",
+ "incentive_event_0xc37acea6": {
+  "equals_1pct_of_self_plus_delegator": {
+   "bradbury": "12 of 12",
+   "retired": "111 of 117"
+  }
  },
- "selector": "0xfe276137 validatorPrime(address)"
+ "direct_validatorPrime_calls": {
+  "bradbury": {
+   "calls": 388,
+   "from_registering_address": 372,
+   "from_other": 16,
+   "other_breakdown": {
+    "0x57030e28 priming 0x9d9a0390 (epochs 3-10)": 8,
+    "four addresses priming validators with no ValidatorJoin event": 7,
+    "0x913c8ca1 priming 0x866b5946 (epoch 3)": 1
+   }
+  },
+  "retired": {
+   "calls": 1167,
+   "from_registering_address": 1167,
+   "from_other": 0,
+   "senders": 62
+  }
+ }
 }
