@@ -11,9 +11,9 @@ Data: [`data/stats.json`](data/stats.json).
 ## TL;DR
 
 1. **The developer and DAO amounts are exactly 10/85 and 5/85 of validator payouts.** In 4,955 of 4,987 transactions (99.4%) they match a simple rule to the unit: gross = validator payouts ÷ 0.85, DAO = 5% rounded down, developer = the remainder. (I can't observe the gross pool independently, so the validators' 85% is implied by the rule, not separately tested.)
-2. **Appeals are the exception, and they follow a rule too.** 31 of the 32 mismatches are appealed transactions. In 28 of them the amounts match exactly once seven per-validator units are taken out of validator payouts, which is the size of the appeal bond for a five-validator round. So the bond paid to appeal validators carries no developer or DAO overlay.
-3. **Three transactions remain unexplained** out of 4,987.
-4. **The rule held from the first transaction.** It is exact in every epoch, from 643 of 643 in epoch 2 to 146 of 147 in epoch 10.
+2. **Appeals are the exception, and they follow a rule too.** 31 of the 32 mismatches are appealed transactions. In 29 of them the amounts match exactly once the forfeited appeal bond, read from the bond event, is subtracted from validator payouts. The other two are off by one unit. So bond-funded payouts to appeal validators carry no developer or DAO overlay, which fits the docs' separation of the bond from fee-funded work.
+3. **One transaction remains unexplained** out of 4,987: it paid validators and recorded no developer or DAO share.
+4. **The rule has held since Bradbury's first epoch with traffic:** 643 of 643 in epoch 2, and every later mismatch is an appeal except one.
 5. **Fees are negligible next to inflation.** By my reading of the settlement event, all 4,986 settled transactions together cost their senders 0.086 GEN. Validators on the same network receive about 880,000 GEN of inflation per epoch ([stake-economics study](../stake-economics/)).
 6. **699 transactions settled a zero time-unit fee,** so their validators' units were worth nothing. I don't know the cause.
 
@@ -60,13 +60,14 @@ Example: V = 1,800 gives G = 2,117, DAO = 105, developer = 212. The developer ge
 | Case | Transactions |
 |---|---:|
 | Plain rule exact | 4 |
-| Exact after removing 7 per-validator units from validator payouts | 28 |
-| Exact after removing 13 units (a larger appeal) | 1 |
-| Not explained | 2 |
+| Exact after subtracting the forfeited bond | 29 |
+| Off by one unit after subtracting the bond | 2 |
 
-Example: an appealed transaction paid validators 12,000 units (3,600 in the first round, 8,400 in the appeal round) and recorded a developer share of 918 and a DAO share of 458. The plain rule would give 1,412 and 705. Applied to 12,000 − 4,200 = 7,800, the rule gives 918 and 458 exactly. 4,200 is seven validators at 600 units, the appeal bond for that round.
+Example: an appealed transaction paid validators 12,000 units (3,600 in the first round, 8,400 in the appeal round) and recorded a developer share of 918 and a DAO share of 458. The plain rule would give 1,412 and 705. The transaction's appeal-bond event records a bond of 4,200 units (seven validators at 600). Applied to 12,000 − 4,200 = 7,800, the rule gives 918 and 458 exactly.
 
-My reading: when an appeal fails, the forfeited bond goes to the appeal validators ([appeal-economics study](../appeal-economics/)) on top of their fee-funded pay, and only the fee-funded part pays the developer and DAO. I infer the bond amount from the fit; I did not read it from the bond event for each transaction.
+The bond amounts come from the bond event of each transaction (4,200 in 26 of them), not from the fit. Where a transaction had two appeals and one succeeded, only the forfeited bond is subtracted. This matches what my [appeal-economics study](../appeal-economics/) found: a failed bond is paid to the appeal validators. The docs treat the bond and the fee-funded work as separate things, so no overlay on the bond is consistent with them, though they don't say it outright.
+
+The two off-by-one cases (ids `0xa59c0a11…` and `0x1b8ec442…`) have irregular per-validator amounts, so the difference is probably rounding done per round and not on the total.
 
 The one non-appeal mismatch (block 795,539) paid validators 2,400 units with two burns and recorded no developer or DAO share at all.
 
@@ -104,7 +105,7 @@ So on Bradbury today, validators, developers and the DAO divide a pool that is a
 1. **Who receives the receipt/storage bucket?** It is nearly all of the fee and is outside the documented split.
 2. **Do idle validators' shares get burned by design?** The docs describe burns for inflation and slashing, not for fees.
 3. **Why did 699 transactions settle a zero time-unit fee?**
-4. **Is it intended that bond-funded appeal payouts carry no developer or DAO overlay?**
+4. **Is the overlay rounded per round or per transaction?** Two appealed transactions are off by one unit.
 
 ## 6. Recommendations
 
