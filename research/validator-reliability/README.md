@@ -61,7 +61,7 @@ The retired deployment gives a second, larger sample (network timeout rate 3.2%)
 | HoodRun | 2,176 | 3.2% | **−7.3** |
 | 5ElementsNodes | 3,646 | 0% | −7.9 |
 
-Matching names across the two deployments gives 38 pairs (37 identical monikers plus FCS, which I take to be Finoa Consensus Services). No wallets are shared between deployments, so identity rests on self-chosen names.
+Matching names across the two deployments gives 38 pairs, matched by moniker (ignoring letter case) and counting FCS as Finoa Consensus Services, which is my assumption. My earlier reports counted 37 without that pair. No wallets are shared between deployments, so identity rests on self-chosen names.
 
 - **Three names show high excess on both:** StakingCabin (+10.3 → +19.2), blockscope (+9.0 → +18.5), Finoa/FCS (+11.3 → +16.9).
 - **One recovered completely:** Brightlystake went from the highest score (+35.5) to zero timeouts on Bradbury. ValidatorVN and TuDudes are not in the Bradbury table, so of the four outliers that can be matched, three persist.
