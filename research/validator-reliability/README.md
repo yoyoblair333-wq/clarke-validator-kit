@@ -2,18 +2,18 @@
 
 **Raw timeout rates blame validators for transactions that were slow for everyone. This report builds a score that removes that effect, applies it to every five-validator round on chain 4221, and checks whether poor reliability follows operators from one deployment to the next.**
 
-Data: [`data/bradbury.json`](data/bradbury.json) (full Bradbury table). Votes come from the [full-history scan](../full-history/); the clustering that motivates the score is in the [vote-independence study](../vote-independence/).
+Data: [`data/bradbury.json`](data/bradbury.json) (full Bradbury table and summary figures). The per-round votes, the full table for the retired deployment and the matched-operator list are not in this folder, so those parts can't be recomputed from it. Votes come from the [full-history scan](../full-history/); the clustering that motivates the score is in the [vote-independence study](../vote-independence/).
 
 ---
 
 ## TL;DR
 
-1. **The score:** a validator's timeouts minus the number expected from how the other four validators behaved in the same rounds. A validator that only times out when others do scores about zero.
-2. **On Bradbury, 61% of timeouts are solo** (nobody else in the round timed out), so most are the node's own fault.
-3. **Five validators stand out after the correction,** and they account for 174 of the 258 timeouts in the table (67%): StakingCabin, blockscope and Finoa Consensus Services at 17–19 points above expectation, RubyNodes at 7 and one unnamed validator at 5.
-4. **16 of 46 validators have never timed out** in a five-validator round.
-5. **The three worst are repeat cases.** StakingCabin, blockscope and Finoa were also 9–11 points above expectation on the retired deployment. Across all 38 operators present on both, though, scores don't carry over (rank correlation 0.04): most operators who had problems fixed them.
-6. **The correction matters most on a troubled network.** On the retired deployment one validator with a 3.2% raw timeout rate turns out to be 7 points *better* than expected, because it sat in rounds where others failed far more.
+1. **The score:** a validator's timeouts minus the number expected from how the other four validators behaved in the same rounds. A validator that times out no more often than its round-mates on the same transactions scores about zero.
+2. **On Bradbury, about 61% of timeouts are solo** (168 of 273; nobody else in the round timed out), so most are specific to one validator's setup (node, LLM provider or network) and not to the transaction.
+3. **Five of the 46 validators with at least 150 seats stand out.** They cast 174 of the 258 timeouts in the table (67%; 64% of all 273): StakingCabin, blockscope and Finoa Consensus Services at 17–19 points above expectation, RubyNodes at 7 and one unnamed validator at 5. Nodes.Guru (16 timeouts in 54 votes) has a higher raw rate but too few seats to score.
+4. **16 of the 46 scored validators have never timed out** in a five-validator round.
+5. **The three highest names repeat.** StakingCabin, blockscope and Finoa were also 9–11 points above expectation on the retired deployment. Across all 38 names matched on both, the picture is mixed: rank correlation 0.04, linear correlation 0.36.
+6. **The correction matters most on a troubled network.** On the retired deployment one validator with a 3.2% raw timeout rate sits 7 points below what its round-mates showed in the same rounds, probably because it was active in a worse period.
 
 ---
 
@@ -25,7 +25,7 @@ For each validator, over the five-validator rounds it sat in:
 - **expected** = for each round, the share of the *other four* validators that timed out, summed over rounds;
 - **excess** = (observed − expected) ÷ seats, in percentage points.
 
-Expected is what the validator would show if it were exactly as reliable as its round-mates on the same transactions. A z-value (excess over a Poisson spread) marks which scores are beyond chance.
+Expected is what the validator would show if it were exactly as reliable as its round-mates on the same transactions. z = (observed − expected) ÷ √max(expected, seats × network rate). The five flagged validators stay significant after a Bonferroni correction for 46 tests. The test treats rounds as independent; one outage spanning many rounds would inflate z, most plausibly for the unnamed validator (11 timeouts).
 
 ## 2. Bradbury
 
@@ -42,9 +42,9 @@ Network timeout rate 1.1%. Validators with at least 150 seats:
 | globalneturion | 385 | 6 | 1.6% | 2 | 3.5 | +0.6 | 1.2 |
 | *39 others* | | | 0–1.1% | | | −0.1 to −2.3 | |
 
-- RubyNodes shows why the correction helps: 9.4% raw, but 8.8 of its 31 timeouts were expected from its rounds, so its excess is 6.8 points.
-- GenLayer Labs 10 has 10 timeouts, yet only 2 were solo and 6.8 were expected: it is not an outlier.
-- Negative scores (down to −2.3) belong to validators that answered in rounds where others timed out.
+- RubyNodes shows why the correction helps: its round-mates timed out often enough that a validator of average reliability in the same rounds would have had 8.8 timeouts. It had 31, an excess of 6.8 points.
+- GenLayer Labs 10 has 10 timeouts, only 2 of them solo, against 6.8 expected from its round-mates: it is not an outlier.
+- Negative scores (down to −2.3) belong to validators that answered in rounds where others timed out. Scores sum to zero, so a few outliers push their round-mates negative; a negative score is not evidence of an above-average node.
 
 ## 3. Does unreliability follow the operator?
 
@@ -61,24 +61,25 @@ The retired deployment gives a second, larger sample (network timeout rate 3.2%)
 | HoodRun | 2,176 | 3.2% | **−7.3** |
 | 5ElementsNodes | 3,646 | 0% | −7.9 |
 
-Matching the 38 operators present on both deployments:
+Matching names across the two deployments gives 38 pairs (37 identical monikers plus FCS, which I take to be Finoa Consensus Services). No wallets are shared between deployments, so identity rests on self-chosen names.
 
-- **Three persist:** StakingCabin (+10.3 → +19.2), blockscope (+9.0 → +18.5), Finoa (+11.3 → +16.9). Each got worse.
-- **One recovered completely:** Brightlystake went from the worst score (+35.5) to zero timeouts on Bradbury.
-- **Overall there is no carry-over:** the rank correlation of scores between deployments is 0.04.
+- **Three names show high excess on both:** StakingCabin (+10.3 → +19.2), blockscope (+9.0 → +18.5), Finoa/FCS (+11.3 → +16.9).
+- **One recovered completely:** Brightlystake went from the highest score (+35.5) to zero timeouts on Bradbury. ValidatorVN and TuDudes are not in the Bradbury table, so of the four outliers that can be matched, three persist.
+- **Overall the correlations disagree:** rank correlation 0.04, linear correlation 0.36. The first is dominated by the roughly 30 operators near zero on both networks, the second by the three repeat cases.
 
-So poor reliability is usually a fixable setup problem, and three operators haven't fixed theirs across two networks.
+The chain does not show the cause. A single LLM provider with no fallback, sync lag or an unattended testnet node would all look like this. These are testnet results from a network that is days old (204–247 seats each), and they say nothing about these operators' performance elsewhere.
 
 ## 4. Recommendations
 
 1. **Publish this score** (or a similar context-adjusted one) per validator and epoch. It needs only public vote events.
-2. **Use it, not the raw rate, in any reputation or penalty rule,** so validators aren't punished for slow transactions.
-3. **Contact the three persistent operators.** Together they caused 132 of Bradbury's 258 tabled timeouts.
-4. **Show delegators the solo-timeout count,** which is the simplest honest signal of node health.
+2. **Use it, not the raw rate, in any reputation or penalty rule,** so validators aren't punished for slow transactions. The docs say Timeout votes are penalized, but the slashing page doesn't say how.
+3. **Give the three repeat names a heads-up.** Validators under those names cast 132 of Bradbury's 258 tabled timeouts, and the cause is probably something they can find quickly.
+4. **Show delegators the solo-timeout count,** which is the simplest signal specific to one validator.
 
 ## 5. Limits
 
-- Five-validator rounds only; validators with fewer than 150 Bradbury seats are excluded.
+- Five-validator rounds only; validators with fewer than 150 Bradbury seats are excluded (116 seats and 15 timeouts in total). Votes outside five-validator rounds are also excluded, so rates here are slightly below the [full-history](../full-history/) figures.
+- Validators active in different periods or on different contracts are not strictly comparable. The retired deployment also carried scripted test traffic.
 - Operators are matched by moniker, which they choose themselves.
 - A timeout can come from the node, its LLM provider or its network; the chain can't separate them.
 - "Expected" assumes round-mates are a fair comparison. A validator that often sits with unreliable peers gets a more forgiving baseline.
