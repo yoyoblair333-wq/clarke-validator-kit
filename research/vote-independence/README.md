@@ -1,6 +1,6 @@
-# Do GenLayer validators vote independently? Evidence from 156,000 votes
+# Do GenLayer validators vote independently? Evidence from 133,000 votes
 
-**GenLayer's security argument is a jury argument: several validators, ideally running different models, judge each result, and a majority of independent judges is more reliable than one. This study tests the "independent" part on every vote ever revealed on chain 4221 (24,725 on Bradbury, 108,135 on the retired third deployment, five-validator rounds only).**
+**GenLayer's own writing describes its security as an extension of the Jury Theorem (["Making AI on the blockchain safe"](https://www.genlayer.com/news/making-ai-on-the-blockchain-safe)): several validators, ideally running different models, judge each result, and a majority of independent judges is more reliable than one. This study tests the "independent" part on every vote revealed in five-validator rounds on chain 4221 (24,725 on Bradbury, 108,135 on the retired third deployment).**
 
 Data: [`data/stats.json`](data/stats.json), [`data/contested.json`](data/contested.json). Test: [`analyze.py`](analyze.py). Votes come from the [full-history scan](../full-history/).
 
@@ -8,10 +8,10 @@ Data: [`data/stats.json`](data/stats.json), [`data/contested.json`](data/contest
 
 ## TL;DR
 
-1. **Dissent is a property of the transaction, not the validator.** If one validator in a round votes disagree, each other validator in that round disagrees 38% of the time, against a base rate of 1–2%. Pairs of validators disagree together 25 to 50 times more often than independence predicts. That is what a working jury looks like: they see the same bad output.
+1. **Dissent is mostly a property of the transaction.** A validator disagrees 38% of the time when at least one other validator in its round does, against a base rate of 1–2%. Pairs of validators disagree together 25 to 50 times more often than independence predicts. That is what a working jury looks like: they see the same bad output.
 2. **Narrow margins are common enough to matter.** 951 rounds were contested, and **178 decisions were settled by a single vote** (3–2 or 2–3).
 3. **Validators are not interchangeable.** On contested rounds, some validators disagree 82% of the time and others 17% (χ² = 137.6, df 40, p ≈ 10⁻¹²). So the outcome of a borderline transaction depends on which five validators are drawn.
-4. **A few pairs vote alike or opposite far beyond chance.** Three of 23 testable pairs: two that agree 78–85% of the time and one that agrees only 16% of the time.
+4. **Two pairs vote alike or opposite beyond what their individual strictness explains:** one pair agrees 78% of the time (56% expected) and one only 16% (49% expected).
 5. **Timeouts cluster too.** Rounds with two or more timeouts are 7 times more common on Bradbury than independent failures would give (46 observed, 6.5 expected). Many timeouts are caused by the transaction, so per-validator timeout rates overstate node faults.
 
 ---
@@ -34,10 +34,10 @@ A **contested round** has at least one agree and at least one disagree.
 | Disagree votes, share of seats | 0.97% | 2.1% |
 | Rounds with ≥2 disagree votes: observed / expected if independent | **62 / 4.7** | **562 / 93** |
 | Pair co-disagreements: observed / expected | 239 / 4.8 | 2,391 / 97 |
-| P(disagree, given another validator in the round disagrees) | **37.5%** | **38.4%** |
+| P(a validator disagrees, given at least one other in its round does) | **37.5%** | **38.4%** |
 | Unanimous 5–0 disagree | 12 | 113 |
 
-The two networks have different operators, parameters and traffic, yet the conditional rate is almost identical (37.5% and 38.4%). Validators mostly disagree for a common reason: the leader's output.
+The two networks have different parameters and traffic (though largely the same operators), and the conditional rate is almost identical (37.5% and 38.4%). Validators mostly disagree for a common reason: the leader's output.
 
 ## 3. How contested rounds split
 
@@ -51,7 +51,7 @@ The two networks have different operators, parameters and traffic, yet the condi
 | **Contested, total** | **96 (1.9%)** | **855 (4.0%)** |
 | **Decided by one vote** | **34** | **144** |
 
-About one contested round in five was decided by a single vote. Given how much validators differ in strictness (next section), a 3–2 result is weak evidence: a different draw of five could have gone the other way.
+About one contested round in five was decided by a single vote (counting only rounds where all five voted agree or disagree; 446 more contested rounds included a timeout). Given how much validators differ in strictness (next section), a 3–2 result is weak evidence: a different draw of five could have gone the other way.
 
 (Pairs of validators in contested rounds agree about 50% of the time, but that figure is close to what the definition of "contested" forces, so I don't read anything into it. It only serves as the baseline for the pair comparison in section 5.)
 
@@ -69,7 +69,9 @@ Share of a validator's votes that were *disagree*, on contested rounds only:
 | Encapsulate | 70 | 23% |
 | Stakely | 94 | 17% |
 
-Homogeneity is rejected on d3 (χ² = 137.6, df 40, p = 1.2 × 10⁻¹²) and, with far fewer contested rounds, on Bradbury (χ² = 36.3, df 22, p = 0.028; range 9% to 82%).
+Homogeneity is rejected on d3 (χ² = 137.6, df 40, p = 1.2 × 10⁻¹²). Bradbury's result is only suggestive (χ² = 36.3, df 22, p = 0.028, with small cell counts; range 9% to 82%).
+
+Caveats: validators were active in different periods and saw different contracts, d3's traffic was partly scripted testing, and an extreme value such as TuDudes' 82% may be a misconfigured node, not a stricter model.
 
 This cuts both ways:
 
@@ -78,15 +80,16 @@ This cuts both ways:
 
 ## 5. Pairs that move together
 
-Among the 23 d3 pairs with at least 20 shared contested rounds (expected agreement 50%):
+Because validators differ in strictness, the right baseline for a pair is not 50% but what their two individual disagree rates predict. Among the 23 d3 pairs with at least 20 shared contested rounds:
 
-| Pair | Shared rounds | Agreement | z |
-|---|---:|---:|---:|
-| Chainbase – GenLayer Foundation | 67 | 78% | +4.5 |
-| Stakely – GenLayer Foundation | 26 | 85% | +3.5 |
-| 5ElementsNodes – HoodRun | 58 | 16% | −5.2 |
+| Pair | Shared rounds | Agreement | Expected | z |
+|---|---:|---:|---:|---:|
+| Chainbase – GenLayer Foundation | 67 | 78% | 56% | +3.5 |
+| 5ElementsNodes – HoodRun | 58 | 16% | 49% | −5.0 |
 
-All three survive a Bonferroni correction for 23 tests. The likeliest explanation is a shared (or opposite) model or configuration; I can't see validators' models from the chain, so this is a pointer for operators, not an accusation. A pair that always votes alike counts as one juror, not two.
+Both survive a Bonferroni correction for 23 tests. (A third pair, Stakely – GenLayer Foundation, agrees 85% of the time, but two lenient validators are expected to agree 64% of the time, and with 26 shared rounds that is not significant.)
+
+The likeliest explanation is a shared or contrasting model or configuration. I can't see validators' models from the chain, so this is a pointer for the operators involved, not an accusation.
 
 ## 6. Timeouts cluster as well
 
@@ -96,7 +99,7 @@ All three survive a Bonferroni correction for 23 tests. The likeliest explanatio
 | Rounds with ≥2 timeouts: observed / expected | 46 / 6.5 | 609 / 181 |
 | P(timeout, given another validator in the round timed out) | 11.6% | 14.5% |
 
-So a large share of timeouts comes from transactions that are slow for everyone. The persistent offenders named in the [full-history study](../full-history/) (about 20% timeout rates against 1.2% for the network) are still real outliers, but a fair reliability score should count a timeout less when others in the same round also timed out.
+So a large share of timeouts comes from transactions that are slow for everyone. The persistent offenders named in the [full-history study](../full-history/) are still real outliers; the [reliability-score study](../validator-reliability/) corrects each validator's rate for this effect.
 
 ## 7. What this means
 

@@ -9,9 +9,9 @@ Data: [`data/stats.json`](data/stats.json).
 ## TL;DR
 
 1. **The failing transactions cost their senders nothing.** The 28,260 storm transactions that timed out three times or were cancelled deposited 1,798.44 GEN in fees and were refunded 1,798.44 GEN.
-2. **They used 80% of the network's leader capacity.** Those transactions account for 99,478 of the deployment's 124,274 leader activations.
-3. **Leaders were paid almost nothing for the wasted work:** about 95 fee units per timed-out attempt, against about 2,500 units paid out for a normal accepted transaction.
-4. **Normal transactions paid; failing ones didn't.** An ordinary accepted transaction in the healthy period cost its sender about 0.0002 GEN after refunds. So the fee system charged for work that succeeded and refunded work that failed, which is the opposite of what deters abuse.
+2. **They used 80% of the network's leader activations:** 99,478 of the deployment's 124,274.
+3. **Leaders were credited little for the wasted work:** about 95 fee units per timed-out attempt in the three-timeout transactions (about 15 in the cancelled ones), against about 300 for the leader of a normal accepted transaction.
+4. **A timed-out transaction consumed no measurable fee.** An ordinary accepted transaction in the healthy period cost its sender about 0.0002 GEN after refunds. The docs promise only that unused budget is refunded, so the question for the team is whether leader timeouts should consume the leader's time units.
 
 ---
 
@@ -42,7 +42,7 @@ Each storm transaction deposited 0.07 GEN (0.03 up front, then 0.02 more after e
 
 ## 3. Why it matters
 
-A contract whose execution always exceeds the leader timeout turns each call into three leader attempts, a fee top-up after each, and a full refund. On this deployment that pattern ran about 28,000 times over three weeks at no cost to the caller.
+A contract whose execution always exceeds the leader timeout turns each call into about four leader activations (three of them timeouts), a fee top-up after each timeout, and a full refund. On this deployment that pattern ran about 28,000 times over three weeks at no cost to the caller.
 
 I can't tell whether this was a deliberate stress test by the team or a user's broken contract, and the fee rules may have changed since (the same contract's calls ended "undetermined" almost immediately from block 650,000 on, with no leader attempts, which looks like a fix). Bradbury has had only 80 leader timeouts, too few to test whether it refunds the same way.
 
@@ -56,6 +56,8 @@ I can't tell whether this was a deliberate stress test by the team or a user's b
 ## 5. Limits
 
 - One retired testnet deployment; fees there were tiny in absolute terms, so the point is the structure (full refund on failure), not the amounts.
+- Two other readings fit the data. First, time units may have been priced at zero in that period (my [fee-split study](../fee-split/) found zero-priced time units on Bradbury), in which case nobody was charged for leader time, success or failure. Second, almost all of a normal transaction's fee is the receipt/storage bucket, which a transaction that never produces a receipt doesn't incur; the gap may be "storage versus no storage", not "success versus failure".
+- "80% of leader activations" counts activations, not time.
 - "Fee units" are the raw amounts in payout events; their conversion to GEN isn't documented, so I compare them only with each other.
 - Later-period accepted transactions on other contracts include large deposits that look like value transfers, so I use only the healthy period for the "normal cost" figure.
 
