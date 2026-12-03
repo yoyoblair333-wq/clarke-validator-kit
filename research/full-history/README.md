@@ -1,5 +1,7 @@
 # Every consensus event on chain 4221: 738,244 events, 60,440 transactions, and what they prove
 
+> **Scope note, Dec 3:** this report covers the deployments I knew about when I wrote it. A later scan found 17 staking contracts on chain 4221, not three. See the [chain census](../chain-census/).
+
 **A full-history study of GenLayer's testnet chain. I pulled every consensus event the three deployments have ever emitted (block 0 to 807,454, Oct 22 – Dec 3, 2026) and used them to test GenLayer's documented rules against what the contracts actually did.**
 
 Data: [`data/stats.json`](data/stats.json), [`data/bradbury_stable.json`](data/bradbury_stable.json). Collector: [`collect.js`](collect.js) (about 5 minutes in a browser). Statistics: [`fit.py`](fit.py).
