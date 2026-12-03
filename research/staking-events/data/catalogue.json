@@ -1,5 +1,5 @@
 {
- "note": "Events emitted by the three staking contracts on chain 4221 whose topic0 is not in the genlayer-js ABI. counts = [Clarke, Bradbury, retired third deployment]. Scan head block 807,573.",
+ "note": "Events emitted by the three staking contracts on chain 4221 whose topic0 is not in the genlayer-js staking ABI (1.1.8 and 2.2.0). counts = [Clarke, Bradbury, retired third deployment]. Scan head block 807,573.",
  "staking": {
   "Clarke": "0x711d111510Af2Bb35c3929b709677a1E9f8ffce2",
   "Bradbury": "0xcE16862EAf10B97A0619BeBb662991fb4a52e346",
@@ -135,7 +135,7 @@
     49,
     0
    ],
-   "reading": "Emitted at validator join: (validator; epoch number). Bradbury: joins in epoch 0 give 2; joins in epochs 3,4,5,7,8 give the next epoch (4,5,6,8,9). Reads as the epoch the validator becomes active",
+   "reading": "Emitted at validator join: (validator; epoch number). Bradbury: joins in epoch 0 give 2; joins in epochs 3,4,5,7,8 give the next epoch (4,5,6,8,9). Probably the staging epoch (docs: staged in N+1, active in N+2)",
    "confidence": "medium"
   },
   {
@@ -147,7 +147,7 @@
     11,
     28
    ],
-   "reading": "Once per epoch at EpochAdvance: (epoch, 32-byte value; count). Bradbury counts 0,0,11,11,38,46,47,46,47,48,48, matching the active validator set size",
+   "reading": "Once per epoch at EpochAdvance: (epoch, 32-byte value; count). Bradbury counts 0,0,11,11,38,46,47,46,47,48,48, tracking cumulative joins one epoch later",
    "confidence": "medium"
   },
   {
