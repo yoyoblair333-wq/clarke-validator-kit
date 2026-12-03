@@ -101,7 +101,7 @@ No public source I found names these addresses: none is in genlayer-js (1.1.8 so
 
 ## 6. Why this matters
 
-- **For anyone measuring the testnet:** block production on chain 4221 is shared with deployments that don't appear in the SDK. My timing study found that block counts don't track time on this chain, and other deployments' traffic is a likely contributor. Bradbury's transactions per 10,000 blocks fell by about half while `0xb1b7981c…`'s consensus contract was busy. I have not tested the link beyond that overlap.
+- **For anyone measuring the testnet:** block production on chain 4221 is shared with deployments that don't appear in the SDK. My timing study found that block counts don't track time on this chain, and other deployments' traffic is a likely contributor. Bradbury's transactions per 10,000 blocks fell by more than half (from about 570 to 720 down to about 180 to 340) over the blocks where `0xb1b7981c…`'s consensus contract was busy. I have not tested the link beyond that overlap.
 - **For my own earlier reports:** analyses that say "both deployments", "all three" or "every ban on the chain" describe the contracts I knew about. My idleness study checked 230 of the chain's 1,016 ban events. The full-history, stake-economics and staking-events reports need the same scope note, and I have added one to each.
 - **For the team:** the largest ban and strike counts on the chain are on contracts no public document names. If those deployments test changes that later reach Bradbury and Clarke, their data would be useful context for validators.
 
