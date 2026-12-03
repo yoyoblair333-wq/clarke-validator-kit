@@ -113,8 +113,8 @@ The fine was 1,008 GEN. The missed rewards, compounded, left these validators wi
 
 ## 8. Open questions
 
-1. **Four unexplained slashes.** Labs 3, 5, 9 and 11 each paid 0.8% for epoch 2 with no unrevealed vote or replacement in the consensus logs.
-2. **One replacement, three strikes?** Each Bradbury ban names a transaction containing a single `ValidatorReplaced` or `ActivatorReplaced` event. The docs say a ban needs three strikes. I have not ruled out two earlier strikes in the same epoch, but I didn't find them.
+1. **Four unexplained slashes.** Labs 3, 5, 9 and 11 each paid 0.8% for epoch 2 with no unrevealed vote or replacement in the consensus logs. *Update, Dec 3: resolved in the [idleness-bans study](../idleness-bans/). Each of the four had one replacement in epoch 2 that my first scan missed: one strike, one 0.8% slash.*
+2. **One replacement, three strikes?** Each Bradbury ban names a transaction containing a single `ValidatorReplaced` or `ActivatorReplaced` event. The docs say a ban needs three strikes. I have not ruled out two earlier strikes in the same epoch, but I didn't find them. *Update, Dec 3: the [idleness-bans study](../idleness-bans/) finds two or three visible incidents before each Bradbury ban, and the 2.4% slashes confirm three strikes.*
 3. **Unrevealed votes vs slashes on d3.** About 1,460 commits there have no reveal, against 117 slashes. Many may be rounds that ended early; the rule for which count isn't documented.
 4. **An epoch that lasted two weeks.** d3's epoch 25 began at block 446,826 and epoch 26 at block 736,562, spanning the leader-timeout storm. No rewards were primed and no pending slash executed in that time. Earlier, epochs 7–16 each lasted 2,200–5,100 blocks.
 5. **1.6 billion GEN of inflation.** d3's staking contract logged ten `InflationReceived` events totalling 1,596.5M GEN; 1,567.6M arrived in eight calls between blocks 370,428 and 387,283 (seven covering 250 "inflation epochs" each). Validators' recorded rewards there total 17.1M GEN.
