@@ -1,8 +1,8 @@
-# Who enforces a slash? Lazy, keeper-dependent slashing on GenLayer, measured on chain
+# Who enforces a slash? GenLayer's lazy slashing, measured and simulated on chain
 
-**GenLayer's docs say an idleness slash is applied two epochs late, when someone calls `validatorPrime()` for the validator, and that anyone may make that call for a 1% reward so that a validator cannot dodge the penalty by not priming itself. I tested each part of that on chain 4221. The timing rule holds in every case I found. The enforcement assumption does not: all 129 slashes on the two deployments I examined were applied by the slashed validator's own address, no third party ever enforced one, and on the retired deployment 479 of 702 strikes (68%) were never charged at all.**
+**GenLayer applies an idleness slash lazily: no earlier than two epochs after the strikes, inside a `validatorPrime()` call that anyone may send. I measured how that worked on two deployments of chain 4221 and then simulated what is still owed. The timing rule held in every case. Every one of the 129 slashes was applied by a transaction from the address that registered the slashed validator, and no third party ever applied one. On the retired test deployment 479 of 702 strikes are still uncharged: 121 from five validators that stopped priming while the network ran normally, and 358 from its last three epochs. A simulation at today's state shows all 479 are still pending and that any address could apply them: 116 slashes worth about 1.07 million GEN from validators and 6.50 million GEN from their delegators.**
 
-Date: December 3, 2026. Data: chain 4221 via `rpc.testnet-chain.genlayer.com`. Scope: Bradbury (staking `0xce16862e…`) and the retired third deployment (staking `0xd8fba96c…`). Docs commit: `genlayer-docs` as of November 26, 2026.
+Date: December 3, 2026. Data: chain 4221 via `rpc.testnet-chain.genlayer.com`. Scope: Bradbury (staking `0xce16862e…`) and the retired third deployment (staking `0xd8fba96c…`), a test network that ran older contracts. Docs: `genlayer-docs` at its November 26, 2026 commit.
 
 ## TL;DR
 
@@ -11,50 +11,56 @@ Date: December 3, 2026. Data: chain 4221 via `rpc.testnet-chain.genlayer.com`. S
 | Strikes recorded (`SlashedFromIdleness`) | 24 | 702 |
 | Validator-epochs with at least one strike | 12 | 233 |
 | Slashes applied (`ValidatorSlash`) | 12 | 117 |
-| Strikes charged | 24 (100%) | 223 (32%) |
+| Strikes charged so far | 24 (100%) | 223 (32%) |
 | Applied exactly two epochs after the strike epoch | 12 of 12 | 104 of 117 |
-| Applied later, at the validator's first priming after that | 0 | 13 of 13 remaining |
-| Applied by the validator's own address | 12 of 12 | 111 of 111 transactions |
-| Applied by anyone else | 0 | 0 |
-| Strikes never charged | 0 | 479 |
+| Applied later, at the validator's first priming after that | 0 | 13 of the other 13 |
+| Slash-applying transactions | 12 | 111 |
+| Sent by the address that registered the validator | 12 | 111 |
+| Sent by anyone else | 0 | 0 |
+| Strikes not yet charged | 0 | 479 |
+| Of those, still pending in simulation | n/a | 479 of 479 |
 
-1. **The documented mechanism is exact.** Every slash sits in the same transaction as a `validatorPrime(validator)` call, never earlier than two epochs after the strikes. There is no slash without matching strikes and no primed validator with an enactable slash that was skipped.
-2. **Nobody but the validator ever enforced a slash.** The docs give a 1% reward to an outside caller. In 123 slash-applying transactions the sender was always the address that registered the validator.
-3. **So an unprimed validator is not slashed.** Three validators on the retired deployment were never primed. They collected 124 strikes and 40 bans over 24 epochs and lost nothing. One of them had joined with 50,000 GEN.
-4. **Pending slashes worth 41,351 GEN waited one to five extra epochs** until the offending validators primed themselves. At the documented 1%, about 413 GEN in rewards was available to any outsider for transactions that cost about 0.00002 GEN each. Nobody took it.
-5. **358 strikes from the retired deployment's last three active epochs were never charged** because priming stopped when the network wound down.
-6. **Slashes are keyed to the strike event's epoch field,** not to the epoch in which the strike is recorded. My [three-strikes study](../three-strikes/) found the ban counter does the opposite.
-7. **Unprimed validators still received duties** on the retired deployment, including leader and committee duties, although the staking guide says a validator that does not prime is excluded from selection.
+1. **The documented mechanism is exact.** Every slash is inside a `validatorPrime(validator)` transaction, never earlier than two epochs after the strikes. No slash exists without matching strikes, and no validator with an enactable slash was primed without being slashed.
+2. **The permissionless backstop was never used to apply a slash.** In 123 slash-applying transactions the sender was always the validator's registering address.
+3. **Not priming defers a slash; it does not erase it.** Five validators on the retired deployment avoided 121 strikes' worth of slashes for up to 24 epochs by not being primed. A simulated call from an unrelated address today applies every one of them.
+4. **The outstanding bill is large.** Simulating `validatorPrime` for the 55 validators with uncharged strikes applies 116 slashes: 1,071,269 GEN of validator stake and 6,498,470 GEN of delegated stake.
+5. **I found no payment to the caller.** An event in each slash transaction carries 1% of the slash, which matches the documented caller incentive. But the sender's balance changed only by gas in all 123 real transactions, and a simulated call from an unrelated address is identical, event for event, to one from the validator's owner, with no transfer to either.
+6. **Slashes are filed under the strike event's epoch field,** while the ban counter appears to follow the epoch in which the strike is recorded.
+7. **Validators that were not being primed were still struck for missed duties** on the retired deployment, from epoch 4 onward, which the docs say should not happen.
 
-Bradbury shows none of the failures: its 12 slashes all landed on time. But all 12 were also self-applied, so the permissionless path has not been exercised on either deployment.
+Bradbury shows none of the delays: its 12 slashes all landed on time. All 12 were also self-applied, eight of them in one block, so Bradbury gives no evidence about whether an outsider would act.
 
 ## The method, and where it comes from
 
-This is a standard question in protocol research: when a penalty depends on an outside party choosing to act, measure who acts, how late, and whether the reward covers the cost.
+When a penalty depends on some party choosing to send a transaction, the standard empirical questions are who sends it, how late, and whether the reward covers the cost.
 
-- **Liquidation studies.** Qin, Zhou, Gamito, Jovanovic and Gervais, "An Empirical Study of DeFi Liquidations" (IMC 2021), measure liquidations on Aave, Compound, MakerDAO and dYdX from chain data: who liquidates, when, and what they earn. I use the same three measurements for slashes.
-- **Keeper failure.** On March 12, 2020, MakerDAO's auctions depended on keepers bidding. Under congestion few did, and reports from the time count 1,462 of 3,994 liquidation auctions won with zero bids, about $8.32 million of collateral. The lesson usually drawn is that a permissionless incentive is not the same as guaranteed enforcement.
-- **Deferred slashing done in protocol.** Polkadot also delays slashes so governance can cancel a mistaken one (a 27 or 28 era window, with a `cancel_deferred_slash` call). There the deferred slash is applied by the chain itself at the start of the target era. GenLayer has the same delay for the same stated reason, but leaves the application to a transaction someone must send.
-- **Paid inclusion.** Ethereum pays the block proposer who includes a slashing proof one 512th of the slashed validator's effective balance. The reward goes to a party that is already producing the block.
+- **Liquidation studies.** Qin, Zhou, Gamito, Jovanovic and Gervais, "An Empirical Study of DeFi Liquidations: Incentives, Risks, and Instabilities" (IMC 2021), measure liquidations on Aave, Compound, MakerDAO and dYdX from chain data: who liquidates, when, and for what profit. I ask the same three questions of slashes. The analogy is methodological only; a liquidator competes on price, while priming pays a fixed share.
+- **Keeper failure.** On March 12, 2020, MakerDAO's collateral auctions depended on keepers bidding. Contemporary analysis counts 1,462 of 3,994 liquidation auctions won with bids of 0 DAI, about $8.32 million of collateral, during network congestion and a price crash. The usual lesson is that a permissionless incentive is not the same as guaranteed execution.
+- **Deferred slashing applied in protocol.** Polkadot also defers slashes (27 or 28 eras depending on the version, inside the bonding period) so governance can cancel a mistaken one with `cancel_deferred_slash`. After the deferral the chain applies the slash itself, without needing a volunteer.
+- **Paid inclusion.** Ethereum rewards the block proposer who includes a slashing proof with a fraction of the slashed validator's effective balance: 1/4096 since the Electra upgrade, 1/512 before it. The reward goes to a party that is already producing the block.
 
-GenLayer's design is closest to the keeper model. The docs describe it in [Slashing](https://docs.genlayer.com/understand-genlayer-protocol/core-concepts/optimistic-democracy/slashing) and [Network keeper roles](https://docs.genlayer.com/validators/network-keeper-roles):
+GenLayer combines Polkadot's review delay with a keeper-style trigger. The docs ([Slashing](https://docs.genlayer.com/understand-genlayer-protocol/core-concepts/optimistic-democracy/slashing), [Network keeper roles](https://docs.genlayer.com/validators/network-keeper-roles), [Staking guide](https://docs.genlayer.com/developers/staking-guide)) say:
 
-- 1% of stake per idleness strike, 80% from self-stake and 20% from delegated stake.
-- A two-epoch delay so governance can correct an erroneous slash.
+- Idleness or failure to reveal costs 1% of stake, 80% from self-stake and 20% from delegated stake. These values "can differ by deployment".
+- A two-epoch delay lets governance correct an erroneous slash "before it can be enforced".
 - The deduction is "applied lazily when someone calls `validatorPrime()`".
 - Priming is permissionless "so a validator cannot reliably avoid enforcement by refusing to process itself".
-- When the caller is not the validator being primed, the caller receives 1% of the slashed amount.
+- The caller receives 1% of an applied slash when "the caller is not the validator being primed".
+- The keeper-roles table lists the risk if nobody primes: "Validator misses selection; pending slashes go unenforced." It also says the GenLayer Foundation operates a baseline set of keepers today.
+- A validator cannot claim an exit until slashing for the epochs it backed has been settled.
+
+So the docs already name the risk. This report measures how often it materialised and what is still outstanding.
 
 ## Data and definitions
 
-- **Strike:** one `SlashedFromIdleness` event on the deployment's slashing contract. I key each strike by the epoch field inside the event (see finding 6).
-- **Slash:** one `ValidatorSlash` event on the staking contract. Its fields are the validator, an amount and the epoch the slash is for.
-- **Epoch at a block:** the highest epoch number in an `EpochAdvance` event at or before that block.
-- **Priming:** a `ValidatorPrime` event naming the validator.
-- **Caller:** the `from` address of the transaction containing the slash, fetched for all 123 such transactions. All 123 call `validatorPrime(address)` (selector `0xfe276137`) on the staking contract.
-- **Validator's own address:** the first address in the validator's `ValidatorJoin` event (the account that registered it).
+- **Strike:** one `SlashedFromIdleness` event on the deployment's slashing contract, keyed by the epoch field inside the event (finding 6).
+- **Slash:** one `ValidatorSlash` event on the staking contract: validator, amount taken from self-stake, amount taken from delegators, and the epoch the slash is for.
+- **Epoch at a block:** the highest epoch number in an `EpochAdvance` event at or before the block.
+- **Priming:** a transaction to the staking contract calling `validatorPrime(address)` (selector `0xfe276137`). I fetched every block containing a `ValidatorPrime` event and read the transactions: 388 direct calls on Bradbury and 1,167 on the retired deployment. Prime events emitted by other functions (49 and 77) are not counted as calls.
+- **Registering address:** the first address in the validator's `ValidatorJoin` event. The docs describe three roles (owner, operator key, validator wallet contract). I did not resolve which role this address holds on each deployment, so I do not call it "the validator".
+- **Simulation:** `eth_simulateV1` against the latest block, sending `validatorPrime(v)` repeatedly from `0x…dEaD`, an address with no relation to any validator, and reading the events. Nothing was sent to the chain.
 
-Files: [`data/slashes.csv`](data/slashes.csv) lists all 129 slashes. [`data/unenforced.csv`](data/unenforced.csv) lists the 55 validators with strikes that were never charged. [`data/stats.json`](data/stats.json) holds the totals.
+Files: [`data/slashes.csv`](data/slashes.csv) (129 applied slashes), [`data/unenforced.csv`](data/unenforced.csv) (55 validators with uncharged strikes), [`data/pending_simulated.csv`](data/pending_simulated.csv) (116 simulated slashes), [`data/stats.json`](data/stats.json). Strike and prime-level data are not in the repository; they come from the event scans described in my earlier studies and can be re-fetched from the RPC.
 
 ## Findings
 
@@ -71,61 +77,101 @@ For a strike epoch *e*, every slash was applied in epoch *e*+2 or later.
 | *e*+6 | 0 | 1 |
 | *e*+7 | 0 | 3 |
 
-All 13 late slashes were applied in the first epoch at or after *e*+2 in which the validator was primed. On Bradbury the 12 slashes landed 128 to 361 blocks into the target epoch (median 226). On the retired deployment 87 of the 104 on-time slashes landed within 100 blocks of the epoch start (median 23).
+All 13 late slashes were applied in the first epoch at or after *e*+2 in which the validator was primed. They sit in 9 transactions for 6 validators.
 
-The reconciliation is complete in both directions. Of 233 validator-epochs with strikes on the retired deployment, 117 were slashed and 116 were not, and none of the 116 had a priming at or after *e*+2. No slash exists without strikes in its epoch.
+"On time" here means the right epoch. Within the epoch, Bradbury's 12 slashes landed 128 to 361 blocks in (median 226). On the retired deployment 87 of 104 landed within 100 blocks (median 23), and three took 9,534, 9,538 and 42,922 blocks.
 
-### 2. Who applied the slashes
+The reconciliation closes in both directions. Of 233 validator-epochs with strikes on the retired deployment, 117 were slashed and 116 were not, and none of the 116 had a priming at or after *e*+2. No slash exists without strikes in its epoch.
+
+### 2. Who sent the transactions
 
 | | Bradbury | Retired |
 |---|---|---|
 | Slash-applying transactions | 12 | 111 |
-| Distinct senders | 11 | 47 |
-| Distinct validators slashed | 11 | 47 |
-| Sender is the validator's registering address | 12 | 111 |
-| Senders that primed more than one validator | 0 | 0 |
+| Sent by the validator's registering address | 12 | 111 |
+| All direct `validatorPrime` calls | 388 | 1,167 |
+| Sent by the validator's registering address | 372 | 1,167 |
+| Sent by another address | 16 | 0 |
 
-Each sender primed exactly one validator, its own. No address behaved like a keeper.
+On the retired deployment every one of 1,167 priming calls came from the registering address of the validator being primed. Each of the 62 senders primed exactly one validator.
 
-I checked the sender's balance one block before and at the transaction block for six of these transactions (two on Bradbury, four on the retired deployment). In all six the balance fell by exactly the gas paid, between 0.0000174 and 0.0000207 GEN. That is consistent with the documented rule that a validator priming itself earns no reward.
+On Bradbury 16 calls came from six other addresses:
 
-### 3. Validators that were never primed
+- 8 from `0x57030e28…`, which primed the same validator (`0x9d9a0390…`) once per epoch from epoch 3 to 10. That looks like the validator's own second key.
+- 7 from four addresses priming validators for which I have no `ValidatorJoin` event, so I cannot classify them.
+- 1 from `0x913c8ca1…`, the address that owns ten of the chain's staking contracts, priming `0x866b5946…` in epoch 3.
 
-| Validator | Stake at join | Strikes | Bans | Primings | Slashes |
-|---|---|---|---|---|---|
-| `0xd27ed8f2…` | 50,000 GEN | 40 | 14 | 0 | 0 |
-| `0xf00f26f5…` | 0.01 GEN | 42 | 14 | 0 | 0 |
-| `0x4f6ed768…` | 0.01 GEN | 42 | 12 | 0 | 0 |
+The last is the only clear case I found of one party priming another's validator. No slash was pending at the time. So third-party priming works and has happened once, but it has never applied a slash.
 
-These three joined in epoch 0. Their only staking events are one join, one deposit and their bans. They were struck in epoch 2, banned for two epochs, struck again on return, and so on through epoch 25.
+This sample could hardly show a keeper at work. Nodes prime themselves early in each epoch, so an outsider's chance came only in the 9 late transactions and for the five validators in finding 3.
 
-Two more validators (`0x41a3a5ab…` and `0x52838f0c…`, 24,850 GEN each at join) primed in epochs 2 to 4, stopped, and resumed in epochs 11 to 16. Their slashes for epochs 4, 6 and 8 were all applied in epoch 11, in consecutive blocks, when they resumed. After epoch 16 they stopped again, and their 40 strikes from epoch 16 onward were never charged.
+### 3. Five validators that deferred their slashes
 
-Together these five validators account for all 42 validator-epochs (121 strikes) that went uncharged while the rest of the network was still priming normally.
+| Validator | Stake at join | Primed in epochs | Uncharged strike epochs | Uncharged strikes |
+|---|---|---|---|---|
+| `0xd27ed8f2…` | 50,000 GEN | never | 2 to 25 (13 epochs) | 40 |
+| `0xf00f26f5…` | 0.01 GEN | never | 2 to 25 (13 epochs) | 42 |
+| `0x4f6ed768…` | 0.01 GEN | never | 2 to 25 (14 epochs) | 42 |
+| `0x41a3a5ab…` | 24,850 GEN | 2–4, 11–16 | 16 to 25 (6 epochs) | 20 |
+| `0x52838f0c…` | 24,850 GEN | 2–4, 11–16 | 16 to 25 (6 epochs) | 20 |
 
-### 4. The reward nobody collected
+Counting only strike epochs up to 22, when the rest of the network was still producing 45 to 60 prime events per epoch, these five account for all 42 uncharged validator-epochs and 121 uncharged strikes.
 
-The 13 late slashes total 41,351 GEN and sat enactable for one to five epochs. At the documented 1%, an outsider calling `validatorPrime()` for those validators would have earned about 413 GEN. The smallest late slash was 26 GEN, a reward of 0.26 GEN, against a gas cost near 0.00002 GEN.
+The first three joined in epoch 0 and have no other staking events except their bans (14, 14 and 12). They were struck, banned for two epochs, struck again on return, and so on.
 
-So the reward was far larger than the cost, and still nobody claimed it. I can think of three reasons and cannot tell them apart from events:
+The last two show the mechanism directly. Their slashes for epochs 4, 6 and 8 were all applied in epoch 11, in consecutive blocks, when they resumed priming.
 
-- Testnet GEN has no market value, so there was nothing real to earn.
-- Nobody was running a keeper. I know of no public tool that lists enactable pending slashes.
-- The caller reward may not have existed in the retired deployment's code. I could not confirm that it did.
+Were the deferred slashes lost? No. Simulated today:
 
-For the three never-primed validators I cannot state a pending amount, because the amount is only emitted when the slash is applied.
+- `0xd27ed8f2…` needs 15 consecutive `validatorPrime` calls to catch up. Together they apply 13 slashes totalling 13,839 GEN, starting at 1,200 GEN (2.4% of 50,000 for three strikes) and shrinking as the stake does.
+- The two 0.01 GEN validators catch up in 16 and 17 calls, for slashes of a fraction of a thousandth of a GEN each.
+- `0x41a3a5ab…` and `0x52838f0c…` owe 17,541 and 17,204 GEN of self-stake across six epochs each, plus 330 GEN from delegators between them.
 
-### 5. Strikes at the end of the network
+None of these validators has claimed a withdrawal. One validator with a pending slash (`0xa003e629…`) started an exit in epoch 27 and has not claimed. So I found no case of stake leaving with a slash outstanding, which is what the docs promise. I did not test whether a claim would be refused.
 
-Priming on the retired deployment ran at 45 to 60 calls per epoch through epoch 24, then fell to one call in epoch 25 and one in epoch 27. Strikes from epochs 23, 24 and 25 could only be charged from epochs 25, 26 and 27. Of 362 strikes in those epochs, 4 were charged (one validator primed in epoch 27) and 358 were not.
+### 4. What is still owed
+
+| Strike epochs | Validator-epochs | Strikes | Self-stake slash | Delegator slash |
+|---|---|---|---|---|
+| 2 to 22 (network priming normally) | 42 | 121 | 33,178 GEN | 330 GEN |
+| 23 to 25 (network stalled) | 74 | 358 | 1,038,091 GEN | 6,498,141 GEN |
+| Total | 116 | 479 | 1,071,269 GEN | 6,498,470 GEN |
+
+The simulation returned a slash for every one of the 116 uncharged validator-epochs and for no others. Amounts are computed on the stake at the time of application, so they would differ slightly if applied in another order or after other changes.
+
+The last three epochs dominate. My stake-economics study describes epoch 25, which ran from block 446,826 to 736,562 during a leader-timeout storm. Prime events fell from 52 in epoch 24 to one in epoch 25 and one in epoch 27, so slashes for epochs 23 to 25 had almost no chance to be applied: 4 of 362 strikes were. The delegator figure is large because delegated stake on that test network was several times self-stake.
+
+For comparison, the 117 slashes actually applied took 375,019 GEN from validators and 66,370 GEN from delegators.
+
+### 5. The caller incentive
+
+Each slash transaction carries an event with topic `0xc37acea6…`. Its amount equals 1% of the self-stake slash plus the delegator slash in 12 of 12 Bradbury slashes and 111 of 117 retired ones. The other six are in transactions that apply two or three slashes and differ by under 0.1%. That matches `SLASH_CALLER_INCENTIVE_BPS = 100` in the docs.
+
+Three observations about payment:
+
+- In all 123 real transactions the sender's balance changed by exactly the gas paid (0.000011 to 0.000022 GEN). Those senders were registering addresses, for which the docs promise nothing.
+- In simulation on the retired deployment, a call from an unrelated address and a call from the validator's owner produce the same events, the same amounts and the same gas, and the transfer trace shows no payment to either.
+- The event is emitted in both cases.
+
+So the 1% is computed on both deployments. On the retired deployment I see no sign it is paid to an outside caller within the transaction. It may be credited somewhere I did not look, or the retired contracts may predate the payment. I could not test Bradbury because it has no pending slash to simulate.
+
+If the incentive were paid as documented, the 13 late slashes (41,351 GEN of self-stake) would have offered about 414 GEN plus 1% of the delegator share, against gas near 0.00002 GEN per call. Gas is not a keeper's whole cost, and testnet GEN has no market value, so the absence of keepers on a test network is unsurprising.
 
 ### 6. Slashes follow the strike's epoch field
 
-80 strikes on chain carry an epoch field one behind the epoch in which they were recorded (see the three-strikes study). Counting strikes by recording epoch leaves 3 slashes with no strikes and 5 primed validator-epochs with no slash. Counting by the field removes all 8. So the pending slash is filed under the field's epoch, while the ban counter follows the recording epoch. A strike near an epoch boundary can count toward a ban in one epoch and a slash in the previous one.
+Nine of the retired deployment's 702 strikes carry an epoch field one behind the epoch in which they were recorded (my [three-strikes study](../three-strikes/) covers this). Counting strikes by recording epoch leaves 3 slashes with no strikes and 5 primed validator-epochs with no slash. Counting by the field removes all 8. So the pending slash is filed under the field's epoch. The three-strikes study found the ban counter fits the recording epoch better, though that was inferred from events and not read from the contract. If both readings are right, a strike near an epoch boundary counts toward a ban in one epoch and a slash in the previous one. This is also why this report counts 233 validator-epochs and that one 236.
 
-### 7. Unprimed validators still received duties
+### 7. Strikes for validators that were not being primed
 
-The staking guide says a validator whose node does not call `validatorPrime()` is "excluded from validator selection". The three never-primed validators' strikes carry these type codes (which match transaction-status codes):
+The docs say "a validator that is not primed is excluded from the next selection set", and the staking guide says an epoch-0 joiner that does not prime in epoch 2 is excluded from selection in epoch 4. Epoch-0 joiners are active in epoch 2 without priming, so strikes in epoch 2 are expected.
+
+Strikes after that are not:
+
+- The three never-primed validators were struck in 12 or 13 later epochs each, through epoch 25.
+- `0x6d3fc241…` was struck in epochs 19 and 21 while its slashes for epochs 16 and 17 sat unapplied until epoch 23, which means it was not primed in between.
+- Two of the three never-primed validators held 0.01 GEN, far below the 42,000 GEN minimum that the docs say an epoch-0 validator needs to be active.
+
+The strike type codes match transaction-status codes, which suggests the phase in which a duty was missed:
 
 | Validator | Pending (1) | Proposing (2) | Committing (3) | AppealCommitting (10) |
 |---|---|---|---|---|
@@ -133,46 +179,55 @@ The staking guide says a validator whose node does not call `validatorPrime()` i
 | `0xf00f26f5…` | 37 | 0 | 4 | 1 |
 | `0x4f6ed768…` | 37 | 0 | 4 | 1 |
 
-A strike in the Proposing or Committing phase means the validator had been given a leader or committee duty. That happened from epoch 2 through epoch 25 without a single priming. I have only seen this on the retired deployment, which ran older code, so it may already be fixed.
+85 of the 124 strikes are in the Pending phase (activation). Proposing and Committing strikes suggest leader and committee duties, but I inferred the type mapping and did not confirm it.
+
+I cannot tell which of these explains it: the retired contracts did not remove unprimed or under-minimum validators from selection; a ban's expiry put them back; or older node software issued strikes wrongly. I have only seen this on the retired deployment.
 
 ## What this means
 
-- **For the protocol:** the two-epoch delay and lazy application work as written. What the data does not support is the claim that permissionless priming makes avoidance unreliable. On a network with no keepers, not priming was a complete defence against idleness slashing for 24 epochs.
-- **For operators on Bradbury:** your node applies your own slash. All 12 Bradbury slashes were sent by the slashed validator's own address within 361 blocks of the epoch start.
-- **For anyone considering running a keeper:** a call costs about 0.00002 GEN. At 1% of the slash, any pending slash above roughly 0.002 GEN covers it. Every late slash in this data was at least 10,000 times that.
-- **For delegators:** a validator that stops priming stops being charged, and by the staking guide it also stops having deposits and withdrawals processed. I did not measure what happens to delegators' exits in that state.
+- **For the protocol:** delay and lazy application work as written, and pending slashes survive for months. The weak point is the one the docs already list: when nobody primes, slashes wait. On the retired deployment they waited up to 24 epochs while the validators kept being struck and banned.
+- **For operators on Bradbury:** your own node applies your slash. All 12 Bradbury slashes were sent by the validator's registering address within 361 blocks of the epoch start.
+- **For anyone considering a keeper:** `genlayer staking prime-all` exists. A long-unprimed validator needs many calls to catch up (15 for 24 epochs here). Confirm the incentive is actually paid before relying on it.
+- **For delegators:** on the retired deployment the delegators of 49 validators carry about 6.5 million GEN of slashes that have not been applied. A delegator looking at stake there today sees a balance that overstates what they would keep.
 
 ## Recommendations
 
-1. **Apply enactable slashes without relying on a volunteer.** Options that keep the two-epoch review window: apply them inside epoch advance (as Polkadot does at era start), or apply them when the validator is next selected for a duty.
-2. **Do not select a validator that has not been primed for the epoch,** or confirm that Bradbury already enforces this. Finding 7 shows it was not enforced on the retired deployment.
-3. **Publish pending slashes.** A view or event that lists enactable pending slashes with amounts would let anyone build a keeper. Today the amount is only visible after the slash is applied.
-4. **Ship a reference keeper.** The reward is documented, but in this data it was never collected.
-5. **Document the epoch a slash is filed under,** since it differs from the epoch the ban counter uses.
+1. **Apply matured slashes without relying on a volunteer,** for example during epoch advance with a bounded batch per block. Polkadot's deferred slashes are applied by the chain, and its SDK notes discuss the cost of doing that in one block, so the batch bound matters.
+2. **Confirm that Bradbury excludes unprimed and under-minimum validators from selection.** Finding 7 shows the retired deployment did not, or that strikes were issued wrongly.
+3. **Expose pending slashes.** A view or event listing enactable pending slashes with amounts would let delegators see their real exposure and let keepers find work. Today the amount appears only when the slash is applied or simulated.
+4. **Verify the caller incentive on Bradbury** and document where it is paid, and whether the validator's owner and operator keys count as "the validator" for the rule that excludes it.
+5. **Check that `prime-all` targets validators with pending slashes that have stopped priming,** and that it repeats the call until a long-unprimed validator has caught up.
+6. **Document which epoch a slash is filed under,** since it appears to differ from the epoch the ban counter uses.
 
 ## Limitations
 
-- Two deployments only. I did not examine the two large unlisted deployments or the earlier ones.
-- Bradbury has 12 slashes, all applied on time by the validators themselves. It gives no evidence either way on whether a keeper would act there.
-- The retired deployment was a test network running older contracts. Its behaviour, especially finding 7 and the caller reward, may not carry over.
-- "Validator's own address" means the registering address in `ValidatorJoin`. I did not separately identify operator keys.
-- The balance check covers 6 of 123 transactions.
-- Reward figures apply the documented 1% to observed slash amounts. They are what the docs imply, not payments I observed.
-- Two unnamed events accompany each slash (`0x9fc1c62f…`, whose third topic is the caller, and `0xc37acea6…`, whose amount is exactly 1.00% of the slash in 85 of 123 transactions (12 of 12 on Bradbury, 73 of 111 on the retired deployment)). I have not decoded them and draw no conclusion from them.
-- Per-strike slash size is covered in my [stake-economics study](../stake-economics/); I did not re-derive it here.
-- Figures for the MakerDAO event are from contemporaneous reports, not my own measurement.
+- Two deployments. I did not examine the two large unlisted deployments or the earlier ones.
+- The retired deployment was a test network with older contracts, scripted traffic and validators below the documented minimum stake. Its behaviour may not carry over, and its tokens had no value.
+- Bradbury has 12 slashes, all on time, 8 of them in a single block. It says nothing about third-party enforcement.
+- The uncharged strikes are uncharged as of today. They are pending, not cancelled.
+- The simulation runs against current state from one unrelated address. It shows what a call would do now. It does not prove a real transaction would be accepted, and it is not a test on Bradbury.
+- I did not test whether a withdrawal claim is refused while a slash is pending.
+- I did not identify who controls the sending addresses. 62 senders are not necessarily 62 independent operators.
+- Strike-type meanings are inferred from the documented status codes.
+- "Never primed" means no `validatorPrime` call or `ValidatorPrime` event naming the validator in the blocks I scanned.
+- The MakerDAO, Polkadot and Ethereum figures are from the cited sources and were not measured by me.
+- My idleness-bans report says the retired deployment's slashes were "worth about 219 strikes". The exact count is 223; that estimate is superseded. My stake-economics report says nothing was primed in epoch 25; one validator was primed in its last block, with no slash.
 
 ## Open questions for the GenLayer team
 
-1. On Bradbury today, can a validator that never primes still be selected?
-2. Was the 1% caller reward present in the retired deployment's contracts?
-3. What does `0xc37acea6…` record?
-4. Is a pending slash ever cancelled or expired if it is not applied, for example at exit?
+1. Is the 1% caller incentive paid in the same transaction on Bradbury, and to which address?
+2. Do the owner and operator keys count as "the validator" for that rule?
+3. On Bradbury today, can a validator that is not primed, or is below the minimum, still be selected?
+4. Should the 116 pending slashes on the retired deployment be applied or cancelled?
+
+## How this was reviewed
+
+An independent reviewer with access to the data files and the docs recomputed every figure in the first draft and found no arithmetic errors, but required thirteen changes to the claims. ChatGPT reviewed the reasoning and the prior-research section. Both objected that the draft called deferred slashes "never charged" without testing whether they still existed, treated an undecoded event as irrelevant, and cited an out-of-date Ethereum figure. The simulation, the full scan of priming calls, the balance check on all 123 transactions and the decoding of the incentive event were added in response. Gemini could not open the file.
 
 ## Sources
 
 - GenLayer docs: [Slashing](https://docs.genlayer.com/understand-genlayer-protocol/core-concepts/optimistic-democracy/slashing), [Network keeper roles](https://docs.genlayer.com/validators/network-keeper-roles), [Staking guide](https://docs.genlayer.com/developers/staking-guide)
 - Qin et al., [An Empirical Study of DeFi Liquidations: Incentives, Risks, and Instabilities](https://arxiv.org/abs/2106.06389), IMC 2021
 - Whiterabbit, [Black Thursday for MakerDAO: $8.32 million was liquidated for 0 DAI](https://medium.com/@whiterabbit_hq/black-thursday-for-makerdao-8-32-million-was-liquidated-for-0-dai-36b83cac56b6), March 2020
-- Polkadot docs, [Offenses and Slashes](https://docs.polkadot.com/node-infrastructure/run-a-validator/staking-mechanics/offenses-and-slashes/); Polkadot SDK notes on deferred slash application
-- Ben Edgington, [Upgrading Ethereum: Slashing](https://eth2book.info/latest/part2/incentives/slashing/)
+- Polkadot docs, [Offenses and Slashes](https://docs.polkadot.com/node-infrastructure/run-a-validator/staking-mechanics/offenses-and-slashes/), and Polkadot SDK notes on deferred slash application
+- Ethereum consensus specifications (Electra, EIP-7251) for the whistleblower reward quotient; Ben Edgington, [Upgrading Ethereum: Slashing](https://eth2book.info/latest/part2/incentives/slashing/) for the earlier value
