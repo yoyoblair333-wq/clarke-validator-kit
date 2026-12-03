@@ -78,6 +78,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/wizard-of-coin/`](research/wizard-of-coin/): AI-security case study of **4,423 attacks** on the Wizard of Coin contract: how the one win worked, why the named-model validators never voted, and fixes.
 - [`research/studio-validators/`](research/studio-validators/): **what Studio's validators actually do**: 'idle' votes are validators cancelled once the outcome is fixed (confirmed in Studio source), so dissent is never recorded; the explorer shows models only on cancelled votes; all 20 validators can fall back to the same model; leader-only testing of private Wizard copies.
 - [`research/studio-ecosystem/`](research/studio-ecosystem/): **census and static security audit of all 9,366 Studio Next contracts** (3,754 unique sources): equivalence-principle usage vs outcomes, 481 prompt-injectable contracts, 888 with caller-chosen evidence URLs, rubber-stamp validators, and the Wizard of Coin's break-fix-break history (a pre-launch build lost the coin 12 times).
+- [`research/full-history/`](research/full-history/): **every consensus event on chain 4221** (738,244 events, 60,440 transactions): on-chain weight parameters per deployment, selection-exponent fit on 12,520 seats, uniform leader choice, a post-mortem of the retired deployment (two contracts caused 99% of 77,174 leader timeouts), appeal behaviour, and a docs-vs-chain scorecard.
 
 ## Troubleshooting
 
