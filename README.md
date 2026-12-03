@@ -83,6 +83,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`research/vote-independence/`](research/vote-independence/): **do validators vote independently?** 156,000 votes: dissent clusters by transaction (38% conditional rate vs 1–2% base), 178 decisions were settled by one vote, validators differ sharply in strictness (p ≈ 10⁻¹²), and three validator pairs vote alike or opposite far beyond chance.
 - [`research/timeout-economics/`](research/timeout-economics/): **what a timeout storm costs**: on the retired deployment, 28,260 failing transactions used 80% of leader capacity and were refunded in full; leaders got about 95 fee units per wasted attempt.
 - [`research/appeal-economics/`](research/appeal-economics/): **appeal economics verified**: 2.5× payout exact in 365 of 365 successful appeals, failed bonds shared among majority-aligned appeal validators (206 of 207), bond = per-validator rate × committee size, original committee unpaid after an overturn, and the ~10× cost of a successful appeal.
+- [`research/fee-split/`](research/fee-split/): **the 85/10/5 fee split checked payout by payout** on 238 Bradbury transactions: exact rounding rule (235 of 238), appeal rounds carry no overlay, time-unit fees are 0.23% of what senders pay, and fees are negligible next to inflation.
 
 ## Troubleshooting
 
