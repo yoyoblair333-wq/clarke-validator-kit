@@ -1,7 +1,6 @@
 // Static analysis of every Intelligent Contract on GenLayer Studio Next.
-// Run in the browser console on https://explorer-studio-next.genlayer.com after collect.js
-// has filled window.__eco = { list, meta: {addr: {k, n, c, u, cr}}, codes: {hash: source} }.
-// Produces window.__eco_report (aggregates only; no source is exported).
+// Run in the browser console on https://explorer-studio-next.genlayer.com after collect.js has filled window.__eco.
+// Produces window.__eco_report (aggregates only; no source is exported) and window.__eco_A (per-source features).
 
 (() => {
   const E = window.__eco;
@@ -23,12 +22,16 @@
       let sig = lines[i];
       while (!/\)\s*(->[^:]*)?:\s*$/.test(sig) && k < lines.length && k < i + 15) { sig += lines[k]; k++; }
       const body = [];
+      let inStr = false; // inside a triple-quoted string (its lines may start at column 0)
       for (; k < lines.length; k++) {
         const l = lines[k];
-        if (l.trim() === '') { body.push(l); continue; }
-        const li = l.match(/^(\s*)/)[1].length;
-        if (li <= ind) break;
+        if (!inStr && l.trim() !== '') {
+          const li = l.match(/^(\s*)/)[1].length;
+          if (li <= ind) break;
+        }
         body.push(l);
+        const q = (l.match(/"""|'''/g) || []).length;
+        if (q % 2 === 1) inStr = !inStr;
       }
       const params = (sig.match(/\(([\s\S]*)\)/) || [, ''])[1]
         .split(',').map((p) => p.trim()).filter((p) => p && p !== 'self')
@@ -71,7 +74,7 @@
 
     // Prompt-injection exposure: a public write method whose string parameter is interpolated
     // into an f-string inside the same method, in a contract that calls an LLM.
-    const fence = /json\.dumps\(|<<<|>>>|-----|START|BEGIN|untrusted|UNTRUSTED|delimit|```/;
+    const fence = /json\.dumps\(|<<<|>>>|-----|START|BEGIN|untrusted|UNTRUSTED|delimit|<user_input>|<input>/;
     f.inj = []; f.inj_fenced = [];
     f.url_param = [];
     for (const m of pub) {
@@ -87,6 +90,14 @@
       }
     }
     // LLM output fed to strict_eq: validators must reproduce the exact text.
+    // Custom validator functions (run_nondet style): flag ones that never look at the leader's result
+    // (rubber stamps: validators always agree, so the leader decides alone).
+    const vfns = M.filter((m) => /valid/i.test(m.name) && m.params.some((p) => /leader|res/i.test(p.n)));
+    f.n_validator_fns = vfns.length;
+    f.rubber_stamp = vfns.filter((m) => {
+      const lp = m.params.find((p) => /leader|res/i.test(p.n)); const body = m.body.replace(/#.*$/gm, '').trim();
+      return /^return\s+True\s*$/.test(body) || !new RegExp(`\\b${lp.n}\\b`).test(body);
+    }).map((m) => m.name);
     f.strict_on_llm = f.strict_eq && f.llm && !f.comparative && !f.non_comparative && !f.run_nondet;
     // Nondeterministic call outside any equivalence wrapper.
     f.unwrapped_nondet = f.nondet && !f.ep_any;
@@ -114,6 +125,10 @@
     agg.contracts[ft] = contracts.filter(([, m]) => A[m.k][ft]).length;
     agg.txs[ft] = contracts.filter(([, m]) => A[m.k][ft]).reduce((s, [, m]) => s + m.n, 0);
   }
+  agg.unique.rubber_stamp = Object.values(A).filter((a) => a.rubber_stamp.length).length;
+  agg.unique.has_validator_fn = Object.values(A).filter((a) => a.n_validator_fns).length;
+  agg.contracts.rubber_stamp = contracts.filter(([, m]) => A[m.k].rubber_stamp.length).length;
+  agg.txs.rubber_stamp = contracts.filter(([, m]) => A[m.k].rubber_stamp.length).reduce((s, [, m]) => s + m.n, 0);
   const inj = (a) => a.inj.length > 0;
   agg.unique.injection_unfenced = Object.values(A).filter(inj).length;
   agg.contracts.injection_unfenced = contracts.filter(([, m]) => inj(A[m.k])).length;
