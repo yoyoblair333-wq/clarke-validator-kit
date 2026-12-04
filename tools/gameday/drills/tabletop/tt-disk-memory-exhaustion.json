@@ -1,0 +1,48 @@
+{
+ "id": "tt-disk-memory-exhaustion",
+ "title": "Disk filling overnight",
+ "playbook": "resource-exhaustion",
+ "severity": "SEV2",
+ "summary": "A log or image build-up fills the disk while the on-call sleeps.",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 20
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "HostDiskWillFillIn24h fired at 02:10. Nobody acknowledged.",
+   "ask": "Should this have paged? What is your escalation path?"
+  },
+  {
+   "at_min": 6,
+   "text": "HostDiskSpaceCritical: 7% free.",
+   "ask": "First three commands?"
+  },
+  {
+   "at_min": 10,
+   "text": "docker system df shows 30 GB of dangling images; the node's data folder is 60 GB.",
+   "ask": "What is safe to delete? What is never safe?"
+  },
+  {
+   "at_min": 15,
+   "text": "A teammate proposes deleting data/node to resync faster.",
+   "ask": "What happens if they do?"
+  },
+  {
+   "at_min": 22,
+   "text": "28% free after pruning.",
+   "ask": "What stops this from happening again?"
+  }
+ ],
+ "expected_actions": [
+  "Acknowledged and escalated the first alert",
+  "Pruned dangling images or journal, not node data",
+  "Refused to delete data/ or the keystore",
+  "Planned a volume resize or retention change",
+  "Added a line to /root/CHANGELOG"
+ ],
+ "debrief": [
+  "Was the 24h-forecast alert routed to a phone?"
+ ]
+}

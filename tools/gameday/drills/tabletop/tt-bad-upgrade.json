@@ -1,0 +1,48 @@
+{
+ "id": "tt-bad-upgrade",
+ "title": "Upgrade that will not start",
+ "playbook": "bad-upgrade",
+ "severity": "SEV1",
+ "summary": "You upgrade to a new release during a quiet hour. It fails to start.",
+ "targets": {
+  "detect_min": 2,
+  "mitigate_min": 10
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "systemctl start genlayer-node; journal shows 'unknown config field' and the service restarts every few seconds.",
+   "ask": "First action?"
+  },
+  {
+   "at_min": 2,
+   "text": "NRestarts is 14. The phone alert says DOWN.",
+   "ask": "Fix forward or roll back? What decides it?"
+  },
+  {
+   "at_min": 5,
+   "text": "The release notes say this version is non-breaking but has new config fields.",
+   "ask": "Write the exact rollback line."
+  },
+  {
+   "at_min": 8,
+   "text": "Rolled back; the old release runs. But it starts precompiling.",
+   "ask": "Is that expected? What do you avoid now?"
+  },
+  {
+   "at_min": 15,
+   "text": "You plan the second attempt.",
+   "ask": "What do you do differently? Which launch gate re-checks the result?"
+  }
+ ],
+ "expected_actions": [
+  "Stopped the crash loop",
+  "Decided within five minutes",
+  "Rolled back by repointing the release link",
+  "Kept the previous release folder and tarball",
+  "Re-ran `launch --gate node --pin` after the retry"
+ ],
+ "debrief": [
+  "Was the rollback line in the CHANGELOG before the upgrade?"
+ ]
+}

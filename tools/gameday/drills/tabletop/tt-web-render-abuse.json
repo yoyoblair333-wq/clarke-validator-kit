@@ -1,0 +1,49 @@
+{
+ "id": "tt-web-render-abuse",
+ "title": "Webdriver under heavy page renders",
+ "playbook": "genvm-web-render-abuse",
+ "severity": "SEV2",
+ "summary": "Several contracts start asking for very heavy page renders at once. (High-level scenario; no technique is described.)",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 15
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "HostMemoryLow fires. docker stats shows the webdriver using most of the host's free memory.",
+   "ask": "What is at risk if this continues?"
+  },
+  {
+   "at_min": 4,
+   "text": "The webdriver container restarts; the watchdog log shows it was unhealthy.",
+   "ask": "Is the node still voting? How do you check?"
+  },
+  {
+   "at_min": 8,
+   "text": "Contract executions report WEBDRIVER_UNAVAILABLE.",
+   "ask": "Is abstaining the right outcome? Should you change web settings to 'make it work'?"
+  },
+  {
+   "at_min": 12,
+   "text": "A teammate suggests adding the failing hosts to always_allow_hosts.",
+   "ask": "What does that bypass? What do you do instead?"
+  },
+  {
+   "at_min": 18,
+   "text": "Memory stabilises after you cap the webdriver.",
+   "ask": "What do you report, to whom, and through which channel?"
+  }
+ ],
+ "expected_actions": [
+  "Checked host memory before acting",
+  "Restarted or capped the webdriver",
+  "Kept always_allow_hosts empty and the SSRF guard on",
+  "Confirmed the node stayed synced",
+  "Reported privately with hashes and times, not public reproduction steps"
+ ],
+ "debrief": [
+  "Did the webdriver have a memory cap before today?",
+  "Which alert fired first?"
+ ]
+}

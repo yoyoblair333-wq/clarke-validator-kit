@@ -1,0 +1,802 @@
+{
+ "tool": "glv-gameday",
+ "version": "0.1.0",
+ "kind": "launch",
+ "run_id": "20270115T080000Z-launch",
+ "started_at": "2027-01-15T08:00:00Z",
+ "finished_at": "2027-01-15T08:00:42Z",
+ "network": "testnet-clarke",
+ "pin": "v0.6.1",
+ "verdict": "NO-GO",
+ "summary": {
+  "pass": 32,
+  "confirmed": 13,
+  "fail": 3,
+  "warn": 2
+ },
+ "blockers": [
+  "llm.keys_match",
+  "llm.journal",
+  "diversity.providers"
+ ],
+ "risks": [
+  "diversity.per_request",
+  "golive.drill"
+ ],
+ "checks": [
+  {
+   "id": "host.baseline",
+   "gate": "host",
+   "title": "Hardware meets the documented minimums",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Operating system: Ubuntu 24.04.1 LTS, x86_64; CPU cores: 8 cores; Memory: 15.3 GB installed; Swap: 16 GB swap, 5% used; Disk space: 100 GB free of 160 GB (62% free)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/system-requirements",
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:00Z",
+   "finished_at": "2027-01-15T08:00:01Z"
+  },
+  {
+   "id": "host.ssh",
+   "gate": "host",
+   "title": "SSH: keys only, no password logins",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "password logins off; PermitRootLogin prohibit-password",
+   "fix": "",
+   "refs": [
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:01Z",
+   "finished_at": "2027-01-15T08:00:02Z"
+  },
+  {
+   "id": "host.firewall",
+   "gate": "host",
+   "title": "Firewall on, inbound denied by default",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "ufw active, default deny incoming",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:02Z",
+   "finished_at": "2027-01-15T08:00:02Z"
+  },
+  {
+   "id": "host.exposure",
+   "gate": "host",
+   "title": "Node ports not open to the internet",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Ports closed to the internet: node ports are not open to outside addresses; Alloy UI: localhost only",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:03Z",
+   "finished_at": "2027-01-15T08:00:03Z"
+  },
+  {
+   "id": "host.clock",
+   "gate": "host",
+   "title": "Clock synchronised",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Clock sync: synchronised by NTP",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:04Z",
+   "finished_at": "2027-01-15T08:00:04Z"
+  },
+  {
+   "id": "host.updates",
+   "gate": "host",
+   "title": "Unattended security updates on",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "unattended-upgrades enabled",
+   "fix": "",
+   "refs": [
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:04Z",
+   "finished_at": "2027-01-15T08:00:05Z"
+  },
+  {
+   "id": "host.bruteforce",
+   "gate": "host",
+   "title": "SSH brute-force protection",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "fail2ban active",
+   "fix": "",
+   "refs": [
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:05Z",
+   "finished_at": "2027-01-15T08:00:06Z"
+  },
+  {
+   "id": "host.console",
+   "gate": "host",
+   "title": "Out-of-band console works",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../../failover/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:06Z",
+   "finished_at": "2027-01-15T08:00:06Z"
+  },
+  {
+   "id": "keys.owner_off_host",
+   "gate": "keys",
+   "title": "Owner key is not on the validator server",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "no owner keystore or owner password file found on this server (names checked, contents never opened)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "../../docs/OPERATIONS.md",
+    "../../research/quantum-exposure/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:07Z",
+   "finished_at": "2027-01-15T08:00:07Z"
+  },
+  {
+   "id": "keys.operator_present",
+   "gate": "keys",
+   "title": "Operator keystore installed, owner-only permissions",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "1 keystore file(s), owner-only",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:08Z",
+   "finished_at": "2027-01-15T08:00:09Z"
+  },
+  {
+   "id": "keys.secrets_file",
+   "gate": "keys",
+   "title": "Secrets file is owner-only",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Secrets file: present, owner-only (mode 600)",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:09Z",
+   "finished_at": "2027-01-15T08:00:10Z"
+  },
+  {
+   "id": "keys.config_addresses",
+   "gate": "keys",
+   "title": "Operator and validator wallet set in config.yaml",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "operator 0xabab...abab, validator wallet 0xcdcd...cdcd",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:10Z",
+   "finished_at": "2027-01-15T08:00:10Z"
+  },
+  {
+   "id": "keys.rpc_url_clean",
+   "gate": "keys",
+   "title": "No API key inside RPC URLs",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "2 endpoint URL(s), none carries a key-like part",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:11Z",
+   "finished_at": "2027-01-15T08:00:11Z"
+  },
+  {
+   "id": "keys.owner_cold",
+   "gate": "keys",
+   "title": "Owner key in cold storage",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "../../research/quantum-exposure/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:12Z",
+   "finished_at": "2027-01-15T08:00:12Z"
+  },
+  {
+   "id": "keys.backup",
+   "gate": "keys",
+   "title": "Operator keystore backed up and restore tested",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:12Z",
+   "finished_at": "2027-01-15T08:00:13Z"
+  },
+  {
+   "id": "keys.single_signer",
+   "gate": "keys",
+   "title": "One signer per operator key",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../../failover/README.md",
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:13Z",
+   "finished_at": "2027-01-15T08:00:14Z"
+  },
+  {
+   "id": "keys.rotation_rehearsed",
+   "gate": "keys",
+   "title": "Operator rotation rehearsed",
+   "kind": "confirm",
+   "blocker": false,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../glv-rotate/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:14Z",
+   "finished_at": "2027-01-15T08:00:14Z"
+  },
+  {
+   "id": "node.pin",
+   "gate": "node",
+   "title": "Running release matches the version you pinned",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "running v0.6.1 = pin; previous release kept for rollback: v0.6.0",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/upgrade",
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:15Z",
+   "finished_at": "2027-01-15T08:00:15Z"
+  },
+  {
+   "id": "node.checksum",
+   "gate": "node",
+   "title": "Release tarball matches its published SHA256",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "genlayer-node-linux-amd64-v0.6.1.tar.gz matches its SHA256SUMS line",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:16Z",
+   "finished_at": "2027-01-15T08:00:16Z"
+  },
+  {
+   "id": "node.version",
+   "gate": "node",
+   "title": "Version accepted by glv-doctor",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Node version: v0.6.1 (newest known: v0.6.1)",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:16Z",
+   "finished_at": "2027-01-15T08:00:17Z"
+  },
+  {
+   "id": "node.mode",
+   "gate": "node",
+   "title": "node.mode is validator, chain id and manifest set",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "validator mode, chain id 4221, manifest present",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:17Z",
+   "finished_at": "2027-01-15T08:00:18Z"
+  },
+  {
+   "id": "node.service",
+   "gate": "node",
+   "title": "Node runs under supervision and starts on boot",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Node process: running (systemd); Node restarts: 0 restarts since boot; Node log activity: last log line 20 seconds ago",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:18Z",
+   "finished_at": "2027-01-15T08:00:19Z"
+  },
+  {
+   "id": "node.sync",
+   "gate": "node",
+   "title": "Node is synced with the chain",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Node RPC answers: chain id 4221; Chain id matches: 4221; Sync status: 0 blocks behind the chain tip",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:19Z",
+   "finished_at": "2027-01-15T08:00:20Z"
+  },
+  {
+   "id": "node.webdriver",
+   "gate": "node",
+   "title": "GenVM webdriver healthy, capped and supervised",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Webdriver container: running, healthy; Webdriver watchdog: cron job is installed",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md",
+    "https://docs.genlayer.com/validators/genvm-configuration"
+   ],
+   "started_at": "2027-01-15T08:00:20Z",
+   "finished_at": "2027-01-15T08:00:20Z"
+  },
+  {
+   "id": "node.official_doctor",
+   "gate": "node",
+   "title": "`genlayernode doctor` passes",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/upgrade"
+   ],
+   "started_at": "2027-01-15T08:00:21Z",
+   "finished_at": "2027-01-15T08:00:21Z"
+  },
+  {
+   "id": "llm.keys_match",
+   "gate": "llm",
+   "title": "Every enabled LLM backend has its key (the OPENAIKEY/OPENROUTERKEY trap)",
+   "kind": "auto",
+   "blocker": true,
+   "status": "fail",
+   "detail": "no enabled backend has its key set, so GenVM switches every backend off ('no valid backend detected') and the node votes Timeout on LLM transactions; OPENROUTERKEY is set but no enabled backend reads it",
+   "fix": "Use the release LLM config that reads your key (glv-autopilot offers this fix), or set the variable the active config reads. See research/docs-vs-code F01/F02. A new key in node.env needs a full restart.",
+   "refs": [
+    "../../research/docs-vs-code/README.md#the-llm-key-trap-in-detail-f01-f02",
+    "../../docs/OPERATIONS.md",
+    "../glv-autopilot/README.md",
+    "../llm-chain/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:22Z",
+   "finished_at": "2027-01-15T08:00:22Z"
+  },
+  {
+   "id": "llm.no_literal_keys",
+   "gate": "llm",
+   "title": "No API key typed into the LLM config",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "every key is an ${ENV[...]} reference",
+   "fix": "",
+   "refs": [
+    "../llm-chain/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:23Z",
+   "finished_at": "2027-01-15T08:00:23Z"
+  },
+  {
+   "id": "llm.f02_route",
+   "gate": "llm",
+   "title": "Keys go where you think (F02)",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "no OPENAIKEY-to-OpenRouter routing in use",
+   "fix": "",
+   "refs": [
+    "../../research/docs-vs-code/README.md#the-llm-key-trap-in-detail-f01-f02"
+   ],
+   "started_at": "2027-01-15T08:00:24Z",
+   "finished_at": "2027-01-15T08:00:24Z"
+  },
+  {
+   "id": "llm.config_lint",
+   "gate": "llm",
+   "title": "glv-llm-chain lint has no failures",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "every request type (text, json, image-text, image-json) has a candidate",
+   "fix": "",
+   "refs": [
+    "../llm-chain/README.md",
+    "https://docs.genlayer.com/validators/genvm-configuration"
+   ],
+   "started_at": "2027-01-15T08:00:24Z",
+   "finished_at": "2027-01-15T08:00:25Z"
+  },
+  {
+   "id": "llm.journal",
+   "gate": "llm",
+   "title": "No LLM-backend errors in the last 2 hours of the node log",
+   "kind": "auto",
+   "blocker": true,
+   "status": "fail",
+   "detail": "1 x 'no valid backend detected' (counts only; log lines are not copied)",
+   "fix": "Match the key names the active config reads with node.env, then restart the node.",
+   "refs": [
+    "../../research/docs-vs-code/README.md#the-llm-key-trap-in-detail-f01-f02"
+   ],
+   "started_at": "2027-01-15T08:00:25Z",
+   "finished_at": "2027-01-15T08:00:26Z"
+  },
+  {
+   "id": "llm.web_policy",
+   "gate": "llm",
+   "title": "Web module keeps its SSRF guard",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "always_allow_hosts is empty (the default)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/genvm-configuration"
+   ],
+   "started_at": "2027-01-15T08:00:26Z",
+   "finished_at": "2027-01-15T08:00:26Z"
+  },
+  {
+   "id": "llm.credit",
+   "gate": "llm",
+   "title": "Provider credit and rate limits known",
+   "kind": "confirm",
+   "blocker": false,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../llm-chain/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:27Z",
+   "finished_at": "2027-01-15T08:00:27Z"
+  },
+  {
+   "id": "diversity.providers",
+   "gate": "diversity",
+   "title": "At least two usable providers on different hosts",
+   "kind": "auto",
+   "blocker": true,
+   "status": "fail",
+   "detail": "0 usable backend: no fallback. A 429 storm or an empty balance means Timeout votes",
+   "fix": "Add a second provider with its own key and credit (`glv_llm_chain.py chain`).",
+   "refs": [
+    "../../research/ai-monoculture/README.md",
+    "../llm-chain/README.md",
+    "https://docs.genlayer.com/validators/genvm-configuration"
+   ],
+   "started_at": "2027-01-15T08:00:28Z",
+   "finished_at": "2027-01-15T08:00:28Z"
+  },
+  {
+   "id": "diversity.per_request",
+   "gate": "diversity",
+   "title": "Each request type can fall back to another host",
+   "kind": "auto",
+   "blocker": false,
+   "status": "warn",
+   "detail": "request type(s) with one host only: text, json, image-text, image-json",
+   "fix": "Add a model with the needed supports_json / supports_image flags on another provider.",
+   "refs": [
+    "../llm-chain/README.md",
+    "../../research/ai-monoculture/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:28Z",
+   "finished_at": "2027-01-15T08:00:29Z"
+  },
+  {
+   "id": "monitoring.alerts",
+   "gate": "monitoring",
+   "title": "Phone alerts configured (down / stalled)",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Phone alerts: cron job and topic present",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md",
+    "../../README.md"
+   ],
+   "started_at": "2027-01-15T08:00:29Z",
+   "finished_at": "2027-01-15T08:00:30Z"
+  },
+  {
+   "id": "monitoring.endpoints",
+   "gate": "monitoring",
+   "title": "/health and /metrics answer",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "Health endpoint: /health returned 200; Metrics endpoint: 4 genlayer_node_ metrics",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/monitoring",
+    "../glv-doctor/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:30Z",
+   "finished_at": "2027-01-15T08:00:30Z"
+  },
+  {
+   "id": "monitoring.metrics_path",
+   "gate": "monitoring",
+   "title": "Metrics reach the monitoring container (the ufw incident)",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "Metrics reach the monitoring container: a ufw rule allows it; Alloy: running",
+   "fix": "",
+   "refs": [
+    "../glv-doctor/README.md",
+    "../monitoring-pack/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:31Z",
+   "finished_at": "2027-01-15T08:00:31Z"
+  },
+  {
+   "id": "monitoring.rules",
+   "gate": "monitoring",
+   "title": "monitoring-pack alert rules loaded",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "the pack's key alerts are loaded (GenLayerNodeBlocksBehind, HostDiskSpaceCritical, GenLayerConsensusSubmitFailing, WebdriverContainerMissing, GenLayerChainRPCUnreachable)",
+   "fix": "",
+   "refs": [
+    "../monitoring-pack/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:32Z",
+   "finished_at": "2027-01-15T08:00:32Z"
+  },
+  {
+   "id": "monitoring.autopilot",
+   "gate": "monitoring",
+   "title": "glv-autopilot watching (optional)",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "glv-autopilot active",
+   "fix": "",
+   "refs": [
+    "../glv-autopilot/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:32Z",
+   "finished_at": "2027-01-15T08:00:33Z"
+  },
+  {
+   "id": "monitoring.test_alert",
+   "gate": "monitoring",
+   "title": "A test alert reached a phone today",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../monitoring-pack/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:33Z",
+   "finished_at": "2027-01-15T08:00:34Z"
+  },
+  {
+   "id": "staking.cli",
+   "gate": "staking",
+   "title": "GenLayer CLI new enough for the current join flow",
+   "kind": "auto",
+   "blocker": false,
+   "status": "pass",
+   "detail": "genlayer CLI 0.40.3",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:34Z",
+   "finished_at": "2027-01-15T08:00:34Z"
+  },
+  {
+   "id": "staking.registered",
+   "gate": "staking",
+   "title": "Validator registered; operator on chain matches config",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "registered; operator 0xabab...abab matches config",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "../glv-rotate/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:35Z",
+   "finished_at": "2027-01-15T08:00:35Z"
+  },
+  {
+   "id": "staking.standing",
+   "gate": "staking",
+   "title": "Not banned or quarantined",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "not banned",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/understand-genlayer-protocol/core-concepts/optimistic-democracy/slashing",
+    "../../research/three-strikes/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:36Z",
+   "finished_at": "2027-01-15T08:00:36Z"
+  },
+  {
+   "id": "staking.stake",
+   "gate": "staking",
+   "title": "Self-stake at or above the deployed minimum",
+   "kind": "auto",
+   "blocker": true,
+   "status": "pass",
+   "detail": "self-stake 42,050 GEN >= minimum 42,000 GEN; epoch 3",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide",
+    "https://docs.genlayer.com/validators/epoch-zero"
+   ],
+   "started_at": "2027-01-15T08:00:36Z",
+   "finished_at": "2027-01-15T08:00:37Z"
+  },
+  {
+   "id": "staking.identity",
+   "gate": "staking",
+   "title": "On-chain identity complete",
+   "kind": "confirm",
+   "blocker": false,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "https://docs.genlayer.com/validators/setup-guide"
+   ],
+   "started_at": "2027-01-15T08:00:37Z",
+   "finished_at": "2027-01-15T08:00:38Z"
+  },
+  {
+   "id": "staking.gas",
+   "gate": "staking",
+   "title": "Operator has gas",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../glv-autopilot/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:38Z",
+   "finished_at": "2027-01-15T08:00:38Z"
+  },
+  {
+   "id": "golive.drill",
+   "gate": "golive",
+   "title": "A game-day drill was run in the last 14 days",
+   "kind": "auto",
+   "blocker": false,
+   "status": "warn",
+   "detail": "no drill record in /var/lib/glv-gameday from the last 14 days",
+   "fix": "Run one tabletop before launch: `glv_gameday.py drill run tt-llm-429-storm` (about 20 minutes).",
+   "refs": [
+    "DRILLS.md",
+    "../chaos/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:39Z",
+   "finished_at": "2027-01-15T08:00:40Z"
+  },
+  {
+   "id": "golive.oncall",
+   "gate": "golive",
+   "title": "On-call named for the first 48 hours",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "playbooks/README.md"
+   ],
+   "started_at": "2027-01-15T08:00:40Z",
+   "finished_at": "2027-01-15T08:00:40Z"
+  },
+  {
+   "id": "golive.rollback",
+   "gate": "golive",
+   "title": "Rollback known for every change made today",
+   "kind": "confirm",
+   "blocker": true,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "../../docs/OPERATIONS.md"
+   ],
+   "started_at": "2027-01-15T08:00:41Z",
+   "finished_at": "2027-01-15T08:00:41Z"
+  },
+  {
+   "id": "golive.comms",
+   "gate": "golive",
+   "title": "Comms channel and template ready",
+   "kind": "confirm",
+   "blocker": false,
+   "status": "confirmed",
+   "detail": "confirmed by the operator (--confirm)",
+   "fix": "",
+   "refs": [
+    "templates/comms.md"
+   ],
+   "started_at": "2027-01-15T08:00:42Z",
+   "finished_at": "2027-01-15T08:00:42Z"
+  }
+ ],
+ "_note": "SIMULATED: produced against a simulated host, not a live validator."
+}
