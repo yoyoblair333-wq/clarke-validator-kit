@@ -1,0 +1,11 @@
+import { createClient } from 'genlayer-js';
+import { studionet } from 'genlayer-js/chains';
+const c = createClient({ chain: studionet });
+const tx = await c.getTransaction({ hash: process.argv[2] });
+const big = (k, v) => typeof v === 'bigint' ? v.toString() : v;
+const pick = ['status','statusName','lifecycle','result','result_name','txExecutionResult','appealed','timestamp_awaiting_finalization','appeal_failed','appeal_undetermined','timestamp_appeal','appeal_processing_time','last_vote_timestamp','created_at','created_timestamp','current_timestamp','tx_id','num_of_rounds','last_round','tx_execution_hash','eq_blocks_outputs','chainId','blockNumber','rotation_count','sim_config'];
+const o = {}; for (const k of pick) o[k] = tx[k];
+o.consensus_final = tx.consensus_data?.final;
+o.history = JSON.stringify(tx.consensus_history, big).slice(0, 1500);
+o.lr_result_keys = Object.keys(tx.consensus_data?.leader_receipt?.[0]?.result || {});
+console.log(JSON.stringify(o, big, 1));
