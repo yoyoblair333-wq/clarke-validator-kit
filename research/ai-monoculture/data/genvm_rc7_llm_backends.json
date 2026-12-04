@@ -1,0 +1,86 @@
+{
+ "source": "GenVM v0.3.0-rc7 release artifact genvm-linux-amd64.tar.xz, extracted",
+ "sha256": {
+  "config/genvm-module-llm.yaml": "68fc18535b62d808f5bcea97519b56a17290eff72e3208aa3cba188820c9920c",
+  "config/genvm-llm-default.lua": "3dcd84e3c65253ed575eb95825be120e981fc1b4874f111512f6d1cf068f2fa2",
+  "lib/genvm-lua/lib-llm.lua": "bb1d26658f9ad67ca4135e39f5fb2b651c3b41eafd70b0ece4714900cf69dfcb"
+ },
+ "backends": {
+  "openai": {
+   "enabled": false,
+   "key_env": "OPENAIKEY",
+   "host": "https://api.openai.com",
+   "priority": -1,
+   "models": {
+    "gpt-4o": {
+     "supports_json": true,
+     "supports_image": true
+    }
+   }
+  },
+  "heurist": {
+   "enabled": true,
+   "key_env": "HEURISTKEY",
+   "host": "https://llm-gateway.heurist.xyz",
+   "priority": 0,
+   "models": {
+    "meta-llama/llama-3.3-70b-instruct": {
+     "supports_json": true,
+     "supports_image": false
+    }
+   }
+  },
+  "anthropic": {
+   "enabled": true,
+   "key_env": "ANTHROPICKEY",
+   "host": "https://api.anthropic.com",
+   "priority": 0,
+   "models": {
+    "claude-haiku-4-5-20251001": {
+     "supports_json": false,
+     "supports_image": true
+    }
+   }
+  },
+  "xai": {
+   "enabled": true,
+   "key_env": "XAIKEY",
+   "host": "https://api.x.ai",
+   "priority": -5,
+   "models": {
+    "grok-3": {
+     "supports_json": true,
+     "supports_image": false
+    }
+   }
+  },
+  "google": {
+   "enabled": true,
+   "key_env": "GEMINIKEY",
+   "host": "https://generativelanguage.googleapis.com",
+   "priority": 0,
+   "models": {
+    "gemini-2.5-flash": {
+     "supports_json": true,
+     "supports_image": true
+    }
+   }
+  },
+  "atoma": {
+   "enabled": false,
+   "key_env": "ATOMAKEY",
+   "host": "https://api.atoma.network",
+   "priority": 0,
+   "models": {
+    "meta-llama/Llama-3.3-70B-Instruct": {
+     "supports_json": true,
+     "supports_image": false
+    }
+   }
+  }
+ },
+ "lua_tie_break_name_descending": true,
+ "lua_priority_descending": true,
+ "lua_falls_through_on_any_user_error": true,
+ "eq_templates_use_bool_format": true
+}
