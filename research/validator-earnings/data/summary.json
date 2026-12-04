@@ -22,12 +22,7 @@
  "assumptions": {
   "labs_deposit_gen": 100000,
   "small_change_threshold_gen": 1500,
-  "epochs_per_month": 30.44,
-  "cost_scenarios_usd_month": [
-   50,
-   150,
-   500
-  ],
+  "epochs_per_month_if_one_epoch_a_day": 30.44,
   "bootstrap_resamples": 10000,
   "seed": 20261203
  },
@@ -112,7 +107,9 @@
    "max_over_min": 1.0,
    "gini_stake_all_registered": 0.2996,
    "gini_if_linear_in_lagged_stake": null,
-   "gini_if_sqrt_lagged_stake_only": null
+   "gini_if_sqrt_lagged_stake_only": null,
+   "fixed_panel_validators": 0,
+   "gini_fixed_panel": null
   },
   "4": {
    "pool_gen": 571823,
@@ -135,7 +132,9 @@
    "max_over_min": 1.0,
    "gini_stake_all_registered": 0.375,
    "gini_if_linear_in_lagged_stake": null,
-   "gini_if_sqrt_lagged_stake_only": null
+   "gini_if_sqrt_lagged_stake_only": null,
+   "fixed_panel_validators": 0,
+   "gini_fixed_panel": null
   },
   "5": {
    "pool_gen": 878690,
@@ -158,7 +157,9 @@
    "max_over_min": 1.8565,
    "gini_stake_all_registered": 0.3504,
    "gini_if_linear_in_lagged_stake": 0.3041,
-   "gini_if_sqrt_lagged_stake_only": 0.1438
+   "gini_if_sqrt_lagged_stake_only": 0.1438,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.1195
   },
   "6": {
    "pool_gen": 883122,
@@ -181,7 +182,9 @@
    "max_over_min": 2.1867,
    "gini_stake_all_registered": 0.3244,
    "gini_if_linear_in_lagged_stake": 0.3759,
-   "gini_if_sqrt_lagged_stake_only": 0.1733
+   "gini_if_sqrt_lagged_stake_only": 0.1733,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.1525
   },
   "7": {
    "pool_gen": 884605,
@@ -204,7 +207,9 @@
    "max_over_min": 2.2848,
    "gini_stake_all_registered": 0.3081,
    "gini_if_linear_in_lagged_stake": 0.348,
-   "gini_if_sqrt_lagged_stake_only": 0.1632
+   "gini_if_sqrt_lagged_stake_only": 0.1632,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.1306
   },
   "8": {
    "pool_gen": 898497,
@@ -227,7 +232,9 @@
    "max_over_min": 2.2133,
    "gini_stake_all_registered": 0.2906,
    "gini_if_linear_in_lagged_stake": 0.3192,
-   "gini_if_sqrt_lagged_stake_only": 0.1492
+   "gini_if_sqrt_lagged_stake_only": 0.1492,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.1197
   },
   "9": {
    "pool_gen": 883450,
@@ -250,7 +257,9 @@
    "max_over_min": 2.417,
    "gini_stake_all_registered": 0.2765,
    "gini_if_linear_in_lagged_stake": 0.3002,
-   "gini_if_sqrt_lagged_stake_only": 0.1414
+   "gini_if_sqrt_lagged_stake_only": 0.1414,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.111
   },
   "10": {
    "pool_gen": 883365,
@@ -273,7 +282,9 @@
    "max_over_min": 2.5059,
    "gini_stake_all_registered": 0.2632,
    "gini_if_linear_in_lagged_stake": 0.2898,
-   "gini_if_sqrt_lagged_stake_only": 0.1388
+   "gini_if_sqrt_lagged_stake_only": 0.1388,
+   "fixed_panel_validators": 37,
+   "gini_fixed_panel": 0.1037
   }
  },
  "formula_check": {
@@ -336,6 +347,9 @@
   "p10_reward_gen": 15122,
   "p90_reward_gen": 28719,
   "gini": 0.1157,
+  "gini_all_staked": 0.1342,
+  "gini_fixed_panel": 0.1037,
+  "fixed_panel_validators": 37,
   "top_decile_n": 5,
   "top_decile_share": 0.1627,
   "top_decile_equal_split_share": 0.1064,
@@ -652,77 +666,67 @@
   }
  },
  "breakeven": {
-  "smallest reward|50": {
+  "smallest reward": {
    "validator": "Nodes.Guru",
    "reward_gen_per_epoch": 11477,
    "share_of_pool": 0.01299,
-   "break_even_usd_per_gen": 0.000143,
-   "gen_per_usd_at_break_even": 6987,
-   "validator_pool_usd_per_year_at_break_even": 46181
+   "pool_value_over_this_validators_cost_at_break_even": 77.0
   },
-  "smallest reward|150": {
-   "validator": "Nodes.Guru",
-   "reward_gen_per_epoch": 11477,
-   "share_of_pool": 0.01299,
-   "break_even_usd_per_gen": 0.000429,
-   "gen_per_usd_at_break_even": 2329,
-   "validator_pool_usd_per_year_at_break_even": 138543
-  },
-  "smallest reward|500": {
-   "validator": "Nodes.Guru",
-   "reward_gen_per_epoch": 11477,
-   "share_of_pool": 0.01299,
-   "break_even_usd_per_gen": 0.00143,
-   "gen_per_usd_at_break_even": 699,
-   "validator_pool_usd_per_year_at_break_even": 461810
-  },
-  "median reward|50": {
+  "median reward": {
    "validator": "Validatrium",
    "reward_gen_per_epoch": 17335,
    "share_of_pool": 0.01962,
-   "break_even_usd_per_gen": 9.48e-05,
-   "gen_per_usd_at_break_even": 10554,
-   "validator_pool_usd_per_year_at_break_even": 30575
+   "pool_value_over_this_validators_cost_at_break_even": 51.0
   },
-  "median reward|150": {
-   "validator": "Validatrium",
-   "reward_gen_per_epoch": 17335,
-   "share_of_pool": 0.01962,
-   "break_even_usd_per_gen": 0.000284,
-   "gen_per_usd_at_break_even": 3518,
-   "validator_pool_usd_per_year_at_break_even": 91725
-  },
-  "median reward|500": {
-   "validator": "Validatrium",
-   "reward_gen_per_epoch": 17335,
-   "share_of_pool": 0.01962,
-   "break_even_usd_per_gen": 0.000948,
-   "gen_per_usd_at_break_even": 1055,
-   "validator_pool_usd_per_year_at_break_even": 305751
-  },
-  "largest reward|50": {
+  "largest reward": {
    "validator": "GenLayer Labs 1",
    "reward_gen_per_epoch": 28760,
    "share_of_pool": 0.03256,
-   "break_even_usd_per_gen": 5.71e-05,
-   "gen_per_usd_at_break_even": 17509,
-   "validator_pool_usd_per_year_at_break_even": 18429
+   "pool_value_over_this_validators_cost_at_break_even": 30.7
+  }
+ },
+ "cohorts_at_latest_epoch": {
+  "launch cohort (first reward at epoch 3)": {
+   "validators": 7,
+   "labs_named": 7,
+   "median_stake_two_epochs_back": 394118,
+   "median_reward": 28719,
+   "median_return": 0.0729,
+   "share_of_pool": 0.2277,
+   "share_of_earners": 0.1489,
+   "median_eligible_epochs": 8,
+   "median_reward_per_eligible_epoch": 44201,
+   "median_reward_per_eligible_epoch_from_epoch_5": 31705,
+   "median_cumulative_reward": 353611,
+   "share_of_cumulative_rewards": 0.3836
   },
-  "largest reward|150": {
-   "validator": "GenLayer Labs 1",
-   "reward_gen_per_epoch": 28760,
-   "share_of_pool": 0.03256,
-   "break_even_usd_per_gen": 0.000171,
-   "gen_per_usd_at_break_even": 5836,
-   "validator_pool_usd_per_year_at_break_even": 55287
+  "first reward at epoch 5": {
+   "validators": 30,
+   "labs_named": 4,
+   "median_stake_two_epochs_back": 121523,
+   "median_reward": 17335,
+   "median_return": 0.1426,
+   "share_of_pool": 0.6002,
+   "share_of_earners": 0.6383,
+   "median_eligible_epochs": 6.0,
+   "median_reward_per_eligible_epoch": 17713,
+   "median_reward_per_eligible_epoch_from_epoch_5": 17713,
+   "median_cumulative_reward": 106281,
+   "share_of_cumulative_rewards": 0.5064
   },
-  "largest reward|500": {
-   "validator": "GenLayer Labs 1",
-   "reward_gen_per_epoch": 28760,
-   "share_of_pool": 0.03256,
-   "break_even_usd_per_gen": 0.000571,
-   "gen_per_usd_at_break_even": 1751,
-   "validator_pool_usd_per_year_at_break_even": 184290
+  "first reward at epoch 6 or later": {
+   "validators": 10,
+   "labs_named": 0,
+   "median_stake_two_epochs_back": 86575,
+   "median_reward": 15118,
+   "median_return": 0.1746,
+   "share_of_pool": 0.1721,
+   "share_of_earners": 0.2128,
+   "median_eligible_epochs": 5.0,
+   "median_reward_per_eligible_epoch": 14880,
+   "median_reward_per_eligible_epoch_from_epoch_5": 14880,
+   "median_cumulative_reward": 74400,
+   "share_of_cumulative_rewards": 0.1032
   }
  },
  "breakeven_median_validators_equivalent": 51.0,
@@ -737,12 +741,7 @@
    "validator_epochs": 55,
    "median": 97
   },
-  "median_outside_seats_per_month": 1644,
-  "assumed_cost_usd_per_seat": {
-   "50": 0.03,
-   "150": 0.091,
-   "500": 0.304
-  }
+  "median_outside_seats_per_month_if_one_epoch_a_day": 1644
  },
  "gini_bootstrap": {
   "reward credited at epoch 10": [
