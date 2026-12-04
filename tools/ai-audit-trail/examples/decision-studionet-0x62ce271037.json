@@ -1,0 +1,1161 @@
+{
+  "@context": "https://github.com/yoyoblair333-wq/clarke-validator-kit/tree/main/tools/ai-audit-trail/schema/context.jsonld",
+  "@type": "AIDecisionRecord",
+  "@id": "urn:genlayer:studionet:tx:0x62ce271037aace34e6a1fccf1638a5307df5e28ff3a15f359c40cdf5d86a6f6b",
+  "schema": "https://github.com/yoyoblair333-wq/clarke-validator-kit/tree/main/tools/ai-audit-trail/schema/audit-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-04T18:56:43.551Z",
+  "generator": {
+    "name": "genlayer-ai-audit-trail",
+    "version": "1.0.0",
+    "home": "https://github.com/yoyoblair333-wq/clarke-validator-kit/tree/main/tools/ai-audit-trail",
+    "autopsyCore": {
+      "repo": "https://github.com/yoyoblair333-wq/clarke-network-dashboard",
+      "path": "src/autopsy/core.mjs",
+      "commit": "da2296ceb2a8a5ff250a7f02b68132397bc41438",
+      "version": "1.0.0"
+    }
+  },
+  "disclaimer": "This record is a technical mapping of what a GenLayer transaction exposes onto record-keeping, transparency and oversight provisions. It is not legal advice and it does not establish that any system or deployer complies with any law or standard. Whether Regulation (EU) 2024/1689 applies, and in which risk class, depends on the deployer's use case and must be assessed by the deployer with qualified counsel.",
+  "source": {
+    "network": "studionet",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "reads": [
+      "eth_getTransactionByHash",
+      "gen_getContractCode"
+    ],
+    "readAt": "2026-12-04T18:56:43.551Z",
+    "rawSha256": "2772cdf25c964aabe6d4cc25280960d506e94c0cde58a02d9c3d2bfa6a2bf173",
+    "rawDigestExcludes": [
+      "current_timestamp"
+    ],
+    "blocks": null
+  },
+  "context": {
+    "deployer": "Example validator operator",
+    "intendedPurpose": "Decide whether a GenLayer node release must be installed",
+    "riskClassification": "not-assessed",
+    "affectedPersonsNotice": null
+  },
+  "subject": {
+    "txId": "0x62ce271037aace34e6a1fccf1638a5307df5e28ff3a15f359c40cdf5d86a6f6b",
+    "kind": "call",
+    "contract": "0xd130dfa78e120bfb639d7972bc88aa69f4560e80",
+    "sender": "0xff28f3c81579e4ce02855a46e5350c0e22718fbe",
+    "method": "attest",
+    "args": [
+      "node",
+      "v0.6.1"
+    ],
+    "kwargs": null,
+    "calldataSha256": "36ed0e571773e64265b0bb295ba9413461072a2fb98f173e3d2228a1a70ab982",
+    "contractCodeSha256": null,
+    "leaderOnly": false,
+    "executionMode": "NORMAL",
+    "inputUrls": []
+  },
+  "system": {
+    "contractSourceAvailable": true,
+    "contractSourceSha256": "53f8583dad597e362223aeafce6a0034163ed67bb703bab51fcfd5902d793f9f",
+    "equivalence": {
+      "contract": [
+        "custom validator"
+      ],
+      "method": [
+        "custom validator"
+      ],
+      "methodName": "attest",
+      "usesLLM": true,
+      "usesWeb": true,
+      "usesNote": "principle tags follow the code reachable from the method (Autopsy reachableSource, 3 call levels); LLM/web flags cover the whole contract source"
+    },
+    "aiCalls": [
+      {
+        "line": 703,
+        "code": "raw = gl.nondet.exec_prompt(ra_prompt(product, tag, notes, ra_fence(product, tag)))"
+      }
+    ],
+    "webCalls": [
+      {
+        "line": 152,
+        "code": "r = gl.nondet.web.get(url, headers=h)"
+      }
+    ],
+    "modelsObserved": [
+      "policy:prd-claude-sonnet-5.5",
+      "policy:prd-gemini-3.5-flash-lite",
+      "policy:prd-glm-5.3",
+      "policy:prd-gpt-oss-120b"
+    ],
+    "providersObserved": [
+      "llm-router"
+    ],
+    "committee": {
+      "initialValidators": 5,
+      "rotationsAllowed": 3
+    }
+  },
+  "evidence": {
+    "items": [
+      {
+        "id": "r0-eq0",
+        "round": 0,
+        "kind": "equivalence-output",
+        "block": 0,
+        "producedBy": "0xee46b9dc4c860149b1d140840284e5374854e746",
+        "status": "return",
+        "sha256": "f56ec6f5808fed479fdbe7c4772af0f5854b32e5d292c1feb67edc9f2598ed3c",
+        "bytes": 2914,
+        "preview": "{\"artifacts\":[{\"checksum_match\":\"n/a\",\"md5\":\"e6ee0f73faae73832787f465f7ff970a\",\"name\":\"genlayer-node-linux-amd64-v0.6.1.tar.gz\",\"sha256\":\"7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922\",\"sha256_source\":\"checksum-file\",\"size\":672120982},{\"checksum_match\":\"n/a\",\"md5\":\"3b301df9cd9abb1d4516a2a1cc28c2ba\",\"name\":\"genlayer-node_v0.6.1_SHA256SUMS\",\"sha256\":\"\",\"sha256_source\":\"\",\"size\":3…",
+        "urls": [
+          "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/content/validators/changelog/v0.6.1.mdx",
+          "https://storage.googleapis.com/gh-af/genlayer-node/bin/amd64/v0.6.1/"
+        ]
+      },
+      {
+        "id": "r0-eq1",
+        "round": 0,
+        "kind": "equivalence-output",
+        "block": 1,
+        "producedBy": "0xee46b9dc4c860149b1d140840284e5374854e746",
+        "status": "return",
+        "sha256": "a691f415909fc2ad4db218c24cf279c903f097c34622338c2b90c0c37c950113",
+        "bytes": 931,
+        "preview": "{\"actions\":[{\"lines\":[1],\"quote\":\"`/health` now returns 503 only for a stuck sync loop, a stuck event router or both chain transports down, so review alert rules and restart policies that read the 503 code (see `docs/api/ops/health.md`).\",\"text\":\"Review and update alert rules and restart policies that rely on the old /health 503 status code.\"}],\"breaking\":[{\"lines\":[1],\"quote\":\"`/health` now retu…",
+        "urls": []
+      },
+      {
+        "id": "r0-result",
+        "round": 0,
+        "kind": "leader-result",
+        "block": null,
+        "producedBy": "0xee46b9dc4c860149b1d140840284e5374854e746",
+        "status": "return",
+        "sha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+        "bytes": 2970,
+        "preview": "{\"artifacts\":[{\"checksum_match\":\"n/a\",\"md5\":\"e6ee0f73faae73832787f465f7ff970a\",\"name\":\"genlayer-node-linux-amd64-v0.6.1.tar.gz\",\"sha256\":\"7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922\",\"sha256_source\":\"checksum-file\",\"size\":672120982},{\"checksum_match\":\"n/a\",\"md5\":\"3b301df9cd9abb1d4516a2a1cc28c2ba\",\"name\":\"genlayer-node_v0.6.1_SHA256SUMS\",\"sha256\":\"\",\"sha256_source\":\"\",\"size\":3…",
+        "urls": [
+          "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/content/validators/changelog/v0.6.1.mdx",
+          "https://storage.googleapis.com/gh-af/genlayer-node/bin/amd64/v0.6.1/"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://api.github.com/",
+        "template": false,
+        "provenance": "contract-source",
+        "line": 163
+      },
+      {
+        "url": "https://github.com/{o}/{r}/commit/{sha}.patch",
+        "template": true,
+        "provenance": "contract-source",
+        "line": 196
+      },
+      {
+        "url": "https://raw.githubusercontent.com/{o}/{r}/{sha}/{path}",
+        "template": true,
+        "provenance": "contract-source",
+        "line": 223
+      },
+      {
+        "url": "https://storage.googleapis.com/gh-af/genlayer-node/bin/amd64/",
+        "template": false,
+        "provenance": "contract-source",
+        "line": 334
+      },
+      {
+        "url": "https://storage.googleapis.com/storage/v1/b/gh-af/o?prefix=",
+        "template": false,
+        "provenance": "contract-source",
+        "line": 335
+      },
+      {
+        "url": "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/content/validators/changelog/",
+        "template": false,
+        "provenance": "contract-source",
+        "line": 336
+      },
+      {
+        "url": "https://hub.docker.com/v2/namespaces/{ns}/repositories/{repo}/tags/{tag}",
+        "template": false,
+        "provenance": "contract-source",
+        "line": 337
+      },
+      {
+        "url": "https://github.com/{o}/{r}/releases/tag/{tag}",
+        "template": true,
+        "provenance": "contract-source",
+        "line": 553
+      },
+      {
+        "url": "https://github.com/{o}/{r}/releases/download/{tag}/",
+        "template": true,
+        "provenance": "contract-source",
+        "line": 565
+      },
+      {
+        "url": "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/content/validators/changelog/v0.6.1.mdx",
+        "template": false,
+        "provenance": "agreed-output",
+        "line": null
+      },
+      {
+        "url": "https://storage.googleapis.com/gh-af/genlayer-node/bin/amd64/v0.6.1/",
+        "template": false,
+        "provenance": "agreed-output",
+        "line": null
+      }
+    ],
+    "note": "Hashes are SHA-256 of the exact bytes in the receipt (equivalence outputs and results as GenVM encodes them). Source URLs are what the contract code declares, the call input contains or the agreed output mentions; the receipt does not log the HTTP requests validators made, nor the bytes they fetched."
+  },
+  "deliberation": {
+    "rounds": [
+      {
+        "index": 0,
+        "label": "Accepted",
+        "kind": "first",
+        "appeal": false,
+        "outcome": "Accepted",
+        "decision": "ACCEPTED",
+        "startedAt": "2026-12-04T02:41:09.350Z",
+        "decidedAt": "2026-12-04T02:42:10.694Z",
+        "committee": 5,
+        "leader": {
+          "address": "0xee46b9dc4c860149b1d140840284e5374854e746",
+          "model": "policy:prd-gemini-3.5-flash-lite",
+          "provider": "llm-router",
+          "fallbackModel": "openai/gpt-6.1-sol",
+          "modelsBilled": [
+            "policy:prd-gemini-3.5-flash-lite"
+          ],
+          "tokens": 4400,
+          "executionResult": "SUCCESS",
+          "errorCode": null,
+          "durationMs": 18383,
+          "resultStatus": "return",
+          "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+          "eqOutputSha256": {
+            "0": "f56ec6f5808fed479fdbe7c4772af0f5854b32e5d292c1feb67edc9f2598ed3c",
+            "1": "a691f415909fc2ad4db218c24cf279c903f097c34622338c2b90c0c37c950113"
+          },
+          "contractStateHash": "8a2a9c55a44cbd9b445074a5d5a3c4a5ab7e4161634dc485b1e1df0ac002446f"
+        },
+        "votes": [
+          {
+            "address": "0xee46b9dc4c860149b1d140840284e5374854e746",
+            "role": "leader-as-validator",
+            "vote": "agree",
+            "stoppedEarly": false,
+            "note": null,
+            "model": "policy:prd-gemini-3.5-flash-lite",
+            "provider": "llm-router",
+            "fallbackModel": "openai/gpt-6.1-sol",
+            "modelsBilled": [
+              "policy:prd-gemini-3.5-flash-lite"
+            ],
+            "tokens": 721,
+            "executionResult": "SUCCESS",
+            "errorCode": null,
+            "durationMs": 5749,
+            "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+            "resultMatchesLeader": true,
+            "stateHashMatchesLeader": true,
+            "nondetDisagreeBlock": null
+          },
+          {
+            "address": "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+            "role": "validator",
+            "vote": "agree",
+            "stoppedEarly": false,
+            "note": null,
+            "model": "policy:prd-glm-5.3",
+            "provider": "llm-router",
+            "fallbackModel": "google/gemini-3.5-flash-lite",
+            "modelsBilled": [
+              "policy:prd-glm-5.3"
+            ],
+            "tokens": 4159,
+            "executionResult": "SUCCESS",
+            "errorCode": null,
+            "durationMs": 41437,
+            "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+            "resultMatchesLeader": true,
+            "stateHashMatchesLeader": true,
+            "nondetDisagreeBlock": null
+          },
+          {
+            "address": "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa",
+            "role": "validator",
+            "vote": "disagree",
+            "stoppedEarly": false,
+            "note": null,
+            "model": "policy:prd-gemini-3.5-flash-lite",
+            "provider": "llm-router",
+            "fallbackModel": "anthropic/claude-sonnet-5.5",
+            "modelsBilled": [
+              "policy:prd-gemini-3.5-flash-lite"
+            ],
+            "tokens": 2933,
+            "executionResult": "SUCCESS",
+            "errorCode": null,
+            "durationMs": 16346,
+            "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+            "resultMatchesLeader": true,
+            "stateHashMatchesLeader": true,
+            "nondetDisagreeBlock": 1
+          },
+          {
+            "address": "0x813890bc5bedeb4f5437570962379f04738f18cb",
+            "role": "validator",
+            "vote": "agree",
+            "stoppedEarly": false,
+            "note": null,
+            "model": "policy:prd-claude-sonnet-5.5",
+            "provider": "llm-router",
+            "fallbackModel": "openai/gpt-6.1-sol",
+            "modelsBilled": [
+              "policy:prd-claude-sonnet-5.5"
+            ],
+            "tokens": 1148,
+            "executionResult": "SUCCESS",
+            "errorCode": null,
+            "durationMs": 5255,
+            "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+            "resultMatchesLeader": true,
+            "stateHashMatchesLeader": true,
+            "nondetDisagreeBlock": null
+          },
+          {
+            "address": "0x88e148da14d45c5a5dd2db25e776ebcbce0df539",
+            "role": "validator",
+            "vote": "disagree",
+            "stoppedEarly": false,
+            "note": null,
+            "model": "policy:prd-gpt-oss-120b",
+            "provider": "llm-router",
+            "fallbackModel": "anthropic/claude-sonnet-5.5",
+            "modelsBilled": [
+              "policy:prd-gpt-oss-120b"
+            ],
+            "tokens": 1682,
+            "executionResult": "SUCCESS",
+            "errorCode": null,
+            "durationMs": 3668,
+            "resultSha256": "023d738fbc176731033d9966953c2c4bd6725c0e5207539779665a0adecac45c",
+            "resultMatchesLeader": true,
+            "stateHashMatchesLeader": true,
+            "nondetDisagreeBlock": 1
+          }
+        ],
+        "tally": {
+          "agree": 3,
+          "disagree": 2,
+          "timeout": 0,
+          "idle": 0,
+          "other": 0
+        }
+      }
+    ],
+    "appeals": [],
+    "signals": [
+      {
+        "code": "DISSENT",
+        "text": "2 validator votes disagreed with a proposed result."
+      },
+      {
+        "code": "NONDET_DISAGREE",
+        "text": "2 validators reported a failed check inside a non-deterministic block (Studio field nondet_disagree = 1)."
+      }
+    ]
+  },
+  "outcome": {
+    "status": "FINALIZED",
+    "outcome": "accepted",
+    "final": true,
+    "resultName": "MAJORITY_AGREE",
+    "verdict": {
+      "code": "ACCEPTED",
+      "headline": "Accepted in round 1",
+      "text": "Accepted 66 s after submission: 3 of 5 finished votes agreed with the leader's result. Final 4 min 45 s later, when the appeal window closed."
+    },
+    "output": {
+      "status": "return",
+      "value": {
+        "artifacts": [
+          {
+            "checksum_match": "n/a",
+            "md5": "e6ee0f73faae73832787f465f7ff970a",
+            "name": "genlayer-node-linux-amd64-v0.6.1.tar.gz",
+            "sha256": "7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922",
+            "sha256_source": "checksum-file",
+            "size": 672120982
+          },
+          {
+            "checksum_match": "n/a",
+            "md5": "3b301df9cd9abb1d4516a2a1cc28c2ba",
+            "name": "genlayer-node_v0.6.1_SHA256SUMS",
+            "sha256": "",
+            "sha256_source": "",
+            "size": 395
+          },
+          {
+            "checksum_match": "n/a",
+            "md5": "a3083b4a18b7fb1a2e8c7b7ce324cf78",
+            "name": "genlayer-node_v0.6.1_SHA256SUMS.sigstore.json",
+            "sha256": "",
+            "sha256_source": "",
+            "size": 8769
+          },
+          {
+            "checksum_match": "match",
+            "md5": "7ac406be220bd33c1a0efce1340bbe0f",
+            "name": "install.sh",
+            "sha256": "2fd89182e81eebfbc5b79d71eb32a61a442690b528d756093f390789df093ce4",
+            "sha256_source": "downloaded",
+            "size": 19042
+          }
+        ],
+        "attestations": 1,
+        "changes": {
+          "actions": [
+            {
+              "lines": [
+                1
+              ],
+              "quote": "`/health` now returns 503 only for a stuck sync loop, a stuck event router or both chain transports down, so review alert rules and restart policies that read the 503 code (see `docs/api/ops/health.md`).",
+              "text": "Review and update alert rules and restart policies that rely on the old /health 503 status code."
+            }
+          ],
+          "breaking": [
+            {
+              "lines": [
+                1
+              ],
+              "quote": "`/health` now returns 503 only for a stuck sync loop, a stuck event router or both chain transports down, so review alert rules and restart policies that read the 503 code (see `docs/api/ops/health.md`).",
+              "text": "The /health endpoint now returns 503 only for critical sync, event router, or transport failures."
+            },
+            {
+              "lines": [
+                8
+              ],
+              "quote": "A provider outage, a full disk or a failed submission ledger now reports `degraded` with HTTP 200, not 503",
+              "text": "Provider outages, full disks, and failed submission ledgers now report HTTP 200 with degraded status instead of 503."
+            }
+          ],
+          "status": "extracted"
+        },
+        "checksums": {
+          "entries": {
+            "genlayer-node-linux-amd64-v0.6.1.tar.gz": "7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922",
+            "genlayer-node-linux-arm64-v0.6.1.tar.gz": "376964afdd733798e117b094bc07045812334a892aa00763ef4f4cbadf45204c",
+            "genlayer-node-macos-arm64-v0.6.1.tar.gz": "4b180f1cf7c1a701911d47009aa9a83bb9de99e972496a4fb86022cebc8cceb4",
+            "install.sh": "2fd89182e81eebfbc5b79d71eb32a61a442690b528d756093f390789df093ce4"
+          },
+          "file": "genlayer-node_v0.6.1_SHA256SUMS",
+          "file_sha256": "04f11d8e3e87123d8cd8700c10a6c3e282308c83aebd6e7b5473615d3e3fef2d",
+          "status": "found"
+        },
+        "docker": {
+          "digest": "sha256:c4b533efc91b2e9e6f7ab5b5780d287472c42479f22418ecec482ccd6a88d138",
+          "image": "yeagerai/genlayer-node:v0.6.1",
+          "platforms": {
+            "linux/amd64": "sha256:bbe0c624f0ec59de2536081179720b0fb9f06cab000dba82dfb1c958276b6f2a",
+            "linux/arm64": "sha256:e9ebf5f1d0597cfd76f33483d71733d37a60af0295e8f09e28ebbdf728abc621"
+          },
+          "status": "found"
+        },
+        "notes": {
+          "chars": 979,
+          "sha256": "ef44d04370c130ef44e2ee2be29f6cef37e709035d2bcd363fa125aa17986752",
+          "source": "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/content/validators/changelog/v0.6.1.mdx",
+          "status": "found",
+          "truncated": false
+        },
+        "product": "node",
+        "recorded_at": "2026-12-04T02:41:04Z",
+        "recorded_by": "0xFF28f3c81579e4CE02855A46e5350C0e22718fbe",
+        "release": {
+          "published_at": "2026-11-25T15:18:58.983Z",
+          "source": "https://storage.googleapis.com/gh-af/genlayer-node/bin/amd64/v0.6.1/",
+          "status": "found"
+        },
+        "tag": "v0.6.1"
+      },
+      "text": "{\"artifacts\":[{\"checksum_match\":\"n/a\",\"md5\":\"e6ee0f73faae73832787f465f7ff970a\",\"name\":\"genlayer-node-linux-amd64-v0.6.1.tar.gz\",\"sha256\":\"7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922\",\"sha256_source\":\"checksum-file\",\"size\":672120982},{\"checksum_match\":\"n/a\",\"md5\":\"3b301df9cd9abb1d4516a2a1cc28c2ba\",\"name\":\"genlayer-node_v0.6.1_SHA256SUMS\",\"sha256\":\"\",\"sha256_source\":\"\",\"size\":395},{\"checksum_match\":\"n/a\",\"md5\":\"a3083b4a18b7fb1a2e8c7b7ce324cf78\",\"name\":\"genlayer-node_v0.6.1_SHA256SUMS.sigstore.json\",\"sha256\":\"\",\"sha256_source\":\"\",\"size\":8769},{\"checksum_match\":\"match\",\"md5\":\"7ac406be220bd33c1a0efce1340bbe0f\",\"name\":\"install.sh\",\"sha256\":\"2fd89182e81eebfbc5b79d71eb32a61a442690b528d756093f390789df093ce4\",\"sha256_source\":\"downloaded\",\"size\":19042}],\"attestations\":1,\"changes\":{\"actions\":[{\"lines\":[1],\"quote\":\"`/health` now returns 503 only for a stuck sync loop, a stuck event router or both chain transports down, so review alert rules and restart policies that read the 503 code (see `docs/api/ops/health.md`).\",\"text\":\"Review and update alert rules and restart policies that rely on the old /health 503 status code.\"}],\"breaking\":[{\"lines\":[1],\"quote\":\"`/health` now returns 503 only for a stuck sync loop, a stuck event router or both chain transports down, so review alert rules and restart policies that read the 503 code (see `docs/api/ops/health.md`).\",\"text\":\"The /health endpoint now returns 503 only for critical sync, event router, or transport failures.\"},{\"lines\":[8],\"quote\":\"A provider outage, a full disk or a failed submission ledger now reports `degraded` with HTTP 200, not 503\",\"text\":\"Provider outages, full disks, and failed submission ledgers now report HTTP 200 with degraded status instead of 503.\"}],\"status\":\"extracted\"},\"checksums\":{\"entries\":{\"genlayer-node-linux-amd64-v0.6.1.tar.gz\":\"7edfe06d358311f8e47e181e614edb5173372fcbaea60fe68cf70e6804201922\",\"genlayer-node-linux-arm64-v0.6.1.tar.gz\":\"376964afdd733798e117b094bc07045812334a892aa00763…"
+    },
+    "contractStateHash": "8a2a9c55a44cbd9b445074a5d5a3c4a5ab7e4161634dc485b1e1df0ac002446f",
+    "agreement": {
+      "round": 0,
+      "agree": 3,
+      "counted": 5,
+      "stoppedEarly": 0,
+      "committee": 5
+    },
+    "timestamps": {
+      "submitted": "2026-12-04T02:41:04.000Z",
+      "firstDecision": "2026-12-04T02:42:10.694Z",
+      "decided": "2026-12-04T02:42:10.000Z",
+      "appealDeadline": "2026-12-04T02:42:40.000Z",
+      "finalized": "2026-12-04T02:46:55.111Z"
+    }
+  },
+  "oversight": {
+    "appealWindowSeconds": 30,
+    "appealsFiled": 0,
+    "leaderOnly": false,
+    "protocolInterventions": [
+      "appeal within the appeal window (bonded; any address)",
+      "leader rotation on rejection",
+      "cancellation before acceptance"
+    ],
+    "reviews": []
+  },
+  "retention": {
+    "minimumMonths": 6,
+    "keepUntil": "2027-06-04",
+    "basis": "Regulation (EU) 2024/1689 Art. 19(1) (providers) and Art. 26(6) (deployers): logs kept for at least six months unless other Union or national law provides otherwise.",
+    "networkPersistence": "Studionet is a development network; its records are not guaranteed to persist. This record is the retention copy."
+  },
+  "compliance": {
+    "frameworks": [
+      {
+        "short": "EU AI Act",
+        "name": "Regulation (EU) 2024/1689 (AI Act)",
+        "version": "consolidated 2026-07-27 (incl. Regulation (EU) 2026/1744)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+      },
+      {
+        "short": "NIST AI RMF",
+        "name": "NIST AI RMF 1.0 (NIST AI 100-1)",
+        "version": "1.0",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+      },
+      {
+        "short": "ISO/IEC 42001",
+        "name": "ISO/IEC 42001:2023",
+        "version": "2023 (numbers as printed in the NIST crosswalk)",
+        "url": "https://www.iso.org/standard/81230.html",
+        "crosswalk": "https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf"
+      }
+    ],
+    "applicationDates": [
+      {
+        "what": "AI Act general application",
+        "date": "2026-08-02"
+      },
+      {
+        "what": "High-risk obligations, Art. 6(2) + Annex III systems (as amended by Reg. 2026/1744)",
+        "date": "2027-12-02"
+      },
+      {
+        "what": "High-risk obligations, Art. 6(1) + Annex I systems (as amended by Reg. 2026/1744)",
+        "date": "2028-08-02"
+      }
+    ],
+    "summary": {
+      "evidenced": 8,
+      "partial": 14,
+      "gap": 2,
+      "deployer": 9,
+      "context": 1
+    },
+    "mappings": [
+      {
+        "id": "AIA-12-1",
+        "framework": "EU AI Act",
+        "ref": "Art. 12(1)",
+        "title": "Automatic recording of events (logs)",
+        "quote": "automatic recording of events (logs) over the lifetime of the system",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "evidenced",
+        "fields": [
+          "deliberation.rounds",
+          "outcome.timestamps",
+          "source.rawSha256"
+        ],
+        "note": "1 consensus round(s) with per-node votes and timestamps were recorded automatically by the network; this record freezes them with a digest."
+      },
+      {
+        "id": "AIA-12-2a",
+        "framework": "EU AI Act",
+        "ref": "Art. 12(2)(a)",
+        "title": "Logs that help identify risk situations",
+        "quote": "identifying situations that may result in the high-risk AI system presenting a risk",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "evidenced",
+        "fields": [
+          "deliberation.signals"
+        ],
+        "note": "Risk signals found: DISSENT, NONDET_DISAGREE."
+      },
+      {
+        "id": "AIA-12-2b",
+        "framework": "EU AI Act",
+        "ref": "Art. 12(2)(b) + Art. 72",
+        "title": "Logs that support post-market monitoring",
+        "quote": "facilitating the post-market monitoring referred to in Article 72",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "@id",
+          "subject.contract",
+          "deliberation.signals"
+        ],
+        "note": "One record per decision, with a stable schema that can be aggregated per contract. The monitoring plan itself (Art. 72(1)) is the provider's document, not something a transaction holds."
+      },
+      {
+        "id": "AIA-12-2c",
+        "framework": "EU AI Act",
+        "ref": "Art. 12(2)(c) + Art. 26(5)",
+        "title": "Logs that let the deployer monitor operation",
+        "quote": "monitoring the operation of high-risk AI systems referred to in Article 26(5)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "evidenced",
+        "fields": [
+          "deliberation.rounds[].votes[].executionResult",
+          "deliberation.rounds[].votes[].durationMs",
+          "deliberation.rounds[].votes[].model"
+        ],
+        "note": "Per-node execution result, duration, configured model and billed model are recorded for every seat."
+      },
+      {
+        "id": "AIA-12-3",
+        "framework": "EU AI Act",
+        "ref": "Art. 12(3)(a)-(d)",
+        "title": "Extra logging for remote biometric identification (Annex III point 1(a))",
+        "quote": null,
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "context",
+        "fields": [
+          "outcome.timestamps",
+          "oversight.reviews"
+        ],
+        "note": "Only for Annex III point 1(a) systems. If it applied: start/end times are present (yes); the natural persons who verified results (point (d)) are only present if a reviewer signs the record."
+      },
+      {
+        "id": "AIA-13-1",
+        "framework": "EU AI Act",
+        "ref": "Art. 13(1)",
+        "title": "Operation transparent enough to interpret the output",
+        "quote": null,
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "outcome.output",
+          "outcome.verdict",
+          "system.equivalence"
+        ],
+        "note": "The agreed output, how it was agreed and the equivalence rule are recorded. The models' own reasoning (prompts and completions) is not in the receipt."
+      },
+      {
+        "id": "AIA-13-3b",
+        "framework": "EU AI Act",
+        "ref": "Art. 13(3)(b)(ii)",
+        "title": "Accuracy, robustness and their metrics",
+        "quote": "the level of accuracy, including its metrics, robustness and cybersecurity",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "outcome.agreement",
+          "system.modelsObserved"
+        ],
+        "note": "Per-decision agreement only (3 of 5 counted votes). Validator agreement is a consistency measure, not accuracy against ground truth."
+      },
+      {
+        "id": "AIA-13-3d",
+        "framework": "EU AI Act",
+        "ref": "Art. 13(3)(d)",
+        "title": "Human oversight measures, incl. technical measures",
+        "quote": "the human oversight measures referred to in Article 14, including the technical measures put in place",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "oversight"
+        ],
+        "note": "Protocol measures recorded: appeal window (30 s), leader rotation, cancellation. Human measures are documented only through oversight.reviews."
+      },
+      {
+        "id": "AIA-13-3f",
+        "framework": "EU AI Act",
+        "ref": "Art. 13(3)(f)",
+        "title": "Mechanisms to collect, store and interpret logs",
+        "quote": "a description of the mechanisms included within the high-risk AI system",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "evidenced",
+        "fields": [
+          "schema",
+          "integrity",
+          "source"
+        ],
+        "note": "This tool is such a mechanism: a published JSON Schema, a JSON-LD context, digests and a verify command."
+      },
+      {
+        "id": "AIA-14-4a",
+        "framework": "EU AI Act",
+        "ref": "Art. 14(4)(a)",
+        "title": "Overseer understands capacities and limitations",
+        "quote": "to properly understand the relevant capacities and limitations",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "system.modelsObserved",
+          "system.equivalence",
+          "gaps"
+        ],
+        "note": "Models involved: policy:prd-claude-sonnet-5.5, policy:prd-gemini-3.5-flash-lite, policy:prd-glm-5.3, policy:prd-gpt-oss-120b. Limits of the record are listed in gaps."
+      },
+      {
+        "id": "AIA-14-4b",
+        "framework": "EU AI Act",
+        "ref": "Art. 14(4)(b)",
+        "title": "Awareness of automation bias",
+        "quote": "automatically relying or over-relying on the output",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "deployer",
+        "fields": [
+          "deliberation.signals",
+          "outcome.agreement"
+        ],
+        "note": "The report shows dissent and agreement next to the output so a reviewer does not read consensus as certainty (this decision had dissent)."
+      },
+      {
+        "id": "AIA-14-4c",
+        "framework": "EU AI Act",
+        "ref": "Art. 14(4)(c)",
+        "title": "Correct interpretation of the output",
+        "quote": "to correctly interpret the high-risk AI system’s output",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "outcome.output",
+          "outcome.verdict"
+        ],
+        "note": "Decoded output plus a plain-English verdict built only from recorded facts (Transaction Autopsy rules)."
+      },
+      {
+        "id": "AIA-14-4d",
+        "framework": "EU AI Act",
+        "ref": "Art. 14(4)(d)",
+        "title": "Decide not to use / disregard the output",
+        "quote": "to decide, in any particular situation, not to use the high-risk AI system",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "deployer",
+        "fields": [
+          "oversight.reviews"
+        ],
+        "note": "On chain the agreed state change applies on acceptance. A deployer can still decline to act on it off chain; record that with `glaudit sign --decision overridden`."
+      },
+      {
+        "id": "AIA-14-4e",
+        "framework": "EU AI Act",
+        "ref": "Art. 14(4)(e)",
+        "title": "Intervene or interrupt",
+        "quote": "to intervene in the operation of the high-risk AI system or interrupt the system",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "oversight.appealWindowSeconds",
+          "deliberation.appeals"
+        ],
+        "note": "The appeal is the only in-protocol intervention after a decision and was open for 30 s; 0 filed. No per-contract \"stop\" control is exposed by the reads this tool makes."
+      },
+      {
+        "id": "AIA-19-1",
+        "framework": "EU AI Act",
+        "ref": "Art. 19(1)",
+        "title": "Provider keeps logs at least six months",
+        "quote": "at least six months, unless provided otherwise",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "gap",
+        "fields": [
+          "retention"
+        ],
+        "note": "Studionet is a development network; its records are not guaranteed to persist. This record is the retention copy. Keep this file (and its digest) until at least 2027-06-04."
+      },
+      {
+        "id": "AIA-26-2",
+        "framework": "EU AI Act",
+        "ref": "Art. 26(2)",
+        "title": "Deployer assigns human oversight to competent persons",
+        "quote": "assign human oversight to natural persons who have the necessary competence, training and authority",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "deployer",
+        "fields": [
+          "oversight.reviews"
+        ],
+        "note": "No reviewer has signed this record. Use `glaudit sign`."
+      },
+      {
+        "id": "AIA-26-5",
+        "framework": "EU AI Act",
+        "ref": "Art. 26(5)",
+        "title": "Deployer monitors operation",
+        "quote": "monitor the operation of the high-risk AI system on the basis of the instructions for use",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "deployer",
+        "fields": [
+          "deliberation.signals"
+        ],
+        "note": "Run the tool over every decision the deployment relies on; signals give the monitoring triggers."
+      },
+      {
+        "id": "AIA-26-6",
+        "framework": "EU AI Act",
+        "ref": "Art. 26(6)",
+        "title": "Deployer keeps automatically generated logs",
+        "quote": "shall keep the logs automatically generated",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "deployer",
+        "fields": [
+          "retention.keepUntil",
+          "integrity.recordDigest"
+        ],
+        "note": "Minimum retention computed: keep until 2027-06-04."
+      },
+      {
+        "id": "AIA-86-1",
+        "framework": "EU AI Act",
+        "ref": "Art. 86(1)",
+        "title": "Explanation of an individual decision",
+        "quote": "clear and meaningful explanations",
+        "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf",
+        "status": "partial",
+        "fields": [
+          "subject",
+          "evidence",
+          "deliberation",
+          "outcome.verdict"
+        ],
+        "note": "The record explains the procedure (inputs, evidence hashes, who voted how, why it ended). It does not hold the models' reasoning, which an explanation of the main elements of the decision may need."
+      },
+      {
+        "id": "NIST-GV-1.4",
+        "framework": "NIST AI RMF",
+        "ref": "GOVERN 1.4",
+        "title": "Transparent risk-management process and outcomes",
+        "quote": "The risk management process and its outcomes are established through transparent policies",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "partial",
+        "fields": [
+          "compliance",
+          "integrity"
+        ],
+        "note": "Gives each automated outcome a verifiable, schema-bound record; the policies are the organisation's."
+      },
+      {
+        "id": "NIST-GV-6.1",
+        "framework": "NIST AI RMF",
+        "ref": "GOVERN 6.1",
+        "title": "Third-party AI risks",
+        "quote": "Policies and procedures are in place that address AI risks associated with third-party entities",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "evidenced",
+        "fields": [
+          "system.providersObserved",
+          "system.modelsObserved"
+        ],
+        "note": "Third-party model providers in this decision: llm-router."
+      },
+      {
+        "id": "NIST-MP-3.5",
+        "framework": "NIST AI RMF",
+        "ref": "MAP 3.5",
+        "title": "Human oversight processes documented",
+        "quote": "Processes for human oversight are defined, assessed, and documented",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "deployer",
+        "fields": [
+          "oversight"
+        ],
+        "note": "Protocol oversight is recorded; human review is recorded when signed."
+      },
+      {
+        "id": "NIST-MS-2.4",
+        "framework": "NIST AI RMF",
+        "ref": "MEASURE 2.4",
+        "title": "Behaviour monitored in production",
+        "quote": "The functionality and behavior of the AI system and its components",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "evidenced",
+        "fields": [
+          "deliberation.rounds"
+        ],
+        "note": "Per-component (node) behaviour for this decision."
+      },
+      {
+        "id": "NIST-MS-2.8",
+        "framework": "NIST AI RMF",
+        "ref": "MEASURE 2.8",
+        "title": "Transparency and accountability risks examined",
+        "quote": "Risks associated with transparency and accountability",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "partial",
+        "fields": [
+          "compliance.gaps"
+        ],
+        "note": "2 transparency gaps are listed with owners."
+      },
+      {
+        "id": "NIST-MS-2.9",
+        "framework": "NIST AI RMF",
+        "ref": "MEASURE 2.9",
+        "title": "Output interpreted within its context",
+        "quote": "AI system output is interpreted within its context",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "partial",
+        "fields": [
+          "outcome",
+          "system.equivalence"
+        ],
+        "note": "Output, equivalence rule and verdict are recorded together."
+      },
+      {
+        "id": "NIST-MS-3.3",
+        "framework": "NIST AI RMF",
+        "ref": "MEASURE 3.3",
+        "title": "Feedback and appeal of outcomes",
+        "quote": "report problems and appeal system outcomes",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "partial",
+        "fields": [
+          "deliberation.appeals",
+          "oversight.appealWindowSeconds"
+        ],
+        "note": "On-chain appeal exists for any address with a bond; affected persons without a wallet need a deployer channel."
+      },
+      {
+        "id": "NIST-MG-2.4",
+        "framework": "NIST AI RMF",
+        "ref": "MANAGE 2.4",
+        "title": "Supersede, disengage, deactivate",
+        "quote": "to supersede, disengage",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "gap",
+        "fields": [
+          "oversight.protocolInterventions"
+        ],
+        "note": "No per-contract pause is exposed by the network reads this tool makes; a deployer can stop calling the contract or build a pause into it."
+      },
+      {
+        "id": "NIST-MG-4.1",
+        "framework": "NIST AI RMF",
+        "ref": "MANAGE 4.1",
+        "title": "Post-deployment monitoring",
+        "quote": "Post-deployment AI system monitoring plans are implemented",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "deployer",
+        "fields": [
+          "deliberation.signals"
+        ],
+        "note": "Signals are machine-readable for a monitoring job."
+      },
+      {
+        "id": "NIST-MG-4.3",
+        "framework": "NIST AI RMF",
+        "ref": "MANAGE 4.3",
+        "title": "Incidents and errors communicated",
+        "quote": "Incidents and errors are communicated to relevant AI actors",
+        "source": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "status": "deployer",
+        "fields": [
+          "deliberation.signals",
+          "outcome.verdict"
+        ],
+        "note": "This decision has signals worth reviewing before it is relied on."
+      },
+      {
+        "id": "ISO-B.6.2.8",
+        "framework": "ISO/IEC 42001",
+        "ref": "B.6.2.8",
+        "title": "AI system recording of event logs",
+        "quote": null,
+        "source": "https://www.iso.org/standard/81230.html",
+        "status": "evidenced",
+        "fields": [
+          "deliberation",
+          "integrity"
+        ],
+        "note": "Event log of one decision, with digest."
+      },
+      {
+        "id": "ISO-B.6.2.6",
+        "framework": "ISO/IEC 42001",
+        "ref": "B.6.2.6",
+        "title": "AI system operation and monitoring",
+        "quote": null,
+        "source": "https://www.iso.org/standard/81230.html",
+        "status": "evidenced",
+        "fields": [
+          "deliberation.rounds[].votes"
+        ],
+        "note": "Per-node operation facts."
+      },
+      {
+        "id": "ISO-B.7.5",
+        "framework": "ISO/IEC 42001",
+        "ref": "B.7.5",
+        "title": "Data provenance",
+        "quote": null,
+        "source": "https://www.iso.org/standard/81230.html",
+        "status": "partial",
+        "fields": [
+          "evidence"
+        ],
+        "note": "Agreed outputs are hashed; declared sources are listed. Fetched bytes are not in the receipt."
+      },
+      {
+        "id": "ISO-B.8.2",
+        "framework": "ISO/IEC 42001",
+        "ref": "B.8.2",
+        "title": "System documentation and information for users",
+        "quote": null,
+        "source": "https://www.iso.org/standard/81230.html",
+        "status": "partial",
+        "fields": [
+          "system",
+          "outcome.verdict"
+        ],
+        "note": "Decision-level information; system-level documentation is the provider's."
+      },
+      {
+        "id": "ISO-B.8.4",
+        "framework": "ISO/IEC 42001",
+        "ref": "B.8.4",
+        "title": "Communication of incidents",
+        "quote": null,
+        "source": "https://www.iso.org/standard/81230.html",
+        "status": "deployer",
+        "fields": [
+          "deliberation.signals"
+        ],
+        "note": "Signals mark candidate incidents."
+      }
+    ],
+    "gaps": [
+      {
+        "id": "AIA-19-1",
+        "ref": "Art. 19(1)",
+        "note": "Studionet is a development network; its records are not guaranteed to persist. This record is the retention copy. Keep this file (and its digest) until at least 2027-06-04."
+      },
+      {
+        "id": "NIST-MG-2.4",
+        "ref": "MANAGE 2.4",
+        "note": "No per-contract pause is exposed by the network reads this tool makes; a deployer can stop calling the contract or build a pause into it."
+      }
+    ],
+    "recommendations": {
+      "genlayer": [
+        {
+          "who": "genlayer",
+          "id": "G1",
+          "title": "Log what validators fetched",
+          "text": "Add to each receipt the URL, HTTP status, retrieval time and SHA-256 of every gl.nondet.web response a node used. Today only the agreed equivalence output is kept, so a reviewer cannot tie an outcome to the pages behind it.",
+          "closes": [
+            "ISO-B.7.5",
+            "AIA-86-1",
+            "AIA-13-1"
+          ]
+        },
+        {
+          "who": "genlayer",
+          "id": "G2",
+          "title": "Hash prompts and completions",
+          "text": "Record SHA-256 of each exec_prompt prompt and completion (not the text) per node, so reasoning can be produced later from the node's own logs and checked against the receipt.",
+          "closes": [
+            "AIA-13-1",
+            "AIA-86-1",
+            "AIA-14-4c"
+          ]
+        },
+        {
+          "who": "genlayer",
+          "id": "G5",
+          "title": "Retention guarantee and export",
+          "text": "Publish how long Studio and testnet receipts are retained, and offer a signed export of a transaction's receipts.",
+          "closes": [
+            "AIA-19-1"
+          ]
+        },
+        {
+          "who": "genlayer",
+          "id": "G6",
+          "title": "Optional human-in-the-loop hook",
+          "text": "A contract-level option to hold acceptance for a named reviewer address within the appeal window, so human oversight can be in-protocol, not only off chain.",
+          "closes": [
+            "AIA-14-4d",
+            "AIA-14-4e",
+            "NIST-MG-2.4"
+          ]
+        }
+      ],
+      "deployer": [
+        {
+          "who": "deployer",
+          "id": "D1",
+          "title": "Decide whether the use is high-risk",
+          "text": "Fill context.riskClassification and context.intendedPurpose (glaudit --risk, --purpose). Obligations for Annex III systems apply from 2 December 2027 under the amended Art. 113.",
+          "closes": []
+        },
+        {
+          "who": "deployer",
+          "id": "D2",
+          "title": "Sign reviews",
+          "text": "Have a named, competent person review decisions you act on and sign the record (glaudit sign). Each signature chains the digest.",
+          "closes": [
+            "AIA-26-2",
+            "NIST-MP-3.5",
+            "AIA-14-4d"
+          ]
+        },
+        {
+          "who": "deployer",
+          "id": "D3",
+          "title": "Keep the records",
+          "text": "Store each JSON record and PDF in write-once storage until retention.keepUntil at the earliest; keep the digest list separately.",
+          "closes": [
+            "AIA-19-1",
+            "AIA-26-6"
+          ]
+        },
+        {
+          "who": "deployer",
+          "id": "D4",
+          "title": "Snapshot your sources",
+          "text": "If a decision depends on web pages, archive those pages at call time with their hashes; the network does not.",
+          "closes": [
+            "ISO-B.7.5"
+          ]
+        },
+        {
+          "who": "deployer",
+          "id": "D5",
+          "title": "Give affected people a channel",
+          "text": "On-chain appeal needs a wallet and a bond. Offer a human channel for explanations and complaints and log it next to the record.",
+          "closes": [
+            "NIST-MS-3.3",
+            "AIA-86-1"
+          ]
+        },
+        {
+          "who": "deployer",
+          "id": "D6",
+          "title": "Watch the signals",
+          "text": "Alert on DISSENT, ROTATION, APPEAL, NO_AGREEMENT, MODEL_SUBSTITUTED and AGREE_DIFFERENT_OUTPUT across all decisions of a contract.",
+          "closes": [
+            "AIA-26-5",
+            "NIST-MG-4.1"
+          ]
+        }
+      ]
+    }
+  },
+  "gaps": [],
+  "integrity": {
+    "algorithm": "SHA-256 over canonical JSON (keys sorted, no whitespace), excluding integrity.recordDigest",
+    "recordDigest": "dda9086b5495acd93e222665319578ed6bc76f1c7e25ae05026934c896baa786",
+    "previousDigest": null
+  }
+}
