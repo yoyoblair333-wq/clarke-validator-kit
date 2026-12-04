@@ -1,0 +1,46 @@
+diff --git a/tests/smoke.test.ts b/tests/smoke.test.ts
+index 9387511..a9cdad8 100644
+--- a/tests/smoke.test.ts
++++ b/tests/smoke.test.ts
+@@ -172,8 +172,8 @@ describe(`Testnet ${name} - Transaction Decoding`, () => {
+     expect(blockNumber).toBeGreaterThan(0n);
+   }, TIMEOUT);
+ 
+-  it("getTransaction should return txExecutionResult for a known tx", async () => {
+-    if (name !== "Bradbury") return; // only Bradbury has the known tx
++  // only Bradbury has the known tx
++  it.skipIf(name !== "Bradbury")("getTransaction should return txExecutionResult for a known tx", async () => {
+     const client = createClient({chain});
+     const tx = await client.getTransaction({
+       hash: "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890" as TransactionHash,
+@@ -186,8 +186,8 @@ describe(`Testnet ${name} - Transaction Decoding`, () => {
+     expect(tx.resultName).toBeDefined();
+   }, TIMEOUT);
+ 
+-  it("getTransaction should include messages array", async () => {
+-    if (name !== "Bradbury") return;
++  // only Bradbury has the known tx
++  it.skipIf(name !== "Bradbury")("getTransaction should include messages array", async () => {
+     const client = createClient({chain});
+     const tx = await client.getTransaction({
+       hash: "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890" as TransactionHash,
+@@ -196,8 +196,8 @@ describe(`Testnet ${name} - Transaction Decoding`, () => {
+     expect(Array.isArray(tx.messages)).toBe(true);
+   }, TIMEOUT);
+ 
+-  it("getTriggeredTransactionIds should return an array", async () => {
+-    if (name !== "Bradbury") return;
++  // only Bradbury has the known tx
++  it.skipIf(name !== "Bradbury")("getTriggeredTransactionIds should return an array", async () => {
+     const client = createClient({chain});
+     const txIds = await client.getTriggeredTransactionIds({
+       hash: "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890" as TransactionHash,
+@@ -220,6 +220,8 @@ describe(`Testnet ${name} - GenLayer RPC (gen_call)`, () => {
+     } catch (e: any) {
+       // We expect an RPC error (invalid contract, etc.), NOT a "method not found" error
+       const msg = (e.message || e.details || "").toLowerCase();
++      // A transport failure (host unreachable, blocked, DNS) says nothing about gen_call.
++      expect(msg).not.toMatch(/fetch failed|http request failed|econnrefused|enotfound|etimedout/);
+       expect(msg).not.toContain("method not found");
+       expect(msg).not.toContain("method_not_found");
+     }

@@ -1,0 +1,123 @@
+diff --git a/README.md b/README.md
+index ad1e3fd..1687b64 100644
+--- a/README.md
++++ b/README.md
+@@ -42,23 +42,26 @@ const transaction = await client.getTransaction({ hash: transactionHash })
+ ```typescript
+ import { localnet } from 'genlayer-js/chains';
+ import { createClient } from "genlayer-js";
+-import { TransactionStatus } from "genlayer-js/types";
+ 
+ const client = createClient({
+   chain: localnet,
+ });
+ 
+ // Get simplified receipt (default - removes binary data, keeps execution results)
++// The default polling budget is 10 retries x 3 s = 30 s. Finalization on a shared
++// network can take minutes, so raise interval/retries there.
+ const receipt = await client.waitForTransactionReceipt({
+   hash: "0x...",
+-  status: TransactionStatus.FINALIZED,
++  waitUntil: "finalized", // `status` is deprecated
++  interval: 10_000,
++  retries: 60,
+   fullTransaction: false // Default - simplified for readability
+ });
+ 
+ // Get complete receipt with all fields
+ const fullReceipt = await client.waitForTransactionReceipt({
+   hash: "0x...",
+-  status: TransactionStatus.FINALIZED,
++  waitUntil: "finalized",
+   fullTransaction: true // Complete receipt with all internal data
+ });
+ ```
+@@ -67,6 +70,7 @@ const fullReceipt = await client.waitForTransactionReceipt({
+ ```typescript
+ import { localnet } from 'genlayer-js/chains';
+ import { createClient } from "genlayer-js";
++import { TransactionHashVariant } from "genlayer-js/types";
+ 
+ const client = createClient({
+   chain: localnet,
+@@ -76,8 +80,10 @@ const result = await client.readContract({
+   // account: account, Account is optional when reading from contracts
+   address: contractAddress,
+   functionName: 'get_complete_storage',
+-  args: []
+-  stateStatus: "accepted",
++  args: [],
++  // `stateStatus` is not a readContract option. Reads default to the latest
++  // accepted (non-final) state; use LATEST_FINAL for finalized state only.
++  transactionHashVariant: TransactionHashVariant.LATEST_NONFINAL,
+ })
+ ```
+ 
+@@ -87,21 +93,35 @@ import { localnet } from 'genlayer-js/chains';
+ import { createClient, createAccount } from "genlayer-js";
+ 
+ const client = createClient({
+-  network: localnet,
++  chain: localnet,
+ });
+ 
+ const account = createAccount();
++// Required on chains whose fee policy is enabled (studionet, for example); see "Fee presets" below.
++const fees = await client.estimateTransactionFeesForWrite({
++  account,
++  address: contractAddress,
++  functionName: 'update_storage',
++  args: ['new_storage'],
++});
+ const transactionHash = await client.writeContract({
+   account: account, // using this account for this transaction
+   address: contractAddress,
+-  functionName: 'account',
++  functionName: 'update_storage',
+   args: ['new_storage'],
+-  value: 0, // value is optional, if you want to send some native token to the contract
++  value: 0n, // value is optional (bigint), if you want to send some native token to the contract
++  fees: {
++    distribution: fees.distribution,
++    messageAllocations: fees.messageAllocations,
++    feeValue: fees.feeValue,
++  },
+ });
+ 
+ const receipt = await client.waitForTransactionReceipt({
+-  hash: txHash,
+-  status: TransactionStatus.FINALIZED, // or ACCEPTED
++  hash: transactionHash,
++  waitUntil: "finalized", // or "decided"
++  interval: 10_000,
++  retries: 60,
+   fullTransaction: false // False by default - returns simplified receipt for better readability
+ })
+ 
+@@ -381,8 +401,6 @@ const result = await readClient.readContract({
+   args: [],
+ });
+ 
+-const tx = await readClient.getTransaction({ hash: txHash });
+-
+ // Use writeClient for transactions (MetaMask popup)
+ const txHash = await writeClient.writeContract({
+   address: contractAddress,
+@@ -391,6 +409,8 @@ const txHash = await writeClient.writeContract({
+   value: BigInt(0),
+ });
+ 
++const tx = await readClient.getTransaction({ hash: txHash });
++
+ // Either client can wait for receipts
+ const receipt = await readClient.waitForTransactionReceipt({
+   hash: txHash,
+@@ -433,7 +453,7 @@ The SDK provides staking functionality for validators and delegators on testnet-
+ 
+ ```typescript
+ import { testnetBradbury } from 'genlayer-js/chains';
+-import { createClient, createAccount } from "genlayer-js";
++import { createClient, createAccount, createOperatorRegistration } from "genlayer-js";
+ 
+ const account = createAccount();
+ const client = createClient({

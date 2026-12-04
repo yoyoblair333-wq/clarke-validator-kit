@@ -1,0 +1,29 @@
+diff --git a/tests/smoke.test.ts b/tests/smoke.test.ts
+index a9cdad8..9b2328e 100644
+--- a/tests/smoke.test.ts
++++ b/tests/smoke.test.ts
+@@ -7,6 +7,7 @@ import {describe, it, expect, beforeAll} from "vitest";
+ import {testnetAsimov} from "@/chains/testnetAsimov";
+ import {testnetBradbury} from "@/chains/testnetBradbury";
+ import {testnetClarke} from "@/chains/testnetClarke";
++import {studionet} from "@/chains/studionet";
+ import {createClient} from "@/client/client";
+ import {Address} from "@/types/accounts";
+ import {TransactionHash} from "@/types/transactions";
+@@ -14,11 +15,15 @@ import {GenLayerChain} from "@/types";
+ 
+ const TIMEOUT = 30_000;
+ 
+-const testnets: {name: string; chain: GenLayerChain}[] = [
++const allNetworks: {name: string; chain: GenLayerChain}[] = [
+   {name: "Asimov", chain: testnetAsimov},
+   {name: "Bradbury", chain: testnetBradbury},
+   {name: "Clarke", chain: testnetClarke},
++  {name: "Studionet", chain: studionet},
+ ];
++// SMOKE_CHAINS=Studionet (comma list) picks networks; the default is the three testnets, as before.
++const picked = (process.env.SMOKE_CHAINS ?? "Asimov,Bradbury,Clarke").split(",").map(s => s.trim());
++const testnets = allNetworks.filter(({name}) => picked.includes(name));
+ 
+ for (const {name, chain} of testnets) {
+ 

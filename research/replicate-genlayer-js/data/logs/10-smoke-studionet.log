@@ -1,0 +1,191 @@
+
+ RUN  v2.1.1 /tmp/rjs/wt
+
+ ✓ tests/smoke.test.ts > Testnet Studionet - HTTP RPC > should fetch chain ID
+ ✓ tests/smoke.test.ts > Testnet Studionet - HTTP RPC > should fetch latest block number 1946ms
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getEpochInfo
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getActiveValidatorsCount
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getActiveValidators
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getEpochData for current epoch
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > isValidator returns boolean
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getValidatorInfo for an active validator
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getStakeInfo for validator self-stake
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getQuarantinedValidators returns array
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getBannedValidators returns array
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ × tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getStakingContract returns a contract instance
+   → Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ✓ tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > parseStakingAmount and formatStakingAmount round-trip
+ ✓ tests/smoke.test.ts > Testnet Studionet - Transaction Decoding > getTransaction should decode without crashing on a recent finalized tx 2098ms
+stderr | tests/smoke.test.ts > Testnet Studionet - GenLayer RPC (gen_call) > gen_call should be available on the RPC
+GenLayer RPC error (gen_call): Contract 0x0000000000000000000000000000000000000000 not found
+
+ ✓ tests/smoke.test.ts > Testnet Studionet - GenLayer RPC (gen_call) > gen_call should be available on the RPC 2135ms
+ ✓ tests/smoke.test.ts > Testnet Studionet - Account Balance > should fetch balance for an address 2083ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getEpochInfo
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getEpochInfo src/staking/actions.ts:757:24
+ ❯ tests/smoke.test.ts:57:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getActiveValidatorsCount
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getActiveValidatorsCount src/staking/actions.ts:867:24
+ ❯ tests/smoke.test.ts:69:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getActiveValidators
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getActiveValidators src/staking/actions.ts:861:24
+ ❯ tests/smoke.test.ts:75:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getEpochData for current epoch
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getEpochInfo src/staking/actions.ts:757:24
+ ❯ tests/smoke.test.ts:84:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > isValidator returns boolean
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getActiveValidators src/staking/actions.ts:861:24
+ ❯ tests/smoke.test.ts:92:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getValidatorInfo for an active validator
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getActiveValidators src/staking/actions.ts:861:24
+ ❯ tests/smoke.test.ts:104:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getStakeInfo for validator self-stake
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getActiveValidators src/staking/actions.ts:861:24
+ ❯ tests/smoke.test.ts:120:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getQuarantinedValidators returns array
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getQuarantinedValidators src/staking/actions.ts:894:24
+ ❯ tests/smoke.test.ts:136:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getBannedValidators returns array
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ getReadOnlyStakingContract src/staking/actions.ts:245:21
+ ❯ Object.getBannedValidators src/staking/actions.ts:900:24
+ ❯ tests/smoke.test.ts:141:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/smoke.test.ts > Testnet Studionet - Staking (read-only) > getStakingContract returns a contract instance
+Error: Staking is not supported on studio-based networks. Use testnet-asimov for staking operations.
+ ❯ getStakingAddress src/staking/actions.ts:229:13
+    227|     const stakingConfig = client.chain.stakingContract;
+    228|     if (!stakingConfig?.address || stakingConfig.address === "0x000000…
+    229|       throw new Error("Staking is not supported on studio-based networ…
+       |             ^
+    230|     }
+    231|     return stakingConfig.address as ViemAddress;
+ ❯ Object.getStakingContract src/staking/actions.ts:236:21
+ ❯ tests/smoke.test.ts:151:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 6 passed | 3 skipped (19)
+   Start at  12:37:33
+   Duration  10.33s (transform 832ms, setup 16ms, collect 1.56s, tests 8.51s, environment 0ms, prepare 76ms)
+
+JSON report written to /home/claude/kit/research/replicate-genlayer-js/data/results/10-smoke-studionet.vitest.json
+exit=1 wall=12s
