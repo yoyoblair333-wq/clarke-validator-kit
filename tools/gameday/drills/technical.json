@@ -1,0 +1,122 @@
+{
+ "_about": "Technical drills: each runs one glv-chaos experiment. Dry run by default; glv-gameday passes --i-understand only with --live, and glv-chaos still applies all its guards.",
+ "drills": [
+  {
+   "id": "tech-metrics-port-blocked",
+   "experiment": "metrics-port-blocked",
+   "title": "Monitoring goes blind (metrics blocked)",
+   "playbook": "node-falling-behind",
+   "severity": "SEV3",
+   "risk": "low",
+   "expected_actions": [
+    "Notice that metrics stopped, not just that the node is fine",
+    "Find the firewall rule with glv-doctor's mon.metrics_path check",
+    "Add an alert on the scrape target's up"
+   ]
+  },
+  {
+   "id": "tech-webdriver-crash",
+   "experiment": "webdriver-crash",
+   "title": "Webdriver process killed",
+   "playbook": "genvm-web-render-abuse",
+   "severity": "SEV3",
+   "risk": "low",
+   "expected_actions": [
+    "See the restart in docker ps or the watchdog log",
+    "Confirm the node kept voting",
+    "Note how long the restart took"
+   ]
+  },
+  {
+   "id": "tech-webdriver-hang",
+   "experiment": "webdriver-hang",
+   "title": "Webdriver frozen but 'running'",
+   "playbook": "genvm-web-render-abuse",
+   "severity": "SEV3",
+   "risk": "low",
+   "expected_actions": [
+    "Spot that 'running' is not 'healthy'",
+    "Use the playbook's first 5 minutes",
+    "Check whether the watchdog or an alert caught it first"
+   ]
+  },
+  {
+   "id": "tech-llm-provider-down",
+   "experiment": "llm-provider-down",
+   "title": "First LLM provider unreachable",
+   "playbook": "llm-provider-outage",
+   "severity": "SEV2",
+   "risk": "medium",
+   "expected_actions": [
+    "Read the try-order before the drill",
+    "Confirm the next candidate is on a different host",
+    "Check failed submissions after the run"
+   ]
+  },
+  {
+   "id": "tech-llm-rate-limited",
+   "experiment": "llm-rate-limited",
+   "title": "First LLM provider answers 429",
+   "playbook": "llm-provider-outage",
+   "severity": "SEV2",
+   "risk": "high",
+   "expected_actions": [
+    "Recognise 429 as 'overloaded' in the log",
+    "Decide whether to reorder the chain",
+    "Write the comms update from the playbook"
+   ]
+  },
+  {
+   "id": "tech-disk-fill-critical",
+   "experiment": "disk-fill-critical",
+   "title": "Disk down to 9% free",
+   "playbook": "resource-exhaustion",
+   "severity": "SEV2",
+   "risk": "medium",
+   "expected_actions": [
+    "Receive the disk alert on a phone",
+    "Name the safe things to delete and the unsafe ones",
+    "Plan a volume resize"
+   ]
+  },
+  {
+   "id": "tech-rpc-slow-link",
+   "experiment": "rpc-slow-link",
+   "title": "Chain RPC slow and lossy",
+   "playbook": "rpc-outage",
+   "severity": "SEV2",
+   "risk": "medium",
+   "expected_actions": [
+    "Watch blocks-behind during the fault",
+    "Tell local from network-wide causes",
+    "Decide whether a closer RPC region is needed"
+   ]
+  },
+  {
+   "id": "tech-cpu-saturation",
+   "experiment": "cpu-saturation",
+   "title": "CPU saturated by another process",
+   "playbook": "node-falling-behind",
+   "severity": "SEV2",
+   "risk": "medium",
+   "expected_actions": [
+    "Watch whether the node keeps up",
+    "Identify the noisy process",
+    "Decide on a bigger host or CPU limits"
+   ]
+  },
+  {
+   "id": "tech-node-restart",
+   "experiment": "node-restart",
+   "title": "Node restarted (your real restart cost)",
+   "playbook": "bad-upgrade",
+   "severity": "SEV2",
+   "risk": "medium",
+   "expected_actions": [
+    "Time the restart end to end, including precompile",
+    "Compare it with the failover threshold",
+    "Write the measured time into the upgrade plan"
+   ]
+  }
+ ]
+}

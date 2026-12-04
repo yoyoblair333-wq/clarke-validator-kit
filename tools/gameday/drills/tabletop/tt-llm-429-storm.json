@@ -1,0 +1,54 @@
+{
+ "id": "tt-llm-429-storm",
+ "title": "LLM 429 storm on your first provider",
+ "playbook": "llm-provider-outage",
+ "severity": "SEV2",
+ "summary": "A busy evening on the network. Your first-choice LLM provider starts rate-limiting. Nothing has crashed.",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 20
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "Your phone is quiet. The Grafana dashboard shows GenVM execution errors rising slowly.",
+   "ask": "Is anything wrong yet? What would you look at?"
+  },
+  {
+   "at_min": 3,
+   "text": "The node log shows several lines marked 'overloaded' with status 429 from the same provider.",
+   "ask": "What does GenVM do with a 429? Who answers next?"
+  },
+  {
+   "at_min": 6,
+   "text": "glv_llm_chain.py stats: provider A has 140 errors since start, provider B none. The try-order shows B second for text but no B candidate for image-json.",
+   "ask": "Which request types are now unprotected?"
+  },
+  {
+   "at_min": 10,
+   "text": "GenLayerConsensusSubmitFailing fires. Provider A's status page says 'elevated error rates'.",
+   "ask": "Severity? Who do you tell, and what do you say?"
+  },
+  {
+   "at_min": 15,
+   "text": "Provider B also starts returning 429 for one model.",
+   "ask": "Reorder, add a provider, or wait? What needs a module reload and what needs a full restart?"
+  },
+  {
+   "at_min": 25,
+   "text": "Provider A recovers.",
+   "ask": "What do you change so the next storm is a SEV3?"
+  }
+ ],
+ "expected_actions": [
+  "Read the actual try-order with glv-llm-chain",
+  "Identified which request types had no second host",
+  "Chose a reload (YAML) vs full restart (new key) correctly",
+  "Posted a SEV2 update using the comms template",
+  "Planned a second provider on a different gateway"
+ ],
+ "debrief": [
+  "How long between the first 429 and someone noticing?",
+  "Would an alert have fired earlier with a credit or error-rate rule?"
+ ]
+}

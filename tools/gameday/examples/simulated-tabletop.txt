@@ -1,0 +1,23 @@
+TABLETOP: LLM 429 storm on your first provider
+A busy evening on the network. Your first-choice LLM provider starts rate-limiting. Nothing has crashed.
+Playbook to use: playbooks/llm-provider-outage.md
+Keys: Enter = next inject, d = we detected it, m = mitigated, n <text> = note, q = end
+
+[T+0 min] Your phone is quiet. The Grafana dashboard shows GenVM execution errors rising slowly.
+   Facilitator asks: Is anything wrong yet? What would you look at?
+> 
+[T+3 min] The node log shows several lines marked 'overloaded' with status 429 from the same provider.
+   Facilitator asks: What does GenVM do with a 429? Who answers next?
+>    Detected at T+3.
+> > 
+[T+6 min] glv_llm_chain.py stats: provider A has 140 errors since start, provider B none. The try-order shows B second for text but no B candidate for image-json.
+   Facilitator asks: Which request types are now unprotected?
+>    Mitigated at T+6.
+> 
+Which expected actions did the team take or name? (y/n)
+  - Read the actual try-order with glv-llm-chain [y/n]:   - Identified which request types had no second host [y/n]:   - Chose a reload (YAML) vs full restart (new key) correctly [y/n]:   - Posted a SEV2 update using the comms template [y/n]:   - Planned a second provider on a different gateway [y/n]: 
+Score: 96.0 / 100 (Strong)  detect 40.0, mitigate 40.0, actions 16.0
+  - time to detect: T+3 min (target T+5)
+  - time to mitigate: T+6 min (target T+20)
+  - to practise: Posted a SEV2 update using the comms template
+Recorded: /var/lib/glv-gameday/drill-20270115T081330Z-tt-llm-429-storm.json and the after-action draft /var/lib/glv-gameday/drill-20270115T081330Z-tt-llm-429-storm.aar.md

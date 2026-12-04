@@ -1,0 +1,42 @@
+{
+ "id": "tt-stuck-appeal",
+ "title": "Appeal stuck while your node holds a seat",
+ "playbook": "stuck-appeal",
+ "severity": "SEV2",
+ "summary": "A transaction has been in AppealRevealing for minutes, and your node is on the appeal committee.",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 15
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "A dApp developer asks why their transaction has been in AppealRevealing for 6 minutes.",
+   "ask": "Is your node involved? How do you find out?"
+  },
+  {
+   "at_min": 4,
+   "text": "Your node log shows a commit for that transaction but no reveal yet. LLM calls are timing out.",
+   "ask": "What is the cost of a missed reveal? Restart now?"
+  },
+  {
+   "at_min": 8,
+   "text": "Your first LLM provider is down; the fallback is on the same gateway.",
+   "ask": "Which playbook do you switch to? What is the fastest safe fix?"
+  },
+  {
+   "at_min": 13,
+   "text": "Reveal submitted after you reordered the chain.",
+   "ask": "What do you report to the GenLayer team?"
+  }
+ ],
+ "expected_actions": [
+  "Checked whether the node held a committee seat",
+  "Did not restart between commit and reveal",
+  "Switched to the LLM playbook to unblock the submission",
+  "Reported the hash, phase and times to the team"
+ ],
+ "debrief": [
+  "Would an alert on failed submissions have caught this sooner?"
+ ]
+}

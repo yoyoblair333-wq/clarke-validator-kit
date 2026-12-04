@@ -1,0 +1,77 @@
+glv-gameday 0.1.0 - launch runbook (read-only)  [SIMULATED HOST]
+
+1. Host hardening
+  [PASS]      Hardware meets the documented minimums: Operating system: Ubuntu 24.04.1 LTS, x86_64; CPU cores: 8 cores; Memory: 15.3 GB installed; Swap: 16 GB swap, 5% used; Disk space: 100 GB free of 160 GB (62% free)
+  [PASS]      SSH: keys only, no password logins: password logins off; PermitRootLogin prohibit-password
+  [PASS]      Firewall on, inbound denied by default: ufw active, default deny incoming
+  [PASS]      Node ports not open to the internet: Ports closed to the internet: node ports are not open to outside addresses; Alloy UI: localhost only
+  [PASS]      Clock synchronised: Clock sync: synchronised by NTP
+  [PASS]      Unattended security updates on: unattended-upgrades enabled
+  [PASS]      SSH brute-force protection: fail2ban active
+  [CONFIRMED] Out-of-band console works: confirmed by the operator (--confirm)
+
+2. Key handling
+  [PASS]      Owner key is not on the validator server: no owner keystore or owner password file found on this server (names checked, contents never opened)
+  [PASS]      Operator keystore installed, owner-only permissions: 1 keystore file(s), owner-only
+  [PASS]      Secrets file is owner-only: Secrets file: present, owner-only (mode 600)
+  [PASS]      Operator and validator wallet set in config.yaml: operator 0xabab...abab, validator wallet 0xcdcd...cdcd
+  [PASS]      No API key inside RPC URLs: 2 endpoint URL(s), none carries a key-like part
+  [CONFIRMED] Owner key in cold storage: confirmed by the operator (--confirm)
+  [CONFIRMED] Operator keystore backed up and restore tested: confirmed by the operator (--confirm)
+  [CONFIRMED] One signer per operator key: confirmed by the operator (--confirm)
+  [CONFIRMED] Operator rotation rehearsed: confirmed by the operator (--confirm)
+
+3. Node install and version pin
+  [PASS]      Running release matches the version you pinned: running v0.6.1 = pin; previous release kept for rollback: v0.6.0
+  [PASS]      Release tarball matches its published SHA256: genlayer-node-linux-amd64-v0.6.1.tar.gz matches its SHA256SUMS line
+  [PASS]      Version accepted by glv-doctor: Node version: v0.6.1 (newest known: v0.6.1)
+  [PASS]      node.mode is validator, chain id and manifest set: validator mode, chain id 4221, manifest present
+  [PASS]      Node runs under supervision and starts on boot: Node process: running (systemd); Node restarts: 0 restarts since boot; Node log activity: last log line 20 seconds ago
+  [PASS]      Node is synced with the chain: Node RPC answers: chain id 4221; Chain id matches: 4221; Sync status: 0 blocks behind the chain tip
+  [PASS]      GenVM webdriver healthy, capped and supervised: Webdriver container: running, healthy; Webdriver watchdog: cron job is installed
+  [CONFIRMED] `genlayernode doctor` passes: confirmed by the operator (--confirm)
+
+4. LLM configuration
+  [FAIL]      Every enabled LLM backend has its key (the OPENAIKEY/OPENROUTERKEY trap): no enabled backend has its key set, so GenVM switches every backend off ('no valid backend detected') and the node votes Timeout on LLM transactions; OPENROUTERKEY is set but no enabled backend reads it
+              Fix: Use the release LLM config that reads your key (glv-autopilot offers this fix), or set the variable the active config reads. See research/docs-vs-code F01/F02. A new key in node.env needs a full restart.
+  [PASS]      No API key typed into the LLM config: every key is an ${ENV[...]} reference
+  [PASS]      Keys go where you think (F02): no OPENAIKEY-to-OpenRouter routing in use
+  [PASS]      glv-llm-chain lint has no failures: every request type (text, json, image-text, image-json) has a candidate
+  [FAIL]      No LLM-backend errors in the last 2 hours of the node log: 1 x 'no valid backend detected' (counts only; log lines are not copied)
+              Fix: Match the key names the active config reads with node.env, then restart the node.
+  [PASS]      Web module keeps its SSRF guard: always_allow_hosts is empty (the default)
+  [CONFIRMED] Provider credit and rate limits known: confirmed by the operator (--confirm)
+
+5. Provider diversity
+  [FAIL]      At least two usable providers on different hosts: 0 usable backend: no fallback. A 429 storm or an empty balance means Timeout votes
+              Fix: Add a second provider with its own key and credit (`glv_llm_chain.py chain`).
+  [WARN]      Each request type can fall back to another host: request type(s) with one host only: text, json, image-text, image-json
+              Fix: Add a model with the needed supports_json / supports_image flags on another provider.
+
+6. Monitoring and alerting
+  [PASS]      Phone alerts configured (down / stalled): Phone alerts: cron job and topic present
+  [PASS]      /health and /metrics answer: Health endpoint: /health returned 200; Metrics endpoint: 4 genlayer_node_ metrics
+  [PASS]      Metrics reach the monitoring container (the ufw incident): Metrics reach the monitoring container: a ufw rule allows it; Alloy: running
+  [PASS]      monitoring-pack alert rules loaded: the pack's key alerts are loaded (GenLayerNodeBlocksBehind, HostDiskSpaceCritical, GenLayerConsensusSubmitFailing, WebdriverContainerMissing, GenLayerChainRPCUnreachable)
+  [PASS]      glv-autopilot watching (optional): glv-autopilot active
+  [CONFIRMED] A test alert reached a phone today: confirmed by the operator (--confirm)
+
+7. Staking and join
+  [PASS]      GenLayer CLI new enough for the current join flow: genlayer CLI 0.40.3
+  [PASS]      Validator registered; operator on chain matches config: registered; operator 0xabab...abab matches config
+  [PASS]      Not banned or quarantined: not banned
+  [PASS]      Self-stake at or above the deployed minimum: self-stake 42,050 GEN >= minimum 42,000 GEN; epoch 3
+  [CONFIRMED] On-chain identity complete: confirmed by the operator (--confirm)
+  [CONFIRMED] Operator has gas: confirmed by the operator (--confirm)
+
+8. Go / no-go
+  [WARN]      A game-day drill was run in the last 14 days: no drill record in /var/lib/glv-gameday from the last 14 days
+              Fix: Run one tabletop before launch: `glv_gameday.py drill run tt-llm-429-storm` (about 20 minutes).
+  [CONFIRMED] On-call named for the first 48 hours: confirmed by the operator (--confirm)
+  [CONFIRMED] Rollback known for every change made today: confirmed by the operator (--confirm)
+  [CONFIRMED] Comms channel and template ready: confirmed by the operator (--confirm)
+
+Verdict: NO-GO  (blockers: llm.keys_match, llm.journal, diversity.providers)
+Summary: 3 fail, 2 warn, 32 pass, 13 confirmed
+Recorded: /var/lib/glv-gameday/20270115T080000Z-launch.json and .md (mode 600)
+Nothing on this server was changed.

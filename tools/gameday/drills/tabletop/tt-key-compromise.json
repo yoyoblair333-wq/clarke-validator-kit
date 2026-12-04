@@ -1,0 +1,50 @@
+{
+ "id": "tt-key-compromise",
+ "title": "Operator keystore found in a public backup",
+ "playbook": "key-compromise",
+ "severity": "SEV1",
+ "summary": "Someone reports that a backup archive containing your operator keystore and a text file with its passphrase is downloadable.",
+ "targets": {
+  "detect_min": 2,
+  "mitigate_min": 30
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "A message from a community member: 'your backup bucket is public, it has operator.json and a passwords.txt'.",
+   "ask": "Operator, owner or both? First action?"
+  },
+  {
+   "at_min": 3,
+   "text": "validator-info shows no operator transfer and no exits. The node is running normally.",
+   "ask": "Stop the node or keep it running? Why?"
+  },
+  {
+   "at_min": 8,
+   "text": "You start glv-rotate plan. It needs the owner wallet to initiate the transfer.",
+   "ask": "Where is the owner key, and is that machine clean?"
+  },
+  {
+   "at_min": 15,
+   "text": "Initiated. The transfer delay has not passed yet.",
+   "ask": "What runs meanwhile? Can both keys sign at once anywhere?"
+  },
+  {
+   "at_min": 35,
+   "text": "Transfer completed; new operator imported on a clean server.",
+   "ask": "What else must be rotated? What do you tell delegators?"
+  }
+ ],
+ "expected_actions": [
+  "Made the bucket private and preserved evidence",
+  "Checked on-chain activity from a clean machine",
+  "Used glv-rotate plan before run",
+  "Ensured no two nodes ran with one operator key",
+  "Rotated the other secrets (node password, RPC, LLM, SSH, ntfy)",
+  "Sent a comms update with no key material in it"
+ ],
+ "debrief": [
+  "Why was a passphrase stored next to the keystore?",
+  "How fast could the owner key be reached at 3 a.m.?"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "tt-rpc-outage",
+ "title": "Chain RPC returns 401",
+ "playbook": "rpc-outage",
+ "severity": "SEV2",
+ "summary": "The chain RPC starts refusing your key in the middle of an epoch.",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 15
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "GenLayerRollupRPCErrors fires; the node log shows 401 Unauthorized.",
+   "ask": "What does 401 usually mean here?"
+  },
+  {
+   "at_min": 4,
+   "text": "The RPC provider dashboard shows your key was rotated by a teammate last night.",
+   "ask": "Which kit script fixes it, and does it need a restart?"
+  },
+  {
+   "at_min": 7,
+   "text": "Other operators report no problem.",
+   "ask": "Local or network-wide? How does that change your comms?"
+  },
+  {
+   "at_min": 12,
+   "text": "After setkey.sh and one restart, blocks-behind falls.",
+   "ask": "What process change prevents a silent key rotation?"
+  }
+ ],
+ "expected_actions": [
+  "Read glv-doctor's rpc.upstream result",
+  "Used setkey.sh, not the URL, for the key",
+  "Restarted once, not in a loop",
+  "Recorded the change in /root/CHANGELOG"
+ ],
+ "debrief": [
+  "Who may rotate shared credentials, and how do they announce it?"
+ ]
+}

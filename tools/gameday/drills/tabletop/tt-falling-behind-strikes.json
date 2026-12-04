@@ -1,0 +1,49 @@
+{
+ "id": "tt-falling-behind-strikes",
+ "title": "Falling behind with one strike already",
+ "playbook": "node-falling-behind",
+ "severity": "SEV1",
+ "summary": "Your node recorded one idleness strike earlier this epoch. Now it is falling behind again.",
+ "targets": {
+  "detect_min": 3,
+  "mitigate_min": 15
+ },
+ "injects": [
+  {
+   "at_min": 0,
+   "text": "GenLayerNodeBlocksBehind fires: 12 blocks behind.",
+   "ask": "Given the earlier strike, what severity is this?"
+  },
+  {
+   "at_min": 2,
+   "text": "glv-doctor: 15-minute load 14 on 8 cores; disk 30% free; clock in sync.",
+   "ask": "Local or network-wide? How do you tell?"
+  },
+  {
+   "at_min": 5,
+   "text": "A teammate restarted the node 2 minutes ago without telling anyone. The log says it is precompiling.",
+   "ask": "What now? Restart again?"
+  },
+  {
+   "at_min": 9,
+   "text": "130 blocks behind. A second SlashedFromIdleness event for your validator appears.",
+   "ask": "What does a third strike mean this epoch? What is the next safe action?"
+  },
+  {
+   "at_min": 14,
+   "text": "The noisy process was a backup job. It is stopped; the node starts catching up.",
+   "ask": "What goes in the CHANGELOG and the after-action report?"
+  }
+ ],
+ "expected_actions": [
+  "Raised severity because of the existing strike",
+  "Compared with the public chain tip before restarting",
+  "Did not restart during precompile",
+  "Found the starving process",
+  "Agreed one-change-at-a-time and announced changes"
+ ],
+ "debrief": [
+  "Who is allowed to restart the node during an incident?",
+  "Should backups run inside the epoch window at all?"
+ ]
+}

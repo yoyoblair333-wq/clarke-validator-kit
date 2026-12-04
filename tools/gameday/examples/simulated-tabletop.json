@@ -1,0 +1,98 @@
+{
+ "tool": "glv-gameday",
+ "version": "0.1.0",
+ "kind": "drill",
+ "type": "tabletop",
+ "drill": "tt-llm-429-storm",
+ "title": "LLM 429 storm on your first provider",
+ "playbook": "llm-provider-outage",
+ "severity": "SEV2",
+ "team": "primary on-call, backup",
+ "started_at": "2027-01-15T08:00:45Z",
+ "targets": {
+  "detect_min": 5,
+  "mitigate_min": 20
+ },
+ "events": [
+  {
+   "at": "2027-01-15T08:01:30Z",
+   "wall_s": 90.0,
+   "scenario_min": 0,
+   "event": "start",
+   "detail": "drill started"
+  },
+  {
+   "at": "2027-01-15T08:03:00Z",
+   "wall_s": 180.0,
+   "scenario_min": 0,
+   "event": "inject",
+   "detail": "inject 1 shown"
+  },
+  {
+   "at": "2027-01-15T08:04:30Z",
+   "wall_s": 270.0,
+   "scenario_min": 3,
+   "event": "inject",
+   "detail": "inject 2 shown"
+  },
+  {
+   "at": "2027-01-15T08:06:00Z",
+   "wall_s": 360.0,
+   "scenario_min": 3,
+   "event": "detected",
+   "detail": "team identified the incident"
+  },
+  {
+   "at": "2027-01-15T08:07:30Z",
+   "wall_s": 450.0,
+   "scenario_min": 3,
+   "event": "note",
+   "detail": "checked try-order: image-json has no second host"
+  },
+  {
+   "at": "2027-01-15T08:09:00Z",
+   "wall_s": 540.0,
+   "scenario_min": 6,
+   "event": "inject",
+   "detail": "inject 3 shown"
+  },
+  {
+   "at": "2027-01-15T08:10:30Z",
+   "wall_s": 630.0,
+   "scenario_min": 6,
+   "event": "mitigated",
+   "detail": "team stated a working mitigation"
+  }
+ ],
+ "detected_at_min": 3,
+ "mitigated_at_min": 6,
+ "actions": {
+  "Read the actual try-order with glv-llm-chain": true,
+  "Identified which request types had no second host": true,
+  "Chose a reload (YAML) vs full restart (new key) correctly": true,
+  "Posted a SEV2 update using the comms template": false,
+  "Planned a second provider on a different gateway": true
+ },
+ "finished_at": "2027-01-15T08:12:00Z",
+ "wall_s": 720.0,
+ "score": {
+  "points": 96.0,
+  "of": 100,
+  "grade": "Strong",
+  "parts": {
+   "detect": 40.0,
+   "mitigate": 40.0,
+   "actions": 16.0
+  },
+  "time_to_detect_min": 3,
+  "time_to_mitigate_min": 6,
+  "notes": [
+   "time to detect: T+3 min (target T+5)",
+   "time to mitigate: T+6 min (target T+20)"
+  ],
+  "missed_actions": [
+   "Posted a SEV2 update using the comms template"
+  ]
+ },
+ "_note": "SIMULATED: produced with a simulated clock and scripted answers."
+}

@@ -1,0 +1,3009 @@
+{
+ "_note": "SIMULATED validator host for glv-gameday tests and walkthroughs. Values marked PLANTED are fake secrets that must never appear in any output.",
+ "root": true,
+ "now": 1800000000,
+ "files": {
+  "/opt/genlayer/current/configs/node/config.yaml": "rollup:\n  genlayerchainrpcurl: \"https://rpc.example-chain.invalid\"\n  genlayerchainwebsocketurl: \"wss://ws.example-chain.invalid\"\nconsensus:\n  consensusaddress: \"0x1111111111111111111111111111111111111111\"\n  chainid: 4221\n  manifestpath: configs/node/protocol-manifest.json\nnode:\n  mode: validator\n  operatorAddress: \"0xabababababababababababababababababababab\"\n  validatorWalletAddress: \"0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"\n  keystoredir: keystore\n",
+  "/opt/genlayer/current/configs/node/protocol-manifest.json": "{}",
+  "/opt/genlayer/current/opt/genvm/current/config/genvm-module-llm.yaml": "lua_script_path: ${exeDir}/../config/genvm-llm-default.lua\nbackends:\n  openrouter:\n    enabled: true\n    provider: openai-compatible\n    host: https://openrouter.ai/api\n    key: ${ENV[OPENROUTERKEY]}\n    meta: {priority: 20}\n    models:\n      openai/gpt-5.1: {supports_json: true, supports_image: true}\n  anthropic:\n    enabled: true\n    provider: anthropic\n    host: https://api.anthropic.com\n    key: ${ENV[ANTHROPICKEY]}\n    meta: {priority: 10}\n    models:\n      claude-sonnet: {supports_json: true, supports_image: true}\n  openai:\n    enabled: false\n    provider: openai-compatible\n    host: https://api.openai.com\n    key: ${ENV[OPENAIKEY]}\n    models:\n      gpt-5.1: {supports_json: true, supports_image: true}\n",
+  "/opt/genlayer/current/opt/genvm/current/config/genvm-module-web.yaml": "always_allow_hosts: []\n",
+  "/opt/genlayer/node.env": "OPENROUTERKEY=sk-or-v1-PLANTEDSECRETVALUE0123456789abcdef\nANTHROPICKEY=sk-ant-PLANTEDSECRET2xyz9876543210\nGENLAYERNODE_PASSWORD=planted-node-password-77\nGENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY=PLANTEDRPCKEY1234567890abcdef1234\n",
+  "/opt/genlayer/genlayer-node-linux-amd64-v0.6.1.tar.gz": "SIMULATED-TARBALL-v0.6.1\n",
+  "/opt/genlayer/genlayer-node_v0.6.1_SHA256SUMS": "8c76360f1b20274d0c904d32047a2be8ad0dcaf1629113e139f7767425d1933b  genlayer-node-linux-amd64-v0.6.1.tar.gz\n",
+  "/root/.gl-validator": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\n"
+ },
+ "modes": {
+  "/opt/genlayer/node.env": "600",
+  "/opt/genlayer/current/data/node/keystore": "700",
+  "/opt/genlayer/current/data/node/keystore/operator.json": "600"
+ },
+ "dirs": {
+  "/root/.genlayer/keystores": [
+   "operator.json"
+  ],
+  "/root": [
+   ".gl-validator",
+   ".ntfy_topic",
+   "clarke-validator-kit"
+  ],
+  "/opt/genlayer": [
+   "v0.6.0",
+   "v0.6.1",
+   "current",
+   "node.env"
+  ],
+  "/opt/genlayer/current/data/node/keystore": [
+   "operator.json"
+  ],
+  "/var/lib/glv-gameday": []
+ },
+ "links": {
+  "/opt/genlayer/current": "/opt/genlayer/v0.6.1"
+ },
+ "commands": {
+  "sshd -T": [
+   0,
+   "port 22\npermitrootlogin prohibit-password\npasswordauthentication no\npubkeyauthentication yes\n"
+  ],
+  "ufw status verbose": [
+   0,
+   "Status: active\nLogging: on (low)\nDefault: deny (incoming), allow (outgoing), disabled (routed)\n"
+  ],
+  "systemctl is-enabled unattended-upgrades": [
+   0,
+   "enabled\n"
+  ],
+  "systemctl is-active fail2ban": [
+   0,
+   "active\n"
+  ],
+  "systemctl is-enabled genlayer-node": [
+   0,
+   "enabled\n"
+  ],
+  "systemctl is-active glv-autopilot": [
+   0,
+   "active\n"
+  ],
+  "journalctl -u genlayer-node --since -2h --no-pager -o cat": [
+   0,
+   "INFO consensus round ok\nINFO block 812000\n"
+  ],
+  "docker inspect -f {{.HostConfig.Memory}} {{.HostConfig.RestartPolicy.Name}} genlayer-node-webdriver": [
+   0,
+   "4294967296 unless-stopped\n"
+  ],
+  "genlayer --version": [
+   0,
+   "0.40.3\n"
+  ],
+  "genlayer staking validator-info 0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd --json --network testnet-clarke": [
+   0,
+   "{\n  \"validator\": \"0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\n  \"owner\": \"0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\n  \"operator\": \"0xabababababababababababababababababababab\",\n  \"vStake\": \"42,050 GEN\",\n  \"banned\": \"Not banned\",\n  \"selfStakePendingDeposits\": \"None\"\n}"
+  ],
+  "genlayer staking epoch-info --network testnet-clarke": [
+   0,
+   "\n  Current Epoch: 3 (started 2h 0m ago)\n  Next Epoch:    in 21h 0m\n  Validator Min Stake: 42,000 GEN\n"
+  ]
+ },
+ "http": {
+  "http://127.0.0.1:9090/api/v1/rules": [
+   200,
+   "{\"status\": \"success\", \"data\": {\"groups\": [{\"rules\": [{\"name\": \"GenLayerNodeBlocksBehind\"}, {\"name\": \"HostDiskSpaceCritical\"}, {\"name\": \"GenLayerConsensusSubmitFailing\"}, {\"name\": \"WebdriverContainerMissing\"}, {\"name\": \"GenLayerChainRPCUnreachable\"}]}]}}"
+  ]
+ },
+ "doctor": {
+  "tool": "glv-doctor",
+  "version": "0.1.0",
+  "exit_code": 0,
+  "checks": [
+   {
+    "id": "host.os",
+    "title": "Operating system",
+    "status": "pass",
+    "detail": "Ubuntu 24.04.1 LTS, x86_64",
+    "fix": ""
+   },
+   {
+    "id": "host.cpu",
+    "title": "CPU cores",
+    "status": "pass",
+    "detail": "8 cores",
+    "fix": ""
+   },
+   {
+    "id": "host.ram",
+    "title": "Memory",
+    "status": "pass",
+    "detail": "15.3 GB installed",
+    "fix": ""
+   },
+   {
+    "id": "host.swap",
+    "title": "Swap",
+    "status": "pass",
+    "detail": "16 GB swap, 5% used",
+    "fix": ""
+   },
+   {
+    "id": "host.disk",
+    "title": "Disk space",
+    "status": "pass",
+    "detail": "100 GB free of 160 GB (62% free)",
+    "fix": ""
+   },
+   {
+    "id": "host.clock",
+    "title": "Clock sync",
+    "status": "pass",
+    "detail": "synchronised by NTP",
+    "fix": ""
+   },
+   {
+    "id": "node.running",
+    "title": "Node process",
+    "status": "pass",
+    "detail": "running (systemd)",
+    "fix": ""
+   },
+   {
+    "id": "node.restarts",
+    "title": "Node restarts",
+    "status": "pass",
+    "detail": "0 restarts since boot",
+    "fix": ""
+   },
+   {
+    "id": "node.logs",
+    "title": "Node log activity",
+    "status": "pass",
+    "detail": "last log line 20 seconds ago",
+    "fix": ""
+   },
+   {
+    "id": "node.version",
+    "title": "Node version",
+    "status": "pass",
+    "detail": "v0.6.1 (newest known: v0.6.1)",
+    "fix": ""
+   },
+   {
+    "id": "net.exposure",
+    "title": "Ports closed to the internet",
+    "status": "pass",
+    "detail": "node ports are not open to outside addresses",
+    "fix": ""
+   },
+   {
+    "id": "rpc.local",
+    "title": "Node RPC answers",
+    "status": "pass",
+    "detail": "chain id 4221",
+    "fix": ""
+   },
+   {
+    "id": "consensus.chainid",
+    "title": "Chain id matches",
+    "status": "pass",
+    "detail": "4221",
+    "fix": ""
+   },
+   {
+    "id": "node.sync",
+    "title": "Sync status",
+    "status": "pass",
+    "detail": "0 blocks behind the chain tip",
+    "fix": ""
+   },
+   {
+    "id": "ops.health",
+    "title": "Health endpoint",
+    "status": "pass",
+    "detail": "/health returned 200",
+    "fix": ""
+   },
+   {
+    "id": "ops.metrics",
+    "title": "Metrics endpoint",
+    "status": "pass",
+    "detail": "4 genlayer_node_ metrics",
+    "fix": ""
+   },
+   {
+    "id": "webdriver.health",
+    "title": "Webdriver container",
+    "status": "pass",
+    "detail": "running, healthy",
+    "fix": ""
+   },
+   {
+    "id": "webdriver.watchdog",
+    "title": "Webdriver watchdog",
+    "status": "pass",
+    "detail": "cron job is installed",
+    "fix": ""
+   },
+   {
+    "id": "secrets.file",
+    "title": "Secrets file",
+    "status": "pass",
+    "detail": "present, owner-only (mode 600)",
+    "fix": ""
+   },
+   {
+    "id": "mon.alerts",
+    "title": "Phone alerts",
+    "status": "pass",
+    "detail": "cron job and topic present",
+    "fix": ""
+   },
+   {
+    "id": "mon.alloy",
+    "title": "Alloy",
+    "status": "pass",
+    "detail": "running",
+    "fix": ""
+   },
+   {
+    "id": "mon.metrics_path",
+    "title": "Metrics reach the monitoring container",
+    "status": "pass",
+    "detail": "a ufw rule allows it",
+    "fix": ""
+   },
+   {
+    "id": "mon.alloy_ui",
+    "title": "Alloy UI",
+    "status": "pass",
+    "detail": "localhost only",
+    "fix": ""
+   }
+  ]
+ },
+ "chaos_reports": {
+  "webdriver-stop": {
+   "tool": "glv-chaos",
+   "version": "0.1.0",
+   "run_id": "20270115T080000Z-webdriver-stop",
+   "mode": "live",
+   "experiment": {
+    "name": "webdriver-stop",
+    "title": "The webdriver container is stopped",
+    "file": "webdriver-stop.yaml",
+    "sha256": "236d6eb8656f021696ad68d8829bcb417c19f24ccafdfaaadb95c7cb6fc258a2",
+    "fault": "webdriver-stop",
+    "fault_title": "Webdriver container stopped",
+    "params": {
+     "container": "genlayer-node-webdriver"
+    },
+    "duration_s": 0,
+    "one_shot": true,
+    "hard_limit_s": 720,
+    "expect": {
+     "recover_within_s": 420,
+     "detect_within_s": 360,
+     "max_failed_submissions": 0
+    },
+    "risk": "low"
+   },
+   "started_at": "2027-01-15T08:00:10Z",
+   "guards": [
+    {
+     "id": "named",
+     "status": "pass",
+     "detail": "experiment named explicitly: webdriver-stop",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "consent",
+     "status": "pass",
+     "detail": "--i-understand given",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "epoch",
+     "status": "pass",
+     "detail": "epoch 3; next epoch no earlier than in 19h 00m",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "activity",
+     "status": "pass",
+     "detail": "no GenVM executions and no consensus submissions in 10 s",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "baseline",
+     "status": "pass",
+     "detail": "steady state holds (2 probe(s))",
+     "overridable": false,
+     "overridden": false
+    }
+   ],
+   "epoch": {
+    "epoch": 3,
+    "start": 1799982000,
+    "end": 0,
+    "min_duration_s": 86400,
+    "next_epoch_earliest": 1800068400,
+    "overdue": null,
+    "selectable": true,
+    "selectable_count": 3,
+    "source": "eth_call"
+   },
+   "plan": {
+    "inject": [
+     "docker stop -t 10 genlayer-node-webdriver"
+    ],
+    "rollback": [
+     "docker start genlayer-node-webdriver",
+     "(compose_up_if_missing) recreate the webdriver from the kit's compose file if it is gone"
+    ]
+   },
+   "deadman": {
+    "unit": "glv-chaos-deadman-20270115T080000Z-webdriver-stop",
+    "fires_after_s": 780,
+    "script": "/var/lib/glv-chaos/20270115T080000Z-webdriver-stop/rollback.sh",
+    "armed": true
+   },
+   "rollback": {
+    "ran": true,
+    "steps": [
+     {
+      "step": "start the webdriver container if it is stopped",
+      "ok": true,
+      "detail": "rc=0"
+     },
+     {
+      "step": "recreate the webdriver from the kit's compose file if it is gone",
+      "ok": true,
+      "detail": "container exists"
+     }
+    ],
+    "clean": true,
+    "detail": "webdriver running"
+   },
+   "result": {
+    "verdict": "FAIL",
+    "checks": [
+     {
+      "id": "self-heal",
+      "ok": false,
+      "detail": "steady state 430.0 s after the fault, restored by rollback (limit 420 s, by self-healing)"
+     },
+     {
+      "id": "detect",
+      "ok": true,
+      "detail": "first kit detection after 310.0 s (limit 360 s) by prometheus_alert:WebdriverContainerMissing"
+     },
+     {
+      "id": "submissions",
+      "ok": true,
+      "detail": "failed consensus submissions: 0"
+     }
+    ],
+    "time_to_detect_s": 310.0,
+    "detected_by": {
+     "prometheus_alert:WebdriverContainerMissing": 310.0
+    },
+    "harness_saw_fault_at_s": 0.0,
+    "time_to_recover_s": 10.0,
+    "recovered_by": "rollback",
+    "outage_s": 430.0,
+    "rollback_at_s": 420.0,
+    "node_down_s": 0.0,
+    "max_blocks_behind": null,
+    "consensus_submissions": {
+     "total": 0,
+     "failed": 0,
+     "method": "delta of genlayer_node_consensus_submit_total by outcome"
+    },
+    "strike_risk": {
+     "level": "low",
+     "reasons": [
+      "no failed submissions, no downtime, never far behind"
+     ]
+    },
+    "aborted": null
+   },
+   "ended_at": "2027-01-15T08:07:50Z",
+   "timeline": [
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "deadman-armed",
+     "detail": "systemd fires the rollback script after 780 s"
+    },
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "inject",
+     "detail": "ok: stop the webdriver container"
+    },
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "fault-visible",
+     "detail": "webdriver=exited"
+    },
+    {
+     "t_s": 310.0,
+     "at": "2027-01-15T08:05:20Z",
+     "event": "detected",
+     "detail": "prometheus_alert:WebdriverContainerMissing"
+    },
+    {
+     "t_s": 420.0,
+     "at": "2027-01-15T08:07:10Z",
+     "event": "rollback",
+     "detail": "no self-healing within 420 s: repairing"
+    },
+    {
+     "t_s": 420.0,
+     "at": "2027-01-15T08:07:10Z",
+     "event": "rollback-step",
+     "detail": "ok: start the webdriver container if it is stopped"
+    },
+    {
+     "t_s": 420.0,
+     "at": "2027-01-15T08:07:10Z",
+     "event": "rollback-step",
+     "detail": "ok: recreate the webdriver from the kit's compose file if it is gone"
+    },
+    {
+     "t_s": 460.0,
+     "at": "2027-01-15T08:07:50Z",
+     "event": "recovered",
+     "detail": "steady state held for 30 s (by rollback)"
+    },
+    {
+     "t_s": 460.0,
+     "at": "2027-01-15T08:07:50Z",
+     "event": "deadman-disarmed",
+     "detail": "rc=0"
+    },
+    {
+     "t_s": 460.0,
+     "at": "2027-01-15T08:07:50Z",
+     "event": "verify",
+     "detail": "clean: webdriver running"
+    }
+   ],
+   "samples": [
+    {
+     "t_s": 0.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 10.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 20.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 30.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 40.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 50.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 60.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 70.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 80.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 90.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 100.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 110.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 120.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 130.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 140.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 150.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 160.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 170.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 180.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 190.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 200.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 210.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 220.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 230.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 240.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 250.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 260.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 270.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 280.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 290.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 300.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 310.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 320.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 330.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 340.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 350.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 360.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 370.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 380.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 390.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 400.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 410.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 420.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "exited",
+       "ok": false,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 430.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "healthy",
+       "ok": true,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 440.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "healthy",
+       "ok": true,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 450.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "healthy",
+       "ok": true,
+       "detail": ""
+      }
+     }
+    },
+    {
+     "t_s": 460.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "webdriver": {
+       "value": "healthy",
+       "ok": true,
+       "detail": ""
+      }
+     }
+    }
+   ],
+   "exit_code": 1,
+   "_note": "SIMULATED: produced by tests/fakehost.py, not by a live validator."
+  },
+  "llm-provider-down": {
+   "tool": "glv-chaos",
+   "version": "0.1.0",
+   "run_id": "20270115T080000Z-llm-provider-down",
+   "mode": "live",
+   "experiment": {
+    "name": "llm-provider-down",
+    "title": "The primary LLM provider is unreachable",
+    "file": "llm-provider-down.yaml",
+    "sha256": "53dc359d55c47737dc782a8514b86ba020ced61e720e199fca58ef4e1bc5b756",
+    "fault": "llm-blackhole",
+    "fault_title": "LLM provider unreachable (egress to its addresses rejected)",
+    "params": {
+     "backend": "openrouter",
+     "port": 443
+    },
+    "duration_s": 600,
+    "one_shot": false,
+    "hard_limit_s": 900,
+    "expect": {
+     "recover_within_s": 120,
+     "max_failed_submissions": 0
+    },
+    "risk": "medium"
+   },
+   "started_at": "2027-01-15T08:00:10Z",
+   "guards": [
+    {
+     "id": "named",
+     "status": "pass",
+     "detail": "experiment named explicitly: llm-provider-down",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "consent",
+     "status": "pass",
+     "detail": "--i-understand given",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "epoch",
+     "status": "pass",
+     "detail": "epoch 3; next epoch no earlier than in 19h 00m",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "activity",
+     "status": "pass",
+     "detail": "no GenVM executions and no consensus submissions in 10 s",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "baseline",
+     "status": "pass",
+     "detail": "steady state holds (2 probe(s))",
+     "overridable": false,
+     "overridden": false
+    },
+    {
+     "id": "fault.fallback",
+     "status": "pass",
+     "detail": "other provider host(s) configured: 1",
+     "overridable": false,
+     "overridden": false
+    }
+   ],
+   "epoch": {
+    "epoch": 3,
+    "start": 1799982000,
+    "end": 0,
+    "min_duration_s": 86400,
+    "next_epoch_earliest": 1800068400,
+    "overdue": null,
+    "selectable": true,
+    "selectable_count": 3,
+    "source": "eth_call"
+   },
+   "plan": {
+    "inject": [
+     "iptables -I OUTPUT 1 -d 104.18.2.115 -p tcp --dport 443 -m comment --comment glv-chaos:20270115T080000Z-llm-provider-down -j REJECT --reject-with tcp-reset",
+     "ip6tables -I OUTPUT 1 -d 2606:4700::6812:273 -p tcp --dport 443 -m comment --comment glv-chaos:20270115T080000Z-llm-provider-down -j REJECT --reject-with tcp-reset"
+    ],
+    "rollback": [
+     "iptables -D OUTPUT -d 104.18.2.115 -p tcp --dport 443 -m comment --comment glv-chaos:20270115T080000Z-llm-provider-down -j REJECT --reject-with tcp-reset",
+     "ip6tables -D OUTPUT -d 2606:4700::6812:273 -p tcp --dport 443 -m comment --comment glv-chaos:20270115T080000Z-llm-provider-down -j REJECT --reject-with tcp-reset"
+    ]
+   },
+   "deadman": {
+    "unit": "glv-chaos-deadman-20270115T080000Z-llm-provider-down",
+    "fires_after_s": 960,
+    "script": "/var/lib/glv-chaos/20270115T080000Z-llm-provider-down/rollback.sh",
+    "armed": true
+   },
+   "rollback": {
+    "ran": true,
+    "steps": [
+     {
+      "step": "remove the reject rule for 104.18.2.115",
+      "ok": true,
+      "detail": "removed 1"
+     },
+     {
+      "step": "remove the reject rule for 2606:4700::6812:273",
+      "ok": true,
+      "detail": "removed 1"
+     }
+    ],
+    "clean": true,
+    "detail": "0 glv-chaos rule(s) left"
+   },
+   "result": {
+    "verdict": "PASS",
+    "checks": [
+     {
+      "id": "recover",
+      "ok": true,
+      "detail": "steady state 0.0 s after rollback (limit 120 s)"
+     },
+     {
+      "id": "fault-effective",
+      "ok": true,
+      "detail": "provider reachable in 0 of 60 samples while blocked (a leak means more addresses than DNS gave)"
+     },
+     {
+      "id": "during",
+      "ok": true,
+      "detail": "0 sample(s) broke node_active, health_http, provider_reachable while the fault was on"
+     },
+     {
+      "id": "submissions",
+      "ok": true,
+      "detail": "failed consensus submissions: 0"
+     }
+    ],
+    "time_to_detect_s": null,
+    "detected_by": {},
+    "harness_saw_fault_at_s": null,
+    "time_to_recover_s": 0.0,
+    "recovered_by": "rollback",
+    "outage_s": 600.0,
+    "rollback_at_s": 600.0,
+    "node_down_s": 0.0,
+    "max_blocks_behind": 0,
+    "consensus_submissions": {
+     "total": 21,
+     "failed": 0,
+     "method": "delta of genlayer_node_consensus_submit_total by outcome"
+    },
+    "strike_risk": {
+     "level": "low",
+     "reasons": [
+      "no failed submissions, no downtime, never far behind"
+     ]
+    },
+    "aborted": null
+   },
+   "ended_at": "2027-01-15T08:10:40Z",
+   "timeline": [
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "deadman-armed",
+     "detail": "systemd fires the rollback script after 960 s"
+    },
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "inject",
+     "detail": "ok: reject new connections to 104.18.2.115"
+    },
+    {
+     "t_s": 0.0,
+     "at": "2027-01-15T08:00:10Z",
+     "event": "inject",
+     "detail": "ok: reject new connections to 2606:4700::6812:273"
+    },
+    {
+     "t_s": 600.0,
+     "at": "2027-01-15T08:10:10Z",
+     "event": "rollback",
+     "detail": "fault held for 600 s"
+    },
+    {
+     "t_s": 600.0,
+     "at": "2027-01-15T08:10:10Z",
+     "event": "rollback-step",
+     "detail": "ok: remove the reject rule for 104.18.2.115"
+    },
+    {
+     "t_s": 600.0,
+     "at": "2027-01-15T08:10:10Z",
+     "event": "rollback-step",
+     "detail": "ok: remove the reject rule for 2606:4700::6812:273"
+    },
+    {
+     "t_s": 630.0,
+     "at": "2027-01-15T08:10:40Z",
+     "event": "recovered",
+     "detail": "steady state held for 30 s (by rollback)"
+    },
+    {
+     "t_s": 630.0,
+     "at": "2027-01-15T08:10:40Z",
+     "event": "deadman-disarmed",
+     "detail": "rc=0"
+    },
+    {
+     "t_s": 630.0,
+     "at": "2027-01-15T08:10:40Z",
+     "event": "verify",
+     "detail": "clean: 0 glv-chaos rule(s) left"
+    }
+   ],
+   "samples": [
+    {
+     "t_s": 0.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 10.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 20.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 30.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 40.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 50.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 60.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 70.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 80.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 90.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 100.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 110.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 120.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 130.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 140.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 150.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 160.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 170.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 180.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 190.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 200.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 210.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 220.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 230.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 240.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 250.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 260.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 270.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 280.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 290.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 300.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 310.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 320.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 330.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 340.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 350.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 360.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 370.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 380.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 390.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 400.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 410.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 420.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 430.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 440.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 450.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 460.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 470.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 480.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 490.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 500.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 510.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 520.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 530.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 540.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 550.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 560.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 570.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 580.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 590.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 600.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": false,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 610.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": true,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 620.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": true,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    },
+    {
+     "t_s": 630.0,
+     "probes": {
+      "node_active": {
+       "value": "active",
+       "ok": true,
+       "detail": ""
+      },
+      "blocks_behind": {
+       "value": 0,
+       "ok": true,
+       "detail": ""
+      },
+      "health_http": {
+       "value": 200,
+       "ok": true,
+       "detail": ""
+      },
+      "provider_reachable": {
+       "value": true,
+       "ok": true,
+       "detail": "TCP 443 to the LLM provider"
+      }
+     }
+    }
+   ],
+   "exit_code": 0,
+   "_note": "SIMULATED: produced by tests/fakehost.py, not by a live validator."
+  }
+ }
+}
