@@ -1,0 +1,102 @@
+{
+ "payment_required": {
+  "x402Version": 2,
+  "error": "PAYMENT-SIGNATURE header is required",
+  "resource": {
+   "url": "http://127.0.0.1:8612/v1/summarize",
+   "description": "Summarise English text",
+   "mimeType": "application/json"
+  },
+  "accepts": [
+   {
+    "scheme": "exact",
+    "network": "eip155:31337",
+    "asset": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "amount": "250000",
+    "payTo": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "maxTimeoutSeconds": 120,
+    "extra": {
+     "name": "Test Stable",
+     "version": "1"
+    }
+   }
+  ],
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "spec_url": "http://127.0.0.1:8612/v1/spec",
+     "spec_sha256": "d9119bc6e15b37fe2c9b6b2cb61ecd803e439c80799d47a0b67902029df21921",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "dispute_window_seconds": 600,
+     "verdict_window_seconds": 3600,
+     "verdict_inbox": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+     "court": {
+      "network": "genlayer-studionet",
+      "gl_chain_id": 61999,
+      "contract": "0x5A7027Be21611d152D151aBb52D182B741D5f4EA",
+      "method": "judge"
+     },
+     "claim_id": "sha256(paymentId | sha256(request body) | sha256(response body) | sha256(spec))"
+    },
+    "schema": {
+     "type": "object",
+     "required": [
+      "spec_url",
+      "spec_sha256",
+      "escrow",
+      "dispute_window_seconds",
+      "court",
+      "claim_id"
+     ],
+     "properties": {
+      "spec_url": {
+       "type": "string"
+      },
+      "spec_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "escrow": {
+       "type": "string"
+      },
+      "dispute_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_inbox": {
+       "type": "string"
+      },
+      "court": {
+       "type": "object"
+      },
+      "claim_id": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "settlement_response": {
+  "success": true,
+  "payer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "transaction": "0xf0bc3a2c6a42ad630134aeab9b89d3667d74d297b989d743d3fb5ee2d3425c01",
+  "network": "eip155:31337",
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "payment_id": "f22e61b6c88e4951ff40f62376dfb3b9758d017604058b5580f399527632ce65",
+     "bind_tx": "b32237d8d4b725b3e8c11053360db8f983b1c0069a265363b455d48fe077d92b",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "request_sha256": "fc82c0bec219c86d00236e750da1c62e51584e2064926637b8fb1952a259d017",
+     "response_sha256": "49ee900f2b72aee2e4113c02314812dec4e76769fac00ffc136db194a2fab5d2",
+     "claim_id": "fb7dc611beab7cb3df310aec6eda286572d45fc7396db89f55b3b4b022efd2c4"
+    }
+   }
+  }
+ },
+ "request_b64": "eyJ0ZXh0IjogIlRoZSBSaXZlcnNpZGUgUHVibGljIExpYnJhcnkgd2lsbCBjaGFuZ2UgaXRzIG9wZW5pbmcgaG91cnMgZnJvbSBNb25kYXkgNiBKYW51YXJ5LiBUaGUgbWFpbiBicmFuY2ggd2lsbCBvcGVuIGF0IDkgYS5tLiBpbnN0ZWFkIG9mIDEwIGEubS4gb24gd2Vla2RheXMgYW5kIHdpbGwgY2xvc2UgYXQgOCBwLm0uIG9uIFRodXJzZGF5cywgb25lIGhvdXIgbGF0ZXIgdGhhbiBub3cuIFNhdHVyZGF5IGhvdXJzIHN0YXkgdGhlIHNhbWUsIGZyb20gMTAgYS5tLiB0byA0IHAubS4sIGFuZCB0aGUgbGlicmFyeSByZW1haW5zIGNsb3NlZCBvbiBTdW5kYXlzLiBUaGUgY2hhbmdlIGZvbGxvd3MgYSBzdXJ2ZXkgb2YgMSwyNDAgbWVtYmVycyBpbiB3aGljaCBtb3N0IGFza2VkIGZvciBlYXJsaWVyIG1vcm5pbmdzLiBUaGUgbGlicmFyeSBib2FyZCBhcHByb3ZlZCB0aGUgbmV3IHNjaGVkdWxlIG9uIDEyIE5vdmVtYmVyIHdpdGhvdXQgYWRkaW5nIHN0YWZmOyB0d28gcGFydC10aW1lIHBvc3RzIHdpbGwgYmUgbW92ZWQgZnJvbSB0aGUgYWZ0ZXJub29uIHRvIHRoZSBtb3JuaW5nIHNoaWZ0LiBUaGUgY2hpbGRyZW4ncyByZWFkaW5nIHJvb20ga2VlcHMgaXRzIGN1cnJlbnQgaG91cnMuIn0=",
+ "response_b64": "eyJzdW1tYXJ5IjogIkZyb20gNiBKYW51YXJ5IHRoZSBSaXZlcnNpZGUgUHVibGljIExpYnJhcnkncyBtYWluIGJyYW5jaCBvcGVucyBhdCA5IGEubS4gb24gd2Vla2RheXMgYW5kIGNsb3NlcyBhdCA4IHAubS4gb24gVGh1cnNkYXlzLiBTYXR1cmRheSBob3VycyBhcmUgdW5jaGFuZ2VkIGFuZCBpdCBzdGF5cyBjbG9zZWQgb24gU3VuZGF5cy4gVGhlIGJvYXJkIGFwcHJvdmVkIHRoZSBjaGFuZ2UgYWZ0ZXIgYSBtZW1iZXIgc3VydmV5LCBtb3ZpbmcgdHdvIHBhcnQtdGltZSBwb3N0cyB0byBtb3JuaW5ncyB3aXRob3V0IG5ldyBzdGFmZi4iLCAia2V5X3BvaW50cyI6IFsiV2Vla2RheSBvcGVuaW5nIG1vdmVzIGZyb20gMTAgYS5tLiB0byA5IGEubS4gZnJvbSA2IEphbnVhcnkuIiwgIlRodXJzZGF5IGNsb3NpbmcgbW92ZXMgb25lIGhvdXIgbGF0ZXIsIHRvIDggcC5tLiIsICJTYXR1cmRheSBob3VycyBhbmQgU3VuZGF5IGNsb3N1cmUgYXJlIHVuY2hhbmdlZC4iLCAiQSBzdXJ2ZXkgb2YgMSwyNDAgbWVtYmVycyBhc2tlZCBmb3IgZWFybGllciBtb3JuaW5nczsgbm8gc3RhZmYgYXJlIGFkZGVkLiJdLCAid29yZF9jb3VudCI6IDEwNywgImxhbmd1YWdlIjogImVuIn0="
+}

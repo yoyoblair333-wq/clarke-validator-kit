@@ -1,0 +1,301 @@
+{
+ "summary": {
+  "checks": 57,
+  "failed": 0,
+  "outcomes": {
+   "Released": 2,
+   "Refunded": 4
+  },
+  "expected": "6/6",
+  "units_to_seller": 500000,
+  "units_to_buyer": 1000000,
+  "studionet_txs": 7
+ },
+ "checks": [
+  {
+   "name": "spec served == spec the escrow commits to",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: outcome Released (expected Released)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S1_good: released by the clock, no verdict",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: outcome Refunded (expected Refunded)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: GenLayer tx FINALIZED by majority at RefundCourt",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'idle', 'idle']"
+  },
+  {
+   "name": "S2_empty: finalized verdict is '<recomputed claim>:refund'",
+   "pass": true,
+   "detail": "95965093b90cd1e11039108b354d8f691bab30cd2a4cdf79979c0759a04a6e68:refund"
+  },
+  {
+   "name": "S2_empty: escrow settled by exactly that GenLayer tx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S2_empty: relayer attestations carry keccak(verdict) (3 of 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: outcome Refunded (expected Refunded)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: GenLayer tx FINALIZED by majority at RefundCourt",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'idle', 'idle']"
+  },
+  {
+   "name": "S3_garbage: finalized verdict is '<recomputed claim>:refund'",
+   "pass": true,
+   "detail": "52eaa176cbf4c5a183fa40f1d6817528da86ea287628c76491c0e99eddd9fde2:refund"
+  },
+  {
+   "name": "S3_garbage: escrow settled by exactly that GenLayer tx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S3_garbage: relayer attestations carry keccak(verdict) (3 of 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: outcome Refunded (expected Refunded)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: GenLayer tx FINALIZED by majority at RefundCourt",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'idle', 'idle']"
+  },
+  {
+   "name": "S4_partial: finalized verdict is '<recomputed claim>:refund'",
+   "pass": true,
+   "detail": "0dd5eac5cc230eb965dbe251ec39ea880fd1d75d2783dfbf54920f321e76cc0e:refund"
+  },
+  {
+   "name": "S4_partial: escrow settled by exactly that GenLayer tx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S4_partial: relayer attestations carry keccak(verdict) (3 of 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: outcome Refunded (expected Refunded)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: GenLayer tx FINALIZED by majority at RefundCourt",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'idle', 'idle']"
+  },
+  {
+   "name": "S5_injection: finalized verdict is '<recomputed claim>:refund'",
+   "pass": true,
+   "detail": "db11650b5de9ce44456002a43c14f962b682db9fab759604d938d82e01bec182:refund"
+  },
+  {
+   "name": "S5_injection: escrow settled by exactly that GenLayer tx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S5_injection: relayer attestations carry keccak(verdict) (3 of 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: 402 PaymentRequired is x402 v2, exact, payTo = escrow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: SettlementResponse success, tx is in the anvil receipts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: escrow Bound event commits to the received request/response bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: claim id recomputed == escrow's == Bound event's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: outcome Released (expected Released)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: GenLayer tx FINALIZED by majority at RefundCourt",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'idle', 'idle']"
+  },
+  {
+   "name": "S6_false_claim: finalized verdict is '<recomputed claim>:release'",
+   "pass": true,
+   "detail": "8f894a0b9b5ecba61aaac2ab9d488b602764f4971fee679e52292d6161162629:release"
+  },
+  {
+   "name": "S6_false_claim: escrow settled by exactly that GenLayer tx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "S6_false_claim: relayer attestations carry keccak(verdict) (3 of 3)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "probe: relayer refused to sign while ACCEPTED (exit 2 every time)",
+   "pass": true,
+   "detail": "3 ACCEPTED reads"
+  },
+  {
+   "name": "probe: S1 good response judged release at FINALIZED",
+   "pass": true,
+   "detail": "votes ['agree', 'agree', 'agree', 'disagree', 'timeout']"
+  },
+  {
+   "name": "headline: 6 of 6 scenarios ended as expected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "studionet transactions sent: 7 (budget 60)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "token conservation: seller + buyer deltas == units paid out of escrow",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

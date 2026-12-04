@@ -1,0 +1,53 @@
+
+On success, the `SettlementResponse` MAY include a receipt in the `extensions` field, following the v2 extension structure:
+
+```
+extensions["offer-receipt"].info.receipt
+```
+
+This placement is the same for both x402 v1 and v2.
+
+See §6.2 and §6.3 for complete examples.
+
+**5.2 Receipt Payload Fields**
+
+The canonical receipt payload contains the following fields:
+
+| Field         | Type   | Required | Description                                                        |
+| ------------- | ------ | -------- | ------------------------------------------------------------------ |
+| `version`     | number | Yes      | Receipt payload schema version (currently `1`)                     |
+| `network`     | string | Yes      | Blockchain network identifier (CAIP-2 format, e.g., "eip155:8453") |
+| `resourceUrl` | string | Yes      | The paid resource URL                                              |
+| `payer`       | string | Yes      | Payer identifier (commonly a wallet address)                       |
+| `issuedAt`    | number | Yes      | Unix timestamp (seconds) when receipt was issued                   |
+| `transaction` | string | Optional | Blockchain transaction hash                                        |
+
+The receipt is **privacy-minimal** by default and intentionally omits transaction references to reduce correlation risk. Servers MAY include the optional `transaction` field when stronger verifiability is preferred over privacy. If `transaction` is included, verifiers can look up the payment amount on-chain.
+
+**Note**: Servers MUST convert v1 network identifiers (e.g., "base-sepolia") to CAIP-2 format (e.g., "eip155:84532") in the receipt payload.
+
+**5.3 EIP-712 Types for Receipt (Normative Schema)**
+
+The following `types` and `primaryType` are the canonical EIP-712 schema for receipts. Per §3.2.1, these definitions are used for signing and verification but MUST NOT be transmitted on the wire.
+
+```javascript
+{
+  "primaryType": "Receipt",
+  "types": {
+    "EIP712Domain": [
+      { "name": "name", "type": "string" },
+      { "name": "version", "type": "string" },
+      { "name": "chainId", "type": "uint256" }
+    ],
+    "Receipt": [
+      { "name": "version", "type": "uint256" },
+      { "name": "network", "type": "string" },
+      { "name": "resourceUrl", "type": "string" },
+      { "name": "payer", "type": "string" },
+      { "name": "issuedAt", "type": "uint256" },
+      { "name": "transaction", "type": "string" }
+    ]
+  }
+}
+```
+

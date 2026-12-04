@@ -1,0 +1,58 @@
+## Operator types
+
+`extra.operatorType` names the kind of `extra.captureAuthorizer`. That address is committed onchain as `PaymentInfo.operator`.
+
+Two kinds are specified: `"delegated"`, where the facilitator is the operator, and `"custom"`, where a custom smart contract is. A third value, `"policy"`, is RESERVED for the contract operators in [Future operator type: `policy`](#future-operator-type-policy); `extra.policy` is defined and bound into the payment's identity already, so that adding that type later changes no field and no derivation.
+
+The kinds are choices about who submits which calls. They are defined in terms of the escrow's own functions, referred to below as the **escrow ABI**. The **collect** operations are `authorize` and `charge` — whichever `extra.paymentFlow` selects for the client's payload. The **lifecycle** operations are `capture`, `void`, and `refund`. The signatures below are the v1.1 escrow. When `extra.authCaptureEscrow` is the v1.0 escrow, `charge` and `capture` take `uint16 feeBps` in place of `uint256 feeAmount`; `authorize`, `void`, and `refund` are identical across both. A `"custom"` operator MUST expose the collect ABI of the escrow it forwards to.
+
+
+| Operation   | Signature                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `authorize` | `authorize(PaymentInfo paymentInfo, uint256 amount, address tokenCollector, bytes collectorData)`                                      |
+| `charge`    | `charge(PaymentInfo paymentInfo, uint256 amount, address tokenCollector, bytes collectorData, uint256 feeAmount, address feeReceiver)` |
+| `capture`   | `capture(PaymentInfo paymentInfo, uint256 amount, uint256 feeAmount, address feeReceiver)`                                             |
+| `void`      | `void(PaymentInfo paymentInfo)`                                                                                                        |
+| `refund`    | `refund(PaymentInfo paymentInfo, uint256 amount, address tokenCollector, bytes collectorData)`                                         |
+
+
+### `"delegated"` — facilitator is the operator
+
+The facilitator is itself the operator and calls the escrow directly with the escrow ABI. `extra.captureAuthorizer` is an address the facilitator controls and submits from. It MAY be an EOA or a smart-contract account (for example an ERC-4337 account that is `msg.sender` via a user operation).
+
+When `extra.receiverAuthorizer` is a non-zero address, the facilitator relays collect and lifecycle operations. What the server gives up is enforcement: nothing onchain requires an authorizer signature, checks it against the one the server holds, or stops a capture the server never asked for, so the facilitator's own verification is the only gate. A server choosing `"delegated"` with a receiver authorizer is trusting the facilitator to relay exactly what the client payload and its own authorizer signed, and nothing else. That trust is bounded by the escrow's client-side guarantees — the client-signed maximum, the fee bounds, and `reclaim` after the capture deadline — but within those bounds it is trust, not proof.
+
+When `extra.receiverAuthorizer` is absent or the zero address, `"delegated"` is authorize-only: the facilitator may relay `authorize`, but MUST reject `charge` and `payload.type` of `"capture"`, `"void"`, or `"refund"`. Later lifecycle operations run out of band under the operator's own rules (for example a self-facilitating server that submits capture from the same smart-contract account through its own API).
+
+### `"custom"` — collect-only relay, lifecycle out of band
+
+`extra.captureAuthorizer` is a contract that is `PaymentInfo.operator`. It MUST expose the escrow ABI's collect entry points (`authorize` and `charge`) as permissionless — any caller, including the facilitator, MAY invoke them — and each MUST forward to the escrow. The facilitator relays only that collect call; it has no other way onto the operator, so an access-controlled collect entry point makes the kind unusable.
+
+`"custom"` is identified by its entry in the facilitator's operator allowlist and by exposing those collect wrappers, not by the mere presence of bytecode. A smart-contract account the facilitator submits from is `"delegated"`, even though it has deployed code.
+
+For the client, the payment ends where the protocol ends: it signs once, the collect settles, and it has paid. Everything after that is between the server and the operator — merchant, arbiter, payer, or any other party the operator's policy allows calls the operator or its periphery directly, with whatever ABI and authentication that operator defines, typically through the operator's own SDK. The facilitator is not involved in or aware of that call path.
+
+Because lifecycle is out of band, the operator MAY impose additional rules — time locks, freeze windows, role-gated capture or void, arbitration, streaming release, or a surface that does not match `capture`/`void`/`refund` — without changing the escrow, the facilitator, or the scheme. Those rules are neither relayed nor validated by the facilitator.
+
+### Validation before relaying
+
+At verification time the facilitator branches on `extra.operatorType` and applies the rules of the branch it lands in:
+
+- **`"custom"`** — `extra.captureAuthorizer` exposes the permissionless collect wrappers and is admitted by the facilitator's operator allowlist (see [`/supported`](#supported)), otherwise `invalid_auth_capture_evm_operator_type_mismatch` or `invalid_auth_capture_evm_operator_not_admitted`. `extra.policy` is absent or the zero address. The payload is a collect settle (`authorize` or `charge` per `extra.paymentFlow`), never a lifecycle payload.
+- **`"policy"`** — the appendix's rules apply, in [Future operator type: `policy`](#future-operator-type-policy). A facilitator that does not implement that type MUST reject it with `invalid_auth_capture_evm_unsupported_operator_type` rather than treat it as one of the other two.
+- **default** — the value MUST be `"delegated"` or absent, otherwise `invalid_auth_capture_evm_unsupported_operator_type`. `extra.captureAuthorizer` MUST be an address the facilitator controls and submits from, otherwise `invalid_auth_capture_evm_operator_not_admitted`. That lookup against its own submitters is the whole test: the facilitator calls the escrow directly here, so an address it does not control is refused whether or not it is somebody else's operator contract. `extra.policy` is absent or the zero address. Without a non-zero `receiverAuthorizer` the payload is a collect settle, not a lifecycle payload.
+
+### Operator fields per type
+
+`extra.captureAuthorizer` is the payment's **authority** — the only address the escrow accepts as `msg.sender` — and `extra.receiverAuthorizer` is its **consent**, the EIP-712 signer of the operations the client did not authorize. Three `extra` fields carry the operator model, and only these three differ by type; absent is read as the zero address throughout.
+
+
+| `extra` field        | `"delegated"`                                                                                                                                              | `"custom"`                                                                                                                          | `"policy"`                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `captureAuthorizer`  | REQUIRED — an address the facilitator controls and submits from                                                                                            | REQUIRED — the operator contract                                                                                                    | REQUIRED — the operator contract                                                        |
+| `receiverAuthorizer` | OPTIONAL for `authorize`; REQUIRED and non-zero for `charge` and relayed lifecycle, with the facilitator the only thing that checks the signature | OPTIONAL for `authorize`; REQUIRED and non-zero for `charge`, whose signature the facilitator checks before relaying | REQUIRED, non-zero — the operator verifies its signature onchain                        |
+| `policy`             | UNUSED — MUST be absent or zero                                                                                                                            | UNUSED — MUST be absent or zero                                                                                                     | OPTIONAL — zero selects the signature-only operator, non-zero names the policy contract |
+
+
+Every other `extra` field means the same thing in all three, as its [`extra` entry](#extra-fields) gives it.
+
