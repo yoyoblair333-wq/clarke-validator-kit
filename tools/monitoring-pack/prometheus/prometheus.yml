@@ -1,0 +1,79 @@
+# Example Prometheus config for one GenLayer validator host.
+# Everything listens on 127.0.0.1, so run Prometheus on the validator itself
+# (the docker-compose.yml in this folder does that with host networking).
+#
+# Every target carries the same `host` label. The alert rules and the dashboard
+# use it to tie the jobs together, so keep it identical across jobs.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+rule_files:
+  - rules/*.rules.yml
+
+scrape_configs:
+  # The node's own metrics (ops port, node.ops.endpoints.metrics: true).
+  - job_name: genlayer-node
+    static_configs:
+      - targets: ["127.0.0.1:9153"]
+        labels: {host: validator-1}
+
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["127.0.0.1:9100"]
+        labels: {host: validator-1}
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["127.0.0.1:8081"]
+        labels: {host: validator-1}
+
+  # The blackbox exporter itself.
+  - job_name: blackbox
+    static_configs:
+      - targets: ["127.0.0.1:9115"]
+        labels: {host: validator-1}
+
+  # GET /health on the ops port.
+  - job_name: genlayer-health
+    metrics_path: /probe
+    params: {module: [genlayer_health]}
+    static_configs:
+      - targets: ["http://127.0.0.1:9153/health"]
+        labels: {host: validator-1}
+    relabel_configs: &blackbox_relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  # eth_chainId on the node's RPC port.
+  - job_name: genlayer-rpc
+    metrics_path: /probe
+    params: {module: [genlayer_rpc_chainid]}
+    static_configs:
+      - targets: ["http://127.0.0.1:9151"]
+        labels: {host: validator-1}
+    relabel_configs: *blackbox_relabel
+
+  # gen_syncing on the node's RPC port.
+  - job_name: genlayer-sync
+    metrics_path: /probe
+    params: {module: [genlayer_rpc_sync]}
+    static_configs:
+      - targets: ["http://127.0.0.1:9151"]
+        labels: {host: validator-1}
+    relabel_configs: *blackbox_relabel
+
+  # eth_chainId on the public chain RPC, to tell "my node is broken" from
+  # "the chain RPC is down for everyone".
+  - job_name: genlayer-chain-rpc
+    metrics_path: /probe
+    params: {module: [genlayer_rpc_chainid]}
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["https://rpc.testnet-chain.genlayer.com/"]
+        labels: {host: validator-1}
+    relabel_configs: *blackbox_relabel

@@ -1,0 +1,528 @@
+# promtool unit tests. Run: promtool test rules prometheus/tests/*.test.yml
+# Each group feeds made-up samples to the rules and checks which alerts fire.
+rule_files:
+- ../rules/genlayer-node.rules.yml
+evaluation_interval: 1m
+tests:
+- name: 'healthy node: nothing fires'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - &id001
+    expr: count(ALERTS{alertstate="firing"})
+    eval_time: 3h
+    exp_samples: []
+- name: GenLayerNodeMetricsMissing
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeMetricsMissing",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeMetricsMissing",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeMetricsMissing",alertstate="firing",severity="warning",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeNotSynced
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x5 0x60
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeNotSynced",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeNotSynced",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeNotSynced",alertstate="firing",severity="warning",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeBlocksBehind
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 7x60
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeBlocksBehind",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeBlocksBehind",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeBlocksBehind",alertstate="firing",severity="warning",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeBlocksBehindCritical
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 250x60
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeBlocksBehindCritical",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeBlocksBehindCritical",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeBlocksBehindCritical",alertstate="firing",severity="critical",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeHealthDegraded
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 2x60
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeHealthDegraded",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeHealthDegraded",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeHealthDegraded",alertstate="firing",severity="warning",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeHopelesslyBehind
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 3x60
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeHopelesslyBehind",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeHopelesslyBehind",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeHopelesslyBehind",alertstate="firing",severity="critical",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenVMPermitsExhausted
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x5 0x60
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenVMPermitsExhausted",alertstate="firing"}
+    eval_time: 6m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenVMPermitsExhausted",alertstate="firing"}
+    eval_time: 9m
+    exp_samples:
+    - labels: ALERTS{alertname="GenVMPermitsExhausted",alertstate="firing",severity="critical",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerNodeRestartingOften
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x10 0+60x10 0+60x10 0+60x60
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeRestartingOften",alertstate="firing"}
+    eval_time: 15m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeRestartingOften",alertstate="firing"}
+    eval_time: 40m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeRestartingOften",alertstate="firing",severity="warning",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+      value: 1
+- name: GenLayerConsensusSubmitFailing
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: 0x5 0+1x60
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerConsensusSubmitFailing",alertstate="firing"}
+    eval_time: 5m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerConsensusSubmitFailing",alertstate="firing"}
+    eval_time: 15m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerConsensusSubmitFailing",alertstate="firing",severity="warning",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerOperatorConditionUnhealthy
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x5 0x60
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: 0x5 1x60
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerOperatorConditionUnhealthy",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerOperatorConditionUnhealthy",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerOperatorConditionUnhealthy",alertstate="firing",severity="warning",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+      value: 1
+- name: GenLayerRollupWebsocketFlapping
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: 0x5 0+1x60
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerRollupWebsocketFlapping",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerRollupWebsocketFlapping",alertstate="firing"}
+    eval_time: 20m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerRollupWebsocketFlapping",alertstate="firing",severity="warning",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerRollupRPCErrors
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: 0x5 0+12x60
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerRollupRPCErrors",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerRollupRPCErrors",alertstate="firing"}
+    eval_time: 30m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerRollupRPCErrors",alertstate="firing",severity="warning",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: 'a few blocks behind is normal: nothing fires'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 3x200
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - *id001
+- name: '5 to 99 blocks behind: warning only, not critical'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_blocks_behind{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 0x5 7x60
+  - series: genlayer_node_synced{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: genlayer_node_health_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: '0x200'
+  - series: genlayer_node_genvm_permits_current{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 32x200
+  - series: genlayer_node_uptime_seconds{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",component="node"}
+    values: 0+60x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="success"}
+    values: 0+1x200
+  - series: genlayer_node_consensus_submit_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",method="commit",outcome="failed"}
+    values: '0x200'
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="healthy"}
+    values: 1x200
+  - series: genlayer_node_operator_condition_state{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",condition="rollup_rpc",state="degraded"}
+    values: '0x200'
+  - series: genlayer_rollup_ws_disconnections_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",reason="eof"}
+    values: '0x200'
+  - series: genlayer_rollup_rpc_errors_total{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1",fault="provider",error_type="timeout"}
+    values: '0x200'
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeBlocksBehindCritical",alertstate="firing"}
+    eval_time: 1h
+    exp_samples: []

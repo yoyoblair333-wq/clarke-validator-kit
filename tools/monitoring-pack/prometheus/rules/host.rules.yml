@@ -1,0 +1,169 @@
+# Alerts built only on exporters whose metric names are standard:
+# Prometheus `up`, blackbox exporter, node exporter and cAdvisor.
+# They work on any GenLayer node version. Runbook: ../../RUNBOOK.md
+groups:
+  - name: genlayer-validator-probes
+    rules:
+      - alert: GenLayerMetricsEndpointDown
+        expr: up{job="genlayer-node"} == 0
+        for: 3m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node metrics endpoint is down on {{ $labels.host }}"
+          description: "Prometheus cannot scrape {{ $labels.instance }}. The node is stopped, still starting, or the metrics port is blocked."
+          runbook: "RUNBOOK.md#genlayermetricsendpointdown"
+
+      - alert: GenLayerHealthProbeFailing
+        expr: probe_success{job="genlayer-health"} == 0
+        for: 3m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node /health is failing on {{ $labels.host }}"
+          description: "GET {{ $labels.instance }} has not returned a 2xx answer for 3 minutes."
+          runbook: "RUNBOOK.md#genlayerhealthprobefailing"
+
+      - alert: GenLayerRPCProbeFailing
+        expr: probe_success{job="genlayer-rpc"} == 0
+        for: 3m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node RPC is not answering on {{ $labels.host }}"
+          description: "eth_chainId on {{ $labels.instance }} failed or returned a chain id other than 0x107d for 3 minutes."
+          runbook: "RUNBOOK.md#genlayerrpcprobefailing"
+
+      - alert: GenLayerNodeFarBehind
+        expr: probe_success{job="genlayer-sync"} == 0 and on(host) probe_success{job="genlayer-rpc"} == 1
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node is 100 or more blocks behind on {{ $labels.host }}"
+          description: "The RPC answers, but gen_syncing has reported blocksBehind of 100 or more for 10 minutes."
+          runbook: "RUNBOOK.md#genlayernodefarbehind"
+
+      - alert: GenLayerChainRPCUnreachable
+        expr: probe_success{job="genlayer-chain-rpc"} == 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Chain RPC is unreachable from {{ $labels.host }}"
+          description: "{{ $labels.instance }} has not answered eth_chainId from this server for 5 minutes."
+          runbook: "RUNBOOK.md#genlayerchainrpcunreachable"
+
+      - alert: GenLayerRPCSlow
+        expr: probe_duration_seconds{job="genlayer-rpc"} > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node RPC is slow on {{ $labels.host }}"
+          description: "A single eth_chainId call takes {{ $value | humanizeDuration }}. It normally takes a few milliseconds."
+          runbook: "RUNBOOK.md#genlayerrpcslow"
+
+      - alert: MonitoringTargetDown
+        expr: up{job=~"node-exporter|cadvisor|blackbox"} == 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Monitoring helper {{ $labels.job }} is down on {{ $labels.host }}"
+          description: "Prometheus cannot scrape {{ $labels.job }}. Alerts that depend on it will stay silent until it is back."
+          runbook: "RUNBOOK.md#monitoringtargetdown"
+
+  - name: genlayer-validator-host
+    rules:
+      - alert: HostDiskSpaceLow
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.20
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Less than 20% disk free on {{ $labels.host }}"
+          description: "{{ $value | humanizePercentage }} of the root disk is free."
+          runbook: "RUNBOOK.md#hostdiskspacelow"
+
+      - alert: HostDiskSpaceCritical
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.10
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Less than 10% disk free on {{ $labels.host }}"
+          description: "{{ $value | humanizePercentage }} of the root disk is free. A full disk stops the node."
+          runbook: "RUNBOOK.md#hostdiskspacecritical"
+
+      - alert: HostDiskWillFillIn24h
+        expr: predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 86400) < 0
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "Disk on {{ $labels.host }} will be full within a day"
+          description: "At the rate of the last 6 hours the root disk runs out in under 24 hours."
+          runbook: "RUNBOOK.md#hostdiskwillfillin24h"
+
+      - alert: HostMemoryLow
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Less than 10% memory available on {{ $labels.host }}"
+          description: "{{ $value | humanizePercentage }} of RAM is available."
+          runbook: "RUNBOOK.md#hostmemorylow"
+
+      - alert: HostSwapHeavy
+        expr: (1 - node_memory_SwapFree_bytes / node_memory_SwapTotal_bytes) > 0.50 and node_memory_SwapTotal_bytes > 0
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than half the swap is in use on {{ $labels.host }}"
+          description: "{{ $value | humanizePercentage }} of swap is used. The server is short of RAM."
+          runbook: "RUNBOOK.md#hostswapheavy"
+
+      - alert: HostCPUOverloaded
+        expr: node_load15 / on(host, instance) count by (host, instance) (node_cpu_seconds_total{mode="idle"}) > 1.5
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "CPU overloaded on {{ $labels.host }}"
+          description: "The 15-minute load is {{ $value | humanize }} times the number of cores."
+          runbook: "RUNBOOK.md#hostcpuoverloaded"
+
+      - alert: HostClockNotSynchronised
+        expr: node_timex_sync_status == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Clock is not synchronised on {{ $labels.host }}"
+          description: "The kernel reports the clock is not being kept in sync by NTP."
+          runbook: "RUNBOOK.md#hostclocknotsynchronised"
+
+      - alert: HostClockDrift
+        expr: abs(node_timex_offset_seconds) > 0.5
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Clock is off by more than half a second on {{ $labels.host }}"
+          description: "The clock is {{ $value | humanizeDuration }} away from its time source."
+          runbook: "RUNBOOK.md#hostclockdrift"
+
+      - alert: HostRebooted
+        expr: time() - node_boot_time_seconds < 600
+        labels: {severity: info}
+        annotations:
+          summary: "{{ $labels.host }} rebooted in the last 10 minutes"
+          description: "The server restarted. Check that the node and the webdriver came back."
+          runbook: "RUNBOOK.md#hostrebooted"
+
+  - name: genlayer-validator-webdriver
+    rules:
+      - alert: WebdriverContainerMissing
+        expr: absent(container_last_seen{name="genlayer-node-webdriver"}) and on() up{job="cadvisor"} == 1
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Webdriver container is not running"
+          description: "cAdvisor is up but sees no container named genlayer-node-webdriver."
+          runbook: "RUNBOOK.md#webdrivercontainermissing"
+
+      - alert: WebdriverContainerRestartingOften
+        expr: changes(container_start_time_seconds{name="genlayer-node-webdriver"}[1h]) >= 3
+        labels: {severity: warning}
+        annotations:
+          summary: "Webdriver restarted {{ $value }} times in an hour on {{ $labels.host }}"
+          description: "The webdriver keeps being restarted, by the watchdog or by Docker."
+          runbook: "RUNBOOK.md#webdrivercontainerrestartingoften"

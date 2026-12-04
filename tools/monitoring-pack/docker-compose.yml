@@ -1,0 +1,79 @@
+# Optional local monitoring stack for one validator host.
+# NOT run by the pack's tests (the build sandbox has no Docker). Read before use.
+#
+# Every service uses the host's network and listens on 127.0.0.1 only:
+#   - Prometheus can reach the node's metrics on 127.0.0.1:9153 without any
+#     firewall rule (the ufw / 172.16.0.0/12 problem only affects containers on
+#     a Docker bridge network);
+#   - nothing is published to the internet. Open Grafana through an SSH tunnel:
+#       ssh -L 3000:127.0.0.1:3000 root@your-server    then http://localhost:3000
+#
+# Start:  docker compose -f docker-compose.yml up -d
+# Stop:   docker compose -f docker-compose.yml down
+services:
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.listen-address=127.0.0.1:9090
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    network_mode: host
+    pid: host
+    restart: unless-stopped
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=127.0.0.1:9100
+    volumes:
+      - /:/host:ro,rslave
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+      - --web.listen-address=127.0.0.1:9115
+    volumes:
+      - ./blackbox:/etc/blackbox:ro
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    network_mode: host
+    privileged: true
+    restart: unless-stopped
+    command:
+      - --listen_ip=127.0.0.1
+      - --port=8081
+      - --docker_only=true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    devices:
+      - /dev/kmsg
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_SERVER_HTTP_PORT: "3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/genlayer-validator.json:/var/lib/grafana/dashboards/genlayer-validator.json:ro
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  prometheus_data:
+  grafana_data:
