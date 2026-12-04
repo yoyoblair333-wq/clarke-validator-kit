@@ -23,6 +23,11 @@ Inputs (data/)
   admin_keys.csv   address, label, source (from ../upgrade-keys/data)
   stake_bradbury_by_name.csv   name, stake (from ../stake-economics/data);
                    used only as a cross-check of validators.csv
+  signature_check.csv   check, subject, result, read_at, note: the RPC's client
+                   version and chain id, and the type and signature fields of
+                   the 12 sample transactions, read by hand at about block
+                   812,000. An input: this script summarises it, it does not
+                   regenerate it.
 
 Classes
   contract            code size > 0 and not 23 bytes
@@ -44,8 +49,11 @@ chains (32 + 32 + 1), from which the public key is recovered.
 Assumptions (stated in README.md, not tested by this script)
   1. An account with no code can only originate a transaction that carries a
      secp256k1 ECDSA signature, as in the standard Ethereum transaction types.
-     The transaction type and signature fields of individual transactions were
-     not read, and which stack and version chain 4221 runs was not established.
+     Support: the RPC identifies as an Arbitrum Nitro client, and the 12 sample
+     transactions are type 0x2 with r, s and yParity (signature_check.csv).
+     Public-key recovery was not run and no owner-address transaction was
+     sampled, so for owners exposure is inferred from the transaction count
+     plus the chain's transaction format.
   2. In the signature-size table, each commit event and each reveal event
      stands for one signature. That is an assumption about how votes are
      authenticated, taken from 12 sampled transactions, not a measured fact.
@@ -247,8 +255,9 @@ def main():
          "rpc": meta["rpc"],
          "assumptions": {
              "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 "
-                                   "ECDSA signature (standard Ethereum transaction types); transaction types and "
-                                   "signature fields were not read",
+                                   "ECDSA signature (standard Ethereum transaction types); checked by signature "
+                                   "fields only on the 12 sample transactions (see signature_check); for owner "
+                                   "addresses it is inferred from the transaction count and the transaction format",
              "one_signature_per_vote_event": "each commit event and each reveal event is counted as one signature; "
                                              "assumed, not measured",
              "no_key_recovery_in_fips_204_205": "ML-DSA and SLH-DSA verification needs the public key as an input"},
@@ -443,6 +452,23 @@ def main():
                                 "by_sender_and_target": {"%s -> %s" % k: n for k, n in sorted(sc.items())},
                                 "distinct_operator_senders": len({r[2] for r in samp_rows if r[3] == "operator"}),
                                 "selectors": dict(Counter(r[6] for r in samp_rows))}
+
+    # the hand-read check of client version and signature fields
+    sc_path = os.path.join(DATA, "signature_check.csv")
+    if os.path.exists(sc_path):
+        rows = read_csv(sc_path)
+        txr = [r for r in rows if r["check"] == "transaction_type_and_signature_fields"]
+        sample_from = {r[1]: r[3] for r in samp_rows}
+        S["signature_check"] = {
+            "source": "data/signature_check.csv, read by hand at about block 812,000",
+            "client_version": next((r["result"] for r in rows if r["check"] == "web3_clientVersion"), None),
+            "chain_id_hex": next((r["result"] for r in rows if r["check"] == "eth_chainId"), None),
+            "transactions_checked": len(txr),
+            "type_0x2_with_r_s_yParity": sum(1 for r in txr if r["result"].startswith("type 0x2") and "yParity" in r["result"]),
+            "checked_that_are_in_the_sample": sum(1 for r in txr if r["subject"] in sample_from),
+            "sent_by_operator_addresses": sum(1 for r in txr if sample_from.get(r["subject"]) == "operator"),
+            "sent_by_owner_addresses": sum(1 for r in txr if sample_from.get(r["subject"]) == "owner"),
+            "public_key_recovery_run": False}
 
     # cross-check of names and stake against the stake-economics study
     by_name = {r["name"]: float(r["stake"]) for r in read_csv(os.path.join(DATA, "stake_bradbury_by_name.csv"))}
