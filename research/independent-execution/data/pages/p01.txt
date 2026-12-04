@@ -1,0 +1,77 @@
+rollup:
+  genlayerchainrpcurl: https://rpc.testnet-chain.genlayer.com/
+  genlayerchainwebsocketurl: wss://rpc.testnet-chain.genlayer.com/
+  provider: conduit
+consensus:
+  consensusaddress: '0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E'
+  manifestpath: configs/node/protocol-manifest.json
+  chainid: '4221'
+  genesis: 713692
+datadir: ./data/node
+logging:
+  level: INFO
+  json: false
+  file:
+    enabled: true
+    level: DEBUG
+    folder: logs
+    maxsize: 10
+    maxage: 7
+    maxbackups: 100
+    localtime: false
+    compress: true
+node:
+  mode: validator
+  validatorWalletAddress: '__VALIDATOR__'
+  operatorAddress: '__OPERATOR__'
+  admin:
+    port: 9155
+  rpc:
+    port: 9151
+    endpoints:
+      genlayer:
+        enabled: true
+      genlayer_debug:
+        enabled: false
+      ethereum:
+        enabled: true
+      zksync:
+        enabled: false
+  ops:
+    port: 9153
+    endpoints:
+      metrics: true
+      health: true
+  network: clarke
+genvm:
+  root_dir: ./opt/genvm/current
+  start_manager: true
+  manager_url: http://127.0.0.1:3999
+  permits: 32
+  sync_permits: 256
+  sync_wait_timeout: 20s
+  replay:
+    scheduler: lanes
+    parallel_enabled: false
+    workers: 4
+    consensus_reserve_permits: 2
+    replay_floor_permits: 1
+    max_journal_bytes: 268435456
+    reorg_history_blocks: 4096
+    max_reorg_journal_bytes: 268435456
+merkleforest:
+  maxdepth: 16
+  dbpath: ./data/node/merkle/forest/data.db
+  indexdbpath: ./data/node/merkle/index.db
+merkletree:
+  maxdepth: 16
+  dbpath: ./data/node/merkle/tree/
+metrics:
+  interval: 15s
+  collectors:
+    node:
+      enabled: true
+    genvm:
+      enabled: true
+    webdriver:
+      enabled: true
