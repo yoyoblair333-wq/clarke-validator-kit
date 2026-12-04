@@ -1,0 +1,526 @@
+{
+ "pinned_source": "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+ "network": "studionet (https://studio.genlayer.com/api, chain 61999)",
+ "files": [
+  {
+   "path": "data/inputs/README.87ddb68.md",
+   "sha256": "7dfd940f42c32b28e4873b8c7c0b0cfa93293befaf726ab6b3f2c4489fad905c",
+   "bytes": 16949,
+   "producer": "copy of README.md at the pin",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/inputs/README.comma-fixed.md",
+   "sha256": "f110b920b29d87a758101440ea35df0267c9b801726d5e18c26ed81db4310f2b",
+   "bytes": 16950,
+   "producer": "README.md at the pin with one comma added (line 79)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/inputs/repo-refs-and-toolchain.txt",
+   "sha256": "13282ddef1287e38368e9a1c80d081a742f3f2432c33f2b11a389986d8a5fc43",
+   "bytes": 765,
+   "producer": "git log/merge-base on the clone, npm view dist-tags, tool --version",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/logs/01-unit.log",
+   "sha256": "20935a98f22f3bf81303aab0038b90bf9c8d5efab06471b168b40010e46bbb72",
+   "bytes": 38786,
+   "producer": "run_all.sh step 1: CI=true npm test (vitest --typecheck)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/logs/02-lint.log",
+   "sha256": "0c7cb4ba10ed6c16eeeb44fddf385071fd42d0550e5885d21271f2015a526840",
+   "bytes": 16,
+   "producer": "run_all.sh step 2: npx eslint . --ext .ts (no --fix)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/logs/03-smoke.log",
+   "sha256": "e7a1c9a3538b68959c7fa45ac5ee7b433db40965800806d7f83a56365cd73752",
+   "bytes": 908863,
+   "producer": "run_all.sh step 3: npm run test:smoke",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/logs/04-studionet-run1.log",
+   "sha256": "2906d88bcbe31b587fedfd7f0ea5929960bbe4070c6609ad5818f07a2cad2b85",
+   "bytes": 3151,
+   "producer": "run_all.sh step 4: scripts/studionet_e2e.mjs (console)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "studionet"
+   ]
+  },
+  {
+   "path": "data/logs/05-smoke-patched.log",
+   "sha256": "4bdd69cb81e2c3bbaf6619896ef49c55e4918b53dc2ff8f4a96d3d121b9dbd34",
+   "bytes": 913243,
+   "producer": "run_all.sh step 5: test:smoke with patch 01",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/01-*"
+   ]
+  },
+  {
+   "path": "data/logs/06-unit-patched.log",
+   "sha256": "9219a2b30198a033b344ab4d862ab57d2f77bcb302f768d6dea11fa2bc8465a1",
+   "bytes": 39044,
+   "producer": "run_all.sh step 6: npm test with patch 03",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*"
+   ]
+  },
+  {
+   "path": "data/logs/07-readme-typecheck.log",
+   "sha256": "2ca623d457903be10cff4612eb9c528d47cb5cf5ca0fc644ff6e38d7e153c476",
+   "bytes": 968,
+   "producer": "scripts/readme_typecheck.py on the pinned README",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "data/inputs/README.87ddb68.md"
+   ]
+  },
+  {
+   "path": "data/logs/07b-readme-typecheck-comma-fixed.log",
+   "sha256": "09c7d4eaf265687d75f17bef29a989d073fada79dcb3943dbe49241993fb5f1d",
+   "bytes": 1255,
+   "producer": "scripts/readme_typecheck.py, README with only the missing comma fixed",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "data/inputs/README.comma-fixed.md"
+   ]
+  },
+  {
+   "path": "data/logs/09-readme-typecheck-patched.log",
+   "sha256": "2034717945457200c6afa223a01ce4162fe6ff85039efc559a8da007a20b54b4",
+   "bytes": 380,
+   "producer": "scripts/readme_typecheck.py on README with patch 04",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/04-*"
+   ]
+  },
+  {
+   "path": "data/logs/10-smoke-studionet-requests.jsonl",
+   "sha256": "91d1a5c9b2ac0491894cf7658d7bd4cc4ecd3836cadd50f824a1edfc89293021",
+   "bytes": 483,
+   "producer": "run_all.sh step 10: test:smoke, patches 01+02, SMOKE_CHAINS=Studionet, throttled",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/01-*",
+    "patches/02-*"
+   ]
+  },
+  {
+   "path": "data/logs/10-smoke-studionet.log",
+   "sha256": "583e7a42364bf9a063227521944b38628b9af540354f23c896327c35df8875bf",
+   "bytes": 11452,
+   "producer": "run_all.sh step 10: test:smoke, patches 01+02, SMOKE_CHAINS=Studionet, throttled",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/01-*",
+    "patches/02-*"
+   ]
+  },
+  {
+   "path": "data/logs/11-studionet-patched-fundAccount.log",
+   "sha256": "c656d097678fe9bcbaf0a648ac12246e9c5961f1e1c60181657386fc1e87b971",
+   "bytes": 375,
+   "producer": "run_all.sh step 11: scripts/studionet_e2e.mjs --only S02 on the patch-03 build (console)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*"
+   ]
+  },
+  {
+   "path": "data/logs/12-build-results.log",
+   "sha256": "0cc8cfedcefc8873e7224a8e9c2a0f8e04f7be335e1a6605eb6067dc3d0c5564",
+   "bytes": 2650,
+   "producer": "scripts/build_results.py (console)",
+   "inputs": [
+    "data/results/",
+    "data/studionet/"
+   ]
+  },
+  {
+   "path": "data/results/01-unit.vitest.json",
+   "sha256": "1fb8396e4f603e19818ff4bf577fc7cc657e049bfc14975eb39158680670dbed",
+   "bytes": 92651,
+   "producer": "run_all.sh step 1 (vitest JSON reporter)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/results/03-smoke.vitest.json",
+   "sha256": "9681714fc865c7cd226971556798e4c85ed8ca85292e463e7e63ecd586ca6424",
+   "bytes": 56983,
+   "producer": "run_all.sh step 3 (vitest JSON reporter)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/results/05-smoke-patched.vitest.json",
+   "sha256": "d5a7baeb426e114a0b9402d059fb804f3ea5b55318ef9b9b68404920c57022f2",
+   "bytes": 59540,
+   "producer": "run_all.sh step 5 (vitest JSON reporter)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/01-*"
+   ]
+  },
+  {
+   "path": "data/results/06-unit-patched.vitest.json",
+   "sha256": "94d7f4494c689ce0c5afe266d80a5a796d4428afe6265bab0200d48c6e16b52b",
+   "bytes": 93116,
+   "producer": "run_all.sh step 6 (vitest JSON reporter)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*"
+   ]
+  },
+  {
+   "path": "data/results/07-readme-typecheck.json",
+   "sha256": "15dc975a5d64ffbbf3cbf72f9c86d3a7d7a57cfedb22c3916db1266e7f359e7c",
+   "bytes": 4122,
+   "producer": "scripts/readme_typecheck.py on the pinned README",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "data/inputs/README.87ddb68.md"
+   ]
+  },
+  {
+   "path": "data/results/07b-readme-typecheck-comma-fixed.json",
+   "sha256": "36966bfd9f9e62316f069d0eec39286ddd0665ba2e2e9bab00a155a47b6b53af",
+   "bytes": 4409,
+   "producer": "scripts/readme_typecheck.py, README with only the missing comma fixed",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "data/inputs/README.comma-fixed.md"
+   ]
+  },
+  {
+   "path": "data/results/08-readme-runtime-probe.json",
+   "sha256": "66a1de74bdfeaf1bd8f5a48adc9daabb74b3150406070bacea52732beddb1201",
+   "bytes": 225,
+   "producer": "scripts/readme_runtime_probe.mjs (offline)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "data/results/09-readme-typecheck-patched.json",
+   "sha256": "b764078e2ccf205c4c91a57ddf16c10723712ca67950d85430e76384ea37563b",
+   "bytes": 3164,
+   "producer": "scripts/readme_typecheck.py on README with patch 04",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/04-*"
+   ]
+  },
+  {
+   "path": "data/results/10-smoke-studionet.vitest.json",
+   "sha256": "0c40a5bbf974a33ccac2fb5fe020fa6067c286948ebfdf89ffd3aae92dfa671d",
+   "bytes": 15025,
+   "producer": "run_all.sh step 10 (vitest JSON reporter)",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/01-*",
+    "patches/02-*"
+   ]
+  },
+  {
+   "path": "data/results/readme_diagnostics.csv",
+   "sha256": "1d0c2a60d4612084df5954d3634231db426d0b75a41b79062cbd89fa2a9e030d",
+   "bytes": 3617,
+   "producer": "scripts/build_results.py",
+   "inputs": [
+    "data/results/0[79]*readme-typecheck*.json"
+   ]
+  },
+  {
+   "path": "data/results/studionet_steps.csv",
+   "sha256": "4a6c8d3f0e2f3deb2e708d3e4423905f119e25a4ab8e0313e165224c6c19b94a",
+   "bytes": 3822,
+   "producer": "scripts/build_results.py",
+   "inputs": [
+    "data/studionet/04-studionet-steps.jsonl"
+   ]
+  },
+  {
+   "path": "data/results/summary.json",
+   "sha256": "d6df0bdbd3726f74328bcee4f839a71177b55add57c4c8477809fba26c334ca0",
+   "bytes": 5222,
+   "producer": "scripts/build_results.py",
+   "inputs": [
+    "data/results/",
+    "data/studionet/",
+    "data/logs/10-smoke-studionet-requests.jsonl"
+   ]
+  },
+  {
+   "path": "data/results/tests.csv",
+   "sha256": "afe7a4e5bdb07fc3abc58588eb4c884cd8ff16f670afe8c6c2038461d84941ac",
+   "bytes": 119960,
+   "producer": "scripts/build_results.py",
+   "inputs": [
+    "data/results/*.vitest.json"
+   ]
+  },
+  {
+   "path": "data/studionet/04-studionet-requests.jsonl",
+   "sha256": "c4c302d625093e80a3b1ac0ec548fb2aafce3293af71c1b62084ca4bd4ca4216",
+   "bytes": 17370,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/04-studionet-steps.jsonl",
+   "sha256": "7d00b8bcf26d103b8c6f59339b7320365b314a74f72ae50f9fff4c0a186f6bd2",
+   "bytes": 10356,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/state.json",
+   "sha256": "1c7116b8851a9dc2448cd421de8d631a91753a8afac1b07ce3d7e1fbb4fb3f0f",
+   "bytes": 1492,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0x28c4c190525cc5f1e45aaa784e0982bdbb2a3c3234aadb973e362c450ff1f7a0.json",
+   "sha256": "bdfff4a69288164962d4a63978d0ea1a3a399319ac6f14443acf994eba6bca80",
+   "bytes": 44702,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0x6d7e4249ba36876d0af7f34fbe970fb809611a0b61254375cbf6d3a9ecce4a8e.json",
+   "sha256": "980c1b3a6fb8c58d916ed4d88c8cc69c598673369e8a9bed9c10076560734e0f",
+   "bytes": 26158,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0x7b1335ab6dad9aaccd721870088776710ffdea88f6eef16ffc704cc414989a18.json",
+   "sha256": "d0dd97b89d992100e924eb670030e9cd4572891ce5a31fb35a5d2ccfa5264b0c",
+   "bytes": 40124,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0x9982d143cfd2e6b169c6e9915f9a652f91e71b019e9643e3919a0ce1cb4dbd33.json",
+   "sha256": "d64ee71bb5b8038d2e00da380e647f6c07027e7fbdafd4001e1295a7bf526ee2",
+   "bytes": 56472,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0xa9119a656051c9f17a2c2658997a7f77da77b6f019569c656cd11e54a3ede586.json",
+   "sha256": "c66f7f8aed380f9e23f7a2de84387e41d71fe9e4d85d84275ee44da44255e627",
+   "bytes": 45810,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0xba51b720261995b3cce2ad0ebfb3ea46db7758510a1b0b55000435673991f51b.json",
+   "sha256": "7621e74cd3b3107156d4be443e94cf429795ff738f0ce185df40c6612abe081c",
+   "bytes": 45192,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0xcac54386b227c341f081322fbf333c1e409279eb9a7610524fc487cb75bacede.json",
+   "sha256": "3a3689324ba867c1cf52e88808d647da5292d664e8d8ef0ffe8b839583cb0b3a",
+   "bytes": 45767,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx/0xdc29de9b0f567ce7a59809ee42159eaff5e4470d66a49e565c72b3b4c827a734.json",
+   "sha256": "44ea11dfa6bf11ee1650e0a63401ff92f8f9f4beb544dba2a2b3ff29835ca097",
+   "bytes": 47126,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet/tx-counter.txt",
+   "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+   "bytes": 1,
+   "producer": "scripts/studionet_e2e.mjs + scripts/throttle_fetch.mjs",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "contracts/",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet-patched/04-studionet-requests.jsonl",
+   "sha256": "9bb9304ab81fce42e755c3c9f158864a6d7cdc754657a45c357c87590a1e7504",
+   "bytes": 176,
+   "producer": "scripts/studionet_e2e.mjs --only S02 on the patch-03 build",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet-patched/04-studionet-steps.jsonl",
+   "sha256": "09eacec3c11b8bd0c8b9b62865c82b4ab7c641a11e5ee0bd4b8536cba6e624cb",
+   "bytes": 460,
+   "producer": "scripts/studionet_e2e.mjs --only S02 on the patch-03 build",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "data/studionet-patched/tx-counter.txt",
+   "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+   "bytes": 1,
+   "producer": "scripts/studionet_e2e.mjs --only S02 on the patch-03 build",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)",
+    "patches/03-*",
+    "https://studio.genlayer.com/api"
+   ]
+  },
+  {
+   "path": "patches/01-smoke-no-vacuous-passes.patch",
+   "sha256": "0a2ba1de0dc59d6de06f1506f6434527a665d7048037a28507437aa4dacac915",
+   "bytes": 2520,
+   "producer": "hand-written against the pin; applied in run_all.sh",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "patches/02-smoke-select-networks-incl-studionet.patch",
+   "sha256": "6ce15552cf4fbbbbb386bcdb5841d8c929b0cdc44a8fe0a7f56ac97686d698f2",
+   "bytes": 1282,
+   "producer": "hand-written against the pin; applied in run_all.sh",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "patches/03-fundAccount-allow-all-studio-chains.patch",
+   "sha256": "4924f8f29de4334c49cb8491b82fb1675c4e6e79636afa2266add74c824ba43c",
+   "bytes": 2266,
+   "producer": "hand-written against the pin; applied in run_all.sh",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "patches/04-readme-examples-compile.patch",
+   "sha256": "d09cf1db541f446cd7d1bb6b280580f095dfe2fce91d7a4b338b5b0269eb5633",
+   "bytes": 4356,
+   "producer": "hand-written against the pin; applied in run_all.sh",
+   "inputs": [
+    "genlayerlabs/genlayer-js@87ddb682946f09e8824774d293e1c12796012ce7 (tag v2.2.0)"
+   ]
+  },
+  {
+   "path": "contracts/caller_current_pin.py",
+   "sha256": "38a7839b4647d568cdaab595bb82c4b103ec5dedfaa3297eb9303dee0a3a314d",
+   "bytes": 521,
+   "producer": "hand-written (current GenVM API)",
+   "inputs": [
+    "runner pin from research/replicate-genlayer-py"
+   ]
+  },
+  {
+   "path": "contracts/storage_current_latest.py",
+   "sha256": "240a75982aa8d4633ba50e2e61162e14e72c67b1919ddf64706ebae01f4288fd",
+   "bytes": 390,
+   "producer": "hand-written (current GenVM API)",
+   "inputs": [
+    "runner pin from research/replicate-genlayer-py"
+   ]
+  },
+  {
+   "path": "contracts/storage_current_pin.py",
+   "sha256": "197f65431e2f4c59167a5df6b2eaf618f7282962bf3e2f86593487256dcafcc8",
+   "bytes": 436,
+   "producer": "hand-written (current GenVM API)",
+   "inputs": [
+    "runner pin from research/replicate-genlayer-py"
+   ]
+  },
+  {
+   "path": "contracts/storage_fixture_py_test.py",
+   "sha256": "da1c8701cc89087e13d647cfbca6a2db5d56c84095b51404126d386b79bc88d1",
+   "bytes": 527,
+   "producer": "verbatim copy of genlayer-py tests/e2e/contracts/storage.py",
+   "inputs": [
+    "genlayerlabs/genlayer-py@38dc2bec7d739f546f25a9b9d31959dc5c61b435"
+   ]
+  }
+ ]
+}

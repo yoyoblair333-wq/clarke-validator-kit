@@ -1,0 +1,16 @@
+account 0x6064c15fA23A7c518039E078f3baDDDc2CD05629 | sdk /tmp/rjs/genlayer-js | out /home/claude/kit/research/replicate-genlayer-js/data/studionet
+S04 pass  deploy the genlayer-py fixture as-is (py-genlayer:test, old API) with fees :: status=7 exec=FINISHED_WITH_ERROR leader=contract_error:invalid_contract runner malformed
+S05 pass  deploy current API with py-genlayer:latest, with fees :: status=7 exec=FINISHED_WITH_ERROR leader=contract_error:invalid_contract runner malformed
+S06 pass  deploy current API with the pinned runner, with fees; read get_storage :: status=7 exec=FINISHED_WITH_RETURN addr=0x03B0a8f5BaD72E60A1FfCCc634A1B1718327217C get_storage="hello"
+waitForTransactionReceipt({ status }) is deprecated; use waitUntil: 'decided' or waitUntil: 'finalized' instead.
+S07 pass  write with estimateTransactionFeesForWrite, then the README wait call with its defaults :: README default wait: returned 7 after 34.1 s | final status=7 exec=FINISHED_WITH_RETURN sent->observed final 61.3s
+S08 pass  read after write (accepted and finalized state) :: default="world" accepted="world"
+S09 pass  write WITHOUT fees (README: SDK rejects before sending) :: threw=true sent=0 msg=fees are required on this chain: build them with estimateTransactionFees() (or estimateTransactionFeesForWrite() for a write) and pass {distribution, feeValue}.
+S10 pass  simulateWriteContract(includeReceipt) -> estimateTransactionFeesFromSimulation :: feeAccounting=true fromSimulation.feeValue=377414400010352 forWrite.feeValue=377414400010352 generic.feeValue=100000000000010352
+GenLayer RPC error (gen_dbg_traceTransaction): Method not found: gen_dbg_traceTransaction
+S11 fail  inspect the write: getTransaction lifecycle, triggered ids, debugTraceTransaction :: {"lifecycle":{"state":"finalized","outcome":"accepted"},"txExecutionResultName":"FINISHED_WITH_RETURN","messages":0,"triggered":0,"trace_err":"The method \"gen_dbg_traceTransaction\" does not exist / is not available."}
+S12 pass  deploy a message-emitting Caller contract (pinned runner) :: status=7 exec=FINISHED_WITH_RETURN addr=0x6BEB4090540739528B2c8B5a9930553B338B3Ee6
+S13 pass  message-emitting write with generic estimateTransactionFees() (no messageAllocations) :: status=CANCELED exec=FINISHED_WITH_RETURN msgAlloc=0 triggered=0 child=null target="world" Timed out waiting for transaction 0x6d7e4249ba36876d0af7f34fbe970fb809611a0b61254375cbf6d3a9ecce4a8e to reach "finalized" (current status: 8).
+S14 pass  message-emitting write with estimateTransactionFeesForWrite() (sizes messageAllocations) :: status=7 exec=FINISHED_WITH_RETURN msgAlloc=1 triggered=1 child={"status":7,"txExecutionResultName":"FINISHED_WITH_RETURN","result":1,"execution_result":"SUCCESS","result_status":"return","result_payload":{"readable":"null"},"contract_address":null} target="via-forwrite" 
+requests=181 tx=8 byMethod={"sim_getFeeConfig":11,"eth_getTransactionCount":7,"eth_estimateGas":7,"eth_gasPrice":7,"eth_sendRawTransaction":7,"eth_blockNumber":25,"eth_getTransactionByHash":100,"eth_getTransactionReceipt":7,"gen_call":5,"sim_estimateTransactionFees":3,"sim_call":1,"gen_dbg_traceTransaction":1}
+exit=0

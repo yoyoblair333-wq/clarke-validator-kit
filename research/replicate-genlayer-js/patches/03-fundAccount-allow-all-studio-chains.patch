@@ -1,0 +1,44 @@
+diff --git a/src/accounts/actions.ts b/src/accounts/actions.ts
+index f6827e9..c6473ce 100644
+--- a/src/accounts/actions.ts
++++ b/src/accounts/actions.ts
+@@ -1,12 +1,12 @@
+ import {Address as ViemAddress, PublicClient, TransactionReceipt} from "viem";
+ import {GenLayerClient, TransactionHash, GenLayerChain, Address} from "../types";
+-import {localnet} from "../chains";
+ 
+ export function accountActions(client: GenLayerClient<GenLayerChain>, publicClient: PublicClient) {
+   return {
+     fundAccount: async ({address, amount}: {address: Address; amount: number}): Promise<TransactionHash> => {
+-      if (client.chain?.id !== localnet.id) {
+-        throw new Error("Client is not connected to the localnet");
++      // sim_fundAccount is a Studio RPC: localnet, studionet and studioDevnet all serve it.
++      if (!client.chain?.isStudio) {
++        throw new Error("Account funding is only supported on Studio networks (localnet, studionet, studioDevnet)");
+       }
+ 
+       return client.request({
+diff --git a/tests/accounts-actions.test.ts b/tests/accounts-actions.test.ts
+index 6b110b8..eb56a24 100644
+--- a/tests/accounts-actions.test.ts
++++ b/tests/accounts-actions.test.ts
+@@ -177,3 +177,19 @@ describe("accountActions.transfer", () => {
+     );
+   });
+ });
++
++describe("accountActions.fundAccount", () => {
++  it("is allowed on every Studio chain, not only localnet's chain id", async () => {
++    const request = vi.fn().mockResolvedValue("0xabc");
++    const actions = accountActions({request, chain: {id: 61999, isStudio: true}} as any, noopPublicClient);
++    await expect(actions.fundAccount({address: "0x0000000000000000000000000000000000000001", amount: 1})).resolves.toBe("0xabc");
++    expect(request).toHaveBeenCalledWith({method: "sim_fundAccount", params: ["0x0000000000000000000000000000000000000001", 1]});
++  });
++
++  it("is refused on non-Studio chains before any request", async () => {
++    const request = vi.fn();
++    const actions = accountActions({request, chain: {id: 4221, isStudio: false}} as any, noopPublicClient);
++    await expect(actions.fundAccount({address: "0x0000000000000000000000000000000000000001", amount: 1})).rejects.toThrow(/only supported on Studio/);
++    expect(request).not.toHaveBeenCalled();
++  });
++});

@@ -1,0 +1,311 @@
+
+> genlayer-js@2.2.0 test
+> vitest --typecheck --reporter=verbose --reporter=json --outputFile.json=/home/claude/kit/research/replicate-genlayer-js/data/results/01-unit.vitest.json
+
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v2.1.1 /tmp/rjs/genlayer-js
+
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > returns a contract's NFT from a v0.6 NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > returns a contract's NFT from a legacy NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > returns null when no NFT was minted for a contract
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > returns a developer's NFT from a pre-v0.6 NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > points per-developer lookups to getContractNft on a v0.6 NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > reads claimable rewards from fees and inflation on NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > refuses to broadcast an NFT claim whose estimation reverts inside a wallet error
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > encodes claimNftRewards to the AddressManager-resolved NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions developer NFT actions > encodes claimNftEpochs to the AddressManager-resolved NFTMinter
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > passes trusted fees and user value through Studio simulateWriteContract sim_call
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > encodes internal message fee params as the consensus tuple
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > encodes external message fee params as the consensus tuple
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > derives GenVM-compatible message call keys
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses the train tuple layout even when embedded chain metadata is stale v5
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses the train tuple layout even when embedded chain metadata is stale v6
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > encodes addTransaction with v0.6 fee params when ABI has tuple input
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > separates user value from v0.6 fee deposit value
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > defaults external message allocations to on-finalization
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > refuses a deploy without fees when the network fee policy is enabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > refuses a write without fees when the network fee policy is enabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > refuses an empty fees object when the Studio fee policy is enabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > sends without fees when the fee policy is disabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > sends without fees when Studio has no sim_getFeeConfig
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > sends without fees when Studio reports a disabled policy without a policy object
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > submits an explicit zero feeValue on a fee-enabled chain
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > keeps Studio's default gas limit when its estimation reverts
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > calculates v0.6 fee deposit from FeeManager when feeValue is omitted
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > calculates v0.6 fee deposit from FeeManager when only execution budget is provided
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > calculates v0.6 fee deposit locally on Studio when feeValue is omitted
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > matches the consensus cap, overlay, appeal reserve, and round ladder locally on Studio
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > defaults direct fee estimates to the chain rotation budget for every appeal round
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > defaults simulation fee estimates to the chain rotation budget
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses the chain rotation budget in write estimation requests and fallback results
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > estimates fee distribution caps and fee value from FeeManager prices
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses network gas price and FeeManager's configured receipt gas model
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > prices receipts when chain-derived quote is zero under eth_call
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > throws instead of building a zero receipt gas price cap when policy is enabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > does not fetch network gas price when FeeManager policy is disabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > defaults total message fees from root and external message allocation budgets
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > reports a disabled Studio policy that exposes no policy object
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > estimates Studio fee value from sim_getFeeConfig when no FeeManager contract exists
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses Studio's configured wrapper when its fee floor is absent
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > prefers Studio's exposed message fee budget floor over local fallback math
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > builds a Studio trusted fee preset from a simulation fee report
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses the execution budget floor for simulation recommendations when observed usage is lower
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > does not sum execution_fee_consumed and totalEstimatedFee (rc.11 vector)
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > uses chargeableExecution.totalExecution when nothing was consumed
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > falls back to totalEstimatedFee when consumed and chargeable totals are zero
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > uses the observed fee alone when genvmBuckets is absent
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > recommends no execution budget when every observed figure is zero
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > keeps the policy floor when it exceeds the padded observation
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > observed execution budget (genlayer-js#241) > applies the corrected budget on the gen_call fallback of a write estimate
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > builds a Studio trusted fee preset for a target write in one call
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > preserves mode-2 message allocations from simulation fee accounting
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > keeps Studio fee estimation gasless when sim_getFeeConfig is disabled
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > does not retry an obsolete selector when the exact train call fails
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > uses direct eth_sendTransaction for non-local accounts without prepareTransactionRequest
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > does not retry an obsolete selector for injected-wallet errors
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > throws when external wallet transaction is reverted
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > surfaces Studio's receipt-level reason for a rejected write
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > refuses to send when gas estimation reverts and names the BudgetTooLow selector
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > names TooFewValidatorsForAdmission from an RPC revert cause
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > keeps the default gas limit when estimation fails without a revert
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > throws when external wallet receipt has no NewTransaction event
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > sends a write with explicit gas as is, without estimating
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > sends a deploy with explicit gas through an external wallet without estimating
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > rejects explicit gas 0n that is not a positive bigint
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > rejects explicit gas -1n that is not a positive bigint
+ ✓ tests/contracts-actions.test.ts > contractActions addTransaction ABI compatibility > rejects explicit gas 500000 that is not a positive bigint
+ ✓ tests/contracts-actions.test.ts > contractActions getContractCode > uses positional params on Studio chains
+ ✓ tests/contracts-actions.test.ts > contractActions getContractCode > uses object-shaped params on non-Studio chains
+ ✓ tests/contracts-actions.test.ts > contractActions getContractSchema > calls gen_getContractSchema(address) directly on Studio
+ ✓ tests/contracts-actions.test.ts > contractActions getContractSchema > fetches code then calls gen_getContractSchema({code}) on non-Studio chains
+ ✓ tests/contracts-actions.test.ts > contractActions getContractSchemaForCode > calls gen_getContractSchemaForCode with hex-encoded code on Studio
+ ✓ tests/contracts-actions.test.ts > contractActions getContractSchemaForCode > calls gen_getContractSchema({code}) with base64-encoded code on non-Studio chains
+ ✓ tests/contracts-actions.test.ts > contractActions getContractSchemaForCode > accepts Uint8Array input and base64-encodes it on non-Studio chains
+ ✓ tests/contracts-actions.test.ts > contractActions bounded round reads > reconstructs getRoundData through fixed-block pages and split arrays
+ ✓ tests/contracts-actions.test.ts > contractActions bounded round reads > preserves the legacy getLastRoundData tuple shape without the aggregate getter
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > normalizes ordinary top-ups without resubmitting the appeal schedule
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > requires an explicit complete schedule when initializing appeal rounds
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > quotes the full authoritative appeal charge
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > uses the schedule-extending appeal path with the active decision id and quoted funding
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > returns false from canAppeal when no decision is active
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > reads canAppeal from the configured Appeals contract for the active decision
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > encodes topUpFees(bytes32, FeesDistribution) and returns the EVM tx hash
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > encodes topUpAndSubmitAppeal with the active decision id
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > throws when a fee management consensus call is reverted
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > returns the Studio envelope hash after confirming its EVM receipt
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > surfaces Studio's receipt-level revert reason
+ ✓ tests/contracts-actions.test.ts > contractActions fee management > returns the Studio envelope hash for external-wallet fee management calls after its receipt
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeTransaction > encodes finalizeTransaction with the active decision id
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeTransaction > throws when receipt is reverted
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeTransaction > estimates consensus calls from the signer and refuses to broadcast a revert
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeTransaction > keeps the default consensus-call gas limit when estimation fails without a revert
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeTransaction > does not broadcast when the lifecycle action is not Finalize
+ ✓ tests/contracts-actions.test.ts > contractActions finalizeIdlenessTxs > fails with actionable train replacements and never broadcasts
+ ✓ tests/contracts-actions.test.ts > contractActions train lifecycle batches > encodes resolveTransactions with fixed-block attempt identities
+ ✓ tests/contracts-actions.test.ts > contractActions train lifecycle batches > encodes finalizeDecisions with fixed-block decision identities
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > uses Studio's schedule-extending appeal path with the active decision id
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > uses Studio's authoritative appeal quote when value is omitted
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > encodes Studio topUpAndSubmitAppeal with the active decision id
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > encodes Studio finalizeTransaction with the active decision id
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > returns Studio's authoritative decision-bound appeal quote
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > uses Studio's appeal quote surface for canAppeal
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > rejects the train-only batch actions with an actionable message and never broadcasts
+ ✓ tests/contracts-actions.test.ts > contractActions Studio decision-bound surface > still threads the decision id through the train path on non-Studio chains
+ ✓ tests/transactions.test.ts > DECIDED_STATES constant > should contain all expected decided states
+ ✓ tests/transactions.test.ts > isDecidedState utility function > should return true for all decided states
+ ✓ tests/transactions.test.ts > isDecidedState utility function > should return false for non-decided states
+ ✓ tests/transactions.test.ts > isDecidedState utility function > should return false for invalid statuses
+ ✓ tests/transactions.test.ts > transaction enum maps > maps v0.6 transaction status, vote type, and result type values
+ ✓ tests/transactions.test.ts > transaction enum maps > decodes the train lifecycle ABI from raw return bytes
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 0 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 1 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 2 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 3 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 4 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 5 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 6 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 8 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 9 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 10 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 11 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 12 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps stored status 13 without projection
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 1 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 2 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 3 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 4 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 5 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > maps finalized result 0 only when its outcome is unambiguous
+ ✓ tests/transactions.test.ts > stored transaction lifecycle mapping > fails loudly for an unknown protocol status
+ ✓ tests/transactions.test.ts > isSuccessful > returns true only for accepted/finalized transactions that finished with return
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > resolves waitUntil decided on UNDETERMINED
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > keeps legacy ACCEPTED status behavior and warns once
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > should accept all decided states when waiting for ACCEPTED
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > should not affect waiting for specific non-ACCEPTED statuses
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > should maintain backward compatibility
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > waitForFinalization ignores a projected final status
+ ✓ tests/transactions.test.ts > waitForTransactionReceipt with DECIDED_STATES > provides focused decision and finalization wait helpers
+ ✓ tests/transactions.test.ts > cancelTransaction > should cancel a transaction with a private key account
+ ✓ tests/transactions.test.ts > cancelTransaction > should throw on non-studio chains
+ ✓ tests/transactions.test.ts > cancelTransaction > should throw when no account is configured
+ ✓ tests/transactions.test.ts > cancelTransaction > should use personal_sign for address-only accounts
+ ✓ tests/transactions.test.ts > train light transaction ABI > decodes the exact nested tuple from raw return bytes
+ ✓ tests/transactions.test.ts > getTriggeredTransactionIds > finds canonical children across deferred delivery and re-reveals without truncating history
+ ✓ tests/transactions.test.ts > getTriggeredTransactionIds > supports a deployment block lower bound and propagates RPC failures
+ ✓ tests/transactions.test.ts > getTriggeredTransactionIds > preserves Studio's canonical triggered_transactions response
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > returns only the stored state in the primary transaction model
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > normalizes the contract-backed advanced lifecycle from one fixed-block read
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > uses the advanced node RPC on Studio and returns the same normalized schema
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > synthesizes the lifecycle from the Studio transaction when the RPC is absent
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > maps Studio's ACTIVATED state onto the protocol Pending status
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > propagates a Studio lifecycle failure that is not a missing method
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > re-raises the original RPC error when the Studio status is unreadable
+ ✓ tests/transactions.test.ts > getTransaction train lifecycle > uses block time by default and nulls an inactive decision identity
+ ✓ tests/transactions.test.ts > decodeTransaction > decodes the canonical train field layout into stable public names
+ ✓ tests/transactions.test.ts > decodeTransaction > should decode readStateBlockRange fields to strings
+ ✓ tests/transactions.test.ts > decodeTransaction > should decode lastRound fields to strings
+ ✓ tests/transactions.test.ts > decodeTransaction > should map validator votes to vote type names
+ ✓ tests/transactions.test.ts > simplifyTransactionReceipt > should preserve string result in leader_receipt (base64 result bytes)
+ ✓ tests/transactions.test.ts > simplifyTransactionReceipt > should preserve object result in leader_receipt
+ ✓ tests/transactions.test.ts > simplifyTransactionReceipt > should not drop primitive values in nested objects
+ ✓ tests/transactions.test.ts > getTransactionQueuePosition > resolves Queues through the AddressManager on consensus v0.6
+ ✓ tests/transactions.test.ts > getTransactionQueuePosition > keeps the ConsensusMain queues() getter on Studio
+ ✓ tests/vesting-actions.test.ts > vestingActions > encodes vestingDelegatorJoin against the beneficiary vesting contract
+ ✓ tests/vesting-actions.test.ts > vestingActions > encodes vesting exit, claim, and withdraw calls with contract signatures
+ ✓ tests/vesting-actions.test.ts > vestingActions > encodes vesting validator join and deposit without caller value
+ ✓ tests/vesting-actions.test.ts > vestingActions > encodes vesting validator exit, claim, and operator transfer calls
+ ✓ tests/vesting-actions.test.ts > vestingActions > encodes vesting validator identity with optional fields and bytes extraCid
+ ✓ tests/vesting-actions.test.ts > vestingActions > discovers a beneficiary vesting contract through AddressManager and VestingFactory
+ ✓ tests/vesting-actions.test.ts > vestingActions > supports explicit factory lookup and returns empty beneficiary vestings for zero address
+ ✓ tests/vesting-actions.test.ts > vestingActions > reads vesting schedule and state getters
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > routes writes through eth_sendTransaction with the expected params
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > returns the same receipt-derived shape as the local lane
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > still runs the preflight and throws before sending on a would-revert
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > throws when the mined receipt is reverted
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > sends without gasPrice when eth_gasPrice rejects
+ ✓ tests/vesting-actions.test.ts > vestingActions provider lane (Address-only) > decodes v0.6.0 vesting reverts and exposes the revoker/return-beneficiary surface
+ ✓ tests/client.test-d.ts > type checks
+ ✓ tests/staking-actions.test.ts > stakingActions local lane > validatorJoin encodes the call, decodes the ValidatorJoin event, and returns the full shape
+ ✓ tests/staking-actions.test.ts > stakingActions local lane > rejects a registration proof that is not bound to the joining owner and registrar
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > validatorDeposit (payable) routes through eth_sendTransaction with msg.value
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > delegatorExit (non-payable) routes through eth_sendTransaction with value omitted
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > validatorJoin decodes the ValidatorJoin event off the provider-returned hash
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > still runs the preflight and throws before sending on a would-revert
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > throws when the mined receipt is reverted
+ ✓ tests/staking-actions.test.ts > stakingActions provider lane (Address-only) > sends without gasPrice when eth_gasPrice rejects
+ ✓ tests/staking-actions.test.ts > stakingActions validator reads > keeps rewards=true separate from the authoritative ban predicate
+ ✓ tests/staking-actions.test.ts > stakingActions validator reads > keeps rewards=false separate from the authoritative ban predicate
+ ✓ tests/staking-actions.test.ts > stakingActions validator-set reads > keeps setOperator source-compatible with an actionable train migration error
+ ✓ tests/staking-actions.test.ts > stakingActions validator-set reads > keeps active-validator APIs bound to the selectable duty set
+ ✓ tests/staking-actions.test.ts > stakingActions validator-set reads > exposes the joined registry separately and reads it in bounded pages
+ ✓ tests/staking-actions.test.ts > stakingActions validator-set reads > reports the selectable count as active in epoch information
+stderr | tests/client.test.ts > RPC rate limiting > never retries a rate-limited broadcast
+GenLayer RPC error (eth_sendRawTransaction): Rate Limit Exceeded
+
+ ✓ tests/client.test.ts > Client Creation > should create a client for the localnet
+ ✓ tests/client.test.ts > Client Creation > should not change the shared chain preset when overriding the endpoint
+ ✓ tests/client.test.ts > Client Overrides > should default to client account if no account is provided
+ ✓ tests/client.test.ts > Client Overrides > should override client account if account is provided
+ ✓ tests/client.test.ts > Client Overrides > should use client account if account is an address string and no override
+ ✓ tests/client.test.ts > Client Overrides > should use zero address when no account is provided anywhere
+ ✓ tests/client.test.ts > RPC rate limiting > retries a rate-limited read
+ ✓ tests/client.test.ts > RPC rate limiting > never retries a rate-limited broadcast
+ ✓ tests/accounts-actions.test.ts > accountActions.getCurrentNonce > defaults to block="pending" so concurrent submissions do not collide
+ ✓ tests/accounts-actions.test.ts > accountActions.getCurrentNonce > honors an explicit block override
+ ✓ tests/accounts-actions.test.ts > accountActions.getCurrentNonce > falls back to client.account.address when address is omitted-like
+ ✓ tests/accounts-actions.test.ts > accountActions.getCurrentNonce > throws when neither address nor client.account is available
+ ✓ tests/accounts-actions.test.ts > accountActions.transfer > signs a legacy transfer with the pending nonce and returns the receipt
+ ✓ tests/accounts-actions.test.ts > accountActions.transfer > falls back to a 21000 gas limit when estimateGas rejects
+ ✓ tests/accounts-actions.test.ts > accountActions.transfer > throws when the transfer receipt is reverted
+ ✓ tests/accounts-actions.test.ts > accountActions.transfer > throws when no account is connected
+ ✓ tests/accounts-actions.test.ts > accountActions.transfer > throws for Address-only (json-rpc) accounts
+ ✓ tests/operator-registration.test.ts > operator registration > matches the consensus proof-of-possession vector
+ ✓ tests/operator-registration.test.ts > operator registration > rejects wrong-key and cross-domain proofs
+ ✓ tests/operator-registration.test.ts > operator registration > binds rotation proofs to the wallet, not the factory
+ ✓ tests/staking-commit-layout.test.ts > staking Claim/Commit train layout > does not ship duplicate function signatures
+ ✓ tests/staking-commit-layout.test.ts > staking Claim/Commit train layout > uses the canonical train tuple in every commit read
+ ✓ tests/staking-commit-layout.test.ts > staking Claim/Commit train layout > decodes raw train delegator bytes without a layout probe
+ ✓ tests/staking-commit-layout.test.ts > staking ValidatorView train layout > uses the canonical nine-field tuple in every validator view
+ ✓ tests/staking-commit-layout.test.ts > staking ValidatorView train layout > decodes raw train validator bytes with rewards=true
+ ✓ tests/staking-commit-layout.test.ts > staking ValidatorView train layout > decodes raw train validator bytes with rewards=false
+ ✓ tests/release-policy.test.mjs > release branch policy > maps 2.0.1 to its stable and dev branch
+ ✓ tests/release-policy.test.mjs > release branch policy > maps v2.1.0-rc.1 to its stable and dev branch
+ ✓ tests/release-policy.test.mjs > release branch policy > maps 3.0.0-rc.1 to its stable and dev branch
+ ✓ tests/release-policy.test.mjs > release branch policy > maps 0.40.1 to its stable and dev branch
+ ✓ tests/release-policy.test.mjs > release branch policy > tells release candidates from finals
+ ✓ tests/release-policy.test.mjs > release branch policy > rejects malformed version '2.0'
+ ✓ tests/release-policy.test.mjs > release branch policy > rejects malformed version '2.0.1.0'
+ ✓ tests/release-policy.test.mjs > release branch policy > rejects malformed version '02.0.1'
+ ✓ tests/release-policy.test.mjs > release branch policy > rejects malformed version 'latest'
+ ✓ tests/release-policy.test.mjs > release branch policy > rejects malformed version ''
+ ✓ tests/release-policy.test.mjs > release branch policy > accepts 2.0.1 on the dev branch of its line
+ ✓ tests/release-policy.test.mjs > release branch policy > accepts 2.0.1-rc.1 on the dev branch of its line
+ ✓ tests/release-policy.test.mjs > release branch policy > refuses a release commit on v2 for 2.0.1
+ ✓ tests/release-policy.test.mjs > release branch policy > refuses a release commit on v2 for 2.0.1-rc.1
+ ✓ tests/release-policy.test.mjs > release branch policy > refuses a release commit on v3-dev for 2.0.1
+ ✓ tests/release-policy.test.mjs > release branch policy > refuses a release commit on main for 2.0.1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1 with 2.0.0 as 1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-rc.1 with 2.0.1 as -1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1 with 2.0.1-rc.9 as 1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-rc.2 with 2.0.1-rc.10 as -1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-rc.1 with v2.0.1-rc.1 as 0
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-rc.1 with 2.0.1-rc as 1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-1 with 2.0.1-rc as -1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.0.1-rc1 with 2.0.1-rc.1 as 1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 2.1.0 with 2.0.9 as 1
+ ✓ tests/release-policy.test.mjs > version ordering > compares 3.0.0-rc.1 with 2.9.9 as 1
+ ✓ tests/release-policy.test.mjs > version ordering > accepts a version newer than everything the line has
+ ✓ tests/release-policy.test.mjs > version ordering > refuses 2.0.1-rc.1 when the line already has ["2.0.1"]
+ ✓ tests/release-policy.test.mjs > version ordering > refuses 2.0.0-rc.9 when the line already has ["2.0.1"]
+ ✓ tests/release-policy.test.mjs > version ordering > refuses 2.0.1 when the line already has ["2.0.0","v2.0.1"]
+ ✓ tests/release-policy.test.mjs > version ordering > refuses 2.0.1 when the line already has ["v2.0.2-rc.1"]
+ ✓ tests/release-policy.test.mjs > version ordering > ignores tags that are not release versions
+ ✓ tests/release-policy.test.mjs > workflow run verdict > [] is missing
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["cancelled","skipped"] is missing
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["success"] is green
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["success","cancelled"] is green
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["success","failure"] is red
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["timed_out"] is red
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["success","pending"] is pending
+ ✓ tests/release-policy.test.mjs > workflow run verdict > ["failure","pending"] is red
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["dev-branch","2.0.1"] prints v2-dev
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["stable-branch","2.0.1"] prints v2
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["is-prerelease","2.0.1-rc.1"] prints true
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["normalize","v2.0.1"] prints 2.0.1
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["validate","v2-dev","2.0.1"] prints 2.0.1
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["assert-newer","2.0.1","2.0.0","v2.0.1-rc.1"] prints 2.0.1
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["runs-verdict"] prints missing
+ ✓ tests/release-policy.test.mjs > release-policy command line > ["runs-verdict","success","success"] prints green
+ ✓ tests/release-policy.test.mjs > release-policy command line > fails assert-newer on a version the line already passed
+ ✓ tests/release-policy.test.mjs > release-policy command line > prints usage for an unknown command
+ ✓ tests/chains-config.test.ts > Studio chain presets > exports the dedicated Studio preview deployment
+ ✓ tests/chains-config.test.ts > Studio chain presets > does not move the stable Studio preset
+ ✓ tests/chains-config.test.ts > Bradbury chain preset > targets the Bradbury Phase 3 deployment
+ ✓ tests/chains-config.test.ts > Clarke chain preset > targets the Clarke deployment on the Bradbury chain
+ ✓ tests/chains-config.test.ts > Clarke chain preset > shares the Bradbury Phase 3 ABIs
+ ✓ tests/chains-actions.test.ts > chainActions.initializeConsensusSmartContract > emits a deprecation warning and makes no network calls
+ ✓ tests/chains-actions.test.ts > localnet Studio consensus ABI > exports Studio's fee-aware, decision-bound transaction signatures
+ ✓ tests/chains-actions.test.ts > studionet Studio consensus ABI > exports Studio's fee-aware, decision-bound transaction signatures
+ ✓ tests/consumer-producer-abi.test.ts > consumer ABI at consensus 8805afba138cb98ca9142cb94c01acca7e4b5d80 > matches the producer validator views and all claim/commit readers
+ ✓ tests/consumer-producer-abi.test.ts > consumer ABI at consensus 8805afba138cb98ca9142cb94c01acca7e4b5d80 > decodes producer claim and commit amounts above uint120 without truncating
+ ✓ tests/consumer-producer-abi.test.ts > consumer ABI at consensus 8805afba138cb98ca9142cb94c01acca7e4b5d80 > matches the producer lifecycle including its independent execution generation
+ ✓ tests/release-channel.test.mjs > release channel policy > publishes stable releases to latest
+ ✓ tests/release-channel.test.mjs > release channel policy > publishes RC releases to rc without moving latest
+ ✓ tests/release-channel.test.mjs > release channel policy > rejects mismatched tags
+ ✓ tests/release-channel.test.mjs > release channel policy > rejects prereleases that could target latest
+ ✓ tests/release-channel.test.mjs > release channel policy > rejects version-like prerelease channels
+ ✓ tests/release-channel.test.mjs > release channel policy > keeps release commits eligible for tag-triggered publishing
+ ✓ tests/calldata.test.ts > calldata method-call encoding > encodes method calls with the empty-string method key
+ ✓ tests/calldata.test.ts > calldata method-call encoding > orders the empty method key before args in the encoded map body
+ ✓ tests/calldata.test.ts > calldata method-call encoding > orders the empty method key before kwargs in the encoded map body
+
+ Test Files  15 passed (15)
+      Tests  290 passed (290)
+Type Errors  no errors
+   Start at  12:07:35
+   Duration  8.66s (transform 1.40s, setup 0ms, collect 4.17s, tests 897ms, environment 2ms, prepare 895ms, typecheck 3.62s)
+
+JSON report written to /home/claude/kit/research/replicate-genlayer-js/data/results/01-unit.vitest.json
+exit=0 wall=9s
