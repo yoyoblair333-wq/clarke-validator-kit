@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settlement-safety collector · GenLayer chain 4221</title>
+<style>
+  :root { --ink:#191919; --muted:#666; --line:#dde1e8; --accent:#257de0; --ok:#0a7a32; --warn:#a3590f; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: #fff; margin: 0 0 16px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  label { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; margin: 6px 0; }
+  input, select { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .bar { height: 10px; background: #e7ebf2; border-radius: 5px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #status { font: 13px ui-monospace, monospace; color: var(--muted); margin-top: 8px; white-space: pre-wrap; }
+  table { border-collapse: collapse; font-size: 13px; } td, th { padding: 2px 10px 2px 0; text-align: left; }
+  code { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Settlement-safety collector</h1>
+  <p class="lead">Reads, for every GenLayer transaction in a block range, the decision, appeal and finalization events and
+  their block times, so the <em>settlement-safety</em> study can rebuild exact survival curves (Bradbury, and the retired
+  third deployment where 353 appeals overturned a result). <strong>Read-only:</strong> it calls <code>eth_blockNumber</code>,
+  <code>eth_getLogs</code> and <code>eth_getBlockByNumber</code> and nothing else. No wallet, no transactions; nothing is sent
+  anywhere except the RPC you enter.</p>
+
+  <fieldset>
+    <legend>Source</legend>
+    <label>RPC <input id="rpc" value="https://rpc.testnet-chain.genlayer.com"></label>
+    <label>Deployment
+      <select id="dep">
+        <option value="bradbury|0x0f4f0e05475723790e4a2ed0598370783c300926|705000">Bradbury (ConsensusMain 0x0f4f…0926)</option>
+        <option value="d3|0x2e2766cbc3e5e61ce93bbcdcbb3eacb82082a019|48000">Retired third deployment "d3" (0x2e27…a019)</option>
+      </select></label>
+    <label>From block <input id="from" placeholder="deployment start"></label>
+    <label>To block <input id="to" placeholder="head"></label>
+    <label>Timestamps for <select id="tsmode">
+        <option value="all">every decision and finalization block (complete, slower)</option>
+        <option value="appealed+sample" selected>appealed transactions + a sample of others</option>
+      </select></label>
+    <label>Sample of other transactions <input id="sample" value="2000"></label>
+  </fieldset>
+
+  <div class="row">
+    <button id="go">Collect</button>
+    <button id="stop" class="secondary" disabled>Stop</button>
+    <button id="save" class="secondary" disabled>Save JSON</button>
+  </div>
+  <div class="bar"><div id="prog"></div></div>
+  <div id="status">Idle.</div>
+  <p class="lead" style="margin-top:20px">Save the file as <code>research/settlement-safety/data/collected/&lt;deployment&gt;.json</code>
+  and run <code>./run_all.sh</code>. The output records the block range scanned and how many blocks have timestamps, so the
+  analysis reports its coverage.</p>
+</main>
+<script>
+// Event topics: ConsensusMain, as decoded by the dashboard (src/consensus/core.mjs) and full-history/collect.js.
+const EV = {
+  '0xdab9102861c7483a187584d6371d88316f005af507982ccf95c110879f3ed5a5': 'New',          // NewTransaction(txId, recipient, activator)
+  '0xf250caa116f9eac0e4e82d403f131ce0a520b6c232dbcbe270b3729b0aaca09e': 'Accepted',
+  '0xe51a41760ba25c8a4ac33894d5eb8698cf110a90d4e6f764fa0579ec8767b466': 'LeaderTimeout',
+  '0xb9f69df2250e1788b862d0715b1dad98b2a50311c017ebb71f6cd83de656b06d': 'Undetermined',
+  '0x08e6523db104b48b6f1a359653498b9739ec31f6e03abb21e7acf4d73f0a48ff': 'Appeal',       // AppealStarted(txId, appellant, bond, validators)
+  '0x14d4bda97d7d28622aa0ad6e4d069bb9215b9e2346ecbdf2313b04121da0b68a': 'Revealed',     // data: voteType, isLastVote, result
+  '0x24196ec40f90671b7144e716978686b4f3c7d6b00b23da3971ef2b52af27d87f': 'Finalized',
+  '0x0a94f6cf3e473cb72e765b24d1365bfcbef8d31a73215bb27e50df39757f578a': 'Cancelled',
+};
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let stop = false, out = null;
+const say = (s) => { $('status').textContent = s; };
+const prog = (f) => { $('prog').style.width = (100 * Math.min(1, f)).toFixed(1) + '%'; };
+
+async function call(method, params, tries = 6) {
+  for (let k = 0; k < tries; k++) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 25000);
+    try {
+      const r = await fetch($('rpc').value.trim(), { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }).then((x) => x.json());
+      if (!r.error) return r.result;
+      if (/range|limit|too many|exceed/i.test(r.error.message || '')) throw Object.assign(new Error(r.error.message), { shrink: true });
+    } catch (e) { if (e.shrink) throw e; } finally { clearTimeout(t); }
+    await sleep(800 * (k + 1));
+  }
+  throw new Error(method + ' failed after retries');
+}
+
+async function collect() {
+  stop = false; $('go').disabled = true; $('stop').disabled = false; $('save').disabled = true;
+  const [dep, addr, start] = $('dep').value.split('|');
+  const head = parseInt(await call('eth_blockNumber', []), 16);
+  const from = parseInt($('from').value || start, 10); const to = parseInt($('to').value || String(head), 10);
+  const events = []; let size = 20000; let pos = from;
+  while (pos <= to && !stop) {
+    const hi = Math.min(to, pos + size - 1);
+    let logs;
+    try { logs = await call('eth_getLogs', [{ address: addr, fromBlock: '0x' + pos.toString(16), toBlock: '0x' + hi.toString(16), topics: [Object.keys(EV)] }]); }
+    catch (e) { if (size > 200) { size = Math.floor(size / 2); continue; } throw e; }
+    for (const l of logs) {
+      const kind = EV[l.topics[0]]; let d = null;
+      if (kind === 'Revealed') d = [0, 1, 2].map((i) => parseInt(l.data.slice(2 + 64 * i, 66 + 64 * i), 16));
+      const a = kind === 'New' || kind === 'Appeal' ? '0x' + (l.topics[2] || '').slice(26) : null;
+      events.push([parseInt(l.blockNumber, 16), parseInt(l.logIndex, 16), kind, l.topics[1], a, d]);
+    }
+    prog(0.6 * (hi - from + 1) / (to - from + 1)); say(`logs: blocks ${from}–${hi} of ${to}, ${events.length} events`);
+    if (logs.length < 2000 && size < 20000) size = Math.min(20000, size * 2);
+    pos = hi + 1; await sleep(300);
+  }
+  // Which blocks need a timestamp.
+  const byTx = new Map(); for (const e of events) { if (!byTx.has(e[3])) byTx.set(e[3], []); byTx.get(e[3]).push(e); }
+  const appealed = new Set(events.filter((e) => e[2] === 'Appeal').map((e) => e[3]));
+  const need = new Set(); const others = [...byTx.keys()].filter((t) => !appealed.has(t));
+  const mode = $('tsmode').value; const n = Math.max(0, parseInt($('sample').value || '0', 10));
+  let pick = others;
+  if (mode !== 'all') { pick = others.slice(); for (let i = pick.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; } pick = pick.slice(0, n); }
+  for (const t of [...appealed, ...pick]) for (const e of byTx.get(t)) if (e[2] !== 'Revealed' || (e[5] && e[5][1])) need.add(e[0]);
+  const blockTimes = {}; const list = [...need].sort((x, y) => x - y); let done = 0;
+  for (const b of list) {
+    if (stop) break;
+    const blk = await call('eth_getBlockByNumber', ['0x' + b.toString(16), false]);
+    blockTimes[b] = parseInt(blk.timestamp, 16); done++;
+    if (done % 25 === 0) { prog(0.6 + 0.4 * done / list.length); say(`timestamps: ${done} of ${list.length} blocks`); }
+    await sleep(120);
+  }
+  out = { schema: 'settlement-safety-collected/v1', deployment: dep, consensusMain: addr, rpc: $('rpc').value.trim(),
+    range: [from, Math.min(pos - 1, to)], head, complete: !stop && pos > to && done === list.length, collectedAt: new Date().toISOString(),
+    timestampMode: mode, sampledOthers: mode === 'all' ? others.length : Math.min(n, others.length), transactions: byTx.size,
+    appealedTransactions: appealed.size, blocksTimed: done, blocksNeeded: list.length,
+    columns: ['block', 'logIndex', 'kind', 'txId', 'recipientOrAppellant', 'reveal[voteType,isLast,result]'], events, blockTimes };
+  prog(1); say(`done: ${events.length} events, ${byTx.size} transactions, ${appealed.size} appealed, ${done}/${list.length} blocks timed` + (out.complete ? '' : ' (INCOMPLETE: stopped early)'));
+  $('go').disabled = false; $('stop').disabled = true; $('save').disabled = false;
+}
+$('go').onclick = () => collect().catch((e) => { say('error: ' + e.message); $('go').disabled = false; $('stop').disabled = true; if (out) $('save').disabled = false; });
+$('stop').onclick = () => { stop = true; };
+$('save').onclick = () => {
+  const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${out.deployment}.json`; a.click();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "genlayer-settlement-policy/v1",
+  "title": "GenLayer verdict settlement policy",
+  "type": "object",
+  "required": ["schema", "network", "statusCodes", "events", "guards", "tiers", "noResultVerdicts", "riskCurveAccepted", "fallbacks", "defaultTier"],
+  "properties": {
+    "schema": {"const": "genlayer-settlement-policy/v1"},
+    "network": {"type": "object", "required": ["chainId", "consensusMain", "observedAppealWindowSeconds"]},
+    "statusCodes": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "events": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^0x[0-9a-f]{64}$"}},
+    "guards": {"type": "object", "additionalProperties": {"type": "string"}},
+    "tiers": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "use", "waitFor", "guards", "residualRisk", "onAppealAfterAct"],
+        "properties": {
+          "id": {"type": "string"},
+          "waitFor": {"enum": ["ACCEPTED", "ACCEPTED_PLUS", "FINALIZED"]},
+          "minSecondsAfterDecision": {"type": ["integer", "null"], "minimum": 0},
+          "guards": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "riskCurveAccepted": {"type": "array", "items": {"type": "object", "required": ["waitSeconds", "pAppealLaterU95", "pChangeWorstU95"]}},
+    "defaultTier": {"type": "string"}
+  }
+}
