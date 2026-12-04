@@ -4,10 +4,6 @@ Chaos experiments for **one GenLayer validator that you run yourself**. It works
 
 **Status:** tested against a simulated host and mock binaries (145 tests, see Tests). On a live validator it has run **only as a dry run**, once (see "First live dry run"). No fault has been injected on a live validator yet. Start with the dry run, which changes nothing (see "First run").
 
-### Re-run after the fixes (3 Dec 2026, same server, commit efb1561)
-
-Same command, dry run only. Every guard now gives the right answer: `epoch PASS` (epoch 0; next epoch no earlier than in 153h 22m, read from the chain), `activity PASS` (no GenVM executions and no consensus submissions in 10 s), `baseline PASS` (3 probes). The tool printed the exact inject and rollback commands and ended "DRY RUN: nothing was changed. A live run would be allowed now." No live fault has been injected yet.
-
 ## Why
 
 This kit claims that it heals itself. The watchdog restarts a hung webdriver, systemd restarts a crashed node, ntfy sends an alert when the node goes down, the monitoring pack raises alerts, and the LLM chain falls back to another provider. Most operators never check these claims until a real outage does it for them. glv-chaos checks them on a day you choose, one fault at a time, with a rollback ready before anything breaks.
@@ -206,6 +202,10 @@ Regression tests rebuild this host and check what the guards report now. On her 
 - **activity:** PASS, "not in the selectable set".
 
 These fixes have not yet been re-run on her server.
+
+### Re-run after the fixes (3 Dec 2026, same server, commit efb1561)
+
+Same command, dry run only. Every guard now gives the right answer: `epoch PASS` (epoch 0; next epoch no earlier than in 153h 22m, read from the chain), `activity PASS` (no GenVM executions and no consensus submissions in 10 s), `baseline PASS` (3 probes). The tool printed the exact inject and rollback commands and ended "DRY RUN: nothing was changed. A live run would be allowed now." No live fault has been injected yet.
 
 ## Usage
 
