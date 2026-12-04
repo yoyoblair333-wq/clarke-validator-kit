@@ -1,0 +1,161 @@
+TLC2 Version 2026.12.03.193208 (rev: 5073dc5)
+Running breadth-first search Model-Checking with fp 32 and seed -3780572363116017266 with 1 worker on 2 cores with 910MB heap and 64MB offheap memory [pid: 16250] (Linux 6.18.44-fc-v1252 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/claude/kit/research/formal-model/spec/MC.tla
+Parsing file /home/claude/kit/research/formal-model/spec/OptimisticDemocracy.tla
+Parsing file /tmp/tlc-12185283644369649391/Integers.tla (jar:file:/home/claude/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-12185283644369649391/FiniteSets.tla (jar:file:/home/claude/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-12185283644369649391/TLC.tla (jar:file:/home/claude/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-12185283644369649391/Naturals.tla (jar:file:/home/claude/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-12185283644369649391/Sequences.tla (jar:file:/home/claude/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module OptimisticDemocracy
+Semantic processing of module MC
+Linting of module OptimisticDemocracy
+Linting of module MC
+Starting... (2026-12-03 21:03:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 21:03:17.
+Error: Invariant P04_OddVotingSet is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ leader = 0
+/\ repl = 0
+/\ strikes = <<0, 0, 0, 0, 0, 0, 0, 0>>
+/\ decision = [out |-> "none", pid |-> 0]
+/\ rotLeft = 1
+/\ prevLeader = 0
+/\ prevCommittee = {}
+/\ consumed = {}
+/\ win = 0
+/\ idles = 0
+/\ lastSize = 0
+/\ appeals = 0
+/\ vote = [a |-> 0, d |-> 0, t |-> 0]
+/\ st = "Pending"
+/\ keepWin = -1
+/\ finalDecision = [out |-> "none", pid |-> 0]
+/\ committee = {}
+/\ orig = [out |-> "none", pid |-> 0]
+/\ todo = {}
+/\ pid = 0
+/\ lastAgree = 0
+/\ activator = 0
+/\ usedLeaders = {}
+/\ outside = 0
+/\ rounds = 0
+
+State 2: <KeepRepl line 452, col 8 to line 452, col 26 of module OptimisticDemocracy>
+/\ leader = 1
+/\ repl = 0
+/\ strikes = <<0, 0, 0, 0, 0, 0, 0, 0>>
+/\ decision = [out |-> "none", pid |-> 0]
+/\ rotLeft = 1
+/\ prevLeader = 0
+/\ prevCommittee = {}
+/\ consumed = {1, 2, 3}
+/\ win = 0
+/\ idles = 0
+/\ lastSize = 0
+/\ appeals = 0
+/\ vote = [a |-> 0, d |-> 0, t |-> 0]
+/\ st = "Proposing"
+/\ keepWin = -1
+/\ finalDecision = [out |-> "none", pid |-> 0]
+/\ committee = {1, 2, 3}
+/\ orig = [out |-> "none", pid |-> 0]
+/\ todo = {1, 2, 3}
+/\ pid = 0
+/\ lastAgree = 0
+/\ activator = 2
+/\ usedLeaders = {1}
+/\ outside = 0
+/\ rounds = 1
+
+State 3: <KeepRepl line 452, col 8 to line 452, col 26 of module OptimisticDemocracy>
+/\ leader = 1
+/\ repl = 0
+/\ strikes = <<0, 0, 0, 0, 0, 0, 0, 0>>
+/\ decision = [out |-> "LeaderTimeout", pid |-> 0]
+/\ rotLeft = 1
+/\ prevLeader = 0
+/\ prevCommittee = {}
+/\ consumed = {1, 2, 3}
+/\ win = 1
+/\ idles = 0
+/\ lastSize = 3
+/\ appeals = 0
+/\ vote = [a |-> 0, d |-> 0, t |-> 0]
+/\ st = "LeaderTimeout"
+/\ keepWin = -1
+/\ finalDecision = [out |-> "none", pid |-> 0]
+/\ committee = {1, 2, 3}
+/\ orig = [out |-> "none", pid |-> 0]
+/\ todo = {}
+/\ pid = 0
+/\ lastAgree = 0
+/\ activator = 2
+/\ usedLeaders = {1}
+/\ outside = 0
+/\ rounds = 1
+
+State 4: <KeepRepl line 454, col 8 to line 454, col 23 of module OptimisticDemocracy>
+/\ leader = 2
+/\ repl = 0
+/\ strikes = <<0, 0, 0, 0, 0, 0, 0, 0>>
+/\ decision = [out |-> "none", pid |-> 0]
+/\ rotLeft = 1
+/\ prevLeader = 0
+/\ prevCommittee = {}
+/\ consumed = {1, 2, 3}
+/\ win = 1
+/\ idles = 0
+/\ lastSize = 3
+/\ appeals = 1
+/\ vote = [a |-> 0, d |-> 0, t |-> 0]
+/\ st = "Proposing"
+/\ keepWin = 1
+/\ finalDecision = [out |-> "none", pid |-> 0]
+/\ committee = {2, 3}
+/\ orig = [out |-> "none", pid |-> 0]
+/\ todo = {2, 3}
+/\ pid = 0
+/\ lastAgree = 0
+/\ activator = 2
+/\ usedLeaders = {1, 2}
+/\ outside = 0
+/\ rounds = 2
+
+State 5: <KeepRepl line 452, col 8 to line 452, col 26 of module OptimisticDemocracy>
+/\ leader = 2
+/\ repl = 0
+/\ strikes = <<0, 0, 0, 0, 0, 0, 0, 0>>
+/\ decision = [out |-> "none", pid |-> 0]
+/\ rotLeft = 1
+/\ prevLeader = 0
+/\ prevCommittee = {}
+/\ consumed = {1, 2, 3}
+/\ win = 1
+/\ idles = 0
+/\ lastSize = 3
+/\ appeals = 1
+/\ vote = [a |-> 0, d |-> 0, t |-> 0]
+/\ st = "Committing"
+/\ keepWin = 1
+/\ finalDecision = [out |-> "none", pid |-> 0]
+/\ committee = {2, 3}
+/\ orig = [out |-> "none", pid |-> 0]
+/\ todo = {2, 3}
+/\ pid = 1
+/\ lastAgree = 0
+/\ activator = 2
+/\ usedLeaders = {1, 2}
+/\ outside = 0
+/\ rounds = 2
+
+56 states generated, 49 distinct states found, 30 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 00s at (2026-12-03 21:03:18)

@@ -1,0 +1,197 @@
+{
+ "runs": [
+  {
+   "config": "MC_P02.cfg",
+   "verdict": "violated",
+   "property": "P02_ActivatorNeverLeads",
+   "counterexample_states": 3,
+   "lasso": false,
+   "states_generated": 7,
+   "distinct_states": 7,
+   "depth": 3,
+   "wall_time": "00s",
+   "comment": "Docs say the activator is excluded from the initial leader choice only.",
+   "checked": [
+    "P02_ActivatorNeverLeads"
+   ]
+  },
+  {
+   "config": "MC_P03.cfg",
+   "verdict": "violated",
+   "property": "P03_LeaderNotAlsoVoter",
+   "counterexample_states": 3,
+   "lasso": false,
+   "states_generated": 5,
+   "distinct_states": 5,
+   "depth": 3,
+   "wall_time": "00s",
+   "comment": "The property as first stated: no validator is both leader and voter.",
+   "checked": [
+    "P03_LeaderNotAlsoVoter"
+   ]
+  },
+  {
+   "config": "MC_P04.cfg",
+   "verdict": "violated",
+   "property": "P04_OddVotingSet",
+   "counterexample_states": 5,
+   "lasso": false,
+   "states_generated": 56,
+   "distinct_states": 49,
+   "depth": 5,
+   "wall_time": "00s",
+   "comment": "Odd voting set in every normal round, docs reading of LeaderTimeout appeals.",
+   "checked": [
+    "P04_OddVotingSet"
+   ]
+  },
+  {
+   "config": "MC_P05.cfg",
+   "verdict": "violated",
+   "property": "P05_AcceptQuorumFloor",
+   "counterexample_states": 11,
+   "lasso": false,
+   "states_generated": 5347,
+   "distinct_states": 2734,
+   "depth": 11,
+   "wall_time": "01s",
+   "comment": "An Accepted decision never rests on fewer agree votes than a first-round majority.",
+   "checked": [
+    "P05_AcceptQuorumFloor"
+   ]
+  },
+  {
+   "config": "MC_ban.cfg",
+   "verdict": "violated",
+   "property": "A08_BannedValidatorNeverVotes",
+   "counterexample_states": 7,
+   "lasso": false,
+   "states_generated": 10018,
+   "distinct_states": 3777,
+   "depth": 7,
+   "wall_time": "00s",
+   "comment": "Bans: three strikes in an epoch (strikes from other transactions allowed); is a banned validator seated or allowed to commit?",
+   "checked": [
+    "A07_NoBannedValidatorSeated A08_BannedValidatorNeverVotes"
+   ]
+  },
+  {
+   "config": "MC_ban_leader.cfg",
+   "verdict": "violated",
+   "property": "A12_BannedNeverBecomesLeader",
+   "counterexample_states": 6,
+   "lasso": false,
+   "states_generated": 6341,
+   "distinct_states": 2664,
+   "depth": 6,
+   "wall_time": "01s",
+   "comment": "Bans: can a banned committee member be rotated in as leader?",
+   "checked": [
+    "A12_BannedNeverBecomesLeader"
+   ]
+  },
+  {
+   "config": "MC_ban_seat.cfg",
+   "verdict": "violated",
+   "property": "A07_NoBannedValidatorSeated",
+   "counterexample_states": 19,
+   "lasso": false,
+   "states_generated": 61184480,
+   "distinct_states": 18738184,
+   "depth": 19,
+   "wall_time": "02min",
+   "comment": "Bans: is a banned validator ever newly seated (activation, replacement, appeal committee)?",
+   "checked": [
+    "A07_NoBannedValidatorSeated"
+   ]
+  },
+  {
+   "config": "MC_bound_appeals.cfg",
+   "verdict": "holds",
+   "states_generated": 82159,
+   "distinct_states": 33666,
+   "depth": 35,
+   "wall_time": "03s",
+   "comment": "Bounded appeals: no behaviour in the liveness scope (N0=1, pool 6) files more than 3 appeals.",
+   "checked": [
+    "P07_BoundedAppeals"
+   ]
+  },
+  {
+   "config": "MC_bound_rounds.cfg",
+   "verdict": "holds",
+   "states_generated": 82159,
+   "distinct_states": 33666,
+   "depth": 35,
+   "wall_time": "02s",
+   "comment": "Bounded rounds: no behaviour in the liveness scope (N0=1, pool 6) starts more than 5 proposal rounds.",
+   "checked": [
+    "P06_BoundedRounds"
+   ]
+  },
+  {
+   "config": "MC_fixes.cfg",
+   "verdict": "holds",
+   "states_generated": 6613687,
+   "distinct_states": 1074627,
+   "depth": 52,
+   "wall_time": "19s",
+   "comment": "The three clarifications together: activator never leads, LeaderTimeout appeal adds a fresh validator.",
+   "checked": [
+    "P02_ActivatorNeverLeads P04_OddVotingSet P05_AcceptQuorumFloor"
+   ]
+  },
+  {
+   "config": "MC_live.cfg",
+   "verdict": "holds",
+   "states_generated": 82159,
+   "distinct_states": 33666,
+   "depth": 35,
+   "wall_time": "07s",
+   "comment": "Liveness under fairness (keepers call timeouts and finalize). Scope N0=1, pool 6.",
+   "checked": [
+    "L01_EveryTransactionTerminates L02_DecidedLeadsToTerminal"
+   ]
+  },
+  {
+   "config": "MC_live3.cfg",
+   "verdict": "holds",
+   "states_generated": 4053832,
+   "distinct_states": 1163516,
+   "depth": 58,
+   "wall_time": "01min",
+   "comment": "Liveness under fairness at the safety scale: first committee 3, pool 7.",
+   "checked": [
+    "L01_EveryTransactionTerminates L02_DecidedLeadsToTerminal"
+   ]
+  },
+  {
+   "config": "MC_live_nofinalizer.cfg",
+   "verdict": "violated",
+   "property": "L01_EveryTransactionTerminates",
+   "counterexample_states": 9,
+   "lasso": true,
+   "states_generated": 42428,
+   "distinct_states": 20314,
+   "depth": 21,
+   "wall_time": "03s",
+   "comment": "Liveness when nobody is obliged to call finalize.",
+   "checked": [
+    "L01_EveryTransactionTerminates"
+   ]
+  },
+  {
+   "config": "MC_safety.cfg",
+   "verdict": "holds",
+   "states_generated": 129975850,
+   "distinct_states": 30897488,
+   "depth": 84,
+   "wall_time": "22min",
+   "comment": "Safety, docs semantics. Scaled committees 3 -> 5 -> 7 from a pool of 8.",
+   "checked": [
+    "TypeOK P00_NeverStuck P01_LeaderInCommittee P08_FinalHasDecision P09_DecidedHasDecision P10_AppealHasSubject P11_AppealCommitteeDisjoint",
+    "A01_FinalIsStable A02_NoAppealAfterFinality A03_NoAppealAfterWindow A04_WindowPausedDuringAppeal A05_AppealCommitteeFresh A06_NewLeaderNeverLedBefore A09_FinalizeOnlyAfterWindow A10_FailedAppealKeepsDecision A11_FullWindowPerDecision"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "note": "Path classes on chain 4221 reconstructed from counts published in this repository. They are NOT raw event logs: the chain RPC was not reachable from the machine this study was run on, and the earlier scans published aggregates only. Each class lists the evidence it rests on. Labels follow TraceCheck.tla: APPEAL marks an AppealStarted event; TICK marks one window tick (used only in timed classes). Classes that share a 'group' are alternative readings of the same transactions; a group counts as accepted if any reading is accepted.",
+ "event_to_label": {
+  "NewTransaction": "PENDING",
+  "TransactionActivated": "PROPOSING",
+  "TransactionReceiptProposed": "COMMITTING",
+  "VoteRevealed (first)": "REVEALING",
+  "TransactionAccepted": "ACCEPTED",
+  "TransactionLeaderTimeout": "LEADER_TIMEOUT (decision reading) or a hidden rotation (rotation reading)",
+  "TransactionUndetermined": "UNDETERMINED",
+  "AppealStarted": "APPEAL, then APPEAL_COMMITTING (validator appeal) or PROPOSING (leader appeal)",
+  "TransactionFinalized": "FINALIZED",
+  "TransactionCancelled": "CANCELED"
+ },
+ "classes": [
+  {
+   "id": "B1",
+   "source": "bradbury",
+   "count": 4829,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "COMMITTING",
+    "REVEALING",
+    "ACCEPTED",
+    "FINALIZED"
+   ],
+   "evidence": "consensus-timing: 4,829 'ordinary' transactions = one leader, one proposal, no rotation, replacement or appeal, accepted once and finalized",
+   "group": "B1"
+  },
+  {
+   "id": "B2",
+   "source": "bradbury",
+   "count": 73,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "FINALIZED"
+   ],
+   "evidence": "consensus-timing: 73 transactions 'ended in a leader timeout with no rotation'; finalization assumed (147 of the 159 non-ordinary were timed to finality)",
+   "group": "B2"
+  },
+  {
+   "id": "B3",
+   "source": "bradbury",
+   "count": 29,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "COMMITTING",
+    "REVEALING",
+    "ACCEPTED",
+    "APPEAL",
+    "APPEAL_COMMITTING",
+    "APPEAL_REVEALING",
+    "ACCEPTED",
+    "FINALIZED"
+   ],
+   "evidence": "appeal-window: 29 validator appeals that upheld the accepted result, each with a decision event after the appeal",
+   "group": "B3"
+  },
+  {
+   "id": "B4",
+   "source": "bradbury",
+   "count": 1,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "COMMITTING",
+    "REVEALING",
+    "ACCEPTED",
+    "APPEAL",
+    "APPEAL_COMMITTING",
+    "APPEAL_REVEALING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "FINALIZED"
+   ],
+   "evidence": "appeal-window excluded case 0xf766983f: validator appeal on an accepted result; the next decision was a leader timeout; full-history lists one 7-seat appeal ending '-> timeout'",
+   "note": "the PROPOSING step is inferred: a leader timeout implies a proposal round",
+   "group": "B4"
+  },
+  {
+   "id": "B5",
+   "source": "bradbury",
+   "count": 1,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "COMMITTING",
+    "REVEALING",
+    "ACCEPTED",
+    "APPEAL",
+    "APPEAL_COMMITTING",
+    "APPEAL_REVEALING",
+    "FINALIZED"
+   ],
+   "evidence": "appeal-window case 0x0d720050: appealed 75 s after acceptance, three appeal validators committed and never revealed, no decision event after the appeal, finalized 2,404 s after acceptance",
+   "group": "B5"
+  },
+  {
+   "id": "B6",
+   "source": "bradbury",
+   "count": 1,
+   "timed": true,
+   "window_ticks": 18,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "APPEAL",
+    "PROPOSING",
+    "COMMITTING",
+    "REVEALING",
+    "ACCEPTED",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "FINALIZED"
+   ],
+   "evidence": "appeal-window leader appeal 0x7a176222: leader timeout, appealed 1,407 s into the window, new round Accepted after 30 s, finalized 486 s after that decision. One TICK = 100 s of a 1,800 s window (18 ticks); 1,407 s -> 14 ticks, 486 s -> 4 ticks",
+   "group": "B6"
+  },
+  {
+   "id": "B7",
+   "source": "bradbury",
+   "count": 1,
+   "timed": true,
+   "window_ticks": 18,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "APPEAL",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "TICK",
+    "FINALIZED"
+   ],
+   "evidence": "appeal-window leader appeal 0x04b4a690: leader timeout, appealed 1,240 s in, new round ended in a leader timeout after 22 s, finalized 656 s later. 1,240 s -> 12 ticks, 656 s -> 6 ticks",
+   "group": "B7"
+  },
+  {
+   "id": "D1a",
+   "source": "d3",
+   "count": 23797,
+   "rotations": 0,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "FINALIZED"
+   ],
+   "evidence": "full-history: 23,797 transactions on the retired deployment had three leader timeouts, then finalized without acceptance; the deployment had only 648 appeals in total",
+   "note": "decision reading: every TransactionLeaderTimeout is a LeaderTimeout decision, and there is no appeal in between",
+   "group": "D1"
+  },
+  {
+   "id": "D1b",
+   "source": "d3",
+   "count": 23797,
+   "rotations": 2,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "FINALIZED"
+   ],
+   "evidence": "same 23,797 transactions",
+   "note": "rotation reading: the first two TransactionLeaderTimeout events are idle-leader rotations (status stays Proposing), the third is the decision",
+   "group": "D1"
+  },
+  {
+   "id": "D2a",
+   "source": "d3",
+   "count": 4495,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "LEADER_TIMEOUT",
+    "CANCELED"
+   ],
+   "evidence": "full-history: 4,495 transactions on the retired deployment had one leader timeout, then were cancelled",
+   "note": "decision reading",
+   "group": "D2"
+  },
+  {
+   "id": "D2b",
+   "source": "d3",
+   "count": 4495,
+   "sequence": [
+    "PENDING",
+    "PROPOSING",
+    "CANCELED"
+   ],
+   "evidence": "same 4,495 transactions",
+   "note": "rotation reading",
+   "group": "D2"
+  }
+ ]
+}
