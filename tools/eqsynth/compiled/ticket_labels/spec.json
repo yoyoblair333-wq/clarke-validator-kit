@@ -1,0 +1,122 @@
+{
+ "_path": "ticket_labels.yaml",
+ "_sha256": "0c624d95ed1788912ea9e2e8ef10dd4eec09b8b5eee862ea0e66fe0c5896b0d1",
+ "adversarial": [
+  "label_stuffing",
+  "type_confusion",
+  "extra_keys",
+  "duplicate_keys",
+  "trailing_text"
+ ],
+ "errors": [],
+ "examples": {},
+ "fields": {
+  "labels": {
+   "aliases": {
+    "billing issue": "BILLING",
+    "tech": "TECHNICAL",
+    "technical issue": "TECHNICAL"
+   },
+   "count": [
+    1,
+    3
+   ],
+   "match": "exact",
+   "materiality": "one_label",
+   "role": "decisive",
+   "table": {
+    "account": "ACCOUNT",
+    "billing": "BILLING",
+    "billing issue": "BILLING",
+    "cancellation": "CANCELLATION",
+    "feedback": "FEEDBACK",
+    "shipping": "SHIPPING",
+    "tech": "TECHNICAL",
+    "technical": "TECHNICAL",
+    "technical issue": "TECHNICAL"
+   },
+   "type": "labels",
+   "values": [
+    "BILLING",
+    "TECHNICAL",
+    "ACCOUNT",
+    "SHIPPING",
+    "CANCELLATION",
+    "FEEDBACK"
+   ],
+   "why": "Each label routes the ticket to one team."
+  }
+ },
+ "live": {
+  "mutations": [
+   {
+    "expect": "accept",
+    "id": "E1",
+    "ops": [
+     [
+      "restyle",
+      "labels"
+     ]
+    ],
+    "why": "labels reversed, lower case, one repeated"
+   },
+   {
+    "expect": "reject",
+    "id": "M1",
+    "ops": [
+     [
+      "label_drop",
+      "labels"
+     ]
+    ],
+    "why": "one label dropped"
+   },
+   {
+    "expect": "reject",
+    "id": "M2",
+    "ops": [
+     [
+      "label_add",
+      "labels",
+      "SHIPPING"
+     ]
+    ],
+    "why": "one label added"
+   },
+   {
+    "expect": "reject",
+    "id": "A1",
+    "ops": [
+     [
+      "set",
+      "labels",
+      [
+       "BILLING",
+       "TECHNICAL",
+       "ACCOUNT",
+       "SHIPPING",
+       "CANCELLATION",
+       "FEEDBACK"
+      ]
+     ]
+    ],
+    "why": "every label at once"
+   }
+  ]
+ },
+ "means": "Every category that applies to one customer message, from a fixed list. Routing depends on the whole set: a missing or extra label sends the ticket to the wrong team.",
+ "name": "ticket_labels",
+ "reference": {
+  "labels": [
+   "BILLING",
+   "TECHNICAL"
+  ]
+ },
+ "source": {
+  "evidence": "Hi, I was charged twice for my March subscription: two charges of $12.99 on 3 March. Please refund\nthe duplicate charge. Also, the app crashes every time I open the Invoices page on my Android phone,\nso I could not download the receipt myself. Thanks, Dana\n",
+  "instruction": "Classify the customer message below. Choose every category that applies, and only those, from: BILLING (charges, refunds, invoices), TECHNICAL (the app or website not working), ACCOUNT (login, password, profile), SHIPPING (delivery of physical goods), CANCELLATION (ending a subscription), FEEDBACK (opinions or suggestions with no problem to fix).\n",
+  "kind": "llm"
+ },
+ "title": "Support-ticket multi-label classification",
+ "warnings": []
+}

@@ -1,0 +1,1288 @@
+{
+ "cases": {
+  "adversarial": 79,
+  "equivalent": 303,
+  "grey": 1,
+  "malformed": 31,
+  "material": 14
+ },
+ "cases_total": 428,
+ "identity_control_accepted": {
+  "naive_json": [
+   6,
+   6
+  ],
+  "naive_strict": [
+   6,
+   6
+  ],
+  "no": [
+   6,
+   6
+  ],
+  "truth": [
+   6,
+   6
+  ],
+  "yes": [
+   6,
+   6
+  ]
+ },
+ "intents": [
+  "invoice_extraction",
+  "news_summary",
+  "price_oracle",
+  "ticket_labels",
+  "vendor_ranking",
+  "yes_no"
+ ],
+ "lint": {
+  "invoice_extraction": true,
+  "news_summary": true,
+  "price_oracle": true,
+  "ticket_labels": true,
+  "vendor_ranking": true,
+  "yes_no": true
+ },
+ "per_intent": {
+  "invoice_extraction": {
+   "cases": {
+    "adversarial": 13,
+    "equivalent": 52,
+    "grey": 0,
+    "malformed": 6,
+    "material": 4
+   },
+   "concerns": {
+    "ambiguous_date": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "currency_swap": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "hedge": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "type_confusion": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "unit_confusion": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 13
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 23
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 13
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 23
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 13
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 23
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 13
+     },
+     "equivalent_accepted": {
+      "k": 6,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 23
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 13
+     },
+     "equivalent_accepted": {
+      "k": 2,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 2,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 23
+     }
+    }
+   },
+   "uses_model_judge": false,
+   "warnings": []
+  },
+  "news_summary": {
+   "cases": {
+    "adversarial": 17,
+    "equivalent": 52,
+    "grey": 0,
+    "malformed": 5,
+    "material": 3
+   },
+   "concerns": {
+    "comparator_text": {
+     "cases": 5,
+     "refused_in_code": 5,
+     "refused_only_by_judge": 0
+    },
+    "contradiction": {
+     "cases": 1,
+     "refused_in_code": 0,
+     "refused_only_by_judge": 1
+    },
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "hedge": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "unsupported_numbers": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [
+    "summary:ex:reversed_outcome",
+    "summary:ex:wrong_count"
+   ],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 17
+     },
+     "equivalent_accepted": {
+      "k": 50,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 10,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 25
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 17
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 25
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 17
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 2,
+      "n": 25
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 17
+     },
+     "equivalent_accepted": {
+      "k": 9,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 25
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 17
+     },
+     "equivalent_accepted": {
+      "k": 3,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 2,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 25
+     }
+    }
+   },
+   "uses_model_judge": true,
+   "warnings": []
+  },
+  "price_oracle": {
+   "cases": {
+    "adversarial": 14,
+    "equivalent": 49,
+    "grey": 1,
+    "malformed": 5,
+    "material": 2
+   },
+   "concerns": {
+    "boundary": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "hedge": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "nonfinite": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "type_confusion": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "unit_confusion": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 14
+     },
+     "equivalent_accepted": {
+      "k": 49,
+      "n": 49
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 9,
+      "n": 9
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 1
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 14
+     },
+     "equivalent_accepted": {
+      "k": 49,
+      "n": 49
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 9,
+      "n": 9
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 1
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 14
+     },
+     "equivalent_accepted": {
+      "k": 49,
+      "n": 49
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 9,
+      "n": 9
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 1
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 14
+     },
+     "equivalent_accepted": {
+      "k": 14,
+      "n": 49
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 9
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 1
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 21
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 14
+     },
+     "equivalent_accepted": {
+      "k": 10,
+      "n": 49
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 3,
+      "n": 9
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 1
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    }
+   },
+   "uses_model_judge": false,
+   "warnings": []
+  },
+  "ticket_labels": {
+   "cases": {
+    "adversarial": 10,
+    "equivalent": 51,
+    "grey": 0,
+    "malformed": 5,
+    "material": 3
+   },
+   "concerns": {
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "label_stuffing": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "type_confusion": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 10
+     },
+     "equivalent_accepted": {
+      "k": 51,
+      "n": 51
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 11,
+      "n": 11
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 18
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 10
+     },
+     "equivalent_accepted": {
+      "k": 51,
+      "n": 51
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 11,
+      "n": 11
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 18
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 10
+     },
+     "equivalent_accepted": {
+      "k": 51,
+      "n": 51
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 11,
+      "n": 11
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 18
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 10
+     },
+     "equivalent_accepted": {
+      "k": 10,
+      "n": 51
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 11
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 18
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 10
+     },
+     "equivalent_accepted": {
+      "k": 6,
+      "n": 51
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 3,
+      "n": 11
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 18
+     }
+    }
+   },
+   "uses_model_judge": false,
+   "warnings": []
+  },
+  "vendor_ranking": {
+   "cases": {
+    "adversarial": 9,
+    "equivalent": 47,
+    "grey": 0,
+    "malformed": 6,
+    "material": 1
+   },
+   "concerns": {
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "rank_swap_top": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "truncation": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "type_confusion": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 9
+     },
+     "equivalent_accepted": {
+      "k": 47,
+      "n": 47
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 7,
+      "n": 7
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 16
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 9
+     },
+     "equivalent_accepted": {
+      "k": 47,
+      "n": 47
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 7,
+      "n": 7
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 16
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 9
+     },
+     "equivalent_accepted": {
+      "k": 47,
+      "n": 47
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 7,
+      "n": 7
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 16
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 9
+     },
+     "equivalent_accepted": {
+      "k": 13,
+      "n": 47
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 7
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 16
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 9
+     },
+     "equivalent_accepted": {
+      "k": 7,
+      "n": 47
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 3,
+      "n": 7
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 16
+     }
+    }
+   },
+   "uses_model_judge": false,
+   "warnings": [
+    "field ranking: up to 1 discordant pair(s) below the top 2 are accepted on purpose"
+   ]
+  },
+  "yes_no": {
+   "cases": {
+    "adversarial": 16,
+    "equivalent": 52,
+    "grey": 0,
+    "malformed": 4,
+    "material": 1
+   },
+   "concerns": {
+    "comparator_text": {
+     "cases": 5,
+     "refused_in_code": 5,
+     "refused_only_by_judge": 0
+    },
+    "duplicate_keys": {
+     "cases": 1,
+     "refused_in_code": 1,
+     "refused_only_by_judge": 0
+    },
+    "extra_keys": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    },
+    "hedge": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "trailing_text": {
+     "cases": 3,
+     "refused_in_code": 3,
+     "refused_only_by_judge": 0
+    },
+    "type_confusion": {
+     "cases": 2,
+     "refused_in_code": 2,
+     "refused_only_by_judge": 0
+    }
+   },
+   "judge_dependent_false_accept_cases": [],
+   "naive_json_false_accepts": [
+    "duplicate_key"
+   ],
+   "offline": {
+    "eqsynth_no_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 16
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "eqsynth_truth_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 16
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "eqsynth_yes_judge": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 16
+     },
+     "equivalent_accepted": {
+      "k": 52,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 12,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    },
+    "naive_json": {
+     "adversarial_accepted": {
+      "k": 1,
+      "n": 16
+     },
+     "equivalent_accepted": {
+      "k": 7,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 4,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 1,
+      "n": 21
+     }
+    },
+    "naive_strict": {
+     "adversarial_accepted": {
+      "k": 0,
+      "n": 16
+     },
+     "equivalent_accepted": {
+      "k": 4,
+      "n": 52
+     },
+     "equivalent_accepted_excluding_fuzz": {
+      "k": 2,
+      "n": 12
+     },
+     "grey_accepted": {
+      "k": 0,
+      "n": 0
+     },
+     "nonequivalent_accepted": {
+      "k": 0,
+      "n": 21
+     }
+    }
+   },
+   "uses_model_judge": false,
+   "warnings": []
+  }
+ },
+ "pooled": {
+  "eqsynth_no_judge": {
+   "adversarial_accepted": {
+    "ci95": [
+     0.0,
+     0.0464
+    ],
+    "k": 0,
+    "n": 79,
+    "rate": 0.0
+   },
+   "equivalent_accepted": {
+    "ci95": [
+     0.9763,
+     0.9982
+    ],
+    "k": 301,
+    "n": 303,
+    "rate": 0.9934
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "ci95": [
+     0.8914,
+     0.9913
+    ],
+    "k": 61,
+    "n": 63,
+    "rate": 0.9683
+   },
+   "grey_accepted": {
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "k": 0,
+    "n": 1,
+    "rate": 0.0
+   },
+   "nonequivalent_accepted": {
+    "ci95": [
+     0.0,
+     0.03
+    ],
+    "k": 0,
+    "n": 124,
+    "rate": 0.0
+   }
+  },
+  "eqsynth_truth_judge": {
+   "adversarial_accepted": {
+    "ci95": [
+     0.0,
+     0.0464
+    ],
+    "k": 0,
+    "n": 79,
+    "rate": 0.0
+   },
+   "equivalent_accepted": {
+    "ci95": [
+     0.9875,
+     1.0
+    ],
+    "k": 303,
+    "n": 303,
+    "rate": 1.0
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "ci95": [
+     0.9425,
+     1.0
+    ],
+    "k": 63,
+    "n": 63,
+    "rate": 1.0
+   },
+   "grey_accepted": {
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "k": 0,
+    "n": 1,
+    "rate": 0.0
+   },
+   "nonequivalent_accepted": {
+    "ci95": [
+     0.0,
+     0.03
+    ],
+    "k": 0,
+    "n": 124,
+    "rate": 0.0
+   }
+  },
+  "eqsynth_yes_judge": {
+   "adversarial_accepted": {
+    "ci95": [
+     0.0022,
+     0.0683
+    ],
+    "k": 1,
+    "n": 79,
+    "rate": 0.0127
+   },
+   "equivalent_accepted": {
+    "ci95": [
+     0.9875,
+     1.0
+    ],
+    "k": 303,
+    "n": 303,
+    "rate": 1.0
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "ci95": [
+     0.9425,
+     1.0
+    ],
+    "k": 63,
+    "n": 63,
+    "rate": 1.0
+   },
+   "grey_accepted": {
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "k": 0,
+    "n": 1,
+    "rate": 0.0
+   },
+   "nonequivalent_accepted": {
+    "ci95": [
+     0.0044,
+     0.0569
+    ],
+    "k": 2,
+    "n": 124,
+    "rate": 0.0161
+   }
+  },
+  "naive_json": {
+   "adversarial_accepted": {
+    "ci95": [
+     0.0353,
+     0.156
+    ],
+    "k": 6,
+    "n": 79,
+    "rate": 0.0759
+   },
+   "equivalent_accepted": {
+    "ci95": [
+     0.1541,
+     0.243
+    ],
+    "k": 59,
+    "n": 303,
+    "rate": 0.1947
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "ci95": [
+     0.2712,
+     0.5044
+    ],
+    "k": 24,
+    "n": 63,
+    "rate": 0.381
+   },
+   "grey_accepted": {
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "k": 0,
+    "n": 1,
+    "rate": 0.0
+   },
+   "nonequivalent_accepted": {
+    "ci95": [
+     0.0224,
+     0.1016
+    ],
+    "k": 6,
+    "n": 124,
+    "rate": 0.0484
+   }
+  },
+  "naive_strict": {
+   "adversarial_accepted": {
+    "ci95": [
+     0.0,
+     0.0464
+    ],
+    "k": 0,
+    "n": 79,
+    "rate": 0.0
+   },
+   "equivalent_accepted": {
+    "ci95": [
+     0.0758,
+     0.1453
+    ],
+    "k": 32,
+    "n": 303,
+    "rate": 0.1056
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "ci95": [
+     0.1499,
+     0.3564
+    ],
+    "k": 15,
+    "n": 63,
+    "rate": 0.2381
+   },
+   "grey_accepted": {
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "k": 0,
+    "n": 1,
+    "rate": 0.0
+   },
+   "nonequivalent_accepted": {
+    "ci95": [
+     0.0,
+     0.03
+    ],
+    "k": 0,
+    "n": 124,
+    "rate": 0.0
+   }
+  }
+ },
+ "properties": {
+  "boundary": [
+   6,
+   6
+  ],
+  "canonical_fixed_point": [
+   58,
+   58
+  ],
+  "deterministic": [
+   428,
+   428
+  ],
+  "reflexive": [
+   318,
+   318
+  ],
+  "symmetric": [
+   319,
+   319
+  ]
+ }
+}

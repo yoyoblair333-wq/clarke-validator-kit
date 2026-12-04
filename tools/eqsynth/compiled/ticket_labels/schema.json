@@ -1,0 +1,33 @@
+{
+ "$comment": "Canonical output schema compiled by eqsynth from ticket_labels.yaml (sha256 0c624d95ed1788912ea9e2e8ef10dd4eec09b8b5eee862ea0e66fe0c5896b0d1)",
+ "additionalProperties": false,
+ "consensus_value": "es_dump(canon(output)) over all fields; decisive fields compared, informative fields checked only",
+ "description": "Every category that applies to one customer message, from a fixed list. Routing depends on the whole set: a missing or extra label sends the ticket to the wrong team.",
+ "properties": {
+  "labels": {
+   "canonical": "sorted",
+   "compare": "exact",
+   "eqsynth_type": "labels",
+   "items": {
+    "enum": [
+     "BILLING",
+     "TECHNICAL",
+     "ACCOUNT",
+     "SHIPPING",
+     "CANCELLATION",
+     "FEEDBACK"
+    ]
+   },
+   "maxItems": 3,
+   "minItems": 1,
+   "role": "decisive",
+   "type": "array",
+   "uniqueItems": true
+  }
+ },
+ "required": [
+  "labels"
+ ],
+ "title": "Support-ticket multi-label classification",
+ "type": "object"
+}

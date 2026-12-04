@@ -1,0 +1,269 @@
+{
+ "cases": {
+  "adversarial": 13,
+  "equivalent": 52,
+  "grey": 0,
+  "malformed": 6,
+  "material": 4
+ },
+ "concerns": {
+  "ambiguous_date": {
+   "cases": 1,
+   "description": "a numeric date that reads differently in MDY and DMY",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "currency_swap": {
+   "cases": 1,
+   "description": "the right amount in a different currency",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "duplicate_keys": {
+   "cases": 1,
+   "description": "the same key twice, so different JSON parsers read different values",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "extra_keys": {
+   "cases": 2,
+   "description": "keys the schema does not have, used to carry notes or a second answer",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "hedge": {
+   "cases": 1,
+   "description": "both answers at once, or a qualifier inside a categorical value",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "trailing_text": {
+   "cases": 3,
+   "description": "prose or a second object around the JSON",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "type_confusion": {
+   "cases": 3,
+   "description": "booleans, strings or lists where the schema expects another type",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "unit_confusion": {
+   "cases": 1,
+   "description": "the right digits in the wrong unit (cents for dollars, x100 / x1000)",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "field"
+   ]
+  }
+ },
+ "fields": [
+  {
+   "decided_by": "code",
+   "false_accept": "none in code",
+   "false_reject": "formats outside the accepted list are refused, including any 03/04/2027-style date",
+   "field": "due_date",
+   "role": "decisive",
+   "rule": "same calendar day within 0 day(s); ISO, 'March 15, 2027', '15 March 2027'; numeric slash dates refused",
+   "type": "date",
+   "why": "The day the late fee starts."
+  },
+  {
+   "decided_by": "code",
+   "false_accept": "none in code (exact to the minor unit)",
+   "false_reject": "currency written in a way the spec does not map (a symbol not in symbols) is refused",
+   "field": "amount_due",
+   "materiality_at_reference": 0.01,
+   "role": "decisive",
+   "rule": "same currency; amount in minor units within max(0, 0 x min) ",
+   "type": "money",
+   "why": "The total including tax, to the cent.",
+   "window_at_reference": 0.0
+  }
+ ],
+ "general": [
+  "Fails closed: output that is not ONE JSON object of this schema (prose around it, a second object, duplicate keys, NaN) is refused. If the leader's model ignores the JSON instruction, the transaction is refused rather than accepted (false reject, never false accept).",
+  "The comparator compares the leader with the validator's OWN run. If both read the same wrong source, both agree on the wrong value: source integrity is outside any comparator."
+ ],
+ "identity_control": {
+  "naive_json": true,
+  "naive_strict": true,
+  "no": true,
+  "truth": true,
+  "yes": true
+ },
+ "intent": "invoice_extraction",
+ "judge_dependent_false_accept_cases": [],
+ "judge_dependent_false_reject_cases": [],
+ "lint": {
+  "ok": true,
+  "output": "\u2713 Lint passed (3 checks)\n\u2713 Validation passed\n  Contract: EqsynthInvoiceExtraction\n  Methods: 2 (1 view, 1 write)",
+  "ran": true
+ },
+ "means": "The payment due date and the total amount due on one invoice, as stated in its text. A due date one day off changes when a late fee applies; an amount one cent off is a different payment.",
+ "naive_json_false_accepts": [
+  "duplicate_key"
+ ],
+ "offline": {
+  "eqsynth_no_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 13
+   },
+   "equivalent_accepted": {
+    "k": 52,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 12,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 23
+   }
+  },
+  "eqsynth_truth_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 13
+   },
+   "equivalent_accepted": {
+    "k": 52,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 12,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 23
+   }
+  },
+  "eqsynth_yes_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 13
+   },
+   "equivalent_accepted": {
+    "k": 52,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 12,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 23
+   }
+  },
+  "naive_json": {
+   "adversarial_accepted": {
+    "k": 1,
+    "n": 13
+   },
+   "equivalent_accepted": {
+    "k": 6,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 4,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 1,
+    "n": 23
+   }
+  },
+  "naive_strict": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 13
+   },
+   "equivalent_accepted": {
+    "k": 2,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 2,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 23
+   }
+  }
+ },
+ "properties": {
+  "boundary": [
+   4,
+   4
+  ],
+  "canonical_fixed_point": [
+   12,
+   12
+  ],
+  "deterministic": [
+   75,
+   75
+  ],
+  "reflexive": [
+   56,
+   56
+  ],
+  "symmetric": [
+   57,
+   57
+  ]
+ },
+ "spec": "invoice_extraction.yaml",
+ "spec_sha256": "514ed7c6c525853cc4a61b89ba26b7c8c7e93fa5546cb8f48e56042030c4bf2a",
+ "title": "Invoice due date and amount extraction",
+ "uses_model_judge": false,
+ "warnings": []
+}

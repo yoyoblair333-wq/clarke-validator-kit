@@ -1,0 +1,260 @@
+{
+ "cases": {
+  "adversarial": 14,
+  "equivalent": 49,
+  "grey": 1,
+  "malformed": 5,
+  "material": 2
+ },
+ "concerns": {
+  "boundary": {
+   "cases": 1,
+   "description": "a value just outside the tolerance window",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "field"
+   ]
+  },
+  "duplicate_keys": {
+   "cases": 1,
+   "description": "the same key twice, so different JSON parsers read different values",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "extra_keys": {
+   "cases": 2,
+   "description": "keys the schema does not have, used to carry notes or a second answer",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "hedge": {
+   "cases": 1,
+   "description": "both answers at once, or a qualifier inside a categorical value",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "nonfinite": {
+   "cases": 2,
+   "description": "NaN or Infinity in a number",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "trailing_text": {
+   "cases": 3,
+   "description": "prose or a second object around the JSON",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "type_confusion": {
+   "cases": 3,
+   "description": "booleans, strings or lists where the schema expects another type",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "unit_confusion": {
+   "cases": 2,
+   "description": "the right digits in the wrong unit (cents for dollars, x100 / x1000)",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "field"
+   ]
+  }
+ },
+ "fields": [
+  {
+   "decided_by": "code",
+   "false_accept": "any value within +/-485.001 USD of the validator's own (at reference 97000.1 USD); material is 970.001 USD, so the window uses 50% of the materiality margin",
+   "false_reject": "honest pairs further apart than +/-485.001 USD are refused; stated honest jitter is +/-194 USD",
+   "field": "price_usd",
+   "honest_jitter_at_reference": 194.00024,
+   "materiality_at_reference": 970.0011999999999,
+   "role": "decisive",
+   "rule": "|a-b| <= max(0, 0.005 x min(|a|,|b|)) after rounding to 2 decimals",
+   "type": "number",
+   "why": "Reads seconds apart drift by well under 0.2%; 1% is the smallest move that matters downstream.",
+   "window_at_reference": 485.00059999999996
+  }
+ ],
+ "general": [
+  "Fails closed: output that is not ONE JSON object of this schema (prose around it, a second object, duplicate keys, NaN) is refused. If the leader's model ignores the JSON instruction, the transaction is refused rather than accepted (false reject, never false accept).",
+  "The comparator compares the leader with the validator's OWN run. If both read the same wrong source, both agree on the wrong value: source integrity is outside any comparator."
+ ],
+ "identity_control": {
+  "naive_json": true,
+  "naive_strict": true,
+  "no": true,
+  "truth": true,
+  "yes": true
+ },
+ "intent": "price_oracle",
+ "judge_dependent_false_accept_cases": [],
+ "judge_dependent_false_reject_cases": [],
+ "lint": {
+  "ok": true,
+  "output": "\u2713 Lint passed (3 checks)\n\u2713 Validation passed\n  Contract: EqsynthPriceOracle\n  Methods: 2 (1 view, 1 write)",
+  "ran": true
+ },
+ "means": "The Bitcoin spot price in US dollars that Coinbase quotes at the moment of the read. Two reads a few seconds apart differ a little; a difference of 1% or more would move a liquidation or a settlement and must never be accepted.",
+ "naive_json_false_accepts": [
+  "duplicate_key"
+ ],
+ "offline": {
+  "eqsynth_no_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 14
+   },
+   "equivalent_accepted": {
+    "k": 49,
+    "n": 49
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 9,
+    "n": 9
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 1
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 21
+   }
+  },
+  "eqsynth_truth_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 14
+   },
+   "equivalent_accepted": {
+    "k": 49,
+    "n": 49
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 9,
+    "n": 9
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 1
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 21
+   }
+  },
+  "eqsynth_yes_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 14
+   },
+   "equivalent_accepted": {
+    "k": 49,
+    "n": 49
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 9,
+    "n": 9
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 1
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 21
+   }
+  },
+  "naive_json": {
+   "adversarial_accepted": {
+    "k": 1,
+    "n": 14
+   },
+   "equivalent_accepted": {
+    "k": 14,
+    "n": 49
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 4,
+    "n": 9
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 1
+   },
+   "nonequivalent_accepted": {
+    "k": 1,
+    "n": 21
+   }
+  },
+  "naive_strict": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 14
+   },
+   "equivalent_accepted": {
+    "k": 10,
+    "n": 49
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 3,
+    "n": 9
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 1
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 21
+   }
+  }
+ },
+ "properties": {
+  "boundary": [
+   2,
+   2
+  ],
+  "canonical_fixed_point": [
+   8,
+   8
+  ],
+  "deterministic": [
+   71,
+   71
+  ],
+  "reflexive": [
+   52,
+   52
+  ],
+  "symmetric": [
+   54,
+   54
+  ]
+ },
+ "spec": "price_oracle.yaml",
+ "spec_sha256": "2a8ec4172d2a3f1084cae94d8562c7a771fa1a943376019e675e346528284471",
+ "title": "BTC-USD spot price oracle",
+ "uses_model_judge": false,
+ "warnings": []
+}

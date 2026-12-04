@@ -1,0 +1,32 @@
+{
+ "$comment": "Canonical output schema compiled by eqsynth from price_oracle.yaml (sha256 2a8ec4172d2a3f1084cae94d8562c7a771fa1a943376019e675e346528284471)",
+ "additionalProperties": false,
+ "consensus_value": "es_dump(canon(output)) over all fields; decisive fields compared, informative fields checked only",
+ "description": "The Bitcoin spot price in US dollars that Coinbase quotes at the moment of the read. Two reads a few seconds apart differ a little; a difference of 1% or more would move a liquidation or a settlement and must never be accepted.",
+ "properties": {
+  "price_usd": {
+   "compare": {
+    "tolerance": {
+     "abs": 0.0,
+     "rel": 0.005
+    }
+   },
+   "decimals": 2,
+   "eqsynth_type": "number",
+   "materiality": {
+    "abs": 0.0,
+    "rel": 0.01
+   },
+   "maximum": 10000000.0,
+   "minimum": 1.0,
+   "role": "decisive",
+   "type": "number",
+   "unit": "USD"
+  }
+ },
+ "required": [
+  "price_usd"
+ ],
+ "title": "BTC-USD spot price oracle",
+ "type": "object"
+}

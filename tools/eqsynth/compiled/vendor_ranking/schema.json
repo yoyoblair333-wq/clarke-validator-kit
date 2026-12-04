@@ -1,0 +1,35 @@
+{
+ "$comment": "Canonical output schema compiled by eqsynth from vendor_ranking.yaml (sha256 efb1b410232845fb4a5e39ba31b024c8e942c201ba4d9aa38f6860a9584503ce)",
+ "additionalProperties": false,
+ "consensus_value": "es_dump(canon(output)) over all fields; decisive fields compared, informative fields checked only",
+ "description": "The order in which four vendors suit one purchase. The first two places decide who gets the order and who is the fallback; the order of the two vendors that fail a hard requirement does not matter, and honest rankers may put them either way round.",
+ "properties": {
+  "ranking": {
+   "compare": {
+    "max_discordant": 1,
+    "top_k": 2
+   },
+   "eqsynth_type": "ranking",
+   "full_permutation": true,
+   "items": {
+    "enum": [
+     "atlas",
+     "birch",
+     "cobalt",
+     "delta"
+    ]
+   },
+   "materiality": {
+    "top_k": 2
+   },
+   "role": "decisive",
+   "type": "array",
+   "uniqueItems": true
+  }
+ },
+ "required": [
+  "ranking"
+ ],
+ "title": "Vendor ranking against hard requirements",
+ "type": "object"
+}
