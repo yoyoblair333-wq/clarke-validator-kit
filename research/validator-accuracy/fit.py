@@ -25,6 +25,7 @@ SIZES = [3, 5, 7, 9, 11, 13]
 BIG = [21, 51, 101, 1001]
 B_BOOT = 2000
 B_BOOT_3 = 500
+B_PB = 1000
 N_RESTART = 50
 
 def rj(*p):
@@ -254,6 +255,7 @@ summary = {"generated_by": "fit.py", "seed": SEED,
 rows_inputs, rows_fits, rows_restart, rows_boot, rows_prof, rows_post = [], [], [], [], [], []
 rows_resid, rows_three, rows_tmarg, rows_comm, rows_thr, rows_big, rows_strict, rows_spec, rows_w = ([] for _ in range(9))
 rows_thr2 = []
+rows_alt = []
 
 for net, spd, label in DEPS:
     rng = np.random.default_rng(SEED + (0 if net == "bradbury" else 1))
@@ -314,6 +316,23 @@ for net, spd, label in DEPS:
                         "distinct_loglik_values": sorted({round(float(x), 3) for x in lls}, reverse=True)[:5],
                         "three_class_restarts_within_0.01_of_max": int(np.sum(np.array(lls3) > m3["ll"] - 0.01)),
                         "three_class_restarts": N_RESTART}
+
+    # ---- parametric-bootstrap calibration of G2 for the two-class model (separate seed; rounds simulated as independent)
+    rng_pb = np.random.default_rng(SEED + 200 + (0 if net == "bradbury" else 1))
+    p_fit = mix_probs(m1["pi"], m1["pA"], m1["pN"]); G_obs = 2 * (ll_sat - m1["ll"]); G_sim = []
+    for cb in rng_pb.multinomial(R, p_fit, size=B_PB):
+        best = None
+        for st in ((m1["pi"], m1["pA"], m1["pN"]), (0.95, 0.01, 0.6), (0.98, 0.002, 0.9)):
+            f = em_two_class(cb, *st, iters=2000, tol=1e-10)
+            if best is None or f["ll"] > best["ll"]: best = f
+        m = cb > 0
+        G_sim.append(2 * (float(np.sum(cb[m] * np.log(cb[m] / R))) - best["ll"]))
+    G_sim = np.array(G_sim)
+    S["g2_parametric_bootstrap"] = {"replicates": B_PB, "G2_observed": r(G_obs), "simulated_G2_at_or_above_observed": int(np.sum(G_sim >= G_obs)),
+                                    "p_value_upper_bound": r((np.sum(G_sim >= G_obs) + 1) / (B_PB + 1), 3), "simulated_G2_95th_percentile": r(np.percentile(G_sim, 95), 4),
+                                    "simulated_G2_max": r(G_sim.max(), 4), "chi2_2df_95th_percentile": 5.991,
+                                    "note": "rounds simulated as independent draws from the fitted model; clustering of rounds by contract or time is not addressed"}
+    S["always_agree_rule_accuracy_against_model_class"] = r(m1["pi"])
 
     # ---- posterior, mismatch
     pn1 = post_N(m1); z3 = post3(m3); pnb = 1 - z3[0]
@@ -592,6 +611,22 @@ for net, spd, label in DEPS:
     Cm["common_shock_calibrated"]["five_seat_check"] = {
         "G2_vs_observed": r(g2(comp, p_cs)), "expected_counts": [r(R * x, 5) for x in p_cs],
         "note": "parameters are calibrated by moments, not maximum likelihood, so G2 has no exact reference distribution"}
+    # alternative common shock with the same mean and pairwise correlation: two equally likely values mu +/- sd (class N only)
+    sd2 = math.sqrt(rhoN_c * m1["pN"] * (1 - m1["pN"])); lo2, hi2 = m1["pN"] - sd2, m1["pN"] + sd2
+    assert 0 < lo2 and hi2 < 1
+    def fa_two_point(n, t=None):
+        if t is None: t = n // 2 + 1
+        return 0.5 * float(binom_pmf(n, lo2)[:t].sum()) + 0.5 * float(binom_pmf(n, hi2)[:t].sum())
+    lim2 = 0.5 * (lo2 < 0.5) + 0.5 * (hi2 < 0.5)
+    Cm["common_shock_two_point"] = {"p_disagree_low": r(lo2), "p_disagree_high": r(hi2), "weight_each": 0.5,
+                                    "false_accept": {n: r(fa_two_point(n)) for n in SIZES + BIG}, "false_accept_limit_large_n": r(lim2),
+                                    "false_accept_five_seats_threshold_two": r(fa_two_point(5, 2)),
+                                    "note": "same mean and pairwise correlation within class N as the beta common shock; only the shape differs"}
+    for n in SIZES + BIG:
+        rows_alt.append([net, "common_shock_beta", n, r(maj_err(n, m1["pA"], m1["pN"], rhoN_c, rhoA_c)[1])])
+        rows_alt.append([net, "common_shock_two_point", n, r(fa_two_point(n))])
+    rows_alt.append([net, "common_shock_beta", "limit", Cm["common_shock_calibrated"]["false_accept_floor_large_n"]])
+    rows_alt.append([net, "common_shock_two_point", "limit", r(lim2)])
     # 'reject at two or more disagree votes' under each model, and what it would have changed in the observed table
     T2 = {}
     for n in (5, 7, 9, 11, 13):
@@ -664,6 +699,7 @@ wcsv("committee_error_large.csv", ["deployment", "model", "seats", "false_accept
 wcsv("threshold_rules.csv", ["deployment", "model", "seats", "majority_threshold", "overall_wrong_majority", "best_threshold_disagree_votes",
                              "overall_wrong_best", "false_accept_best", "false_reject_best"], rows_thr)
 wcsv("threshold_two_by_model.csv", ["deployment", "model", "seats", "false_accept_majority", "false_accept_threshold_two", "false_reject_threshold_two"], rows_thr2)
+wcsv("common_shock_shapes.csv", ["deployment", "model", "seats", "false_accept_given_not_acceptable"], rows_alt)
 wcsv("weighted_vs_equal.csv", ["deployment", "seats", "rule", "false_accept", "false_reject", "overall_wrong", "committee_draws"], rows_w)
 json.dump(summary, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
 print("wrote", OUT)
