@@ -1,0 +1,345 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tmp/genvm/runners/genlayer-py-std
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-6.2.1, xdist-3.8.0
+collected 642 items / 3 errors
+
+tests/test_address.py ....                                               [  0%]
+tests/test_calldata_to_str.py ....................                       [  3%]
+tests/test_contract_no_init.py .                                         [  3%]
+tests/test_create2.py .                                                  [  4%]
+tests/test_eth_contract.py .                                             [  4%]
+tests/test_eth_cross.py .......................                          [  7%]
+tests/test_eth_decoding.py ...................                           [ 10%]
+tests/test_eth_encoding.py ........                                      [ 11%]
+tests/test_events.py ....                                                [ 12%]
+tests/test_lazy.py ....                                                  [ 13%]
+tests/test_run_fuzz_for_coverage.py .................................... [ 18%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 63%]
+.................................................                        [ 71%]
+tests/test_schema.py ...                                                 [ 71%]
+tests/test_storage_classes.py ..                                         [ 72%]
+tests/test_storage_core.py ...............                               [ 74%]
+tests/test_storage_data_class.py .                                       [ 74%]
+tests/test_storage_dt.py ........                                        [ 75%]
+tests/test_storage_fixed_vec.py .................                        [ 78%]
+tests/test_storage_nested.py ...                                         [ 78%]
+tests/test_storage_pickled.py .                                          [ 79%]
+tests/test_storage_to_calldata.py .......                                [ 80%]
+tests/test_storage_tree_map.py ......................................... [ 86%]
+.....                                                                    [ 87%]
+tests/test_storage_vec.py .............................................. [ 94%]
+........................                                                 [ 98%]
+tests/test_storage_vecdb.py .....                                        [ 99%]
+tests/test_storage_vecdb_knn_pruning.py .                                [ 99%]
+tests/test_type_descs.py .....                                           [100%]
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/embeddings/test_embeddings.py _____________
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py:1001: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1001, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_embeddings.py:40: in <module>
+    hug_model = AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py:508: in from_pretrained
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: 722f6672-d371-40f5-abe3-bfcac79f7414)')
+_______ ERROR collecting tests/embeddings/test_embeddings_const_size.py ________
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py:1001: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1001, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_embeddings_const_size.py:40: in <module>
+    hug_model = AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py:508: in from_pretrained
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: f3330a4c-a70d-43ae-97e3-318ed679f712)')
+_____________ ERROR collecting tests/embeddings/test_tokenizer.py ______________
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py:1001: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/root/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1001, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_tokenizer.py:6: in <module>
+    hug_tokenzier = AutoTokenizer.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py:1049: in from_pretrained
+    tokenizer_config = get_tokenizer_config(pretrained_model_name_or_path, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py:881: in get_tokenizer_config
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: e7aef35a-10e8-47ce-a84b-74e4cb25c47e)')
+--------- generated xml file: /tmp/rgv/py-std-31213-continue-junit.xml ---------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.13-final-0 _______________
+
+Name                                                Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------------
+src-emb/genlayer_embeddings/__init__.py                 3      0   100%
+src-emb/genlayer_embeddings/_nn/__init__.py           164     53    68%   36, 89-119, 129-134, 138, 145, 168-187, 191, 194, 202, 214, 218, 221-228, 246, 262, 274, 288
+src-emb/genlayer_embeddings/_nn/builder.py             63      8    87%   82, 84, 93-96, 111, 117, 125
+src-emb/genlayer_embeddings/_nn/onnx_ops.py            98     22    78%   15, 19, 23, 29, 60-70, 97, 125, 142-146, 174
+src-emb/genlayer_embeddings/model_wrappers.py          77     44    43%   23-25, 51-54, 58, 65-94, 98-132
+src-emb/genlayer_embeddings/vecdb.py                  317     29    91%   56, 59, 67, 70, 109, 116, 134, 202, 207, 209, 348-350, 420, 429-443, 480, 517
+src/genlayer/_internal/__init__.py                     31      9    71%   26, 29-37
+src/genlayer/_internal/annotations.py                  35     18    49%   16, 21-23, 33-34, 37-41, 46, 49-51, 60-62
+src/genlayer/_internal/eth.py                          27     27     0%   1-59
+src/genlayer/_internal/get_schema.py                  147     27    82%   24, 35, 59, 62, 64, 70, 81, 93, 95, 100-102, 105, 115-116, 123, 139, 147-148, 158, 160, 170-172, 180, 182, 201
+src/genlayer/_internal/on_chain/__init__.py             0      0   100%
+src/genlayer/_internal/on_chain/eth.py                 29     29     0%   1-63
+src/genlayer/_internal/on_chain/gl_call.py             28     16    43%   12, 16, 20-22, 26-28, 34-43
+src/genlayer/_internal/on_chain/storage.py             26     26     0%   1-41
+src/genlayer/_internal/reflect.py                      95     20    79%   36-37, 47, 53, 58, 63, 69, 71, 73, 102-106, 113-120
+src/genlayer/_internal/schema_attrs.py                  5      0   100%
+src/genlayer/calldata/__init__.py                     222     38    83%   78, 111, 140, 142, 147, 159, 170, 172, 174, 180-182, 184-185, 187-190, 192, 208, 235, 249, 251, 259-267, 272, 274, 290, 293, 296, 300
+src/genlayer/evm/__init__.py                           84      5    94%   219-224, 237-239
+src/genlayer/evm/_internal/__init__.py                  0      0   100%
+src/genlayer/evm/_internal/builder.py                  22      2    91%   16, 32
+src/genlayer/evm/_internal/codecs.py                  267     12    96%   74, 79, 84, 88, 92, 95, 128, 148, 189-191, 289
+src/genlayer/evm/_internal/type_dicts.py                4      0   100%
+src/genlayer/evm/calldata.py                           44      7    84%   24, 31, 35, 72-75
+src/genlayer/evm/generate.py                           68      3    96%   50, 54, 80
+src/genlayer/storage/__init__.py                       42     10    76%   67, 82-86, 98-106
+src/genlayer/storage/_internal/__init__.py              0      0   100%
+src/genlayer/storage/_internal/desc_base_types.py     128     21    84%   21, 42, 46, 66, 69, 86, 89, 92, 111, 122, 126, 159, 175, 185, 188-193, 196
+src/genlayer/storage/_internal/desc_record.py          35      2    94%   50, 54
+src/genlayer/storage/_internal/generate.py            298     47    84%   198-201, 213, 241, 243, 245, 250, 254, 259-263, 272, 282, 284, 286, 296, 304, 314, 324, 349, 353, 356, 366-378, 383, 400-404, 444-449
+src/genlayer/storage/_internal/numpy.py                75      8    89%   55-56, 59, 80, 90, 96, 99, 115
+src/genlayer/storage/array.py                          63      5    92%   128-133
+src/genlayer/storage/core.py                          231     59    74%   58, 61-62, 106, 109-113, 116, 119, 122, 208, 215, 218-231, 308, 311-314, 397-403, 414-425, 431, 442, 464, 467-472, 498-499, 512-514
+src/genlayer/storage/dyn_array.py                     159      5    97%   97, 281-284
+src/genlayer/storage/root.py                           37     11    70%   54-55, 63, 70, 79-80, 86-91
+src/genlayer/storage/tree_map.py                      365     19    95%   149-154, 210, 218-221, 261-265, 273, 299-300, 409
+src/genlayer/types/__init__.py                        243     27    89%   432, 475, 488, 491, 494-495, 498-499, 503, 507-508, 511-512, 518, 521-533
+src/genlayer/types/keccak.py                          199     40    80%   92-94, 103, 106, 115-121, 128-134, 204-214, 249, 265, 305-309, 333-334, 349, 380-385, 389, 416
+---------------------------------------------------------------------------------
+TOTAL                                                3731    649    83%
+Required test coverage of 75% reached. Total coverage: 82.61%
+======================== 642 passed, 3 errors in 21.80s ========================
+EXIT 1

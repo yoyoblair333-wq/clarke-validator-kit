@@ -1,0 +1,3296 @@
+[WARNING] stage is slow
+  name: 'collection'
+  elapsed: 8.817392543000096
+execution plan
+  total_actions: 88
+  plan:
+    -
+      run: 'executor/crates/calldata/fuzz/genvm-common-decode'
+    -
+      run: 'executor/crates/calldata/fuzz/genvm-common-encode'
+    -
+      run: 'executor/crates/calldata/lib'
+    -
+      run: 'executor/crates/calldata/tests/derive_decode.rs'
+    -
+      run: 'executor/crates/calldata/tests/derive_decode_excess_fields.rs'
+    -
+      run: 'executor/crates/calldata/tests/derive_encode.rs'
+    -
+      run: 'executor/crates/calldata/tests/derive_internally_tagged.rs'
+    -
+      run: 'executor/crates/calldata/tests/derive_internally_tagged_am_name.rs'
+    -
+      run: 'executor/crates/calldata/tests/simple.rs'
+    -
+      run: 'executor/crates/calldata/tests/unparsed.rs'
+    -
+      run: 'executor/crates/common/lib'
+    -
+      run: 'executor/crates/common/tests/expr.rs'
+    -
+      run: 'executor/crates/common/tests/fees_abi.rs'
+    -
+      run: 'executor/crates/sdk-rs/examples/fetch_webpage.rs'
+    -
+      run: 'executor/crates/sdk-rs/examples/storage_dyn_array.rs'
+    -
+      run: 'executor/crates/sdk-rs/examples/storage_root.rs'
+    -
+      run: 'executor/crates/sdk-rs/fuzz/gvm-gl-call-roundtrip'
+    -
+      run: 'executor/crates/sdk-rs/fuzz/gvm-tree-map'
+    -
+      run: 'executor/crates/sdk-rs/lib'
+    -
+      run: 'executor/crates/sdk-rs/tests/call_key.rs'
+    -
+      run: 'executor/fuzz/genvm-storage'
+    -
+      run: 'executor/lib'
+    -
+      run: 'modules/implementation/bin/genvm-modules'
+    -
+      run: 'modules/implementation/fuzz/genvm-modules-complete-json'
+    -
+      run: 'modules/implementation/fuzz/genvm-modules-normalize-whitespace'
+    -
+      run: 'modules/implementation/lib'
+    -
+      run: 'modules/implementation/tests/dflt_requests.rs'
+    -
+      run: 'modules/implementation/tests/lsqlite3.rs'
+    -
+      run: 'modules/implementation/tests/overloaded.rs'
+    -
+      run: 'modules/implementation/tests/providers.rs'
+    -
+      run: 'modules/implementation/tests/rat.rs'
+    -
+      run: 'modules/implementation/tests/request_localhost.rs'
+    -
+      run: 'modules/implementation/tests/timeout.rs'
+    -
+      run: 'modules/interfaces/lib'
+    -
+      run: 'runners/genlayer-py-std/test'
+    -
+      run: 'runners/support/tools/genvm-floats-to-soft/bin/genvm-floats-to-soft'
+    -
+      run: 'runners/support/tools/genvm-wasm-add-mod-name/bin/genvm-wasm-add-mod-name'
+    -
+      batch 38 := start parallel (3 tests)::
+        - 'tests/cases/stable/parse_version/with_semver_prerelease'
+        - 'tests/cases/stable/parse_version/with_version'
+        - 'tests/cases/stable/parse_version/without_version'
+    - 'start service: manager'
+    -
+      run: 'tests/cases/stable/permits'
+    -
+      batch 40 := start parallel (763 tests)::
+        -
+          name: 'tests/cases/_hello_world_.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/_hello_world_.jsonnet/prepare'
+        -
+          name: 'tests/cases/_hello_world_.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/_hello_world_.jsonnet/0l'
+        -
+          name: 'tests/cases/_hello_world_.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/_hello_world_.jsonnet/0l'
+        - 'tests/cases/_hello_world_.jsonnet/prepare'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/0l'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/0_0l'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/0_0l'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/prepare'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/0l'
+        -
+          name: 'tests/cases/_hello_world_class.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/_hello_world_class.jsonnet/0l'
+        - 'tests/cases/_hello_world_class.jsonnet/prepare'
+        -
+          name: 'tests/cases/_hello_world_class_nondet.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/_hello_world_class_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/_hello_world_class_nondet.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/_hello_world_class_nondet.jsonnet/0l'
+        -
+          name: 'tests/cases/_hello_world_class_nondet.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/_hello_world_class_nondet.jsonnet/0l'
+        - 'tests/cases/_hello_world_class_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/0l'
+        - 'tests/cases/stable/agentic/wasi/environ_args/environ_args.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/0l'
+        - 'tests/cases/stable/agentic/wasi/hash_random/hash_random.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/0l'
+        - 'tests/cases/stable/agentic/wasi/set_order/set_order.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/0l'
+        - 'tests/cases/stable/agentic/wasi/wasi_clock/wasi_clock.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/0l'
+        - 'tests/cases/stable/agentic/wasi/wasi_random/wasi_random.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/bench/read_tree_map.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/bench/read_tree_map.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/bench/read_tree_map.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/bench/read_tree_map.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/bench/read_tree_map.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/bench/read_tree_map.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/bench/read_tree_map.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/bench/read_tree_map.jsonnet/0l'
+        - 'tests/cases/stable/bench/read_tree_map.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/0l'
+        - 'tests/cases/stable/exploits/call_wasi_extra.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/close_std.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/close_std.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/close_std.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/close_std.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/close_std.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/close_std.jsonnet/0l'
+        - 'tests/cases/stable/exploits/close_std.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/deep_calldata.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/deep_calldata.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/deep_calldata.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/deep_calldata.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/deep_calldata.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/deep_calldata.jsonnet/0l'
+        - 'tests/cases/stable/exploits/deep_calldata.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/0l'
+        - 'tests/cases/stable/exploits/disagree_in_sandbox.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/flt.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/flt.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/flt.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/flt.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/flt.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/flt.jsonnet/0l'
+        - 'tests/cases/stable/exploits/flt.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/fork_bomb.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/fork_bomb.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/fork_bomb.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/fork_bomb.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/fork_bomb.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/fork_bomb.jsonnet/0l'
+        - 'tests/cases/stable/exploits/fork_bomb.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/inf-loop.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/inf-loop.jsonnet/prepare'
+        - 'tests/cases/stable/exploits/inf-loop.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/method_init.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_init.jsonnet/0l'
+        - 'tests/cases/stable/exploits/method_init.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/method_private.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/method_private.jsonnet/0l'
+        - 'tests/cases/stable/exploits/method_private.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/oom.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/oom.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/oom.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/oom.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/oom.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/oom.jsonnet/0l'
+        - 'tests/cases/stable/exploits/oom.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/rec.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec.jsonnet/0l'
+        - 'tests/cases/stable/exploits/rec.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec_1023.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1023.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec_1023.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1023.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/rec_1023.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1023.jsonnet/0l'
+        - 'tests/cases/stable/exploits/rec_1023.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec_1024.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1024.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec_1024.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1024.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/rec_1024.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_1024.jsonnet/0l'
+        - 'tests/cases/stable/exploits/rec_1024.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/rec_tail.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/rec_tail.jsonnet/prepare'
+        - 'tests/cases/stable/exploits/rec_tail.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_1l'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_1s'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_1l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_1v'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0_1l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/0l'
+        - 'tests/cases/stable/exploits/storage_page_limit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/0l'
+        - 'tests/cases/stable/exploits/storage_rw_long.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/0l'
+        - 'tests/cases/stable/exploits/subtract_on_start_underflow.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/unreachable.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/exploits/unreachable.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/exploits/unreachable.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/exploits/unreachable.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/exploits/unreachable.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/exploits/unreachable.jsonnet/0l'
+        - 'tests/cases/stable/exploits/unreachable.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0_0v'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/empty_leader_result.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0_0v'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/leader_no_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/simple_leader.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_exit_wrong_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/0l'
+        - 'tests/cases/stable/nondet/leader_errors/simple_valid_err_nerr.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/0l'
+        - 'tests/cases/stable/nondet/metod_det_get_webpage.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/trivial.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/trivial.jsonnet/0l'
+        - 'tests/cases/stable/nondet/trivial.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/0l'
+        - 'tests/cases/stable/nondet/validator/rollback_agree.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0_0v'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/0l'
+        - 'tests/cases/stable/nondet/validator/rollback_disagree.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0_1v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0_2v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/0l'
+        - 'tests/cases/stable/nondet/validator/rollback_imm.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync.jsonnet/0l'
+        - 'tests/cases/stable/nondet/validator/sync.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/nondet/validator/sync_err.jsonnet/0l'
+        - 'tests/cases/stable/nondet/validator/sync_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/balance.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/balance.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/balance.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/balance.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/balance_eth.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance_eth.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/balance_eth.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance_eth.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/balance_eth.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/balance_eth.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/balance_eth.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/sandbox_overspend.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/sandbox_overspend_2.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_all.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_all.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/undefined_all.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/undefined_method.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/undefined_method_payable.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/0l'
+        - 'tests/cases/stable/py/balances/undefined_receive.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple.jsonnet/0l'
+        - 'tests/cases/stable/py/embeddings/simple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/0l'
+        - 'tests/cases/stable/py/embeddings/simple_det.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/0l'
+        - 'tests/cases/stable/py/embeddings/simple_tokenizer.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/vecdb.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/vecdb.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/embeddings/vecdb.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/vecdb.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/embeddings/vecdb.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/embeddings/vecdb.jsonnet/0l'
+        - 'tests/cases/stable/py/embeddings/vecdb.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/events/post_event.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/events/post_event.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/events/post_event.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/events/post_event.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/events/post_event.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/events/post_event.jsonnet/0l'
+        - 'tests/cases/stable/py/events/post_event.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/call_view_iface.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/deploy.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/deploy_salt.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/eth_call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/send_message.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/send_message_eth.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/0l'
+        - 'tests/cases/stable/py/intercontract/send_message_on.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_init.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_init_wrong_name.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_public.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_public.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_public.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_retn.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_retn_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/0l'
+        - 'tests/cases/stable/py/other/meth/method_rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/1l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/1_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/1_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/1l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/1v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/1l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/2l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/2_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/2_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/2l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/2v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/2l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/3l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/3_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/3_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/3l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/3v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/3l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/4l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/4_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/4_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/4l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/4v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/4l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/5l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/5_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/5_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/5l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/5v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/5l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/6l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/6_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/6_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/6l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/6v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/6l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/7l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/7_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/7_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/7l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/7v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/7l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/8l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/8_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/8_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/8l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/8v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/8l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9_0l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/9l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9_0s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/9_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9_0v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/9_0l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9l'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9s'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/9l'
+        -
+          name: 'tests/cases/stable/py/other/ret/returns.jsonnet/9v'
+          depends_on:
+            - 'tests/cases/stable/py/other/ret/returns.jsonnet/9l'
+        - 'tests/cases/stable/py/other/ret/returns.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/0l'
+        - 'tests/cases/stable/py/pitfalls/multi_contract.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/0l'
+        - 'tests/cases/stable/py/pitfalls/pub_ctor.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/0l'
+        - 'tests/cases/stable/py/pitfalls/store_proxy.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/0l'
+        - 'tests/cases/stable/py/rollbacks/call_view.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/0l'
+        - 'tests/cases/stable/py/rollbacks/calldata_rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/nondet.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/nondet.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/nondet.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/nondet.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/nondet.jsonnet/0l'
+        - 'tests/cases/stable/py/rollbacks/nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/simple.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/simple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/rollbacks/simple.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/simple.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/rollbacks/simple.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/rollbacks/simple.jsonnet/0l'
+        - 'tests/cases/stable/py/rollbacks/simple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/s/assign-json.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/s/exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/s/print.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/s/rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/s/sandbox.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/det/sandbox_write.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/non-det/s/assign-json.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/non-det/s/exit.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/non-det/s/print.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/0l'
+        - 'tests/cases/stable/py/sandbox/non-det/s/rollback.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/complex_types.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/complex_types.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/complex_types.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/prim_types.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/prim_types.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/prim_types.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-float.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-float.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/ret-float.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/ret-tuple.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/ret.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/ret.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/ret.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/py/schemas/trivial.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/py/schemas/trivial.jsonnet/0l'
+        - 'tests/cases/stable/py/schemas/trivial.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/dup-dependency.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/dup-dependency.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/dup-dependency.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/dup-dependency.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/dup-dependency.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/dup-dependency.jsonnet/0l'
+        - 'tests/cases/stable/runners/dup-dependency.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/env-template.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/env-template.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/env-template.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/env-template.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/env-template.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/env-template.jsonnet/0l'
+        - 'tests/cases/stable/runners/env-template.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/lock/lock.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/lock/lock.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/lock/lock.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/lock/lock.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/lock/lock.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/lock/lock.jsonnet/0l'
+        - 'tests/cases/stable/runners/lock/lock.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/malformed_runner.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/malformed_runner.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/malformed_runner.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/malformed_runner.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/malformed_runner.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/malformed_runner.jsonnet/0l'
+        - 'tests/cases/stable/runners/malformed_runner.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/0l'
+        - 'tests/cases/stable/runners/map-vm/map-vm.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/0l'
+        - 'tests/cases/stable/runners/multi-file/contract/multi-file.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/no_runner.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/no_runner.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/no_runner.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/no_runner.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/no_runner.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/no_runner.jsonnet/0l'
+        - 'tests/cases/stable/runners/no_runner.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/zip/no-zip.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/no-zip.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/zip/no-zip.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/no-zip.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/zip/no-zip.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/no-zip.jsonnet/0l'
+        - 'tests/cases/stable/runners/zip/no-zip.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/zip/zip.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/zip.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/runners/zip/zip.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/zip.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/runners/zip/zip.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/runners/zip/zip.jsonnet/0l'
+        - 'tests/cases/stable/runners/zip/zip.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/datetime.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/datetime.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/datetime.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/datetime.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/datetime.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/datetime.jsonnet/0l'
+        - 'tests/cases/stable/self-run/datetime.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/floats.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/floats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/floats.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/floats.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/floats.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/floats.jsonnet/0l'
+        - 'tests/cases/stable/self-run/floats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/formats.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/formats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/formats.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/formats.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/formats.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/formats.jsonnet/0l'
+        - 'tests/cases/stable/self-run/formats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/issue_163.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/issue_163.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/issue_163.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/issue_163.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/issue_163.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/issue_163.jsonnet/0l'
+        - 'tests/cases/stable/self-run/issue_163.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/module/np.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/np.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/module/np.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/np.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/module/np.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/np.jsonnet/0l'
+        - 'tests/cases/stable/self-run/module/np.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/module/pil.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/pil.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/module/pil.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/pil.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/module/pil.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/module/pil.jsonnet/0l'
+        - 'tests/cases/stable/self-run/module/pil.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/re.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/re.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/re.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/re.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/re.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/re.jsonnet/0l'
+        - 'tests/cases/stable/self-run/re.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/typing_is_ok.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/self-run/typing_is_ok.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/self-run/typing_is_ok.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/self-run/typing_is_ok.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/self-run/typing_is_ok.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/self-run/typing_is_ok.jsonnet/0l'
+        - 'tests/cases/stable/self-run/typing_is_ok.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic.jsonnet/0l'
+        - 'tests/cases/stable/storage/alloc_generic.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic_err.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic_err.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic_err.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/alloc_generic_err.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/alloc_generic_err.jsonnet/0l'
+        - 'tests/cases/stable/storage/alloc_generic_err.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/base.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/base.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/base.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/base.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/base.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/base.jsonnet/0l'
+        - 'tests/cases/stable/storage/base.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/bootstrapper.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/bootstrapper.jsonnet/0l'
+        - 'tests/cases/stable/storage/bootstrapper.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/floats.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/floats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/floats.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/floats.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/floats.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/floats.jsonnet/0l'
+        - 'tests/cases/stable/storage/floats.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/gvm-89.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/gvm-89.jsonnet/0l'
+        - 'tests/cases/stable/storage/gvm-89.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/0l'
+        - 'tests/cases/stable/storage/locking/default-frozen.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/0l'
+        - 'tests/cases/stable/storage/locking/modify_ctor.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/locking/modify_later.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/locking/modify_later.jsonnet/0l'
+        - 'tests/cases/stable/storage/locking/modify_later.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/np.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/np.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/np.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/np.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/np.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/np.jsonnet/0l'
+        - 'tests/cases/stable/storage/np.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/0_0l'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/persists.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/persists.jsonnet/0l'
+        - 'tests/cases/stable/storage/persists.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/read_nondet.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/read_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/read_nondet.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/read_nondet.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/read_nondet.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/read_nondet.jsonnet/0l'
+        - 'tests/cases/stable/storage/read_nondet.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/0l'
+        - 'tests/cases/stable/storage/storage_dyn_array_rust/storage_dyn_array_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/0l'
+        - 'tests/cases/stable/storage/storage_root_rust/storage_root_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_tree_map.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_tree_map.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/storage_tree_map.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_tree_map.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/storage_tree_map.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/storage_tree_map.jsonnet/0l'
+        - 'tests/cases/stable/storage/storage_tree_map.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/to_str.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/to_str.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/to_str.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/to_str.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/to_str.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/to_str.jsonnet/0l'
+        - 'tests/cases/stable/storage/to_str.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/tree_map_nested.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/stable/storage/tree_map_nested.jsonnet/prepare'
+        -
+          name: 'tests/cases/stable/storage/tree_map_nested.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/stable/storage/tree_map_nested.jsonnet/0l'
+        -
+          name: 'tests/cases/stable/storage/tree_map_nested.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/stable/storage/tree_map_nested.jsonnet/0l'
+        - 'tests/cases/stable/storage/tree_map_nested.jsonnet/prepare'
+    - 'start service: webdriver'
+    - 'start service: modules'
+    -
+      run parallel (154 tests)::
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/0l'
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/0_0l'
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/0_0l'
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/prepare'
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/0l'
+        -
+          name: 'tests/cases/claude/agent/float_math/float_math.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/claude/agent/float_math/float_math.jsonnet/0l'
+        - 'tests/cases/claude/agent/float_math/float_math.jsonnet/prepare'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0_0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0_0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0_0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/prepare'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0l'
+        -
+          name: 'tests/cases/claude/example/example.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/claude/example/example.jsonnet/0l'
+        - 'tests/cases/claude/example/example.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/issue_255.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/issue_255.jsonnet/prepare'
+        - 'tests/cases/semi-stable/llm/issue_255.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/issue_288.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/issue_288.jsonnet/prepare'
+        - 'tests/cases/semi-stable/llm/issue_288.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/issue_288_compat.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/issue_288_compat.jsonnet/prepare'
+        - 'tests/cases/semi-stable/llm/issue_288_compat.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/0l'
+        - 'tests/cases/semi-stable/llm/percent_in_prompt.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0_0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0_0s'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0_0v'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0s'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0v'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0_0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/llm/woc.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/semi-stable/llm/woc.jsonnet/0l'
+        - 'tests/cases/semi-stable/llm/woc.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/0l'
+        - 'tests/cases/semi-stable/web/file_schema_web_bash.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/0l'
+        - 'tests/cases/semi-stable/web/file_schema_web_proc.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/request_signed.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/semi-stable/web/request_signed.jsonnet/prepare'
+        -
+          name: 'tests/cases/semi-stable/web/request_signed.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/semi-stable/web/request_signed.jsonnet/0l'
+        -
+          name: 'tests/cases/semi-stable/web/request_signed.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/semi-stable/web/request_signed.jsonnet/0l'
+        - 'tests/cases/semi-stable/web/request_signed.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/exploits/long_request.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/exploits/long_request.jsonnet/prepare'
+        - 'tests/cases/unstable/exploits/long_request.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/eq/comp/eq_prompt_comparative.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator.jsonnet/prepare'
+        - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator_bad.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator_bad.jsonnet/prepare'
+        - 'tests/cases/unstable/nondet/eq/ncomp/eq_prompt_non_comparative_validator_bad.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/llm/call_llm.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/llm/call_llm_img.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/llm/call_llm_imgs.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/llm/call_llm_json.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/validator/agree.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/agree.jsonnet/0_0v'
+        -
+          name: 'tests/cases/unstable/nondet/validator/agree.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/agree.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/validator/agree.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/agree.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/validator/agree.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/agree.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/validator/agree.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/agree.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/validator/agree.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/disagree.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/validator/disagree.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/validator/disagree.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/fetch_webpage_rust/fetch_webpage_rust.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_404.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_html.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/1l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/1s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/1l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/1v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/1l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_ram_limit.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_screenshot.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_text.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/get_webpage_wait_js.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_body.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_body.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_body.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_body.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_body.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_body.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/request_body.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/request_status.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/request_status.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/request_status.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0_0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0_0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0_0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0_0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0l'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/prepare'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0s'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0l'
+        -
+          name: 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0v'
+          depends_on:
+            - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/0l'
+        - 'tests/cases/unstable/nondet/web/sandbox.jsonnet/prepare'
+    - 'stop service: modules'
+    - 'stop service: webdriver'
+    - 'await batch 40'
+    - 'stop service: manager'
+    - 'await batch 38'

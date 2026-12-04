@@ -1,0 +1,30 @@
+diff --git a/tests/runner/ya_test_runner_plugins/permits.py b/tests/runner/ya_test_runner_plugins/permits.py
+index 3a411ab9..fe6f2240 100644
+--- a/tests/runner/ya_test_runner_plugins/permits.py
++++ b/tests/runner/ya_test_runner_plugins/permits.py
+@@ -197,6 +197,7 @@ class PermitsTestStep(ya_test_runner.exec.step.Python):
+ 					code=code,
+ 					calldata=gvm_calldata.encode({}),
+ 					timeout=300,
++					bucket_totals=[2**200, 2**200],
+ 					extra_args=['--debug-mode'],
+ 					request_extra={'no_modules': True},
+ 					shutdown_early=shut_downer,
+@@ -222,6 +223,9 @@ class PermitsTestStep(ya_test_runner.exec.step.Python):
+ 				'bucket_totals': [10_000_000],
+ 				'no_modules': True,
+ 				'leader_nondet_results': [],
++				'initial_time_units_allocation': 600,
++				'gas_data': base_host.DEFAULT_GAS_DATA,
++				'message_fee_allocation': [],
+ 			}
+ 		)
+ 
+@@ -235,6 +239,7 @@ class PermitsTestStep(ya_test_runner.exec.step.Python):
+ 				) as resp:
+ 					# If we get here, the request didn't block
+ 					body = await resp.json()
++					open('/tmp/rgvwork/permits_block_probe.txt','a').write(f'{resp.status} {body}\n')
+ 					# Clean up the accidentally started genvm
+ 					if 'id' in body:
+ 						try:

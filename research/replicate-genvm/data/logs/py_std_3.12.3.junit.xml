@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="5" failures="0" skipped="0" tests="5" time="33.529" timestamp="2026-12-04T12:07:49.048887-08:00" hostname="vm"><testcase classname="" name="tests.embeddings.test_embeddings" time="0.000"><error message="collection failure">.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/usr/lib/python3.12/http/client.py:1008: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/usr/lib/python3.12/http/client.py", line 1008, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_embeddings.py:40: in &lt;module&gt;
+    hug_model = AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py:508: in from_pretrained
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: 978b1bfd-e025-4b45-aaa5-07870049a18c)')</error></testcase><testcase classname="" name="tests.embeddings.test_embeddings_const_size" time="0.000"><error message="collection failure">.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/usr/lib/python3.12/http/client.py:1008: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/usr/lib/python3.12/http/client.py", line 1008, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_embeddings_const_size.py:40: in &lt;module&gt;
+    hug_model = AutoModel.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py:508: in from_pretrained
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: 53bdcfe3-f4f0-40d6-84e9-e200648128cb)')</error></testcase><testcase classname="" name="tests.embeddings.test_tokenizer" time="0.000"><error message="collection failure">.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:773: in urlopen
+    self._prepare_proxy(conn)
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1042: in _prepare_proxy
+    conn.connect()
+.venv/lib/python3.12/site-packages/urllib3/connection.py:770: in connect
+    self._tunnel()
+/usr/lib/python3.12/http/client.py:1008: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+  File "/tmp/genvm/runners/genlayer-py-std/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 770, in connect
+    self._tunnel()
+  File "/usr/lib/python3.12/http/client.py", line 1008, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+.venv/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv/lib/python3.12/site-packages/urllib3/util/retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+tests/embeddings/test_tokenizer.py:6: in &lt;module&gt;
+    hug_tokenzier = AutoTokenizer.from_pretrained('sentence-transformers/all-MiniLM-L6-v2')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py:1049: in from_pretrained
+    tokenizer_config = get_tokenizer_config(pretrained_model_name_or_path, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py:881: in get_tokenizer_config
+    resolved_config_file = cached_file(
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:321: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:567: in cached_files
+    raise e
+.venv/lib/python3.12/site-packages/transformers/utils/hub.py:479: in cached_files
+    hf_hub_download(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1010: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1073: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1546: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1463: in get_hf_file_metadata
+    r = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:286: in _request_wrapper
+    response = _request_wrapper(
+.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:309: in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:310: in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:96: in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/requests/adapters.py:671: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))"), '(Request ID: 8b4f9f42-2638-4490-9af2-8be3e60ae533)')</error></testcase><testcase classname="" name="tests.test_storage_vecdb" time="0.000"><error message="collection failure">tests/test_storage_vecdb.py:10: in &lt;module&gt;
+    @generate_storage
+     ^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:52: in generate_storage
+    desc = _storage_build(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:236: in _storage_build
+    return _storage_build_impl(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:268: in _storage_build_impl
+    return _storage_build_struct(ctx._replace(generic_vars={}), cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:398: in _storage_build_struct
+    prop_desc = _storage_build(ctx.with_trace(note), prop_value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:236: in _storage_build
+    return _storage_build_impl(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:343: in _storage_build_impl
+    return _storage_build_struct(ctx, origin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:391: in _storage_build_struct
+    for prop_name, prop_value in typing.get_type_hints(cls, include_extras=True).items():
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:2244: in get_type_hints
+    value = _eval_type(value, base_globals, base_locals)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:414: in _eval_type
+    return t._evaluate(globalns, localns, recursive_guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:924: in _evaluate
+    eval(self.__forward_code__, globalns, localns),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;string&gt;:1: in &lt;module&gt;
+    ???
+E   NameError: name 'S' is not defined
+E   during processing field `x: genlayer_embeddings.vecdb.VecDB[numpy.int32, typing.Literal[5], str, genlayer_embeddings.vecdb.EuclideanDistance]`</error></testcase><testcase classname="" name="tests.test_storage_vecdb_knn_pruning" time="0.000"><error message="collection failure">tests/test_storage_vecdb_knn_pruning.py:8: in &lt;module&gt;
+    @generate_storage
+     ^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:52: in generate_storage
+    desc = _storage_build(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:236: in _storage_build
+    return _storage_build_impl(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:268: in _storage_build_impl
+    return _storage_build_struct(ctx._replace(generic_vars={}), cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:398: in _storage_build_struct
+    prop_desc = _storage_build(ctx.with_trace(note), prop_value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:236: in _storage_build
+    return _storage_build_impl(ctx, cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:343: in _storage_build_impl
+    return _storage_build_struct(ctx, origin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/genlayer/storage/_internal/generate.py:391: in _storage_build_struct
+    for prop_name, prop_value in typing.get_type_hints(cls, include_extras=True).items():
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:2244: in get_type_hints
+    value = _eval_type(value, base_globals, base_locals)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:414: in _eval_type
+    return t._evaluate(globalns, localns, recursive_guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/typing.py:924: in _evaluate
+    eval(self.__forward_code__, globalns, localns),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;string&gt;:1: in &lt;module&gt;
+    ???
+E   NameError: name 'S' is not defined
+E   during processing field `x: genlayer_embeddings.vecdb.VecDB[numpy.int32, typing.Literal[5], str, genlayer_embeddings.vecdb.EuclideanDistance]`</error></testcase></testsuite></testsuites>

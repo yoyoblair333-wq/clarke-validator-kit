@@ -1,0 +1,306 @@
+[WARNING] stage is slow
+  name: 'collection'
+  elapsed: 9.322626081000635
+[INFO] Starting service
+  service_name: 'manager'
+[INFO] Service started
+  service_name: 'manager'
+[92m✓[0m tests/cases/stable/exploits/oom.jsonnet/0l in 8.771s
+[ERROR] task raised exception
+  task_name: 'host_loop'
+  exception_type: 'ConnectionResetError'
+  exception_msg: ''
+  genvm_id: 3
+[WARNING] connection reset without timeout
+  === error === 
+    message: []
+    type: 'ConnectionResetError'
+    notes: []
+    traceback:
+      - 'Traceback (most recent call last):'
+      -
+          File "/tmp/genvm/tests/runner/origin/base_host.py", line 719, in run_genvm
+            fut_host.result()
+      -
+          File "/tmp/genvm/tests/runner/origin/base_host.py", line 585, in wrap_host
+            r = await host_loop(handler, cancellation_event, ctx=ctx)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      -
+          File "/tmp/genvm/tests/runner/origin/base_host.py", line 292, in host_loop
+            meth_id = host_fns.Methods(await recv_int(1))
+                                       ^^^^^^^^^^^^^^^^^
+      -
+          File "/tmp/genvm/tests/runner/origin/base_host.py", line 268, in recv_int
+            return int.from_bytes(await read_exact(bytes), byteorder='little', signed=False)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+      -
+          File "/tmp/genvm/tests/runner/origin/base_host.py", line 257, in read_exact
+            raise ConnectionResetError()
+      - 'ConnectionResetError'
+[91m✗[0m tests/cases/stable/exploits/oom.jsonnet/0v in 3.765s
+  raw_steps:
+    - '<step 0v: oom.jsonnet>'
+  steps:
+    - '<step 0v: oom.jsonnet>'
+  === raw_result === 
+    Result(passed=False, context={'reason': 'internal error', 'result_data': 'no_result', 'stderr': '', 'stdout': '1024\n8192\n65536\n524288\n4194304\n33554432\n268435456\n', 'genvm_log': [{'ts': '1796416832978', 'target': 'genvm_common', 'message': 'logging initialized', 'version': 'v0.3.0_rc7-x86_64-linux-release', 'file': 'crates/common/src/lib.rs:60', 'level': 'info'}, {'ts': '1796416832984', 'target': 'genvm::exe::run', 'message': 'genvm id', 'genvm_id': '3', 'file': 'src/exe/run.rs:235', 'level': 'info'}, {'ts': '1796416832987', 'target': 'genvm::rt::supervisor::actions', 'message': 'resolving :latest runner', 'runner_id': 'py-genlayer', 'new_latest': 'Some("1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh")', 'file': 'src/rt/supervisor/actions.rs:96', 'level': 'info'}], 'logs': [{'level': 'trace', 'msg': 'entering loop', 'kwargs': {}}, {'level': 'debug', 'msg': 'post /genvm/run', 'kwargs': {'status': 200, 'attempt': 0}}, {'level': 'trace', 'msg': 'post /genvm/run', 'kwargs': {'body': {'result': 'started', 'id': 3}}}, {'level': 'debug', 'msg': 'genvm manager /genvm', 'kwargs': {'genvm_id': 3, 'status': 200}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'manager_run_attempt_success', 'val': {'attempt': 0, 'duration_ms': 5}}}, {'level': 'debug', 'msg': 'proc started', 'kwargs': {'genvm_id': 3}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'host_loop_entered_s', 'val': 8270.786989402}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'host_loop_enter_wait_ms', 'val': 12}}, {'level': 'trace', 'msg': 'entered loop', 'kwargs': {}}, {'level': 'debug', 'msg': 'get /genvm', 'kwargs': {'genvm_id': 3, 'status': 200}}, {'level': 'trace', 'msg': 'get /genvm', 'kwargs': {'genvm_id': 3, 'body': {'genvm_id': 3, 'status': None}}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'host_first_method_received_s', 'val': 8270.788684482}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'host_accept_to_first_method_ms', 'val': 2}}, {'level': 'trace', 'msg': 'got method', 'kwargs': {'method': <Methods.STORAGE_READ: 0>, 'method_name': 'STORAGE_READ'}}, {'level': 'trace', 'msg': 'got method', 'kwargs': {'method': <Methods.STORAGE_READ: 0>, 'method_name': 'STORAGE_READ'}}, {'level': 'trace', 'msg': 'got method', 'kwargs': {'method': <Methods.STORAGE_READ: 0>, 'method_name': 'STORAGE_READ'}}, {'level': 'trace', 'msg': 'got method', 'kwargs': {'method': <Methods.STORAGE_READ: 0>, 'method_name': 'STORAGE_READ'}}, {'level': 'trace', 'msg': 'got method', 'kwargs': {'method': <Methods.STORAGE_READ: 0>, 'method_name': 'STORAGE_READ'}}, {'level': 'debug', 'msg': 'asyncio.wait returned', 'kwargs': {'done_tasks': ['host_loop', 'prob_died', 'genvm_run'], 'pending_tasks': [], 'genvm_id': 3}}, {'level': 'error', 'msg': 'task raised exception', 'kwargs': {'task_name': 'host_loop', 'exception_type': 'ConnectionResetError', 'exception_msg': '', 'genvm_id': 3}}, {'level': 'warning', 'msg': 'connection reset without timeout', 'kwargs': {'error': ConnectionResetError()}}, {'level': 'debug', 'msg': 'stat', 'kwargs': {'key': 'delete_genvm_status', 'val': 200}}, {'level': 'debug', 'msg': 'get /genvm', 'kwargs': {'genvm_id': 3, 'status': 200}}, {'level': 'trace', 'msg': 'get /genvm', 'kwargs': {'genvm_id': 3, 'body': {'genvm_id': 3, 'status': {'finished_at': 1796416836733, 'stdout': '1024\n8192\n65536\n524288\n4194304\n33554432\n268435456\n', 'stderr': '', 'genvm_log': [{'ts': '1796416832978', 'target': 'genvm_common', 'message': 'logging initialized', 'version': 'v0.3.0_rc7-x86_64-linux-release', 'file': 'crates/common/src/lib.rs:60', 'level': 'info'}, {'ts': '1796416832984', 'target': 'genvm::exe::run', 'message': 'genvm id', 'genvm_id': '3', 'file': 'src/exe/run.rs:235', 'level': 'info'}, {'ts': '1796416832987', 'target': 'genvm::rt::supervisor::actions', 'message': 'resolving :latest runner', 'runner_id': 'py-genlayer', 'new_latest': 'Some("1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh")', 'file': 'src/rt/supervisor/actions.rs:96', 'level': 'info'}], 'metrics': None, 'consumed_result': None, 'version_major': 0, 'version_minor': 3}}}}]}, elapsed_seconds=0, retries=None)
+  reason: 'internal error'
+  result_data: 'no_result'
+  stderr: ''
+  stdout:
+    1024
+    8192
+    65536
+    524288
+    4194304
+    33554432
+    268435456
+  genvm_log:
+    -
+      ts: '1796416832978'
+      target: 'genvm_common'
+      message: 'logging initialized'
+      version: 'v0.3.0_rc7-x86_64-linux-release'
+      file: 'crates/common/src/lib.rs:60'
+      level: 'info'
+    -
+      ts: '1796416832984'
+      target: 'genvm::exe::run'
+      message: 'genvm id'
+      genvm_id: '3'
+      file: 'src/exe/run.rs:235'
+      level: 'info'
+    -
+      ts: '1796416832987'
+      target: 'genvm::rt::supervisor::actions'
+      message: 'resolving :latest runner'
+      runner_id: 'py-genlayer'
+      new_latest: 'Some("1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh")'
+      file: 'src/rt/supervisor/actions.rs:96'
+      level: 'info'
+  logs:
+    -
+      level: 'trace'
+      msg: 'entering loop'
+      kwargs: []
+    -
+      level: 'debug'
+      msg: 'post /genvm/run'
+      kwargs:
+        status: 200
+        attempt: 0
+    -
+      level: 'trace'
+      msg: 'post /genvm/run'
+      kwargs:
+        body:
+          result: 'started'
+          id: 3
+    -
+      level: 'debug'
+      msg: 'genvm manager /genvm'
+      kwargs:
+        genvm_id: 3
+        status: 200
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'manager_run_attempt_success'
+        val:
+          attempt: 0
+          duration_ms: 5
+    -
+      level: 'debug'
+      msg: 'proc started'
+      kwargs:
+        genvm_id: 3
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'host_loop_entered_s'
+        val: 8270.786989402
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'host_loop_enter_wait_ms'
+        val: 12
+    -
+      level: 'trace'
+      msg: 'entered loop'
+      kwargs: []
+    -
+      level: 'debug'
+      msg: 'get /genvm'
+      kwargs:
+        genvm_id: 3
+        status: 200
+    -
+      level: 'trace'
+      msg: 'get /genvm'
+      kwargs:
+        genvm_id: 3
+        body:
+          genvm_id: 3
+          status: null
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'host_first_method_received_s'
+        val: 8270.788684482
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'host_accept_to_first_method_ms'
+        val: 2
+    -
+      level: 'trace'
+      msg: 'got method'
+      kwargs:
+        method: 0
+        method_name: 'STORAGE_READ'
+    -
+      level: 'trace'
+      msg: 'got method'
+      kwargs:
+        method: 0
+        method_name: 'STORAGE_READ'
+    -
+      level: 'trace'
+      msg: 'got method'
+      kwargs:
+        method: 0
+        method_name: 'STORAGE_READ'
+    -
+      level: 'trace'
+      msg: 'got method'
+      kwargs:
+        method: 0
+        method_name: 'STORAGE_READ'
+    -
+      level: 'trace'
+      msg: 'got method'
+      kwargs:
+        method: 0
+        method_name: 'STORAGE_READ'
+    -
+      level: 'debug'
+      msg: 'asyncio.wait returned'
+      kwargs:
+        done_tasks:
+          - 'host_loop'
+          - 'prob_died'
+          - 'genvm_run'
+        pending_tasks: []
+        genvm_id: 3
+    -
+      level: 'error'
+      msg: 'task raised exception'
+      kwargs:
+        task_name: 'host_loop'
+        exception_type: 'ConnectionResetError'
+        exception_msg: ''
+        genvm_id: 3
+    -
+      level: 'warning'
+      msg: 'connection reset without timeout'
+      kwargs:
+        === error === 
+          message: []
+          type: 'ConnectionResetError'
+          notes: []
+          traceback:
+            - 'Traceback (most recent call last):'
+            -
+                File "/tmp/genvm/tests/runner/origin/base_host.py", line 719, in run_genvm
+                  fut_host.result()
+            -
+                File "/tmp/genvm/tests/runner/origin/base_host.py", line 585, in wrap_host
+                  r = await host_loop(handler, cancellation_event, ctx=ctx)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            -
+                File "/tmp/genvm/tests/runner/origin/base_host.py", line 292, in host_loop
+                  meth_id = host_fns.Methods(await recv_int(1))
+                                             ^^^^^^^^^^^^^^^^^
+            -
+                File "/tmp/genvm/tests/runner/origin/base_host.py", line 268, in recv_int
+                  return int.from_bytes(await read_exact(bytes), byteorder='little', signed=False)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+            -
+                File "/tmp/genvm/tests/runner/origin/base_host.py", line 257, in read_exact
+                  raise ConnectionResetError()
+            - 'ConnectionResetError'
+    -
+      level: 'debug'
+      msg: 'stat'
+      kwargs:
+        key: 'delete_genvm_status'
+        val: 200
+    -
+      level: 'debug'
+      msg: 'get /genvm'
+      kwargs:
+        genvm_id: 3
+        status: 200
+    -
+      level: 'trace'
+      msg: 'get /genvm'
+      kwargs:
+        genvm_id: 3
+        body:
+          genvm_id: 3
+          status:
+            finished_at: 1796416836733
+            stdout:
+              1024
+              8192
+              65536
+              524288
+              4194304
+              33554432
+              268435456
+            stderr: ''
+            genvm_log:
+              -
+                ts: '1796416832978'
+                target: 'genvm_common'
+                message: 'logging initialized'
+                version: 'v0.3.0_rc7-x86_64-linux-release'
+                file: 'crates/common/src/lib.rs:60'
+                level: 'info'
+              -
+                ts: '1796416832984'
+                target: 'genvm::exe::run'
+                message: 'genvm id'
+                genvm_id: '3'
+                file: 'src/exe/run.rs:235'
+                level: 'info'
+              -
+                ts: '1796416832987'
+                target: 'genvm::rt::supervisor::actions'
+                message: 'resolving :latest runner'
+                runner_id: 'py-genlayer'
+                new_latest: 'Some("1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh")'
+                file: 'src/rt/supervisor/actions.rs:96'
+                level: 'info'
+            metrics: null
+            consumed_result: null
+            version_major: 0
+            version_minor: 3
+[92m✓[0m tests/cases/stable/exploits/oom.jsonnet/0s in 8.944s
+[INFO] Stopping service
+  service_name: 'manager'
+[INFO] Service stopped
+  service_name: 'manager'
+Test execution summary
+  success_count: 2
+  failed_count: 1
+  failed:
+    - 'tests/cases/stable/exploits/oom.jsonnet/0v'
+  passed: False
+  continue_file: '/tmp/genvm/build/test-artifacts/continue/20261204-124041-69l1ca'
+EXIT 1

@@ -1,0 +1,333 @@
+{
+  "filter_placement": {
+    "before_equals_unfiltered": true,
+    "plan_steps_filter_after_subcommand": 758,
+    "plan_steps_filter_before_subcommand": 958,
+    "plan_steps_no_filter": 958
+  },
+  "full_suite_unfiltered": {
+    "by_group": {
+      "integration/no-tier+fuzz | fail": 2,
+      "integration/no-tier+fuzz | skipped": 13,
+      "integration/semi-stable | fail": 8,
+      "integration/semi-stable | skipped": 19,
+      "integration/stable | fail": 4,
+      "integration/stable | pass": 614,
+      "integration/stable | skipped": 6,
+      "integration/stable+fuzz | pass": 15,
+      "integration/unstable | fail": 22,
+      "integration/unstable | skipped": 60,
+      "other: parse_version | pass": 3,
+      "other: permits stable | fail": 1,
+      "python | fail": 1,
+      "rust fuzz | fail": 7,
+      "rust unit/example | fail": 9,
+      "rust unit/example | pass": 20
+    },
+    "fail_root_causes": {
+      "env: cargo-afl / AFL++ not installed (fuzz job tooling)": 6,
+      "env: huggingface.co unreachable": 1,
+      "env: memory cgroup OOM-kill under parallel load": 1,
+      "env: nix-shell variables (LSQLITE3_SRC, LUA_INCLUDE) not set; nix cache unreachable": 10,
+      "env: run used a bare manager (LLM module needs keys, web module needs the webdriver image)": 31,
+      "env: wasm32-wasip1 Rust std not downloadable": 3,
+      "not investigated": 1,
+      "test bug: permits test calls run_genvm without required bucket_totals (see permits probe)": 1
+    },
+    "printed": {
+      "fail": 54,
+      "pass": 652,
+      "skipped": 98
+    },
+    "runner_failed_count": 152,
+    "runner_success_count": 652
+  },
+  "inventory": {
+    "by_tagset": {
+      "bench integration stable": 5,
+      "example rust": 3,
+      "fuzz integration": 17,
+      "fuzz integration stable": 20,
+      "fuzz rust": 7,
+      "integration octane stable": 8,
+      "integration semi-stable": 35,
+      "integration stable": 730,
+      "integration unstable": 102,
+      "parse_version": 3,
+      "permits stable": 1,
+      "python unit": 1,
+      "rust unit": 26
+    },
+    "never_run_by_ci": 26,
+    "never_run_by_ci_by_tagset": {
+      "bench integration stable": 5,
+      "fuzz integration": 17,
+      "parse_version": 3,
+      "permits stable": 1
+    },
+    "per_job": {
+      "queue/module-test-rust": 911,
+      "queue/module-test-rust-fuzz": 7,
+      "release/test-linux-amd64+macos": 758
+    },
+    "total_cases": 958
+  },
+  "module_selfcheck": {
+    "S1": {
+      "error_lines": 4,
+      "exit": 124,
+      "no_valid_backend_logged": true,
+      "what": "release smoke test (llm, --allow-empty-backends)"
+    },
+    "S2": {
+      "error_lines": 3,
+      "exit": 1,
+      "no_valid_backend_logged": true,
+      "what": "llm default config, no keys, no flag"
+    },
+    "S3": {
+      "error_lines": 0,
+      "exit": 124,
+      "no_valid_backend_logged": false,
+      "what": "web default config"
+    },
+    "S4": {
+      "error_lines": 1,
+      "exit": 1,
+      "no_valid_backend_logged": false,
+      "what": "llm, config path missing"
+    },
+    "S5": {
+      "error_lines": 0,
+      "exit": 124,
+      "no_valid_backend_logged": false,
+      "what": "manager default config"
+    }
+  },
+  "modules_cargo": {
+    "binaries": [
+      {
+        "failed": 3,
+        "ignored": 0,
+        "passed": 22,
+        "target": "unittests src/lib.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0,
+        "target": "unittests src/main.rs"
+      },
+      {
+        "failed": 3,
+        "ignored": 0,
+        "passed": 0,
+        "target": "tests/dflt_requests.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3,
+        "target": "tests/lsqlite3.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1,
+        "target": "tests/overloaded.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 20,
+        "target": "tests/providers.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 30,
+        "target": "tests/rat.rs"
+      },
+      {
+        "failed": 3,
+        "ignored": 0,
+        "passed": 1,
+        "target": "tests/request_localhost.rs"
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1,
+        "target": "tests/timeout.rs"
+      }
+    ],
+    "exit": 101,
+    "failed_tests": {
+      "scripting::ctx::req::tests::test_response_body_max_size_exceeded": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "scripting::ctx::req::tests::test_response_body_max_size_ok": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "scripting::ctx::signing::tests::test_signing_post_with_server": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "test_echo_post": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "test_filtering_resolver_rejects_loopback_host": "env: localhost.direct not resolvable (no local DNS in the sandbox)",
+      "test_request_to_localhost_resolving_host": "env: localhost.direct not resolvable (no local DNS in the sandbox)",
+      "test_status_200": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "test_status_404": "env: test-server.genlayer.com not resolvable from the sandbox",
+      "test_unfiltered_client_allows_loopback": "env: localhost.direct not resolvable (no local DNS in the sandbox)"
+    },
+    "provider_tests_reported_passed": 20,
+    "provider_tests_skipped_no_key": 20,
+    "totals": {
+      "failed": 9,
+      "ignored": 0,
+      "passed": 78
+    }
+  },
+  "oom_isolation": {
+    "parallel_failed_steps_total": 3,
+    "parallel_reruns": 3,
+    "parallel_reruns_with_one_failed_step": 3,
+    "serial_failed_steps": 0,
+    "serial_runs": 2
+  },
+  "pep695_repro": [
+    "3.12.3 NameError: name 'S' is not defined",
+    "3.12.13 OK",
+    "3.13.18 OK"
+  ],
+  "permits": {
+    "isolated_unmodified": {
+      "tests/cases/stable/permits": "fail"
+    },
+    "probe_step1_bucket_totals_only": {
+      "tests/cases/stable/permits": "fail"
+    },
+    "probe_step2_all_fields": {
+      "tests/cases/stable/permits": "pass"
+    },
+    "signature_check": [
+      "call at permits.py line 188",
+      "required keyword-only params: ['bucket_totals', 'calldata', 'ctx', 'host', 'is_sync', 'message']",
+      "passed: ['calldata', 'capture_output', 'code', 'ctx', 'extra_args', 'host', 'host_data', 'is_sync', 'manager_uri', 'message', 'request_extra', 'shutdown_early', 'timeout']",
+      "missing required: ['bucket_totals']"
+    ]
+  },
+  "post_install": {
+    "genvm_sha_after_run1": "ac3e040e7abc582442c6e8125a248e457f8d42b92b00b1cc5eda48eae4060d13",
+    "genvm_sha_before_run1": "f6c707a7c2c6781c3f3a4e1cc3c71dd8bf3d21b96db94dcb0908ac034746713e",
+    "run1_exit": 0,
+    "run2_error": "MemoryError: std::bad_alloc",
+    "run2_exit": 1
+  },
+  "py_std": {
+    "3.12.13": {
+      "coverage_percent": null,
+      "error": 3,
+      "exit": 2,
+      "final_line": "3 errors",
+      "python": "3.12.13",
+      "root_causes": {
+        "env: huggingface.co unreachable (model download at import)": 3
+      }
+    },
+    "3.12.13 continue": {
+      "coverage_percent": 82.61,
+      "error": 3,
+      "exit": 1,
+      "final_line": "642 passed, 3 errors",
+      "pass": 642,
+      "python": "3.12.13",
+      "root_causes": {
+        "env: huggingface.co unreachable (model download at import)": 3
+      }
+    },
+    "3.12.3": {
+      "coverage_percent": null,
+      "error": 5,
+      "exit": 2,
+      "final_line": "5 errors",
+      "python": "3.12.3",
+      "root_causes": {
+        "env: CPython 3.12.3 typing bug (PEP 695 + __future__ annotations)": 2,
+        "env: huggingface.co unreachable (model download at import)": 3
+      }
+    },
+    "3.12.3 continue": {
+      "coverage_percent": 73.76,
+      "error": 5,
+      "exit": 1,
+      "fail": 373,
+      "final_line": "373 failed, 263 passed, 5 errors",
+      "pass": 263,
+      "python": "3.12.3",
+      "root_causes": {
+        "env: CPython 3.12.3 typing bug (PEP 695 + __future__ annotations)": 375,
+        "env: huggingface.co unreachable (model download at import)": 3
+      }
+    }
+  },
+  "release_preset": {
+    "fail": 3,
+    "filter": "integration & stable & !bench",
+    "planned_steps": 758,
+    "printed_pass": 626,
+    "root_causes": {
+      "env: rustup cannot download wasm32-wasip1 std (static.rust-lang.org unreachable)": 8,
+      "env: sandbox 6 GiB memory cgroup OOM-killed genvm while the s and v steps ran in parallel": 1
+    },
+    "runner_failed_count": 9,
+    "runner_success_count": 626,
+    "silent_prepare_pass": 123,
+    "skipped_dependency_failed": 6,
+    "test_files": 125,
+    "test_files_not_all_green": 3
+  },
+  "sources": {
+    "autowritten_read_tree_map.0.hash": 97929,
+    "configure_codegen_drift.diff": 567,
+    "env_probe.log": 576,
+    "full_suite_unfiltered.log.gz": 149824,
+    "genvm_bin_sha_before_after_run1.txt": 212,
+    "git_status_after_runs.txt": 93,
+    "inventory_show_test.txt": 193859,
+    "module_selfcheck.log": 4079,
+    "modules_cargo_test.log": 400125,
+    "modules_providers_nocapture.log": 3519,
+    "ninja_build_attempt.log": 4096,
+    "oom_parallel_rerun_1.log": 12536,
+    "oom_parallel_rerun_2.log": 12536,
+    "oom_parallel_rerun_3.log": 12534,
+    "oom_serial_0s.log": 521,
+    "oom_serial_0v.log": 521,
+    "pep695_repro.txt": 64,
+    "permits_isolated.log": 807,
+    "permits_isolated_debug.log": 2744,
+    "permits_probe_step1_bucket_totals.log": 1102,
+    "permits_probe_step2_all_fields.log": 726,
+    "permits_signature_check.txt": 333,
+    "plan_filter_after_run.txt": 123283,
+    "plan_filter_before_run.txt": 151859,
+    "plan_no_filter.txt": 151859,
+    "post_install_run1.log.gz": 1994,
+    "post_install_run2.log": 3140,
+    "py_std_3.12.13.junit.xml": 19123,
+    "py_std_3.12.13.log": 19334,
+    "py_std_3.12.13_continue.junit.xml": 102995,
+    "py_std_3.12.13_continue.log": 26516,
+    "py_std_3.12.3.junit.xml": 23176,
+    "py_std_3.12.3.log": 23300,
+    "py_std_3.12.3_continue.junit.xml": 845040,
+    "py_std_3.12.3_continue.log": 770757,
+    "release_artifacts.sha256": 264,
+    "release_preset.log": 74613,
+    "release_preset_manager.log.gz": 441,
+    "smoke_llm_release_step.log": 7230,
+    "toolchain.log": 386
+  },
+  "tree_changes_after_runs": {
+    "modified_tracked": [
+      "executor/crates/sdk-rs/src/abi/consts.rs"
+    ],
+    "new_untracked": [
+      "tests/cases/stable/bench/read_tree_map.0.hash"
+    ]
+  }
+}
