@@ -1,0 +1,42 @@
+### S1 release smoke test (llm, --allow-empty-backends)
+cmd: bin/genvm-modules llm --allow-empty-backends --config config/genvm-module-llm.yaml
+exit: 124
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"anthropic","file":"src/llm/mod.rs:120","ts":"1796415720737"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"google","file":"src/llm/mod.rs:120","ts":"1796415720737"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"heurist","file":"src/llm/mod.rs:120","ts":"1796415720738"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"xai","file":"src/llm/mod.rs:120","ts":"1796415720738"}
+{"level":"error","target":"genvm_modules::llm","message":"no valid backend detected","file":"src/llm/mod.rs:128","ts":"1796415720738"}
+{"level":"error","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with json support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720739"}
+{"level":"warn","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with image support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720739"}
+{"level":"warn","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with image AND json support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720739"}
+{"level":"error","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with json support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720740"}
+{"level":"warn","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with image support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720740"}
+{"level":"warn","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with image AND json support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720740"}
+{"level":"error","target":"genvm_modules::scripting::ctx::dflt","message":"script_log: no provider with json support detected","log":{},"genvm_id":0,"file":"src/scripting/ctx/dflt.rs:73","ts":"1796415720741"}
+
+### S2 llm default config, no keys, no flag
+cmd: bin/genvm-modules llm --config config/genvm-module-llm.yaml
+exit: 1
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"anthropic","file":"src/llm/mod.rs:120","ts":"1796415725749"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"google","file":"src/llm/mod.rs:120","ts":"1796415725749"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"heurist","file":"src/llm/mod.rs:120","ts":"1796415725749"}
+{"level":"warn","target":"genvm_modules::llm","message":"could not detect key for backend","backend":"xai","file":"src/llm/mod.rs:120","ts":"1796415725749"}
+{"level":"error","target":"genvm_modules::llm","message":"no valid backend detected","file":"src/llm/mod.rs:128","ts":"1796415725749"}
+{"level":"error","target":"genvm_modules","message":"error in main","error":{"causes":["no valid backend detected"],"backtrace":["   0: anyhow::error::<impl anyhow::Error>::msg","   1: genvm_modules::llm::run_llm_module::{{closure}}","             at /build/source/modules/implementation/src/common/m
+Error: no valid backend detected
+   0: anyhow::error::<impl anyhow::Error>::msg
+
+### S3 web default config
+cmd: bin/genvm-modules web --config config/genvm-module-web.yaml
+exit: 124
+
+### S4 llm, config path missing
+cmd: bin/genvm-modules llm --allow-empty-backends --config config/does-not-exist.yaml
+exit: 1
+Error: loading config
+   0: <E as anyhow::context::ext::StdError>::ext_context
+
+### S5 manager default config
+cmd: bin/genvm-modules manager --port 3998
+exit: 124
+

@@ -1,0 +1,17 @@
+diff --git a/executor/crates/sdk-rs/src/abi/consts.rs b/executor/crates/sdk-rs/src/abi/consts.rs
+index ec17ae01..3062bbc0 100644
+--- a/executor/crates/sdk-rs/src/abi/consts.rs
++++ b/executor/crates/sdk-rs/src/abi/consts.rs
+@@ -308,9 +308,9 @@ pub mod __VmError {
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ pub struct VmError(pub Cow<'static, str>);
+ 
+-impl From<VmError> for String {
+-    fn from(val: VmError) -> Self {
+-        val.0.into()
++impl Into<String> for VmError {
++    fn into(self) -> String {
++        self.0.into()
+     }
+ }
+ #[rustfmt::skip]

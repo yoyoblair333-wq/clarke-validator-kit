@@ -1,0 +1,59 @@
+INFO:__main__:venvs path: /tmp/genvm/build/out/data/venvs
+INFO:root:Starting actual post-install script
+INFO:__main__:Executor root directory: /tmp/genvm/build/out
+INFO:__main__:Patching executable for /tmp/genvm/build/out/bin/genvm-modules
+INFO:__main__:Binary format: FORMATS.ELF
+INFO:__main__:Processing ELF binary: /tmp/genvm/build/out/bin/genvm-modules
+INFO:__main__:Current interpreter: /tmp/genvm/build/out/lib/libc.so
+INFO:__main__:Current needed libraries: ['liblua.so', 'libc.so']
+INFO:__main__:Current RPATH/RUNPATH entries: ['RPATH: 37', 'RUNPATH: 1']
+INFO:__main__:Interpreter /tmp/genvm/build/out/lib/libc.so exists, skipping interpreter patching
+INFO:__main__:Updating RPATH for ELF binary
+INFO:__main__:Updated RPATH from "37" to: "37"
+INFO:__main__:Successfully patched binary: /tmp/genvm/build/out/bin/genvm-modules
+INFO:__main__:>> /tmp/genvm/build/out/bin/genvm-modules --version
+genvm-modules v0.3.0_rc7-x86_64-linux-release
+INFO:__main__:Examining executor version v0.3.0-rc7
+INFO:__main__:Patching executable for /tmp/genvm/build/out/executor/v0.3.0-rc7/bin/genvm
+INFO:__main__:Binary format: FORMATS.ELF
+INFO:__main__:Processing ELF binary: /tmp/genvm/build/out/executor/v0.3.0-rc7/bin/genvm
+INFO:__main__:Current interpreter: /tmp/genvm/build/out/lib/libc.so
+INFO:__main__:Current needed libraries: ['libc.so']
+INFO:__main__:Current RPATH/RUNPATH entries: ['RPATH: 37', 'RUNPATH: 1']
+INFO:__main__:Interpreter /tmp/genvm/build/out/lib/libc.so exists, skipping interpreter patching
+INFO:__main__:Updating RPATH for ELF binary
+INFO:__main__:Updated RPATH from "37" to: "37"
+Can't find the node. The section's content can't be updated
+Traceback (most recent call last):
+  File "/tmp/genvm/build/out/lib/python/post-install/__main__.py", line 547, in <module>
+    process_executor_version(executor_version)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/genvm/build/out/lib/python/post-install/__main__.py", line 531, in process_executor_version
+    patch_executable(
+    ~~~~~~~~~~~~~~~~^
+    	executor_executable,
+     ^^^^^^^^^^^^^^^^^^^^
+    	rpath_dir=[genvm_root_dir.joinpath('lib'), executor_root_dir.joinpath('lib')],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/genvm/build/out/lib/python/post-install/__main__.py", line 340, in patch_executable
+    binary.write(str(path))
+    ~~~~~~~~~~~~^^^^^^^^^^^
+MemoryError: std::bad_alloc
+Traceback (most recent call last):
+  File "/tmp/genvm/./build/out/bin/post-install.py", line 66, in <module>
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+    	[
+     ^
+    ...<6 lines>...
+    	text=True,
+     ^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '[PosixPath('/tmp/genvm/build/out/data/venvs/c5b68a95efb828dd/bin/python'), '-B', PosixPath('/tmp/genvm/build/out/lib/python/post-install/__main__.py'), '--error-on-missing-executor=false', '--default-download=false']' returned non-zero exit status 1.
+EXIT 1
