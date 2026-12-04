@@ -1,0 +1,599 @@
+{
+ "generated": "2026-12-04T23:44:16Z",
+ "source_hashes": {
+  "research/jury-vs-single/data/seats.jsonl": "52fe0023933fe948edadbcfc1a211a90a735c095d8ca6785bffc79bcdd1da3d4",
+  "research/jury-vs-single/data/items_scored.csv": "bfe58b4daee28e90500152e6ab8cc5dfba4d3526a285fb7e04cfe9659872b884"
+ },
+ "files": [
+  {
+   "path": ".gitignore",
+   "sha256": "6f30b68fb3ee48418c70cecd91d4f244203e654a9d0318ada9ae59d4964481f4",
+   "bytes": 51
+  },
+  {
+   "path": "README.md",
+   "sha256": "216a668c5737c7f8c56ee258c40c5ddd7194bdbad4ee7ded29820e39c07d43db",
+   "bytes": 26267
+  },
+  {
+   "path": "pytest.ini",
+   "sha256": "efcce6f55356a0fdaf6f9631b9d9a9a92fd1caba8ddce5809b8a77bb998cc3ba",
+   "bytes": 40
+  },
+  {
+   "path": "reproduce.py",
+   "sha256": "30cfeeb192cb90d3bcc84e026e6143780d4cf27a916284a6f62b62eeb6b78b25",
+   "bytes": 1204
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "840f3525163e5daa57519b80a1db0418535cb1040375213a584bb086c0e87122",
+   "bytes": 108
+  },
+  {
+   "path": "run_all.sh",
+   "sha256": "af3e62932314d61c44e9c7948707ac754b5faa165264c644a784e5e333ee40a9",
+   "bytes": 763
+  },
+  {
+   "path": "verify.py",
+   "sha256": "539e1302eef50d0954ca8f9af0d54f572a78ee09a463be6411872657ae7b5acf",
+   "bytes": 13106
+  },
+  {
+   "path": "contracts/od_probe.py",
+   "sha256": "6395b1963e17116f2c6bf40aa399a56a9ad23b16d5749992a21ac9aaa8a3f4ec",
+   "bytes": 3512
+  },
+  {
+   "path": "data/adversarial_3of5.csv",
+   "sha256": "1b67ab52949cfbdbb8bcee50679e82a2c46cb6a9d5049d16e56dd0e0c677f3e0",
+   "bytes": 456,
+   "producer": "scripts/build.py",
+   "inputs": [
+    "data/calibration.json"
+   ]
+  },
+  {
+   "path": "data/calibration.json",
+   "sha256": "f88b0f125612dc870bb6a05bb70052041c29928dfc213c1d75aed7c659fc245a",
+   "bytes": 3011,
+   "producer": "scripts/build.py (odsec/calibrate.py)",
+   "inputs": [
+    "data/inputs/jury_vs_single_seats.jsonl",
+    "data/inputs/jury_vs_single_reported.json"
+   ]
+  },
+  {
+   "path": "data/claims.json",
+   "sha256": "15b0d8f33969280723a4e9eb1ede42f8bb8e3b0866a5d05da108abc54c91237f",
+   "bytes": 4977,
+   "producer": "hand-written from docs.genlayer.com / genlayer.com pages fetched 2026-12-04",
+   "inputs": []
+  },
+  {
+   "path": "data/claims_table.csv",
+   "sha256": "43b8315e5b00bbd73f1336c774013fe99e2096daa0388d81272129d5b0051507",
+   "bytes": 4145,
+   "producer": "scripts/build.py (scripts/claims_table.py)",
+   "inputs": [
+    "data/inputs/jury_vs_single_seats.jsonl",
+    "data/inputs/jury_vs_single_reported.json",
+    "data/claims.json",
+    "data/items_subset.jsonl",
+    "data/live/runs.jsonl",
+    "data/live/tx/"
+   ]
+  },
+  {
+   "path": "data/crosscheck.json",
+   "sha256": "3edbae35416d3b153e0122059e7ae55add2287d06e97077173474564564419df",
+   "bytes": 2211
+  },
+  {
+   "path": "data/honest_fraction.csv",
+   "sha256": "8b9765b07c3c95d3bbcf85d32dafb2a96f5aa7887eb5fc140153f3d4b473f965",
+   "bytes": 419,
+   "producer": "scripts/build.py",
+   "inputs": [
+    "data/calibration.json"
+   ]
+  },
+  {
+   "path": "data/items_subset.jsonl",
+   "sha256": "b5b188c38f925b313e577d4b0bf47352b8d9f39308db80ec39b4652ae6816360",
+   "bytes": 14067,
+   "producer": "one-off selection from research/jury-vs-single/data/items.jsonl + items_scored.csv (the 12 items the jury got wrong + the first 4 contested items it got right, by id)",
+   "inputs": [
+    "research/jury-vs-single/data/items.jsonl",
+    "research/jury-vs-single/data/items_scored.csv"
+   ]
+  },
+  {
+   "path": "data/live_summary.json",
+   "sha256": "c68fbbf15f2cb53df2ea9a033ebca361818e8d46949eb36ff25424b3e4b6a9f3",
+   "bytes": 30378,
+   "producer": "scripts/build.py (odsec/live.py)",
+   "inputs": [
+    "data/items_subset.jsonl",
+    "data/live/runs.jsonl",
+    "data/live/tx/"
+   ]
+  },
+  {
+   "path": "data/model_exact.csv",
+   "sha256": "983e9d4de35da5112ac60495684a450ff1d18dd7a64230c0251d31274529cea7",
+   "bytes": 20382,
+   "producer": "scripts/build.py (odsec/model.py exact)",
+   "inputs": [
+    "data/calibration.json"
+   ]
+  },
+  {
+   "path": "data/model_mc.csv",
+   "sha256": "2444a098cc04ba3e00ea46398f60cabdaf98d41f01be047a5b111b9254cb6c5a",
+   "bytes": 6126,
+   "producer": "scripts/build.py (odsec/model.py simulate, seeds in file)",
+   "inputs": [
+    "data/calibration.json"
+   ]
+  },
+  {
+   "path": "data/summary.json",
+   "sha256": "1744215f808fa38d228dd00aeb8b109ad0b1b93be22257c1d5d41703ec502ab0",
+   "bytes": 17087,
+   "producer": "scripts/build.py",
+   "inputs": [
+    "data/inputs/jury_vs_single_seats.jsonl",
+    "data/inputs/jury_vs_single_reported.json",
+    "data/claims.json",
+    "data/items_subset.jsonl",
+    "data/live/runs.jsonl",
+    "data/live/tx/"
+   ]
+  },
+  {
+   "path": "data/inputs/jury_vs_single_items_scored.csv",
+   "sha256": "bfe58b4daee28e90500152e6ab8cc5dfba4d3526a285fb7e04cfe9659872b884",
+   "bytes": 13463,
+   "producer": "byte copy of research/jury-vs-single/data/items_scored.csv",
+   "inputs": []
+  },
+  {
+   "path": "data/inputs/jury_vs_single_reported.json",
+   "sha256": "0657b98e3bd3b44a40b5d5232b84969bc97fa3b8eab62408a29f85cfbd713793",
+   "bytes": 1729,
+   "producer": "excerpt of research/jury-vs-single/data/summary.json",
+   "inputs": []
+  },
+  {
+   "path": "data/inputs/jury_vs_single_seats.jsonl",
+   "sha256": "52fe0023933fe948edadbcfc1a211a90a735c095d8ca6785bffc79bcdd1da3d4",
+   "bytes": 254725,
+   "producer": "byte copy of research/jury-vs-single/data/seats.jsonl",
+   "inputs": []
+  },
+  {
+   "path": "data/live/plan.json",
+   "sha256": "1a438716415f8890e7150afcc6bcc2e59f70b4ef70d433d9433bae9334b26dac",
+   "bytes": 5219
+  },
+  {
+   "path": "data/live/run_log.txt",
+   "sha256": "395c21d1204684e08c2ee3a2c6f6c99cc098bf185988dfdb5062665c3eab3768",
+   "bytes": 26477
+  },
+  {
+   "path": "data/live/runs.jsonl",
+   "sha256": "80659979dec5f6546f050f0fc6adde9346b1a0eb02a0dfb4961f7834993520cb",
+   "bytes": 38313,
+   "producer": "scripts/run_live.py (studionet, append-only)",
+   "inputs": [
+    "contracts/od_probe.py",
+    "data/items_subset.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x012128ff2699d85b731a651ce57541918f60644fbf2b7eace444f3ac2cca3357.json",
+   "sha256": "d2b56570f1a72d1f2d30ef321ba0ce7210761f16eb35acaced85c169bf0412ed",
+   "bytes": 10123,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x12e82e914386278a69e63187edc10c1819ad3f7122cf0eb5ad684e0a9f4c124a.json",
+   "sha256": "c1745686ae505b419b2310b7799a5630245ffa8aa2a04d988d62037e78645373",
+   "bytes": 11158,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x3fe2c2965ad44439d8821a013c6737d596a21ac0678056adf1e8cd9b8dbf6849.json",
+   "sha256": "8fe340285295942bd5153bd42d636f2752f1707b6502ea755dc76edfdfcf1ce1",
+   "bytes": 8560,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x455d2684bead318381d52d41fba6f3219019d0bfbe9977729908ecad11454d51.json",
+   "sha256": "f88683378e0f1e1b6c267df514f2305b39777ba9f9a8a36b0798f34635e0d39e",
+   "bytes": 6029,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x47e0c625150b253d60aa81aabab0b9b1b0360e38f4a126c2726de6acef6d2cfa.json",
+   "sha256": "9a2788fc3831a5dca3504cd23a21e29e4306d65656004904e3684f29077946ec",
+   "bytes": 23932,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x4ffdb68ffc97eb78ca7c8b1c947e5820846ebe47f85512e45e8692c7048040f7.json",
+   "sha256": "f86e54ec7997cda24d606eee28483cd077a35ce704f466e0355dca74249b0821",
+   "bytes": 3650,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x512dcf5659429e713ed2bce2c6015ef1bfbea76728cbb59db0eb7f4117f024f0.json",
+   "sha256": "929f968a7227c4a6b53e9fedfe35ec6f9f9261d27e0c03d5aecaedb9e3bb47ed",
+   "bytes": 13464,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x5f16c87ed3ec60a1b862b267a4b1619f084f7a9da94fd6dbcc739c87d73951e6.json",
+   "sha256": "89adaac98f7f0b70973e5f81901a5ddd2d71bc4a9e16ccb22b1a7802fe63b05e",
+   "bytes": 20715,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x6411094bb2cf47afd498e01c3f11d167e65a47f7b27ac137d56a958bdc4e1ec9.json",
+   "sha256": "e0774284ce6070e8ae8f382322eb41c293d18479041945d525e13a3ba6c66c4b",
+   "bytes": 9001,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x6bdd6a0196d19e58e1a236df1050ff80017feaad9ef9c2f91755d8f71452b75e.json",
+   "sha256": "3bce5732e7df9e63a08441488fe02c6caa73c3a07a8c552b94d1da44270b1aa5",
+   "bytes": 13405,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x6c208d7ce55dab90250c7eda5dd81c25135fa66d326dd69d22e0d2f58f23297c.json",
+   "sha256": "0cc8bb69fbda38f048dc67a3f46771f491a235ea0f64d7ddf9e5fa1e7fd593b4",
+   "bytes": 3659,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x6c6b95de02c07bd67044363fef2da921eb038b6fd8312a4b111c5ab1532f3a7a.json",
+   "sha256": "9ea2a6c89338f45d9a6166f22d8c38d4c62b5127845067e971e4e72bdd424b00",
+   "bytes": 3613,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x79c14d4fe8fe2889a21b04505fec060bf98f69f8234614e1d7911169010021ab.json",
+   "sha256": "d6f270eb2f74fab9d3fb638cd8793e5033c4d72a74487704f22f7c4d8f1f9d66",
+   "bytes": 6038,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x802272f8abbdc009fd901cc67326002f05d88b7a56e5272a237722fadc242f9d.json",
+   "sha256": "f0f9c7bf0edb04dedf92bc9bdf189f8abb4a8226760619313a55e405935cb519",
+   "bytes": 8590,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x811bf8ddab654a49869f61b18d26a3ba39f3c0d1a3e459ca71cf99e604c1b286.json",
+   "sha256": "6a90cb68029624f07b7ee24d2367caec9d3e22fa900262711ce8a22698ef669a",
+   "bytes": 13845,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x87e66a62f7776afc872a4ac263018712f1cced194481fc36770c87b17c003c8f.json",
+   "sha256": "0a2bcc97e5be0ebc16f0e97a67a99bdfe8e7739a9d7daa984984bbd7d6eb008a",
+   "bytes": 3629,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x87e8ab6b27d92a11276b70e5ec9aaf26e6cb71cab6bc790a6c700d2f89273203.json",
+   "sha256": "7d83719d6901dd73d1674ffb7d3ca08c89492e4b0c9a56e4a2ade468efd89e9b",
+   "bytes": 20692,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x911fee659970b0cc53a9c24a915bbd66b1fb3481643a9e72318c111b6673c2ec.json",
+   "sha256": "429dd9f3887c3cb6c46ef052400c2b798966b69e1d55ab4ce1d5ec0ecac1bb33",
+   "bytes": 16053,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x9288e78db36a2d163016baaff2055ec76e4315df616c6f613cbbe7511ea7a129.json",
+   "sha256": "170ecc145b06cb55453bb8dba7eb8dbf480bec43c56e7d4ed26bcff1a8fb3030",
+   "bytes": 15425,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0x9cde4f580d84a247b1dd116740a4821d7104334deb40696fb1942654a77fa61d.json",
+   "sha256": "fde037f901ad0e7e00cf9c6ee25e1bdb3b74b02fb1f5c7870c469e2b67d910f1",
+   "bytes": 10109,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xa41986d5e2fa54d001356c1ad949e3d5c0bebfb343a7623b9e113a907041a13f.json",
+   "sha256": "ce7564b9d188108a222c3a4955c1dfd73438fbcc018eea0df23a2ed973b0b361",
+   "bytes": 3628,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xa616755c900bc283ef5544b785886b11c7c57800dd11a28237ded00b9cf687f4.json",
+   "sha256": "7d65b02a3824716d5e4f8876beb458c3a56a7cb3f3a60a3a50203e41b082a21e",
+   "bytes": 13484,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xaa24eeadd021475fc41ffb40faa71868774166d379a516480c36f01bad5ec9c2.json",
+   "sha256": "6a15515886f996d38b172021b5600a2afd263bc1c36eba21679e24af05a27994",
+   "bytes": 8537,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xabd075bd8a7ac30b1a86edc1fd650ff822cf423f9b7755449a53d9578ad78e4f.json",
+   "sha256": "d67df124509b66299a0f10c4b9f303bedd53be557922ad8c6dac2634c70a8f00",
+   "bytes": 13945,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xb16fa57510c74ff7d950778b38459fff9d2e1aea829bfb9b0aa256e9c5698777.json",
+   "sha256": "ed7303259f46c59be58c31cd9f2bd69354d008a453bde0887b7314f5bd568de0",
+   "bytes": 8695,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xba1b758bcaa02315dd7f1f8d47a68c95ff2aacba5df7323d775ac8267de1e545.json",
+   "sha256": "84e819911642cc16dd6ab8cac6b4c4c9b652d5e2d282c70b10d976c5bd2ecb45",
+   "bytes": 8655,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xbe1fb388ba26a5b279db36c363028a3ce64cd7d8fce9193d7a2af5e6d810bf0c.json",
+   "sha256": "8883e7ba537adc38f7cbeb6c62ef09d3b4d9bd8b8acfa1373e2083fd34e229a4",
+   "bytes": 3616,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xbe8d239f0fb49eca547a25fd6a7df2a2437a8764127d1bb4079686be56f2a45d.json",
+   "sha256": "81b84fff81bb9de8e0d170f583f586fc55e13ab8956de20b1d10ec48b0690d9e",
+   "bytes": 8532,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xcd586814f0c146e7f3484ee2ff9ae0058bd43c445860a4d09aa06b37ac1efab4.json",
+   "sha256": "ccd488a5b93685315513ada60eee96cc18235ade9ab916a555a557fa95d49cbe",
+   "bytes": 13452,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xce0652d8054a3c07615b6bcb94bc866e5b736f0963260430cf317d6aba1b35e7.json",
+   "sha256": "eaab741cf2a7cb0b531393f5763e55fb0fe4971cf00908b6e707f88138bd6af0",
+   "bytes": 3660,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xd17c57f71957aabe4cd0dac5d34eaaa6500fc3efb43565214e57fb0c5f8053ba.json",
+   "sha256": "2023c72172a8b6a82343f387b3eae46de03a918289f1152157834fcff080ce3a",
+   "bytes": 8580,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xd94c8f4c2c837eba76e269ee9be947b3af0d8b8f40616a8bcfb2d71e3957a55d.json",
+   "sha256": "746e498de5c3c468efe4e029b4b75a5354fb777be8b0676db918af90535b19e1",
+   "bytes": 11314,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xdc659be2ad9324f535fb4bc2910e8695dfa8c800e4f3628858729d0b6bd8f323.json",
+   "sha256": "c75c0ed2a4273582ecad61fb310fc8d6f4eb144b2f7f7562d4896630c041d7ee",
+   "bytes": 11310,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xdd9dd91b566f74ed1629d3716d80ceb742bbd1f8fbd17ed0100ccd7a93329f70.json",
+   "sha256": "e9582eb445e2022e0ee3184f703f7385a73e81505c46867f5d97067280c0b9d0",
+   "bytes": 8617,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xf0f6f0e7b359ec5e38a88266482c9d2be1dc384122d3758aff7072746608ff00.json",
+   "sha256": "89f15fdb8df5e1d0c6675d29aa53508bb55c6ebbd84a045009665589183e1c58",
+   "bytes": 3625,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xf381428d80a8365603f367d7b7f5debf52386767ba08c146e2f0f755a7095775.json",
+   "sha256": "1e3e190ecdad9f23fd04e1057154801dd2b8fb6feac80c07de2627142b65d789",
+   "bytes": 17098,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xf95cda09af57aa2823279ce2acc39ef7d5fe0853da13efa45659be4d86906664.json",
+   "sha256": "69605239d8c42d4cc8f7e7af37478c99d888252761d41c911a861aa10bb45ec8",
+   "bytes": 23952,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "data/live/tx/0xfed83c223fc7ac031c5a01529748b07d39504d973759ad49e099c88b4c60119e.json",
+   "sha256": "772a370ce878d9ef044ed67b9cfa19b1fb95d462158203bfda831ef45a55b762",
+   "bytes": 8627,
+   "producer": "scripts/collect.py (eth_getTransactionByHash, trimmed by odsec/receipts.slim)",
+   "inputs": [
+    "data/live/runs.jsonl"
+   ]
+  },
+  {
+   "path": "odsec/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  {
+   "path": "odsec/calibrate.py",
+   "sha256": "f6161c72b881c8461e0890e04ff2d17b8e17c8117cb982f08a0c8eb7f58b20e6",
+   "bytes": 7110
+  },
+  {
+   "path": "odsec/live.py",
+   "sha256": "98713bbb9ed646a1b04adfd8e43a4ffc784d7cde97c99e881c5b406348edacf7",
+   "bytes": 14000
+  },
+  {
+   "path": "odsec/model.py",
+   "sha256": "58a62b7e8dbbc15f9796a82bc3214c602ba97dd184bd01909d5ae1f89e02d517",
+   "bytes": 11822
+  },
+  {
+   "path": "odsec/receipts.py",
+   "sha256": "e799f26e73d5664f9d72cf412c61d25222fdcb3e7f6eea4ed4f1365d23ad1a9c",
+   "bytes": 6304
+  },
+  {
+   "path": "scripts/build.py",
+   "sha256": "2850064e9821015380c659d298f5b2f230d28d0cbed880dcc6bd7b86063f092d",
+   "bytes": 12799
+  },
+  {
+   "path": "scripts/claims_table.py",
+   "sha256": "f6b77b2b5f253b55902f1a9fbaa78db49938e6bf3718c222792c6bd9cd844a45",
+   "bytes": 7242
+  },
+  {
+   "path": "scripts/collect.py",
+   "sha256": "b1a956dcaae7b6868236ecc26804ac86083122f3e07760c15d07be227c0eb237",
+   "bytes": 1861
+  },
+  {
+   "path": "scripts/manifest.py",
+   "sha256": "4c9116e53a5532072b88270f996f43a94d317a06e23ede1095d51c0d3cbfa881",
+   "bytes": 3681
+  },
+  {
+   "path": "scripts/run_live.py",
+   "sha256": "9c4d08fcb38664adb983dea8966bae7beb4c3ca4cddc3cd8f2d859fd90b11e0a",
+   "bytes": 17105
+  },
+  {
+   "path": "tests/test_data.py",
+   "sha256": "e9c315e0cf0fbab0fb424ff4616a6577a59f90898ad6eadeec1e83e7ab5c6eb8",
+   "bytes": 3813
+  },
+  {
+   "path": "tests/test_model.py",
+   "sha256": "589eb8cbb7cf27e20ed329d9c706f24f6cbfb15c3376e9a6e8bde47883515bf1",
+   "bytes": 4453
+  }
+ ]
+}
