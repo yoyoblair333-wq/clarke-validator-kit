@@ -1,0 +1,23 @@
+diff --git a/pages/developers/networks.mdx b/pages/developers/networks.mdx
+index 3d7f84d..071c064 100644
+--- a/pages/developers/networks.mdx
++++ b/pages/developers/networks.mdx
+@@ -35,6 +35,18 @@ Chain ID **4221** does not tell Clarke from Bradbury: both deployments live on t
+ 
+ Transactions and staking go through the GenLayer Chain RPC. Reads such as `gen_call` need a Clarke GenLayer node RPC, which is not published yet.
+ 
++<Callout type="info">
++The `testnetClarke` / `testnet_clarke` and `testnetBradbury` / `testnet_bradbury` presets (genlayer-js 2.2.0, genlayer-py 0.19.2, and the CLI's `testnet-clarke` / `testnet-bradbury` aliases built on them) use the GenLayer Chain RPC above as their only endpoint. Staking and transfers work with the preset as is. For contract reads, schemas and `gen_*` calls, pass a GenLayer node RPC explicitly, or the call fails with JSON-RPC error `-32601`:
++
++```ts
++const client = createClient({ chain: testnetClarke, endpoint: "https://<your-genlayer-node>/api" });
++```
++
++```bash
++genlayer call <address> <method> --rpc https://<your-genlayer-node>/api
++```
++</Callout>
++
+ ---
+ 
+ ## Testnet Bradbury

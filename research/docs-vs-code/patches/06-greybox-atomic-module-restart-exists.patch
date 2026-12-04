@@ -1,0 +1,48 @@
+diff --git a/content/validators/greybox-setup-guide.md b/content/validators/greybox-setup-guide.md
+index 2de0b9a..0ed3957 100644
+--- a/content/validators/greybox-setup-guide.md
++++ b/content/validators/greybox-setup-guide.md
+@@ -131,8 +131,17 @@ curl -X POST "http://127.0.0.1:${PORT}/module/start" \
+   -d '{"module_type": "Llm", "config": null}'
+ ```
+ 
+-Repeat for each GenVM instance port. There is no atomic restart — each instance
+-restarts independently.
++Repeat for each GenVM instance port. Each instance restarts independently.
++
++The manager also has a single-call restart that reads the YAML before it stops
++the running module, so a missing file or a YAML syntax error leaves the old
++module running (see [GenVM Configuration, Hot-Reload](/validators/genvm-configuration#hot-reload)):
++
++```bash
++curl -X POST "http://127.0.0.1:${PORT}/module/restart" \
++  -H 'Content-Type: application/json' \
++  -d '{"module_type": "Llm", "config": null}'
++```
+ 
+ ## Customizing the Chain Order
+ 
+diff --git a/pages/validators/greybox-setup.mdx b/pages/validators/greybox-setup.mdx
+index cedaae4..4a363d4 100644
+--- a/pages/validators/greybox-setup.mdx
++++ b/pages/validators/greybox-setup.mdx
+@@ -133,8 +133,17 @@ curl -X POST "http://127.0.0.1:${PORT}/module/start" \
+   -d '{"module_type": "Llm", "config": null}'
+ ```
+ 
+-Repeat for each GenVM instance port. There is no atomic restart — each instance
+-restarts independently.
++Repeat for each GenVM instance port. Each instance restarts independently.
++
++The manager also has a single-call restart that reads the YAML before it stops
++the running module, so a missing file or a YAML syntax error leaves the old
++module running (see [GenVM Configuration, Hot-Reload](/validators/genvm-configuration#hot-reload)):
++
++```bash
++curl -X POST "http://127.0.0.1:${PORT}/module/restart" \
++  -H 'Content-Type: application/json' \
++  -d '{"module_type": "Llm", "config": null}'
++```
+ 
+ ## Customizing the Chain Order
+ 

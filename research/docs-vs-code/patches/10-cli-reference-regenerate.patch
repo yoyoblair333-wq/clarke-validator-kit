@@ -1,0 +1,663 @@
+diff --git a/pages/api-references/genlayer-cli/accounts/account/create.mdx b/pages/api-references/genlayer-cli/accounts/account/create.mdx
+index 0c54993..bcbd929 100644
+--- a/pages/api-references/genlayer-cli/accounts/account/create.mdx
++++ b/pages/api-references/genlayer-cli/accounts/account/create.mdx
+@@ -12,7 +12,7 @@ Create a new account with encrypted keystore
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --name &lt;name&gt; | Name for the account | No |  |
++|  | --name &lt;name&gt; | Name for the account | Yes |  |
+ |  | --password &lt;password&gt; | Password for the keystore (skips interactive prompt) | No |  |
+ |  | --overwrite | Overwrite existing account | No | `false` |
+ |  | --no-set-active | Do not set as active account | No |  |
+diff --git a/pages/api-references/genlayer-cli/accounts/account/export.mdx b/pages/api-references/genlayer-cli/accounts/account/export.mdx
+index b715c6e..7824e1b 100644
+--- a/pages/api-references/genlayer-cli/accounts/account/export.mdx
++++ b/pages/api-references/genlayer-cli/accounts/account/export.mdx
+@@ -12,7 +12,7 @@ Export an account to a keystore file (web3/geth/foundry compatible)
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --output &lt;path&gt; | Output path for the keystore file | No |  |
++|  | --output &lt;path&gt; | Output path for the keystore file | Yes |  |
+ |  | --account &lt;name&gt; | Account to export (defaults to active account) | No |  |
+ |  | --password &lt;password&gt; | Password for exported keystore (skips confirmation) | No |  |
+ |  | --source-password &lt;password&gt; | Password to decrypt account (if not unlocked) | No |  |
+diff --git a/pages/api-references/genlayer-cli/accounts/account/import.mdx b/pages/api-references/genlayer-cli/accounts/account/import.mdx
+index f0fbd34..585f2db 100644
+--- a/pages/api-references/genlayer-cli/accounts/account/import.mdx
++++ b/pages/api-references/genlayer-cli/accounts/account/import.mdx
+@@ -12,7 +12,7 @@ Import an account from a private key or keystore file
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --name &lt;name&gt; | Name for the account | No |  |
++|  | --name &lt;name&gt; | Name for the account | Yes |  |
+ |  | --private-key &lt;key&gt; | Private key to import | No |  |
+ |  | --keystore &lt;path&gt; | Path to keystore file to import (geth, foundry, etc.) | No |  |
+ |  | --password &lt;password&gt; | Password for the new keystore (skips confirmation prompt) | No |  |
+diff --git a/pages/api-references/genlayer-cli/accounts/account/send.mdx b/pages/api-references/genlayer-cli/accounts/account/send.mdx
+index 15d5a8a..4249813 100644
+--- a/pages/api-references/genlayer-cli/accounts/account/send.mdx
++++ b/pages/api-references/genlayer-cli/accounts/account/send.mdx
+@@ -18,7 +18,7 @@ Send GEN to an address
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --account &lt;name&gt; | Account to send from | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/accounts/account/show.mdx b/pages/api-references/genlayer-cli/accounts/account/show.mdx
+index 189f389..3c5db44 100644
+--- a/pages/api-references/genlayer-cli/accounts/account/show.mdx
++++ b/pages/api-references/genlayer-cli/accounts/account/show.mdx
+@@ -13,5 +13,6 @@ Show account details (address, balance)
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --account &lt;name&gt; | Account to show | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/config/get.mdx b/pages/api-references/genlayer-cli/configuration/config/get.mdx
+index f7afbbd..8fc7ab9 100644
+--- a/pages/api-references/genlayer-cli/configuration/config/get.mdx
++++ b/pages/api-references/genlayer-cli/configuration/config/get.mdx
+@@ -3,8 +3,6 @@ title: config get
+ ---
+ 
+ Get the current configuration
+-Arguments:
+-key         Configuration key to retrieve
+ 
+ ### Usage
+ 
+diff --git a/pages/api-references/genlayer-cli/configuration/config/reset.mdx b/pages/api-references/genlayer-cli/configuration/config/reset.mdx
+index 77c8ba7..2f5fd0b 100644
+--- a/pages/api-references/genlayer-cli/configuration/config/reset.mdx
++++ b/pages/api-references/genlayer-cli/configuration/config/reset.mdx
+@@ -3,8 +3,6 @@ title: config reset
+ ---
+ 
+ Reset a configuration value to its default
+-Arguments:
+-key         Configuration key to reset
+ 
+ ### Usage
+ 
+diff --git a/pages/api-references/genlayer-cli/configuration/config/set.mdx b/pages/api-references/genlayer-cli/configuration/config/set.mdx
+index ab8360b..543dd29 100644
+--- a/pages/api-references/genlayer-cli/configuration/config/set.mdx
++++ b/pages/api-references/genlayer-cli/configuration/config/set.mdx
+@@ -3,8 +3,6 @@ title: config set
+ ---
+ 
+ Set a configuration value
+-Arguments:
+-key=value   Configuration key-value pair to set
+ 
+ ### Usage
+ 
+diff --git a/pages/api-references/genlayer-cli/configuration/network/set.mdx b/pages/api-references/genlayer-cli/configuration/network/set.mdx
+index 6d80490..303f56a 100644
+--- a/pages/api-references/genlayer-cli/configuration/network/set.mdx
++++ b/pages/api-references/genlayer-cli/configuration/network/set.mdx
+@@ -3,8 +3,6 @@ title: network set
+ ---
+ 
+ Set the network to use
+-Arguments:
+-network     The network to set
+ 
+ ### Usage
+ 
+diff --git a/pages/api-references/genlayer-cli/contracts/call.mdx b/pages/api-references/genlayer-cli/contracts/call.mdx
+index 02b21da..9191f4a 100644
+--- a/pages/api-references/genlayer-cli/contracts/call.mdx
++++ b/pages/api-references/genlayer-cli/contracts/call.mdx
+@@ -18,4 +18,5 @@ Call a contract method without sending a transaction or changing the state
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --args &lt;args...&gt; | Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, "multi word" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, "three"]' dict: '\{"key": "value"\}' | No | `[]` |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/contracts/deploy.mdx b/pages/api-references/genlayer-cli/contracts/deploy.mdx
+index b0677d0..81e0b0f 100644
+--- a/pages/api-references/genlayer-cli/contracts/deploy.mdx
++++ b/pages/api-references/genlayer-cli/contracts/deploy.mdx
+@@ -14,4 +14,14 @@ Deploy intelligent contracts
+ | --- | --- | --- | :---: | --- |
+ |  | --contract &lt;contractPath&gt; | Path to the smart contract to deploy | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --fees &lt;json&gt; | Transaction fee options JSON passed to genlayer-js. Example: '\{"distribution":\{"leaderTimeunitsAllocation":"100","validatorTimeunitsAllocation":"200","rotations":["0"]\}\}' On fee-enabled networks without a feeValue, omitted fields are filled from the fee estimate; with no fee flags at all, the estimate-fees estimate for the transaction is sent. Message allocation messageType may be "internal", "external", 0, or 1. Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages. | No |  |
++|  | --fee-profile &lt;path&gt; | Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values. | No |  |
++|  | --fee-preset &lt;preset&gt; | Fee profile appeal posture: low, standard, or high | No |  |
++|  | --appeal-rounds &lt;count&gt; | Override fee profile appeal rounds | No |  |
++|  | --fee-value &lt;wei&gt; | Fee deposit value to send with the transaction | No |  |
++|  | --max-fee &lt;amount&gt; | Refuse to send when the fee deposit exceeds this amount (wei, or e.g. 10gen); 'none' removes the limit. Defaults to the 'maxFee' config value, else 10gen. | No |  |
++|  | --gas-limit &lt;gas&gt; | EVM gas limit; skips gas estimation and sends even if the transaction would revert | No |  |
++|  | --valid-until &lt;unixTimestamp&gt; | Unix timestamp after which the transaction is invalid | No |  |
++|  | --args &lt;args...&gt; | Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, "multi word" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, "three"]' dict: '\{"key": "value"\}' | No | `[]` |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/contracts/write.mdx b/pages/api-references/genlayer-cli/contracts/write.mdx
+index 9050af7..c7f2f53 100644
+--- a/pages/api-references/genlayer-cli/contracts/write.mdx
++++ b/pages/api-references/genlayer-cli/contracts/write.mdx
+@@ -18,4 +18,14 @@ Sends a transaction to a contract method that modifies the state
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --fees &lt;json&gt; | Transaction fee options JSON passed to genlayer-js. Example: '\{"distribution":\{"leaderTimeunitsAllocation":"100","validatorTimeunitsAllocation":"200","rotations":["0"]\}\}' On fee-enabled networks without a feeValue, omitted fields are filled from the fee estimate; with no fee flags at all, the estimate-fees estimate for the transaction is sent. Message allocation messageType may be "internal", "external", 0, or 1. Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages. | No |  |
++|  | --fee-profile &lt;path&gt; | Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values. | No |  |
++|  | --fee-preset &lt;preset&gt; | Fee profile appeal posture: low, standard, or high | No |  |
++|  | --appeal-rounds &lt;count&gt; | Override fee profile appeal rounds | No |  |
++|  | --fee-value &lt;wei&gt; | Fee deposit value to send with the transaction | No |  |
++|  | --max-fee &lt;amount&gt; | Refuse to send when the fee deposit exceeds this amount (wei, or e.g. 10gen); 'none' removes the limit. Defaults to the 'maxFee' config value, else 10gen. | No |  |
++|  | --gas-limit &lt;gas&gt; | EVM gas limit; skips gas estimation and sends even if the transaction would revert | No |  |
++|  | --valid-until &lt;unixTimestamp&gt; | Unix timestamp after which the transaction is invalid | No |  |
++|  | --args &lt;args...&gt; | Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, "multi word" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, "three"]' dict: '\{"key": "value"\}' | No | `[]` |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/environment/update/ollama.mdx b/pages/api-references/genlayer-cli/environment/update/ollama.mdx
+index e22e055..04b5aae 100644
+--- a/pages/api-references/genlayer-cli/environment/update/ollama.mdx
++++ b/pages/api-references/genlayer-cli/environment/update/ollama.mdx
+@@ -12,5 +12,6 @@ Manage Ollama models (update or remove)
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
++|  | --model [model-name] | Specify the model to update or remove | No |  |
+ |  | --remove | Remove the specified model instead of updating | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/finalize-batch.mdx b/pages/api-references/genlayer-cli/finalize-batch.mdx
+index afc1f6f..d92795e 100644
+--- a/pages/api-references/genlayer-cli/finalize-batch.mdx
++++ b/pages/api-references/genlayer-cli/finalize-batch.mdx
+@@ -2,7 +2,7 @@
+ title: finalize-batch
+ ---
+ 
+-Finalize a batch of idle transactions in a single call (public call)
++Advanced recovery: manually finalize eligible idle transactions
+ 
+ ### Usage
+ 
+@@ -17,4 +17,5 @@ Finalize a batch of idle transactions in a single call (public call)
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/finalize.mdx b/pages/api-references/genlayer-cli/finalize.mdx
+index b977d82..8cdbca1 100644
+--- a/pages/api-references/genlayer-cli/finalize.mdx
++++ b/pages/api-references/genlayer-cli/finalize.mdx
+@@ -2,7 +2,7 @@
+ title: finalize
+ ---
+ 
+-Finalize a transaction that is ready to be finalized (public call)
++Advanced recovery: manually finalize an eligible transaction
+ 
+ ### Usage
+ 
+@@ -17,4 +17,5 @@ Finalize a transaction that is ready to be finalized (public call)
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/localnet/localnet/validators/create-random.mdx b/pages/api-references/genlayer-cli/localnet/localnet/validators/create-random.mdx
+index 4fb23b5..926480b 100644
+--- a/pages/api-references/genlayer-cli/localnet/localnet/validators/create-random.mdx
++++ b/pages/api-references/genlayer-cli/localnet/localnet/validators/create-random.mdx
+@@ -12,5 +12,7 @@ Create random validators
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --count &lt;count&gt; | Number of validators to create openai ollama) gpt-4o) | No | `[]` |
++|  | --count &lt;count&gt; | Number of validators to create | No | `1` |
++|  | --providers &lt;providers...&gt; | Space-separated list of provider names (e.g., openai ollama) | No | `[]` |
++|  | --models &lt;models...&gt; | Space-separated list of model names (e.g., gpt-4 gpt-4o) | No | `[]` |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/localnet/localnet/validators/create.mdx b/pages/api-references/genlayer-cli/localnet/localnet/validators/create.mdx
+index 1de4592..3d94c43 100644
+--- a/pages/api-references/genlayer-cli/localnet/localnet/validators/create.mdx
++++ b/pages/api-references/genlayer-cli/localnet/localnet/validators/create.mdx
+@@ -12,7 +12,7 @@ Create a new validator
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --stake &lt;stake&gt; | Stake amount for the validator (default: 1) (default: "1") | No |  |
++|  | --stake &lt;stake&gt; | Stake amount for the validator | No | `1) (default: "1` |
+ |  | --config &lt;config&gt; | Optional JSON configuration for the validator (e.g., '\{"max_tokens": 500, "temperature": 0.75\}') | No |  |
+ |  | --provider &lt;provider&gt; | Specify the provider for the validator | No |  |
+ |  | --model &lt;model&gt; | Specify the model for the validator | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/active-validators.mdx b/pages/api-references/genlayer-cli/staking/staking/active-validators.mdx
+index 1cc89f0..63123c8 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/active-validators.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/active-validators.mdx
+@@ -2,7 +2,7 @@
+ title: staking active-validators
+ ---
+ 
+-List all active validators
++List validators currently eligible for consensus duties
+ 
+ ### Usage
+ 
+@@ -12,7 +12,7 @@ List all active validators
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/banned-validators.mdx b/pages/api-references/genlayer-cli/staking/staking/banned-validators.mdx
+index 0fe17b9..c3b3324 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/banned-validators.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/banned-validators.mdx
+@@ -12,7 +12,7 @@ List all banned validators
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/delegation-info.mdx b/pages/api-references/genlayer-cli/staking/staking/delegation-info.mdx
+index 8db01d2..447750c 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/delegation-info.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/delegation-info.mdx
+@@ -19,7 +19,7 @@ Get delegation info for a delegator with a validator
+ |  | --validator &lt;address&gt; | Validator address (deprecated, use positional arg) | No |  |
+ |  | --delegator &lt;address&gt; | Delegator address (defaults to signer) | No |  |
+ |  | --account &lt;name&gt; | Account to use (for default delegator address) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/delegator-claim.mdx b/pages/api-references/genlayer-cli/staking/staking/delegator-claim.mdx
+index 1494886..9f8ea95 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/delegator-claim.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/delegator-claim.mdx
+@@ -20,7 +20,8 @@ Claim delegator withdrawals after unbonding period
+ |  | --delegator &lt;address&gt; | Delegator address (defaults to signer) | No |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/delegator-exit.mdx b/pages/api-references/genlayer-cli/staking/staking/delegator-exit.mdx
+index 387fbdd..43f71d6 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/delegator-exit.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/delegator-exit.mdx
+@@ -17,10 +17,11 @@ Exit as a delegator by withdrawing shares from a validator
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator address to exit from (deprecated, use positional arg) | No |  |
+-|  | --shares &lt;shares&gt; | Number of shares to withdraw | No |  |
++|  | --shares &lt;shares&gt; | Number of shares to withdraw | Yes |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/delegator-join.mdx b/pages/api-references/genlayer-cli/staking/staking/delegator-join.mdx
+index a24b0b1..249a50a 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/delegator-join.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/delegator-join.mdx
+@@ -17,10 +17,11 @@ Join as a delegator by staking with a validator
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator address to delegate to (deprecated, use positional arg) | No |  |
+-|  | --amount &lt;amount&gt; | Amount to stake (in wei or with 'eth'/'gen' suffix) | No |  |
++|  | --amount &lt;amount&gt; | Amount to stake (in wei or with 'eth'/'gen' suffix) | Yes |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/epoch-info.mdx b/pages/api-references/genlayer-cli/staking/staking/epoch-info.mdx
+index ce8a501..97a50bc 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/epoch-info.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/epoch-info.mdx
+@@ -13,7 +13,7 @@ Get current epoch and staking parameters
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --epoch &lt;number&gt; | Show data for specific epoch (current or previous only) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/prime-all.mdx b/pages/api-references/genlayer-cli/staking/staking/prime-all.mdx
+index cade25d..96a929e 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/prime-all.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/prime-all.mdx
+@@ -14,7 +14,8 @@ Prime all validators that need priming
+ | --- | --- | --- | :---: | --- |
+ |  | --account &lt;name&gt; | Account to use (pays gas) | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/quarantined-validators.mdx b/pages/api-references/genlayer-cli/staking/staking/quarantined-validators.mdx
+index 2d21345..b90d615 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/quarantined-validators.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/quarantined-validators.mdx
+@@ -12,7 +12,7 @@ List all quarantined validators
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/set-identity.mdx b/pages/api-references/genlayer-cli/staking/staking/set-identity.mdx
+index 8cc1d8f..be4052e 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/set-identity.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/set-identity.mdx
+@@ -2,7 +2,7 @@
+ title: staking set-identity
+ ---
+ 
+-Set validator identity metadata (moniker, website, socials, etc.)
++Set validator identity metadata (moniker, website, socials, etc.). Replaces the whole identity: omitted fields are cleared
+ 
+ ### Usage
+ 
+@@ -17,7 +17,7 @@ Set validator identity metadata (moniker, website, socials, etc.)
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
+-|  | --moniker &lt;name&gt; | Validator display name | No |  |
++|  | --moniker &lt;name&gt; | Validator display name | Yes |  |
+ |  | --logo-uri &lt;uri&gt; | Logo URI | No |  |
+ |  | --website &lt;url&gt; | Website URL | No |  |
+ |  | --description &lt;text&gt; | Description | No |  |
+@@ -26,8 +26,9 @@ Set validator identity metadata (moniker, website, socials, etc.)
+ |  | --telegram &lt;handle&gt; | Telegram handle | No |  |
+ |  | --github &lt;handle&gt; | GitHub handle | No |  |
+ |  | --extra-cid &lt;cid&gt; | Extra data as IPFS CID or hex bytes (0x...) | No |  |
+-|  | --account &lt;name&gt; | Account to use (must be validator operator) | No |  |
++|  | --account &lt;name&gt; | Account to use (must be validator owner) | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/set-operator.mdx b/pages/api-references/genlayer-cli/staking/staking/set-operator.mdx
+index 612ae9d..f091d3d 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/set-operator.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/set-operator.mdx
+@@ -2,7 +2,7 @@
+ title: staking set-operator
+ ---
+ 
+-Change the operator address for a validator wallet
++Rotate a validator operator using a possession proof
+ 
+ ### Usage
+ 
+@@ -19,8 +19,11 @@ Change the operator address for a validator wallet
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
+ |  | --operator &lt;address&gt; | New operator address (deprecated, use positional arg) | No |  |
++|  | --operator-account &lt;name&gt; | Keystore account holding the incoming operator key | No |  |
++|  | --operator-password &lt;password&gt; | Password to unlock the incoming operator account | No |  |
+ |  | --account &lt;name&gt; | Account to use (must be validator owner) | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-claim.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-claim.mdx
+index 59f2327..64ca0a6 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-claim.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-claim.mdx
+@@ -19,6 +19,7 @@ Claim validator withdrawals after unbonding period
+ |  | --validator &lt;address&gt; | Validator wallet contract address (deprecated, use positional arg) | No |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-deposit.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-deposit.mdx
+index 92f8860..93753c4 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-deposit.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-deposit.mdx
+@@ -17,9 +17,11 @@ Make an additional deposit to a validator wallet
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator wallet contract address (deprecated, use positional arg) | No |  |
+-|  | --amount &lt;amount&gt; | Amount to deposit (in wei or with 'eth'/'gen' suffix) | No |  |
++|  | --amount &lt;amount&gt; | Amount to deposit (in wei or with 'eth'/'gen' suffix) | Yes |  |
+ |  | --account &lt;name&gt; | Account to use (must be validator owner) | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --force | Proceed even if self-stake is below the minimum required to become active | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-exit.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-exit.mdx
+index 089b479..e39a006 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-exit.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-exit.mdx
+@@ -17,9 +17,10 @@ Exit as a validator by withdrawing shares
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator wallet contract address (deprecated, use positional arg) | No |  |
+-|  | --shares &lt;shares&gt; | Number of shares to withdraw | No |  |
++|  | --shares &lt;shares&gt; | Number of shares to withdraw | Yes |  |
+ |  | --account &lt;name&gt; | Account to use (must be validator owner) | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-history.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-history.mdx
+index 6ed6f70..d227990 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-history.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-history.mdx
+@@ -23,7 +23,7 @@ Show slash and reward history for a validator (default: last 10 epochs)
+ |  | --all | Fetch complete history from genesis (slow) | No |  |
+ |  | --limit &lt;count&gt; | Maximum number of events to show | No | `50` |
+ |  | --account &lt;name&gt; | Account to use (for default validator address) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-info.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-info.mdx
+index 221e55b..31c6aca 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-info.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-info.mdx
+@@ -18,8 +18,9 @@ Get information about a validator
+ | --- | --- | --- | :---: | --- |
+ |  | --validator &lt;address&gt; | Validator address (deprecated, use positional arg) | No |  |
+ |  | --account &lt;name&gt; | Account to use (for default validator address) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --json | Output raw validator info as machine-readable JSON | No |  |
+ |  | --debug | Show raw unfiltered pending deposits/withdrawals | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-join.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-join.mdx
+index 8247b80..d7c8833 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-join.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-join.mdx
+@@ -12,11 +12,14 @@ Join as a validator by staking tokens
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --amount &lt;amount&gt; | Amount to stake (in wei or with 'eth'/'gen' suffix, e.g., '42000gen') | No |  |
+-|  | --operator &lt;address&gt; | Operator address (defaults to signer) | No |  |
++|  | --amount &lt;amount&gt; | Amount to stake (in wei or with 'eth'/'gen' suffix, e.g., '42000gen') | Yes |  |
++|  | --operator &lt;address&gt; | Operator address for an imported local CLI account (defaults to signer) | No |  |
++|  | --operator-password &lt;password&gt; | Password for the selected operator keystore (for non-interactive proof signing) | No |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --force | Proceed even if self-stake is below the minimum required to become active | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validator-prime.mdx b/pages/api-references/genlayer-cli/staking/staking/validator-prime.mdx
+index 58f1d9b..0ced692 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validator-prime.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validator-prime.mdx
+@@ -19,7 +19,8 @@ Prime a validator to prepare their stake record for the next epoch
+ |  | --validator &lt;address&gt; | Validator address to prime (deprecated, use positional arg) | No |  |
+ |  | --account &lt;name&gt; | Account to use | No |  |
+ |  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/validators.mdx b/pages/api-references/genlayer-cli/staking/staking/validators.mdx
+index d12f809..0cc3f3a 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/validators.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/validators.mdx
+@@ -2,7 +2,7 @@
+ title: staking validators
+ ---
+ 
+-Show validator set with stake, status, and voting power
++List validators with stake, status, and optional explorer performance
+ 
+ ### Usage
+ 
+@@ -13,7 +13,10 @@ Show validator set with stake, status, and voting power
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+ |  | --all | Include banned validators | No |  |
+-|  | --network &lt;network&gt; | Network to use (localnet, testnet-bradbury) | No |  |
++|  | --json | Output machine-readable JSON | No |  |
++|  | --sort-by &lt;field&gt; | Sort validators by stake or uptime | No | `stake) (default: "stake` |
++|  | --explorer-url &lt;url&gt; | Explorer backend or explorer base URL for optional performance enrichment | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/wizard.mdx b/pages/api-references/genlayer-cli/staking/staking/wizard.mdx
+index 60733ce..aa6e3c7 100644
+--- a/pages/api-references/genlayer-cli/staking/staking/wizard.mdx
++++ b/pages/api-references/genlayer-cli/staking/staking/wizard.mdx
+@@ -2,7 +2,7 @@
+ title: staking wizard
+ ---
+ 
+-Interactive wizard to become a validator
++Interactive wizard to become a validator: funds the stake from your wallet or a vesting contract, and signs with a keystore key or a browser wallet (--wallet browser). Every prompt can be supplied by a flag; pass --non-interactive to run scripted with zero prompts
+ 
+ ### Usage
+ 
+@@ -17,4 +17,23 @@ Interactive wizard to become a validator
+ |  | --skip-identity | Skip identity setup step | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++|  | --non-interactive | Run end-to-end with no prompts; every choice must come from a flag | No |  |
++|  | --yes | Alias for --non-interactive (assume yes to confirmations) | No |  |
++|  | --funding-source &lt;source&gt; | Where the self-stake is funded from: 'wallet' (default) or 'vesting' | No |  |
++|  | --vesting-contract &lt;address&gt; | Vesting contract to fund from (with --funding-source vesting) | No |  |
++|  | --operator &lt;address&gt; | Operator address for an imported local CLI account (0x...) | No |  |
++|  | --create-operator &lt;name&gt; | Create a new operator account and export its keystore | No |  |
++|  | --operator-same | Use the owner address as the operator | No |  |
++|  | --operator-password &lt;password&gt; | Password for the exported operator keystore (with --create-operator) | No |  |
++|  | --operator-keystore-out &lt;path&gt; | Output filename for the exported operator keystore | No |  |
++|  | --amount &lt;amount&gt; | Self-stake amount (GEN, e.g. '42' or '42gen') | No |  |
++|  | --moniker &lt;name&gt; | Validator display name (enables the identity step) | No |  |
++|  | --logo-uri &lt;uri&gt; | Logo URI | No |  |
++|  | --website &lt;url&gt; | Website URL | No |  |
++|  | --description &lt;text&gt; | Description | No |  |
++|  | --email &lt;email&gt; | Contact email | No |  |
++|  | --twitter &lt;handle&gt; | Twitter handle | No |  |
++|  | --telegram &lt;handle&gt; | Telegram handle | No |  |
++|  | --github &lt;handle&gt; | GitHub handle | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/transactions/appeal-bond.mdx b/pages/api-references/genlayer-cli/transactions/appeal-bond.mdx
+index 5440085..882fd3b 100644
+--- a/pages/api-references/genlayer-cli/transactions/appeal-bond.mdx
++++ b/pages/api-references/genlayer-cli/transactions/appeal-bond.mdx
+@@ -2,7 +2,7 @@
+ title: appeal-bond
+ ---
+ 
+-Show the full appeal charge required for a transaction. The historical command name is retained for compatibility; the returned value includes the bond and induced-work funding.
++Show minimum appeal bond required for a transaction
+ 
+ ### Usage
+ 
+diff --git a/pages/api-references/genlayer-cli/transactions/appeal.mdx b/pages/api-references/genlayer-cli/transactions/appeal.mdx
+index 267be05..271a6a9 100644
+--- a/pages/api-references/genlayer-cli/transactions/appeal.mdx
++++ b/pages/api-references/genlayer-cli/transactions/appeal.mdx
+@@ -2,7 +2,7 @@
+ title: appeal
+ ---
+ 
+-Appeal a transaction by its hash. The CLI binds the active decision and uses the schedule-extending appeal path; if `--bond` is omitted it reads the authoritative bond-plus-funding charge.
++Appeal a transaction by its hash
+ 
+ ### Usage
+ 
+@@ -16,6 +16,7 @@ Appeal a transaction by its hash. The CLI binds the active decision and uses the
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --bond &lt;amount&gt; | Total appeal charge (bond + induced-work funding; e.g. 500gen, 0.5gen). Auto-calculated if omitted | No |  |
++|  | --bond &lt;amount&gt; | Appeal bond amount (e.g. 500gen, 0.5gen). Auto-calculated if omitted | No |  |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
+ | -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/transactions/receipt.mdx b/pages/api-references/genlayer-cli/transactions/receipt.mdx
+index c04d327..92b4ada 100644
+--- a/pages/api-references/genlayer-cli/transactions/receipt.mdx
++++ b/pages/api-references/genlayer-cli/transactions/receipt.mdx
+@@ -16,10 +16,11 @@ Get transaction receipt by hash
+ 
+ | Short | Long | Description | Required | Default |
+ | --- | --- | --- | :---: | --- |
+-|  | --status &lt;status&gt; | Transaction status to wait for (UNINITIALIZED, PENDING, PROPOSING, COMMITTING, REVEALING, ACCEPTED, UNDETERMINED, FINALIZED, CANCELED, APPEAL_REVEALING, APPEAL_COMMITTING, VALIDATORS_TIMEOUT, LEADER_TIMEOUT, LEADER_REVEALING) (default: "FINALIZED") | No |  |
++|  | --wait-until &lt;stage&gt; | Wait for a materialized decision or finalization (decided, finalized) | No | `finalized` |
+ |  | --retries &lt;retries&gt; | Number of retries | No | `100` |
+-|  | --interval &lt;interval&gt; | Interval between retries in milliseconds (default: 5000) | No |  |
++|  | --interval &lt;interval&gt; | Interval between retries in milliseconds | No | `5000` |
+ |  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
+ |  | --stdout | Print only stdout from the receipt | No |  |
+ |  | --stderr | Print only stderr from the receipt | No |  |
++|  | --raw | Show full raw receipt data | No |  |
+ | -h | --help | display help for command | No |  |

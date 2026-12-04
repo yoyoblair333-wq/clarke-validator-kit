@@ -1,0 +1,121 @@
+# GenVM v0.3.0-rc7 = b84d5b83b54a90ae40070636f285b8e0321abfbe
+## Default LLM config in source: backends and the env var each one reads
+modules/install/config/genvm-module-llm.yaml:22:   dev:
+modules/install/config/genvm-module-llm.yaml:25:     key: ${ENV[OPENAIKEY]}
+modules/install/config/genvm-module-llm.yaml:34:   openai:
+modules/install/config/genvm-module-llm.yaml:35:     enabled: false
+modules/install/config/genvm-module-llm.yaml:38:     key: ${ENV[OPENAIKEY]}
+modules/install/config/genvm-module-llm.yaml:47:   heurist:
+modules/install/config/genvm-module-llm.yaml:50:     key: ${ENV[HEURISTKEY]}
+modules/install/config/genvm-module-llm.yaml:56:   anthropic:
+modules/install/config/genvm-module-llm.yaml:57:     enabled: true
+modules/install/config/genvm-module-llm.yaml:60:     key: ${ENV[ANTHROPICKEY]}
+modules/install/config/genvm-module-llm.yaml:66:   xai:
+modules/install/config/genvm-module-llm.yaml:69:     key: ${ENV[XAIKEY]}
+modules/install/config/genvm-module-llm.yaml:77:   google:
+modules/install/config/genvm-module-llm.yaml:80:     key: ${ENV[GEMINIKEY]}
+modules/install/config/genvm-module-llm.yaml:86:   atoma:
+modules/install/config/genvm-module-llm.yaml:87:     enabled: false
+modules/install/config/genvm-module-llm.yaml:90:     key: ${ENV[ATOMAKEY]}
+## Release build deletes the dev backend
+support/scripts/patch-llm-config.py:22: del doc['backends']['dev']
+## Shipped config in the release artifact
+release:config/genvm-module-llm.yaml:21:  openai:
+release:config/genvm-module-llm.yaml:22:    enabled: false
+release:config/genvm-module-llm.yaml:25:    key: ${ENV[OPENAIKEY]}
+release:config/genvm-module-llm.yaml:34:  heurist:
+release:config/genvm-module-llm.yaml:37:    key: ${ENV[HEURISTKEY]}
+release:config/genvm-module-llm.yaml:43:  anthropic:
+release:config/genvm-module-llm.yaml:44:    enabled: true
+release:config/genvm-module-llm.yaml:47:    key: ${ENV[ANTHROPICKEY]}
+release:config/genvm-module-llm.yaml:53:  xai:
+release:config/genvm-module-llm.yaml:56:    key: ${ENV[XAIKEY]}
+release:config/genvm-module-llm.yaml:64:  google:
+release:config/genvm-module-llm.yaml:67:    key: ${ENV[GEMINIKEY]}
+release:config/genvm-module-llm.yaml:73:  atoma:
+release:config/genvm-module-llm.yaml:74:    enabled: false
+release:config/genvm-module-llm.yaml:77:    key: ${ENV[ATOMAKEY]}
+release:config/genvm-llm-default.lua
+release:config/genvm-manager.yaml
+release:config/genvm-module-llm.yaml
+release:config/genvm-module-web.yaml
+release:config/genvm-web-default.lua
+## An unset ${ENV[X]} becomes an empty string
+executor/crates/common/src/templater.rs:62: pub fn patch_str(vars: &impl AnyMap<String, String>, s: &str, re: &regex::Regex) -> Result<String> {
+executor/crates/common/src/templater.rs:63:     replace_all(re, s, |r: &regex::Captures| {
+executor/crates/common/src/templater.rs:64:         let r: &str = &r[1];
+executor/crates/common/src/templater.rs:65:         vars.get_from_map(r)
+executor/crates/common/src/templater.rs:66:             .map(|s| s.as_str())
+executor/crates/common/src/templater.rs:67:             .or_else(|| {
+executor/crates/common/src/templater.rs:68:                 if r.starts_with("ENV[") {
+executor/crates/common/src/templater.rs:69:                     Some("")
+executor/crates/common/src/templater.rs:70:                 } else {
+executor/crates/common/src/templater.rs:71:                     None
+executor/crates/common/src/templater.rs:72:                 }
+executor/crates/common/src/templater.rs:73:             })
+executor/crates/common/src/templater.rs:74:             .ok_or_else(|| anyhow::anyhow!("unknown variable `{r}`"))
+executor/crates/common/src/templater.rs:75:             .map(String::from)
+executor/crates/common/src/templater.rs:76:     })
+## Backend key handling (key required; empty key -> warn + disabled; none left -> error)
+modules/implementation/src/llm/config.rs:62: #[derive(Serialize, Deserialize, Debug, Clone)]
+modules/implementation/src/llm/config.rs:63: pub struct BackendConfig {
+modules/implementation/src/llm/config.rs:64:     #[serde(default = "enabled_true")]
+modules/implementation/src/llm/config.rs:65:     pub enabled: bool,
+modules/implementation/src/llm/config.rs:66:     pub host: String,
+modules/implementation/src/llm/config.rs:67:     pub provider: Provider,
+modules/implementation/src/llm/config.rs:68:     pub key: String,
+modules/implementation/src/llm/config.rs:69: 
+modules/implementation/src/llm/config.rs:70:     #[serde(flatten)]
+modules/implementation/src/llm/config.rs:71:     pub script_config: ScriptBackendConfig,
+modules/implementation/src/llm/config.rs:72: }
+modules/implementation/src/llm/mod.rs:110:         if !v.enabled {
+modules/implementation/src/llm/mod.rs:111:             continue;
+modules/implementation/src/llm/mod.rs:112:         }
+modules/implementation/src/llm/mod.rs:113: 
+modules/implementation/src/llm/mod.rs:114:         v.script_config.models.retain(|_k, v| v.enabled);
+modules/implementation/src/llm/mod.rs:115: 
+modules/implementation/src/llm/mod.rs:116:         if v.script_config.models.is_empty() {
+modules/implementation/src/llm/mod.rs:117:             log_warn!(backend = k; "models are empty");
+modules/implementation/src/llm/mod.rs:118:             v.enabled = false;
+modules/implementation/src/llm/mod.rs:119:         } else if v.key.is_empty() {
+modules/implementation/src/llm/mod.rs:120:             log_warn!(backend = k; "could not detect key for backend");
+modules/implementation/src/llm/mod.rs:121:             v.enabled = false;
+modules/implementation/src/llm/mod.rs:122:         }
+modules/implementation/src/llm/mod.rs:123:     }
+modules/implementation/src/llm/mod.rs:124: 
+modules/implementation/src/llm/mod.rs:125:     config.backends.retain(|_k, v| v.enabled);
+modules/implementation/src/llm/mod.rs:126: 
+modules/implementation/src/llm/mod.rs:127:     if config.backends.is_empty() {
+modules/implementation/src/llm/mod.rs:128:         log_error!("no valid backend detected")
+modules/implementation/src/llm/mod.rs:129:     }
+modules/implementation/src/llm/mod.rs:130: 
+modules/implementation/src/llm/mod.rs:131:     if !allow_empty_backends && config.backends.is_empty() {
+modules/implementation/src/llm/mod.rs:132:         anyhow::bail!("no valid backend detected");
+modules/implementation/src/llm/mod.rs:133:     }
+release:bin/genvm-modules string: could not detect key for backend
+release:bin/genvm-modules string: no valid backend detected
+## Ollama endpoints (text vs JSON)
+modules/implementation/src/llm/providers.rs:519:         let url = format!("{}/api/ generate", self.config.host);
+modules/implementation/src/llm/providers.rs:578:         let url = format!("{}/api/generate", self.config.host);
+release:bin/genvm-modules string: /api/ generate
+release:bin/genvm-modules string: /api/generate
+## Manager module routes
+modules/implementation/src/manager/mod.rs:149:         warp::path!("module" / "start")
+modules/implementation/src/manager/mod.rs:160:         warp::path!("module" / "stop")
+modules/implementation/src/manager/mod.rs:171:         warp::path!("module" / "restart")
+modules/implementation/src/manager/modules.rs:173:     pub async fn restart(&self, req: StartRequest) -> anyhow::Result<()> {
+modules/implementation/src/manager/modules.rs:174:         self.start_or_restart(req, true).await
+modules/implementation/src/manager/modules.rs:177:     async fn start_or_restart(&self, req: StartRequest, replace: bool) -> anyhow::Result<()> {
+modules/implementation/src/manager/modules.rs:209:             serde_yaml::from_reader(std::fs::File::open(base_path)?)?
+## Default Lua: per-token charge
+release:config/genvm-llm-default.lua: --- Gas (gen) charged per token for a given provider/model.
+release:config/genvm-llm-default.lua: --- TODO: per-model pricing is not configured yet, so this always returns 0.
+release:config/genvm-llm-default.lua: --- Once a price table exists, look up the gen-per-token rate here so that token
+release:config/genvm-llm-default.lua: --- usage is converted into gen and charged to the host as fuel.
+release:config/genvm-llm-default.lua: ---@param ctx any execution context
+release:config/genvm-llm-default.lua: ---@param provider string provider id
+release:config/genvm-llm-default.lua: ---@param model string model name
+release:config/genvm-llm-default.lua: ---@return number|Rat gen charged per token
+release:config/genvm-llm-default.lua: local function gen_per_token(ctx, provider, model)
+release:config/genvm-llm-default.lua: 	return rat.zero
+release:config/genvm-llm-default.lua: end

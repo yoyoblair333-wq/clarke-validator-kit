@@ -1,0 +1,39 @@
+diff --git a/pages/validators/genvm-configuration.mdx b/pages/validators/genvm-configuration.mdx
+index 1fe4e01..230aa4c 100644
+--- a/pages/validators/genvm-configuration.mdx
++++ b/pages/validators/genvm-configuration.mdx
+@@ -155,7 +155,7 @@ Which keys are read depends on the LLM config you run. Two files ship in the Gen
+ | `IOINTELLIGENCEKEY` | io.net | Not read | Yes |
+ | `LIBERTAI_API_KEY` | LibertAI | Not read | Yes |
+ | `MORPHEUS_API_KEY` | Morpheus | Not read | Yes |
+-| `OPENAIKEY` | OpenAI | Yes (also the `dev` backend, which points at OpenRouter) | Backend disabled |
++| `OPENAIKEY` | OpenRouter (`dev` backend), not OpenAI | Read only by `dev`, which sends it to `openrouter.ai`; the `openai` backend has `enabled: false` | Backend disabled |
+ | `ANTHROPICKEY` | Anthropic | Yes | Backend disabled |
+ | `GEMINIKEY` | Google Gemini | Yes | Backend disabled |
+ | `XAIKEY` | X.ai (Grok) | Yes | Backend disabled |
+@@ -163,6 +163,10 @@ Which keys are read depends on the LLM config you run. Two files ship in the Gen
+ 
+ "Backend disabled" means the backend is in the file with `enabled: false`. Set it to `true` to use the key.
+ 
++<Callout type="warning">
++  In the default config, `OPENAIKEY` is the key of the `dev` backend, which calls `https://openrouter.ai/api` with priority 100. Set it to an **OpenRouter** key, or leave it empty. An OpenAI key put in `OPENAIKEY` is sent to OpenRouter, and the `openai` backend stays off until you set `enabled: true` on it.
++</Callout>
++
+ Chutes has no built-in backend. To use it, add an `openai-compatible` backend with your own key variable (see [Chutes](/partners/chutes)).
+ 
+ <Callout type="info">
+diff --git a/pages/validators/setup-guide.mdx b/pages/validators/setup-guide.mdx
+index 33cf0d6..7ef77eb 100644
+--- a/pages/validators/setup-guide.mdx
++++ b/pages/validators/setup-guide.mdx
+@@ -907,7 +907,9 @@ Once you have configured everything, you are ready to start the node.
+     # Read by the default GenVM LLM config
+     export HEURISTKEY='your_heurist_api_key'
+     export ANTHROPICKEY='your_anthropic_api_key'
+-    export OPENAIKEY='your_openai_api_key'
++    # The default config's only enabled reader of OPENAIKEY is the `dev` backend,
++    # which calls openrouter.ai: put an OpenRouter key here, not an OpenAI key
++    export OPENAIKEY='your_openrouter_api_key'
+     export XAIKEY='your_xai_api_key'
+     export GEMINIKEY='your_gemini_api_key'
+ 

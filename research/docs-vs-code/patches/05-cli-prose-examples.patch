@@ -1,0 +1,74 @@
+diff --git a/pages/api-references/genlayer-cli.mdx b/pages/api-references/genlayer-cli.mdx
+index c959cda..5214b69 100644
+--- a/pages/api-references/genlayer-cli.mdx
++++ b/pages/api-references/genlayer-cli.mdx
+@@ -62,7 +62,7 @@ OPTIONS:
+ 
+ EXAMPLES:
+    genlayer init
+-   genlayer init --numValidators 10 --headless --reset-db --localnet-version v0.10.2
++   genlayer init --numValidators 10 --headless --reset-db --localnet-version v0.65.0
+    genlayer init --ollama
+ ```
+ 
+@@ -154,8 +154,8 @@ USAGE:
+ 
+ EXAMPLES:
+    genlayer network set
+-   genlayer network set testnet
+-   genlayer network set mainnet
++   genlayer network set testnet-clarke
++   genlayer network set testnet-bradbury
+    genlayer network info
+    genlayer network list
+ ```
+@@ -263,7 +263,7 @@ EXAMPLES:
+ Inspect execution traces for debugging:
+ 
+ ```bash
+-genlayer transactions trace <txId> [--round N] [--rpc URL]
++genlayer trace <txId> [--round N] [--rpc URL]
+ ```
+ 
+ #### Account Management
+@@ -279,13 +279,15 @@ USAGE:
+    genlayer account lock              Lock account (remove key from OS keychain)
+ 
+ OPTIONS (create):
+-   --output <path>    Path to save the keystore (default: "./keypair.json")
+-   --overwrite        Overwrite existing file (default: false)
++   --name <name>          Name for the account (required)
++   --password <password>  Password for the keystore (skips interactive prompt)
++   --overwrite            Overwrite existing account (default: false)
++   --no-set-active        Do not set as active account
+ 
+ EXAMPLES:
+    genlayer account
+    genlayer account create
+-   genlayer account create --output ./my_key.json --overwrite
++   genlayer account create --name my_key --overwrite
+    genlayer account send 0x123...abc 10gen
+    genlayer account send 0x123...abc 0.5gen
+    genlayer account unlock
+@@ -384,7 +386,7 @@ COMMANDS:
+    banned-validators             List all banned validators
+ 
+ COMMON OPTIONS (all commands):
+-   --network <network>           Network to use (localnet, testnet-bradbury)
++   --network <network>           Built-in or custom network alias (see: genlayer network list)
+    --rpc <rpcUrl>                RPC URL override
+    --staking-address <address>   Staking contract address override
+ 
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-cli.mdx b/pages/developers/intelligent-contracts/tools/genlayer-cli.mdx
+index 44f0e4a..1bbda6a 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-cli.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-cli.mdx
+@@ -77,7 +77,7 @@ genlayer <command> [options]
+ To initialize the GenLayer Studio with specific parameters:
+ 
+ ```bash
+-genlayer init --numValidators 10 --branch develop
++genlayer init --numValidators 10 --localnet-version v0.65.0
+ ```
+ 
+ ## Testing

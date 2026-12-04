@@ -1,0 +1,20 @@
+diff --git a/pages/validators/genvm-configuration.mdx b/pages/validators/genvm-configuration.mdx
+index 1fe4e01..64ab653 100644
+--- a/pages/validators/genvm-configuration.mdx
++++ b/pages/validators/genvm-configuration.mdx
+@@ -99,13 +99,14 @@ The `supports_json` and `supports_image` flags tell the Lua script which models
+ 
+ ### Example: Adding a local Ollama instance
+ 
+-Add this to the `backends` section. No API key needed — Ollama runs locally. Follow [Ollama's install guide](https://ollama.com) to set up the server and pull a model.
++Add this to the `backends` section. Ollama runs locally and ignores the key, but GenVM requires a non-empty `key` on every backend: without the field the config does not load, and with an empty value the backend is switched off at start. Any placeholder works. Follow [Ollama's install guide](https://ollama.com) to set up the server and pull a model.
+ 
+ ```yaml
+ backends:
+   my-ollama:
+     host: http://localhost:11434
+     provider: ollama
++    key: ollama-local   # placeholder; required by the config schema, not sent to a third party
+     models:
+       llama3.3:
+         supports_json: true
