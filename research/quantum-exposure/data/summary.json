@@ -4,7 +4,7 @@
  "head_time_utc": "2026-12-04 00:21 UTC",
  "rpc": "https://rpc.testnet-chain.genlayer.com/",
  "assumptions": {
-  "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 ECDSA signature (standard Ethereum transaction types); checked by signature fields only on the 12 sample transactions (see signature_check); for owner addresses it is inferred from the transaction count and the transaction format",
+  "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 ECDSA signature (standard Ethereum transaction types); checked by signature fields on the 12 sample transactions (see signature_check) and by direct key recovery for the addresses in owner_key_recovery.csv (see key_recovery); for all other addresses it is inferred from the transaction count and the format",
   "one_signature_per_vote_event": "each commit event and each reveal event is counted as one signature; assumed, not measured",
   "no_key_recovery_in_fips_204_205": "ML-DSA and SLH-DSA verification needs the public key as an input"
  },
@@ -452,6 +452,35 @@
   "sent_by_operator_addresses": 11,
   "sent_by_owner_addresses": 0,
   "public_key_recovery_run": false
+ },
+ "key_recovery": {
+  "source": "data/owner_key_recovery.csv, written by recover_keys.py from data/owner_tx_samples.json",
+  "samples": 75,
+  "recovered_key_hashes_to_expected_address": 75,
+  "by_role": {
+   "owner": 74,
+   "upgrade": 1
+  },
+  "by_tx_type": {
+   "0x2": 8,
+   "0x0": 67
+  },
+  "sample_block_min": 694644,
+  "sample_block_max": 806856,
+  "bradbury_owner_addresses": 39,
+  "bradbury_owner_addresses_recovered": 39,
+  "clarke_owner_addresses": 49,
+  "clarke_owner_addresses_recovered": 49,
+  "owner_addresses_both_networks": 74,
+  "owner_addresses_both_networks_recovered": 74,
+  "owner_addresses_not_recovered": [],
+  "sample_addresses_that_are_not_owners": [
+   "0x913c8ca13923bff9f6459e1f2630c39a1e15a2ee"
+  ],
+  "shared_upgrade_address_recovered": true,
+  "operator_only_addresses_recovered": 0,
+  "bradbury_self_stake_behind_recovered_owner_keys_GEN": 9376829.909,
+  "clarke_self_stake_behind_recovered_owner_keys_GEN": 1389892.0
  },
  "stake_cross_check": {
   "against": "research/stake-economics/data/bradbury_epochs.json (epoch 10 step, scan head 807,573)",

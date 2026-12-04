@@ -23,6 +23,9 @@ Inputs (data/)
   admin_keys.csv   address, label, source (from ../upgrade-keys/data)
   stake_bradbury_by_name.csv   name, stake (from ../stake-economics/data);
                    used only as a cross-check of validators.csv
+  owner_key_recovery.csv   written by recover_keys.py from
+                   owner_tx_samples.json: one recovered public key per address.
+                   Optional input here; summarised under "key_recovery".
   signature_check.csv   check, subject, result, read_at, note: the RPC's client
                    version and chain id, and the type and signature fields of
                    the 12 sample transactions, read by hand at about block
@@ -51,9 +54,10 @@ Assumptions (stated in README.md, not tested by this script)
      secp256k1 ECDSA signature, as in the standard Ethereum transaction types.
      Support: the RPC identifies as an Arbitrum Nitro client, and the 12 sample
      transactions are type 0x2 with r, s and yParity (signature_check.csv).
-     Public-key recovery was not run and no owner-address transaction was
-     sampled, so for owners exposure is inferred from the transaction count
-     plus the chain's transaction format.
+     For the 74 owner addresses and the shared upgrade address the public key
+     was recovered directly (recover_keys.py, owner_key_recovery.csv), so for
+     those exposure is measured. For operator addresses and the other admin
+     addresses it is inferred from the transaction count plus the format.
   2. In the signature-size table, each commit event and each reveal event
      stands for one signature. That is an assumption about how votes are
      authenticated, taken from 12 sampled transactions, not a measured fact.
@@ -256,8 +260,9 @@ def main():
          "assumptions": {
              "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 "
                                    "ECDSA signature (standard Ethereum transaction types); checked by signature "
-                                   "fields only on the 12 sample transactions (see signature_check); for owner "
-                                   "addresses it is inferred from the transaction count and the transaction format",
+                                   "fields on the 12 sample transactions (see signature_check) and by direct key "
+                                   "recovery for the addresses in owner_key_recovery.csv (see key_recovery); for "
+                                   "all other addresses it is inferred from the transaction count and the format",
              "one_signature_per_vote_event": "each commit event and each reveal event is counted as one signature; "
                                              "assumed, not measured",
              "no_key_recovery_in_fips_204_205": "ML-DSA and SLH-DSA verification needs the public key as an input"},
@@ -469,6 +474,32 @@ def main():
             "sent_by_operator_addresses": sum(1 for r in txr if sample_from.get(r["subject"]) == "operator"),
             "sent_by_owner_addresses": sum(1 for r in txr if sample_from.get(r["subject"]) == "owner"),
             "public_key_recovery_run": False}
+
+    # direct public-key recovery (written by recover_keys.py; summarised here, not recomputed)
+    kr_path = os.path.join(DATA, "owner_key_recovery.csv")
+    if os.path.exists(kr_path):
+        kr = read_csv(kr_path)
+        good = {norm(r["address"]) for r in kr if r["matches"] == "True"}
+        kro = {norm(r["address"]) for r in kr if r["role"] == "owner"}
+        blocks = [int(r["block"]) for r in kr]
+        S["key_recovery"] = {
+            "source": "data/owner_key_recovery.csv, written by recover_keys.py from data/owner_tx_samples.json",
+            "samples": len(kr), "recovered_key_hashes_to_expected_address": len(good),
+            "by_role": dict(Counter(r["role"] for r in kr)),
+            "by_tx_type": dict(Counter(r["tx_type"] for r in kr)),
+            "sample_block_min": min(blocks), "sample_block_max": max(blocks),
+            "bradbury_owner_addresses": len(ob), "bradbury_owner_addresses_recovered": len(ob & good & kro),
+            "clarke_owner_addresses": len(ok), "clarke_owner_addresses_recovered": len(ok & good & kro),
+            "owner_addresses_both_networks": len(ob | ok),
+            "owner_addresses_both_networks_recovered": len((ob | ok) & good & kro),
+            "owner_addresses_not_recovered": sorted((ob | ok) - (good & kro)),
+            "sample_addresses_that_are_not_owners": sorted(norm(r["address"]) for r in kr if norm(r["address"]) not in (ob | ok)),
+            "shared_upgrade_address_recovered": SHARED_UPGRADE_ADDRESS in good,
+            "operator_only_addresses_recovered": len(((pb | pk) - (ob | ok)) & good),
+            "bradbury_self_stake_behind_recovered_owner_keys_GEN": r2(sum(
+                r["self"] for r in V if r["network"] == "bradbury" and r["owner"] in good)),
+            "clarke_self_stake_behind_recovered_owner_keys_GEN": r2(sum(
+                r["self"] for r in V if r["network"] == "clarke" and r["owner"] in good))}
 
     # cross-check of names and stake against the stake-economics study
     by_name = {r["name"]: float(r["stake"]) for r in read_csv(os.path.join(DATA, "stake_bradbury_by_name.csv"))}
