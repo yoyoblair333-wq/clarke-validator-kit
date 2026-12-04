@@ -1,0 +1,12 @@
+# /etc/cron.d/glv-llmcost : one alert pass every 30 minutes, read-only on the node.
+# GenVM writes stats.sqlite into its data folder when an LLM session ends (find it with:
+#   sudo find /opt/genlayer -name stats.sqlite).
+# Put your Telegram bot token in /etc/glv-llmcost/telegram.secret (chmod 600), or use --webhook.
+# --balance: the credit your provider's dashboard shows; change the value when you top up.
+*/30 * * * * root /usr/bin/python3 /root/clarke-validator-kit/tools/glv-llmcost/glv_llmcost.py watch \
+  --stats /opt/genlayer/current/opt/genvm/current/data/stats.sqlite \
+  --llm-config /opt/genlayer/current/opt/genvm/current/config/genvm-module-llm.yaml \
+  --state /var/lib/glv-llmcost/state.json \
+  --max-daily YOUR_DAILY_LIMIT --balance YOUR_CREDIT --min-days 3 --max-fallback-share 0.25 \
+  --telegram-token-file /etc/glv-llmcost/telegram.secret --telegram-chat YOUR_CHAT_ID \
+  >> /var/log/glv-llmcost.log 2>&1

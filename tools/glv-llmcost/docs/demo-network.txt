@@ -1,0 +1,33 @@
+$ python3 tools/glv-llmcost/glv_llmcost.py report --receipts research/prediction-market-resolution/data/tx --pseudonymize --public
+glv-llmcost report   price table 2026-12-04.1 (list price per 1M tokens)
+Inputs: 66 transactions, 510 seats (363 with an LLM bill), 20 validators, 2 contracts
+        2026-12-04 18:43 to 2026-12-04 19:37 UTC
+View:   whole network sample, 363 votes with an LLM bill (363 priced)
+
+Per vote
+  tokens in / out (mean)     2,449 / 218
+  blended rate               1.236 per 1M tokens
+  a leader seat costs        1.24x a validator seat
+
+By contract
+  0xe0582f...43f1         318 votes   87.2% of spend  1.00x the average vote
+  0xef77d2...00a9          45 votes   12.8% of spend  1.03x the average vote
+
+By model (billed label, priced)
+  gpt-6.1-sol                88 votes   49.9% of spend  out/vote     43  68.5x the cheapest model's vote
+  claude-sonnet-5.5          44 votes   29.3% of spend  out/vote    141  80.3x the cheapest model's vote
+  grok-4.3                   18 votes    5.7% of spend  out/vote    425  37.9x the cheapest model's vote
+  gemini-3.5-flash-lite      57 votes    4.2% of spend  out/vote    101  8.9x the cheapest model's vote
+  kimi-k2.7-code             10 votes    2.9% of spend  out/vote    762  35.5x the cheapest model's vote
+  qwen3.8-27b                15 votes    2.2% of spend  out/vote  1,130  17.9x the cheapest model's vote
+  glm-5.3                    16 votes    2.0% of spend  out/vote    980  15.0x the cheapest model's vote
+  mistral-large-2512         14 votes    1.2% of spend  out/vote     65  10.3x the cheapest model's vote
+  deepseek-v4.1-flash        31 votes    1.1% of spend  out/vote    243  4.5x the cheapest model's vote
+  minimax-m3                 19 votes    0.8% of spend  out/vote     12  5.2x the cheapest model's vote
+  gemma-4-31b-it             26 votes    0.4% of spend  out/vote     15  2.0x the cheapest model's vote
+  gpt-oss-120b               25 votes    0.2% of spend  out/vote    259  1.0x the cheapest model's vote
+
+Fallback: 0 of 363 votes billed a model other than the seat's configured primary (0.0% of spend)
+
+Projection: 68.3 votes a day (research/verdict-cost README: 238 tx in 8.9 h, 5 seats each, 47 validators (Bradbury)); currency totals are shown only without --public
+(exit 0)

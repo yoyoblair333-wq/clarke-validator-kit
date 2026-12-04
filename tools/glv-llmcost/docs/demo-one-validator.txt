@@ -1,0 +1,23 @@
+$ python3 tools/glv-llmcost/glv_llmcost.py report --receipts research/prediction-market-resolution/data/tx --pseudonymize --public --validator V01
+glv-llmcost report   price table 2026-12-04.1 (list price per 1M tokens)
+Inputs: 66 transactions, 510 seats (363 with an LLM bill), 20 validators, 2 contracts
+        2026-12-04 18:43 to 2026-12-04 19:37 UTC
+View:   validator V01, 16 votes with an LLM bill (16 priced)
+
+Per vote
+  tokens in / out (mean)     1,649 / 980
+  blended rate               0.566 per 1M tokens
+  vs the network's median vote  1.26x
+  a leader seat costs        2.33x a validator seat
+
+By contract
+  0xe0582f...43f1          15 votes   99.3% of spend  1.06x the average vote
+  0xef77d2...00a9           1 votes    0.7% of spend  0.10x the average vote
+
+By model (billed label, priced)
+  glm-5.3                    16 votes  100.0% of spend  out/vote    980  1.0x the cheapest model's vote
+
+Fallback: 0 of 16 votes billed a model other than the seat's configured primary (0.0% of spend)
+
+Projection: 68.3 votes a day (research/verdict-cost README: 238 tx in 8.9 h, 5 seats each, 47 validators (Bradbury)); currency totals are shown only without --public
+(exit 0)

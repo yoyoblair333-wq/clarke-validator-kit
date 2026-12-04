@@ -1,0 +1,201 @@
+{
+ "version": "2026-12-04.1",
+ "fetched_utc": "2026-12-04",
+ "unit": "provider list price per 1,000,000 tokens, standard pay-as-you-go tier, short-context rate. Every page read states its prices in US dollars.",
+ "kinds": {
+  "official": "the model maker's own price page",
+  "gateway": "OpenRouter listing (headline price), used where the maker has no page for that exact id"
+ },
+ "gateway_same_price": {
+  "note": "OpenRouter lists the same in/out price as the maker for these three, so a validator that reaches them through OpenRouter is priced the same",
+  "models": [
+   "gpt-6.1-sol",
+   "claude-sonnet-5.5",
+   "gemini-3.5-flash-lite"
+  ],
+  "source": "sources/openrouter-maker-models.txt",
+  "source_sha256": "df74200084c8046877822e5f90a168b06d2e532df41d7a15d5966f9bcabbe467"
+ },
+ "matching": "A billed label is reduced by removing a leading 'policy:prd-' (LLM-router policy) and anything up to the last '/' (OpenRouter-style org/model). The rest must EQUAL one of a model's ids. No fuzzy matching: anything else is reported as unpriced, never guessed.",
+ "models": {
+  "gpt-6.1-sol": {
+   "in": 2.0,
+   "out": 10.0,
+   "maker": "OpenAI",
+   "kind": "official",
+   "ids": [
+    "gpt-6.1-sol"
+   ],
+   "source": "sources/openai.txt",
+   "source_sha256": "5862deafd879c1b63fa05d1faf91bf250d6a5ebe3b4a43c93486fc3870179ae6",
+   "cache_read": 0.1
+  },
+  "claude-sonnet-5.5": {
+   "in": 2.0,
+   "out": 10.0,
+   "maker": "Anthropic",
+   "kind": "official",
+   "ids": [
+    "claude-sonnet-5.5"
+   ],
+   "source": "sources/anthropic.txt",
+   "source_sha256": "5dd032bba7b5ed6b9d08494a4ec1261e4f22d97d39776c8ca9050a403378ba52",
+   "cache_read": 0.1
+  },
+  "gemini-3.5-flash-lite": {
+   "in": 0.3,
+   "out": 2.5,
+   "maker": "Google",
+   "kind": "official",
+   "ids": [
+    "gemini-3.5-flash-lite"
+   ],
+   "source": "sources/google.txt",
+   "source_sha256": "c8fc4f84d1a86ee50bf1d446e48796f0b84857e4828bd974de09200d2836eec3",
+   "note": "output price includes thinking tokens (page wording)"
+  },
+  "grok-4.3": {
+   "in": 1.25,
+   "out": 2.5,
+   "maker": "xAI",
+   "kind": "official",
+   "ids": [
+    "grok-4.3"
+   ],
+   "source": "sources/xai.txt",
+   "source_sha256": "d4c3d06c4575e9ed4c1aad3c39083b4b6f6fe7bb60959ac0f3338f749e141db3",
+   "cache_read": 0.2
+  },
+  "deepseek-v4.1-flash": {
+   "in": 0.3,
+   "out": 1.2,
+   "maker": "DeepSeek",
+   "kind": "official",
+   "ids": [
+    "deepseek-v4.1-flash-1017",
+    "deepseek-flash"
+   ],
+   "source": "sources/deepseek.txt",
+   "source_sha256": "1be6e258bc1a4a3c1503dfb8a147890b2b4090262d9c968d866590a73f97aa00",
+   "cache_read": 0.006,
+   "peak": {
+    "days": "Mon-Fri",
+    "utc_hours": [
+     [
+      1,
+      4
+     ],
+     [
+      6,
+      10
+     ]
+    ],
+    "offpeak_factor": 0.5,
+    "note": "in/out above are the PEAK rates; off-peak is half. Chinese public holidays (off-peak all day) are not modelled: those days are priced at peak, which over-states cost."
+   }
+  },
+  "mistral-large-2512": {
+   "in": 0.5,
+   "out": 1.5,
+   "maker": "Mistral",
+   "kind": "gateway",
+   "ids": [
+    "mistral-large-2512"
+   ],
+   "source": "sources/openrouter-mistral-large-2512.txt",
+   "source_sha256": "b5ac5356cb7c601637afb710d5f0dda3999026ae68b8ff35f51cd461a8a8aa84"
+  },
+  "gpt-oss-120b": {
+   "in": 0.03,
+   "out": 0.15,
+   "maker": "OpenAI (open weights)",
+   "kind": "gateway",
+   "ids": [
+    "gpt-oss-120b"
+   ],
+   "source": "sources/openrouter-gpt-oss-120b.txt",
+   "source_sha256": "687a57510193507d6cf2d608a5ab9bce2c5209cceeda6135ce48ea6bd9bd3850",
+   "note": "OpenRouter headline (cheapest) price; the weighted average actually paid on OpenRouter was 0.1068 / 0.3761"
+  },
+  "gemma-4-31b-it": {
+   "in": 0.1,
+   "out": 0.34,
+   "maker": "Google (open weights)",
+   "kind": "gateway",
+   "ids": [
+    "gemma-4-31b-it"
+   ],
+   "source": "sources/openrouter-gemma-4-31b-it.txt",
+   "source_sha256": "1bf0e51428517008d667c35008a9cfee36afd77b66c43f764270476a2369b6c8",
+   "note": "OpenRouter headline price; weighted average paid about 0.1175 / 0.3667"
+  },
+  "kimi-k2.7-code": {
+   "in": 0.6,
+   "out": 3.0,
+   "maker": "Moonshot",
+   "kind": "gateway",
+   "ids": [
+    "kimi-k2.7-code"
+   ],
+   "source": "sources/openrouter-kimi-k2.7-code.txt",
+   "source_sha256": "65d3b376c586987439d78cb30b3f98ded481938c2bd59f56a922a04ceafc1304"
+  },
+  "minimax-m3": {
+   "in": 0.23,
+   "out": 0.96,
+   "maker": "MiniMax",
+   "kind": "gateway",
+   "ids": [
+    "minimax-m3"
+   ],
+   "source": "sources/openrouter-minimax-m3.txt",
+   "source_sha256": "e0ee270c44016186d32859b30993b25a32f1ffcf29176aec4adfaf9732cccf23"
+  },
+  "qwen3.8-27b": {
+   "in": 0.035,
+   "out": 1.5,
+   "maker": "Alibaba (open weights)",
+   "kind": "gateway",
+   "ids": [
+    "qwen3.8-27b"
+   ],
+   "source": "sources/openrouter-qwen3.8-27b.txt",
+   "source_sha256": "dda480510a8fc1df9002c3c61c5bcb8da1f3b580a0453dc57a84914209a75e22"
+  },
+  "glm-5.3": {
+   "in": 0.0697,
+   "out": 1.4,
+   "maker": "Zhipu",
+   "kind": "gateway",
+   "ids": [
+    "glm-5.3"
+   ],
+   "source": "sources/openrouter-glm-5.3.txt",
+   "source_sha256": "d471171bd9d3af83b55373da4a695bf9f5d356c1b148fe075dffc58b14bee0d4"
+  },
+  "gpt-6-luna": {
+   "in": 0.1,
+   "out": 0.5,
+   "maker": "OpenAI",
+   "kind": "official",
+   "ids": [
+    "gpt-6-luna"
+   ],
+   "source": "sources/openai.txt",
+   "source_sha256": "5862deafd879c1b63fa05d1faf91bf250d6a5ebe3b4a43c93486fc3870179ae6",
+   "cache_read": 0.01
+  },
+  "claude-haiku-5.5": {
+   "in": 0.1,
+   "out": 0.5,
+   "maker": "Anthropic",
+   "kind": "official",
+   "ids": [
+    "claude-haiku-5.5"
+   ],
+   "source": "sources/anthropic.txt",
+   "source_sha256": "5dd032bba7b5ed6b9d08494a4ec1261e4f22d97d39776c8ca9050a403378ba52",
+   "cache_read": 0.01
+  }
+ }
+}
