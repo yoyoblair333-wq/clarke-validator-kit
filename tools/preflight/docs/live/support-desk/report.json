@@ -1,0 +1,1345 @@
+{
+ "meta": {
+  "name": "support-desk",
+  "network": "studionet",
+  "source_sha256": "0650e56b9e357b2840e54a01a692003c82e79f893914560a6822aca262d76055",
+  "address": "0x0D71e31D3E7c8Be92C2A6a6CdA8598854F553579",
+  "deploy_tx": "0x9b0d0c71c0201c10d1228ea3ef0d48acb4efcabad032128f71ac0242fd9f0b1b",
+  "runs": 3,
+  "first_sent": "2026-12-04T04:23:52Z",
+  "last_sent": "2026-12-04T04:34:47Z"
+ },
+ "findings": [
+  {
+   "rule": "PF101",
+   "severity": "high",
+   "line": 117,
+   "method": "summary_exact",
+   "principle": "strict_eq",
+   "title": "strict_eq on free LLM text: validators will not agree",
+   "why": "strict_eq on free LLM text was accepted 0 of 24 times: every transaction used all 4 rounds, ended UNDETERMINED, cost 4x the fee of an accepted summary and took a median 92 s to decide",
+   "evidence": "research/equivalence-benchmark/README.md, section 3, row summarize/strict",
+   "fix": "Return a canonical value instead (a label from a fixed list, a number, a hash of normalised text), or keep the text and judge it with gl.vm.run_nondet and a validator written in code (length, allowed words, facts present in the source).",
+   "measured": true,
+   "function": "run",
+   "extra": {}
+  },
+  {
+   "rule": "PF102",
+   "severity": "medium",
+   "line": 137,
+   "method": "btc_exact",
+   "principle": "strict_eq",
+   "title": "strict_eq on a raw web value: about 1 in 4 round-1 disagreements",
+   "why": "strict_eq on a raw live price (in cents) agreed in round 1 only 18 of 24 times; leader rotation rescued the rest, at one extra round's fee and a p90 decision time of 24 s instead of 5 s",
+   "evidence": "research/equivalence-benchmark/README.md, section 3, row price/strict; section 4, point 1",
+   "fix": "Coarsen the value before comparing (round to the precision you need), or use gl.vm.run_nondet with a validator that re-reads the value and accepts a tolerance, e.g. abs(leader - mine) * 10000 <= mine * 50 for 0.5%.",
+   "measured": true,
+   "function": "btc_cents",
+   "extra": {}
+  }
+ ],
+ "cases": [
+  {
+   "case": "triage: double charge",
+   "method": "triage",
+   "args": [
+    "Hello, my card was charged twice for order 55120 on 2 December. Please refund the second payment of $89.00."
+   ],
+   "n": 3,
+   "round1_agreed": 3,
+   "round1_rate": 1.0,
+   "round1_ci": [
+    0.43849391955098227,
+    1.0
+   ],
+   "outcomes": {
+    "accepted": 3
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.0,
+   "rounds_max": 1,
+   "seats": {
+    "agree": 7,
+    "disagree": 0,
+    "idle": 5,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 7,
+    "disagree": 0,
+    "idle": 5,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.4166666666666667,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "kimi-k2.7-code": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "mistral-large-2512": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "label",
+   "distinct_accepted_outputs": 1,
+   "distinct_proposed_outputs": 1,
+   "accepted_outputs": [
+    {
+     "output": "\"billing\"",
+     "runs": 3
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"billing\"",
+     "runs": 3
+    }
+   ],
+   "t_decided_median": 11.07,
+   "t_decided_p90": 15.39,
+   "t_finalized_median": 81.84,
+   "fee_mean": 78668000000000.0,
+   "fee_rounds_equiv": 0.9965515397023346,
+   "txs": [
+    "0x14255bda2e019e7253cbf0a17a7a0274affc810b3b0d07bd60031cb088aa6be0",
+    "0xb7297549c7c93d0f0c4e294ca7f0b0bc0c46895ae3784956d6df04601245c797",
+    "0x2daeeda3e9dd623d0887580e7ac424f8f7822cbead063d1b9ce0a21422371873"
+   ],
+   "findings": [],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 0,
+    "differing": 0
+   },
+   "verdict": "PASSES",
+   "headline": "Agrees in round 1",
+   "explanation": "Agrees in round 1: 3 of 3 runs agreed in round 1.",
+   "fixes": []
+  },
+  {
+   "case": "triage: login loop",
+   "method": "triage",
+   "args": [
+    "After resetting my password the app sends me back to the sign-in screen every time. I have cleared the cache and tried two phones."
+   ],
+   "n": 3,
+   "round1_agreed": 2,
+   "round1_rate": 0.6666666666666666,
+   "round1_ci": [
+    0.2076549551264879,
+    0.9385096847238394
+   ],
+   "outcomes": {
+    "accepted": 3
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.3333333333333333,
+   "rounds_max": 2,
+   "seats": {
+    "agree": 7,
+    "disagree": 5,
+    "idle": 4,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 5,
+    "disagree": 4,
+    "idle": 3,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.25,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "mistral-large-2512": {
+     "agree": 2,
+     "disagree": 1,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "label",
+   "distinct_accepted_outputs": 1,
+   "distinct_proposed_outputs": 1,
+   "accepted_outputs": [
+    {
+     "output": "\"technical\"",
+     "runs": 3
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"technical\"",
+     "runs": 4
+    }
+   ],
+   "t_decided_median": 18.24,
+   "t_decided_p90": 20.888,
+   "t_finalized_median": 73.17,
+   "fee_mean": 104901333333333.33,
+   "fee_rounds_equiv": 1.3288705096120552,
+   "txs": [
+    "0xc0566f974be7e07e5ee88382d1bbbb94a6a0ff1e59f46226e6e6e4c8e2a195f0",
+    "0x9f08359dca26a96be98c20a2f24ef473527c7b1689ab7ac9ea9f38e6f241eade",
+    "0x6fe327a06fa56b81fe2961cc308e7363c58c1bd341a14313fa3de367f02f8fc8"
+   ],
+   "findings": [],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 6,
+    "differing": 0
+   },
+   "verdict": "ROTATES",
+   "headline": "Agrees, but sometimes needs a new leader",
+   "explanation": "Agrees, but sometimes needs a new leader: 2 of 3 runs agreed in round 1, the rest needed a new leader (mean 1.33 rounds). Likely cause: an input that more than one label fits (some validators' models chose another).",
+   "fixes": [
+    {
+     "rule": "",
+     "fix": "The labels are already canonical, so the split is about meaning: different models read this input differently. Settle ties in the prompt (an order of preference between labels, or a rule for mixed cases) so every model lands on one answer, or accept that such inputs cost extra rounds.",
+     "evidence": ""
+    }
+   ]
+  },
+  {
+   "case": "summary_exact: late parcel",
+   "method": "summary_exact",
+   "args": [
+    "I ordered a standing desk (order 55871) on 18 November and was promised delivery within 5 working days. Tracking has shown 'label created' for 12 days and nobody answers the chat. I need it before 15 December or I want a full refund of $349."
+   ],
+   "n": 3,
+   "round1_agreed": 0,
+   "round1_rate": 0.0,
+   "round1_ci": [
+    0.0,
+    0.5615060804490177
+   ],
+   "outcomes": {
+    "undetermined": 3
+   },
+   "accepted": 0,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 4.0,
+   "rounds_max": 4,
+   "seats": {
+    "agree": 0,
+    "disagree": 28,
+    "idle": 20,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 0,
+    "disagree": 7,
+    "idle": 5,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.4166666666666667,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 0,
+     "disagree": 9,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 8,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 0,
+     "disagree": 5,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 5,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "kimi-k2.7-code": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "minimax-m3": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "mistral-large-2512": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 0,
+   "distinct_proposed_outputs": 11,
+   "accepted_outputs": [],
+   "proposed_outputs": [
+    {
+     "output": "\"A customer ordered a standing desk (order 55871) on 18 November, promised delivery within 5 working days. Tracking has shown only \\\"label created\\\" for 12 day\u2026",
+     "runs": 2
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised 5-working-day delivery. Tracking shows 'label created' for 12 days; chat is unansw\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised delivery within 5 working days. Tracking has shown \\\"label created\\\" for 12 days, \u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November for $349. Delivery is delayed, tracking shows \\\"label created\\\" for 12 days, and chat is unrespo\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Standing desk order 55871, placed 18 November, was promised within five working days. Tracking has shown \u201clabel created\u201d for 12 days, and chat goes unanswered\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November, promised delivery within 5 working days. Tracking has shown \\\"label created\\\" for 12 days and c\u2026",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 46.05,
+   "t_decided_p90": 53.658,
+   "t_finalized_median": 102.06,
+   "fee_mean": 318233333333333.3,
+   "fee_rounds_equiv": 4.031320464711695,
+   "txs": [
+    "0x6eb52bf59aad275883d0a87b9707f4fd0bd6b57c5c321fe63b95412d41b24fd6",
+    "0xd4ed0ee21a4a242ad908043d8ca9daf6d09e569f6c405122c1044c785d548e01",
+    "0x638080d426b904b2c7de3734548444921d3b69defc7cbbead28f888dea0d52d3"
+   ],
+   "findings": [
+    {
+     "rule": "PF101",
+     "severity": "high",
+     "line": 117,
+     "method": "summary_exact",
+     "principle": "strict_eq",
+     "title": "strict_eq on free LLM text: validators will not agree",
+     "why": "strict_eq on free LLM text was accepted 0 of 24 times: every transaction used all 4 rounds, ended UNDETERMINED, cost 4x the fee of an accepted summary and took a median 92 s to decide",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row summarize/strict",
+     "fix": "Return a canonical value instead (a label from a fixed list, a number, a hash of normalised text), or keep the text and judge it with gl.vm.run_nondet and a validator written in code (length, allowed words, facts present in the source).",
+     "measured": true,
+     "function": "run",
+     "extra": {}
+    }
+   ],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 37,
+    "differing": 30,
+    "text_pairs": 30,
+    "same_after_normalising": 0
+   },
+   "verdict": "STALLS",
+   "headline": "Likely to stall",
+   "explanation": "Likely to stall: 0 of 3 runs agreed in round 1, 3 ended UNDETERMINED after 4 rounds. Likely cause: strict_eq on free text. Switch to a canonicalised value or a code validator.",
+   "fixes": [
+    {
+     "rule": "PF101",
+     "fix": "Return a canonical value instead (a label from a fixed list, a number, a hash of normalised text), or keep the text and judge it with gl.vm.run_nondet and a validator written in code (length, allowed words, facts present in the source).",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row summarize/strict"
+    },
+    {
+     "rule": "",
+     "fix": "These runs cost on average 4.0 rounds' worth of fee; every extra round is paid again.",
+     "evidence": "research/equivalence-benchmark/README.md, section 3"
+    }
+   ]
+  },
+  {
+   "case": "summary_exact: plan change",
+   "method": "summary_exact",
+   "args": [
+    "We are a team of 14 on the Starter plan. We want to move to the Business plan from January, keep our 3 shared workspaces, and know whether the 20% annual discount still applies if we switch mid-contract."
+   ],
+   "n": 3,
+   "round1_agreed": 0,
+   "round1_rate": 0.0,
+   "round1_ci": [
+    0.0,
+    0.5615060804490177
+   ],
+   "outcomes": {
+    "undetermined": 3
+   },
+   "accepted": 0,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 4.0,
+   "rounds_max": 4,
+   "seats": {
+    "agree": 0,
+    "disagree": 29,
+    "idle": 19,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 0,
+    "disagree": 7,
+    "idle": 5,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.3958333333333333,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 0,
+     "disagree": 4,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 6,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 0,
+     "disagree": 4,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 5,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 0,
+     "disagree": 4,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "mistral-large-2512": {
+     "agree": 0,
+     "disagree": 5,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 0,
+     "disagree": 4,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 0,
+   "distinct_proposed_outputs": 11,
+   "accepted_outputs": [],
+   "proposed_outputs": [
+    {
+     "output": "\"A 14-person team on the Starter plan wants to switch to Business in January, retain its three shared workspaces, and confirm whether the 20% annual discount a\u2026",
+     "runs": 2
+    },
+    {
+     "output": "\"A team of 14 on the Starter plan wants to switch to Business from January, retain its 3 shared workspaces, and confirm whether the 20% annual discount applies\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Team of 14 on Starter wants to move to Business in January, keep 3 shared workspaces, and asks if the 20% annual discount still applies when switching mid-con\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on the Starter plan wants to upgrade to Business in January, retain its 3 shared workspaces, and confirm whether the 20% annual discount appl\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on the Starter plan wants to upgrade to Business from January, retain its three shared workspaces, and confirm whether the 20% annual discoun\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on Starter plan seeks to upgrade to Business from January while retaining 3 shared workspaces, inquiring if 20% annual discount applies for m\u2026",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 49.0,
+   "t_decided_p90": 69.16,
+   "t_finalized_median": 79.21,
+   "fee_mean": 317508000000000.0,
+   "fee_rounds_equiv": 4.022132077436936,
+   "txs": [
+    "0x8ec2cb1b3ee266c683d70dfcd81bb78795bd2557b995d0dfda62850ff02e24fa",
+    "0x3a741fdb8b47d87bdb2b82a9c41d2f5a5d3aae6c9fd14bf47a9d72ef589de5cf",
+    "0x2bbdf1d50dfdace2edef96ee62ac05c5b67aa9b620599eddb775b0866388d6fc"
+   ],
+   "findings": [
+    {
+     "rule": "PF101",
+     "severity": "high",
+     "line": 117,
+     "method": "summary_exact",
+     "principle": "strict_eq",
+     "title": "strict_eq on free LLM text: validators will not agree",
+     "why": "strict_eq on free LLM text was accepted 0 of 24 times: every transaction used all 4 rounds, ended UNDETERMINED, cost 4x the fee of an accepted summary and took a median 92 s to decide",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row summarize/strict",
+     "fix": "Return a canonical value instead (a label from a fixed list, a number, a hash of normalised text), or keep the text and judge it with gl.vm.run_nondet and a validator written in code (length, allowed words, facts present in the source).",
+     "measured": true,
+     "function": "run",
+     "extra": {}
+    }
+   ],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 38,
+    "differing": 31,
+    "text_pairs": 31,
+    "same_after_normalising": 0
+   },
+   "verdict": "STALLS",
+   "headline": "Likely to stall",
+   "explanation": "Likely to stall: 0 of 3 runs agreed in round 1, 3 ended UNDETERMINED after 4 rounds. Likely cause: strict_eq on free text. Switch to a canonicalised value or a code validator.",
+   "fixes": [
+    {
+     "rule": "PF101",
+     "fix": "Return a canonical value instead (a label from a fixed list, a number, a hash of normalised text), or keep the text and judge it with gl.vm.run_nondet and a validator written in code (length, allowed words, facts present in the source).",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row summarize/strict"
+    },
+    {
+     "rule": "",
+     "fix": "These runs cost on average 4.0 rounds' worth of fee; every extra round is paid again.",
+     "evidence": "research/equivalence-benchmark/README.md, section 3"
+    }
+   ]
+  },
+  {
+   "case": "summary_checked: late parcel",
+   "method": "summary_checked",
+   "args": [
+    "I ordered a standing desk (order 55871) on 18 November and was promised delivery within 5 working days. Tracking has shown 'label created' for 12 days and nobody answers the chat. I need it before 15 December or I want a full refund of $349."
+   ],
+   "n": 3,
+   "round1_agreed": 3,
+   "round1_rate": 1.0,
+   "round1_ci": [
+    0.43849391955098227,
+    1.0
+   ],
+   "outcomes": {
+    "accepted": 3
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.0,
+   "rounds_max": 1,
+   "seats": {
+    "agree": 10,
+    "disagree": 0,
+    "idle": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 10,
+    "disagree": 0,
+    "idle": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.16666666666666666,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 3,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 4,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 3,
+   "distinct_proposed_outputs": 3,
+   "accepted_outputs": [
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised 5-day delivery. Tracking shows 'label created' for 12 days, chat support unrespons\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered standing desk (order 55871) on 18 November with promised delivery within 5 working days. Tracking has shown 'label created' for 12 days; chat\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised 5-working-day delivery. Tracking has shown 'label created' for 12 days and chat su\u2026",
+     "runs": 1
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised 5-day delivery. Tracking shows 'label created' for 12 days, chat support unrespons\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered standing desk (order 55871) on 18 November with promised delivery within 5 working days. Tracking has shown 'label created' for 12 days; chat\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"Customer ordered a standing desk (order 55871) on 18 November with promised 5-working-day delivery. Tracking has shown 'label created' for 12 days and chat su\u2026",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 6.21,
+   "t_decided_p90": 7.482,
+   "t_finalized_median": 47.75,
+   "fee_mean": 79586666666666.67,
+   "fee_rounds_equiv": 1.008189037555844,
+   "txs": [
+    "0xca079d49ffed77c56f9d62d200bd7cbe61fcabcd58cf04afbcb8d4ccb54bddae",
+    "0xd69170059887032146503958a11bb2d59f52d6cd22a9f5744f299d611a9a2bdb",
+    "0xc19c583f6c6f0fa4912e19808eaea151bbc0f4df1a0962d98f98dc1eeba2d5c0"
+   ],
+   "findings": [],
+   "principles": [
+    "run_nondet"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 0,
+    "differing": 0
+   },
+   "verdict": "PASSES",
+   "headline": "Agrees in round 1",
+   "explanation": "Agrees in round 1: 3 of 3 runs agreed in round 1.",
+   "fixes": []
+  },
+  {
+   "case": "summary_checked: plan change",
+   "method": "summary_checked",
+   "args": [
+    "We are a team of 14 on the Starter plan. We want to move to the Business plan from January, keep our 3 shared workspaces, and know whether the 20% annual discount still applies if we switch mid-contract."
+   ],
+   "n": 3,
+   "round1_agreed": 3,
+   "round1_rate": 1.0,
+   "round1_ci": [
+    0.43849391955098227,
+    1.0
+   ],
+   "outcomes": {
+    "accepted": 3
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.0,
+   "rounds_max": 1,
+   "seats": {
+    "agree": 8,
+    "disagree": 0,
+    "idle": 4,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 8,
+    "disagree": 0,
+    "idle": 4,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.3333333333333333,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 3,
+     "disagree": 0,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "minimax-m3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 3,
+   "distinct_proposed_outputs": 3,
+   "accepted_outputs": [
+    {
+     "output": "\"A 14-member team on the Starter plan wants to upgrade to the Business plan in January, keep their three shared workspaces, and check if the 20% annual discoun\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on the Starter plan wants to switch to Business from January, retain its three shared workspaces, and confirm whether the 20% annual discount\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on Starter wants to switch to Business in January, keep three shared workspaces, and confirm whether the 20% annual discount applies to a mid\u2026",
+     "runs": 1
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"A 14-member team on the Starter plan wants to upgrade to the Business plan in January, keep their three shared workspaces, and check if the 20% annual discoun\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on the Starter plan wants to switch to Business from January, retain its three shared workspaces, and confirm whether the 20% annual discount\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"A 14-person team on Starter wants to switch to Business in January, keep three shared workspaces, and confirm whether the 20% annual discount applies to a mid\u2026",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 6.63,
+   "t_decided_p90": 10.198,
+   "t_finalized_median": 45.98,
+   "fee_mean": 79414666666666.67,
+   "fee_rounds_equiv": 1.0060101736616456,
+   "txs": [
+    "0x5d6e1357eaa7d1277f278982545b351f415639afbd0fd83ab00861455ac334b1",
+    "0xe07f3207447716a27feb1914417924c6f13751d9372867976af61f072fe06446",
+    "0x22fd7db61623950f6eb0f19fde6184b11b28682a502c52e5d43e524d0e6076db"
+   ],
+   "findings": [],
+   "principles": [
+    "run_nondet"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 0,
+    "differing": 0
+   },
+   "verdict": "PASSES",
+   "headline": "Agrees in round 1",
+   "explanation": "Agrees in round 1: 3 of 3 runs agreed in round 1.",
+   "fixes": []
+  },
+  {
+   "case": "btc_exact",
+   "method": "btc_exact",
+   "args": [],
+   "n": 6,
+   "round1_agreed": 3,
+   "round1_rate": 0.5,
+   "round1_ci": [
+    0.18761280689940868,
+    0.8123871931005913
+   ],
+   "outcomes": {
+    "accepted": 6
+   },
+   "accepted": 6,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.5,
+   "rounds_max": 2,
+   "seats": {
+    "agree": 19,
+    "disagree": 8,
+    "idle": 9,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 9,
+    "disagree": 8,
+    "idle": 7,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.25,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 7,
+     "disagree": 2,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 3,
+     "disagree": 1,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "kimi-k2.7-code": {
+     "agree": 2,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "minimax-m3": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "number",
+   "distinct_accepted_outputs": 6,
+   "distinct_proposed_outputs": 9,
+   "accepted_outputs": [
+    {
+     "output": "5194989",
+     "runs": 1
+    },
+    {
+     "output": "5203294",
+     "runs": 1
+    },
+    {
+     "output": "5189147",
+     "runs": 1
+    },
+    {
+     "output": "5186188",
+     "runs": 1
+    },
+    {
+     "output": "5185808",
+     "runs": 1
+    },
+    {
+     "output": "5188396",
+     "runs": 1
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "5193019",
+     "runs": 1
+    },
+    {
+     "output": "5194989",
+     "runs": 1
+    },
+    {
+     "output": "5203294",
+     "runs": 1
+    },
+    {
+     "output": "5191444",
+     "runs": 1
+    },
+    {
+     "output": "5189147",
+     "runs": 1
+    },
+    {
+     "output": "5186188",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 6.765000000000001,
+   "t_decided_p90": 13.735,
+   "t_finalized_median": 40.010000000000005,
+   "fee_mean": 117978000000000.0,
+   "fee_rounds_equiv": 1.4945232820333811,
+   "txs": [
+    "0x007841e82ebac3ee3ef863fedd354921ed174c772a95de324581e2e29d5e9ca8",
+    "0xa6b25bd49bdd1cd4b6740135ec471a8325e58f938ade233c16d6333c14728a0a",
+    "0x01e40262c1940560276386feb5c5b64c9d7a1f67a7b70e01bbcc31f65b9b536e",
+    "0x91098af4a9d42400be9cda257bf3b8ac3f29de61214e95a4e88df215b60253fe",
+    "0xd26c771c1e206f345609d6a0838de273d776091bb55c5c5102e43ff1cc67535a",
+    "0x88362521ddc57b7a2b439a0a3055a41c958ec5c28a4fbf8a424775b99bae19c2"
+   ],
+   "findings": [
+    {
+     "rule": "PF102",
+     "severity": "medium",
+     "line": 137,
+     "method": "btc_exact",
+     "principle": "strict_eq",
+     "title": "strict_eq on a raw web value: about 1 in 4 round-1 disagreements",
+     "why": "strict_eq on a raw live price (in cents) agreed in round 1 only 18 of 24 times; leader rotation rescued the rest, at one extra round's fee and a p90 decision time of 24 s instead of 5 s",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row price/strict; section 4, point 1",
+     "fix": "Coarsen the value before comparing (round to the precision you need), or use gl.vm.run_nondet with a validator that re-reads the value and accepts a tolerance, e.g. abs(leader - mine) * 10000 <= mine * 50 for 0.5%.",
+     "measured": true,
+     "function": "btc_cents",
+     "extra": {}
+    }
+   ],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 11,
+    "differing": 3,
+    "numeric_pairs": 3,
+    "max_relative_gap": 0.0004424587841070808
+   },
+   "verdict": "ROTATES",
+   "headline": "Agrees, but sometimes needs a new leader",
+   "explanation": "Agrees, but sometimes needs a new leader: 3 of 6 runs agreed in round 1, the rest needed a new leader (mean 1.50 rounds). Likely cause: strict_eq on a raw number that moves between reads. Accepted output changed between runs (6 different values).",
+   "fixes": [
+    {
+     "rule": "PF102",
+     "fix": "Coarsen the value before comparing (round to the precision you need), or use gl.vm.run_nondet with a validator that re-reads the value and accepts a tolerance, e.g. abs(leader - mine) * 10000 <= mine * 50 for 0.5%.",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, row price/strict; section 4, point 1"
+    },
+    {
+     "rule": "",
+     "fix": "The largest gap between two numbers honest nodes produced for the same transaction was 0.0442%. A tolerance of 9 basis points (twice that gap) would have accepted every pair seen here; leave more room for a faster-moving source (the benchmark's 50 basis points agreed 24 of 24).",
+     "evidence": "research/equivalence-benchmark/README.md, section 3, rows price/strict_canonical and price/custom"
+    }
+   ]
+  },
+  {
+   "case": "btc_tolerant",
+   "method": "btc_tolerant",
+   "args": [],
+   "n": 4,
+   "round1_agreed": 4,
+   "round1_rate": 1.0,
+   "round1_ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "outcomes": {
+    "accepted": 4
+   },
+   "accepted": 4,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 1.0,
+   "rounds_max": 1,
+   "seats": {
+    "agree": 10,
+    "disagree": 0,
+    "idle": 6,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 10,
+    "disagree": 0,
+    "idle": 6,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.375,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemma-4-31b-it": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 2,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "kimi-k2.7-code": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "minimax-m3": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "number",
+   "distinct_accepted_outputs": 4,
+   "distinct_proposed_outputs": 4,
+   "accepted_outputs": [
+    {
+     "output": "5194989",
+     "runs": 1
+    },
+    {
+     "output": "5203294",
+     "runs": 1
+    },
+    {
+     "output": "5189147",
+     "runs": 1
+    },
+    {
+     "output": "5184380",
+     "runs": 1
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "5194989",
+     "runs": 1
+    },
+    {
+     "output": "5203294",
+     "runs": 1
+    },
+    {
+     "output": "5189147",
+     "runs": 1
+    },
+    {
+     "output": "5184380",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 3.735,
+   "t_decided_p90": 4.332,
+   "t_finalized_median": 40.79,
+   "fee_mean": 78652000000000.0,
+   "fee_rounds_equiv": 0.9963488546889208,
+   "txs": [
+    "0x176f4fdba5e2a0d8eaef08a3e52b7bd9972af97f835c62c1f5bd7aae7699345d",
+    "0xaeb4120e34e4f94be22ad50255d8fa2a60464759c9c8affe00fa31b3d1d7d94d",
+    "0xb5b3cf63218a0b1466eb23946f67e5d6e6ee8f99b78c8bf8880e66e30bb3dcff",
+    "0x305afb0cb74877109cc971226697b1ae6b9a46698583fb2177abf615eaec450d"
+   ],
+   "findings": [],
+   "principles": [
+    "run_nondet"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 0,
+    "differing": 0
+   },
+   "verdict": "PASSES",
+   "headline": "Agrees in round 1",
+   "explanation": "Agrees in round 1: 4 of 4 runs agreed in round 1. Accepted output changed between runs (4 different values).",
+   "fixes": []
+  }
+ ]
+}
