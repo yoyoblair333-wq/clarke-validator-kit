@@ -63,7 +63,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 - [`tools/glv-doctor/`](tools/glv-doctor/): read-only health check (29 checks, including the ufw/metrics incident).
 - [`tools/monitoring-pack/`](tools/monitoring-pack/): Prometheus alert rules, Grafana dashboard and runbook.
 - [`tools/llm-chain/`](tools/llm-chain/): GenVM LLM fallback-chain linter, chain generator and credit guard.
-- [`tools/chaos/`](tools/chaos/): **chaos experiments for your own node**. 11 named faults (webdriver crash, hang and stop; LLM provider down or rate-limited; disk fill; clock skew; metrics port blocked; RPC latency and loss; CPU pressure; node restart). It checks the kit's self-healing and reports time to detect, time to recover, failed submissions and idleness-strike risk. Dry run by default. It refuses near an epoch boundary or while the node is in a round, and rollback is guaranteed by a systemd dead-man timer. See the [game day runbook](tools/chaos/GAMEDAY.md). Tested on a simulated host only.
+- [`tools/chaos/`](tools/chaos/): **chaos experiments for your own node**. 11 named faults (webdriver crash, hang and stop; LLM provider down or rate-limited; disk fill; clock skew; metrics port blocked; RPC latency and loss; CPU pressure; node restart). It checks the kit's self-healing and reports time to detect, time to recover, failed submissions and idleness-strike risk. Dry run by default. It refuses near an epoch boundary or while the node is in a round, and rollback is guaranteed by a systemd dead-man timer. See the [game day runbook](tools/chaos/GAMEDAY.md). Tested on a simulated host. On a live Clarke validator it has run only as a read-only dry run.
 
 ## Integrations
 

@@ -2,7 +2,7 @@
 
 Chaos experiments for **one GenLayer validator that you run yourself**. It works like Netflix's Chaos Monkey, scoped to a single node. Each experiment breaks one thing on purpose, for a fixed time, and checks whether the node and this kit's self-healing recover. The report says how fast that happened.
 
-**Status:** tested only against a simulated host and mock binaries (129 tests, see Tests). **It has not run on a live validator.** Start with the dry run, which changes nothing (see "First run").
+**Status:** tested against a simulated host and mock binaries (145 tests, see Tests). On a live validator it has run **only as a dry run**, once (see "First live dry run"). No fault has been injected on a live validator yet. Start with the dry run, which changes nothing (see "First run").
 
 ## Why
 
@@ -88,13 +88,22 @@ rollback (always)  ->  disarm dead-man  ->  verify the host is clean  ->  report
 | `standby` | `genlayer-node` is masked or `/etc/clarke-failover.env` exists, so this is a failover standby or a fenced primary | no |
 | `failover` | a standby watches this node (`clarke-failover` key in `authorized_keys`) and the experiment may keep the node down for `(threshold−1)` minutes or longer. Otherwise the run aborts before the standby would promote. | `--override failover` |
 | `epoch` | the epoch started less than 10 min ago, or the next epoch can begin within the hard limit + 30 min, or the minimum epoch length has already passed (the next epoch can begin at any block), or an epoch transition is in progress, or the epoch cannot be read | `--override epoch` |
-| `activity` | the node is working on a round: GenVM permits in use, or consensus submissions or GenVM executions in a 10 s sample. "Unknown" (metrics missing) also refuses, unless the validator is not in the selectable set. | `--override activity` |
+| `activity` | the node is working on a round: no free GenVM permits, or consensus submissions or GenVM executions in a 10 s sample. "Unknown" (counters missing) also refuses. Passes, with that reason, whenever the validator is verifiably not in the selectable set, since it then has no duties. | `--override activity` |
 | `budget` | an earlier run this epoch carried an **elevated** strike risk | `--override budget` |
 | `baseline` | the steady-state hypothesis does not hold before the fault | no |
 | `deadman` | `systemd-run` is missing, so no dead-man timer can be armed | no |
 | fault-specific | tool missing; the provider shares an address with the chain RPC, ntfy or your SSH session; the interface already has custom tc shaping; your SSH client is a netem target; the disk is already below target, or the fill would leave less than 2 GiB; clock without `--allow-clock-skew`; skew above 300 s | no |
 
+`genlayer_node_genvm_permits_current` counts **free** permits: the Foundation's dashboards label it "Free GenVM execution slots", and their alert fires at 0. The node exports no capacity metric. On a live idle node it read 13 while `genvm.permits` was 32. So "in use" is never computed from it; only 0 counts as busy.
+
 The epoch guard reads the staking contract (`0x711d…ffce2`, testnetClarke in genlayer-js) with `eth_call`, in the same way as `genlayer staking epoch-info`. It reads `epoch()`, `epochMinDuration()`, `epochZeroMinDuration()` and `epochOdd()`/`epochEven()` for the epoch start. Whether your validator is selectable comes from `selectableValidators()` and your address in `/root/.gl-validator`. The address is never printed. Function selectors are computed with keccak-256 in the tool (tests check known vectors), not copied by hand.
+
+Requests carry a `glv-chaos/<version>` User-Agent, because the public RPC answered Python's default agent with HTTP 403 on a live server. If the call still fails, the tool retries once with the agent the genlayer CLI sends. If that fails too, it falls back to the CLI itself, which can only run two read-only commands:
+
+- `genlayer staking epoch-info --network testnet-clarke`;
+- `genlayer staking active-validators --network testnet-clarke`.
+
+The tool parses the CLI output in the 0.40.3 format: "Current Epoch: N (started … ago)" and "Next Epoch: in … | N/A | Next epoch started". The CLI shows times to the minute, which the guard's margins absorb. If both routes fail, the guard says UNKNOWN, and UNKNOWN refuses a live run.
 
 **Rollback always runs**, through four layers:
 
@@ -167,6 +176,33 @@ sudo ln -sf /root/clarke-validator-kit/tools/chaos/glv-chaos /usr/local/bin/glv-
 
 Then follow [GAMEDAY.md](GAMEDAY.md) for live runs.
 
+## First live dry run (3 Dec 2026)
+
+Blair ran the dry run on her first Clarke validator. The server runs Ubuntu and node v0.6.1. It was still in epoch 0 and not in the selectable set. The run used a fresh clone at commit `798fef4`:
+
+```
+glv-chaos 0.1.0  experiment metrics-port-blocked  (dry run)
+  PASS     named       experiment named explicitly: metrics-port-blocked
+  INFO     consent     dry run: no --i-understand, nothing will be changed
+  UNKNOWN  epoch       could not read the epoch from the chain: HTTP 403
+  REFUSE   activity    the node is working on a round: 19 GenVM permit(s) in use
+  PASS     baseline    steady state holds (3 probe(s))
+...
+DRY RUN: nothing was changed. A live run would be refused by: epoch, activity.
+```
+
+It changed nothing on the server, and it found two bugs. Both refused instead of allowing, so the guards failed safe, but for the wrong reasons.
+
+1. **The epoch read got HTTP 403.** The genlayer CLI on the same server reads the chain without trouble, so the public RPC was most likely rejecting Python's default User-Agent. Fixed: the tool now sends its own agent, retries once with the CLI's agent, then falls back to parsing `genlayer staking epoch-info` and `active-validators`.
+2. **"19 GenVM permits in use" was wrong.** The tool computed `genvm.permits` (32) minus `genlayer_node_genvm_permits_current` (13). That metric is free permits, and no capacity metric exists to subtract it from. Fixed: busy now means 0 free permits, or executions or submissions counted during the sample. A validator that is verifiably not selectable passes, with that reason.
+
+Regression tests rebuild this host and check what the guards report now. On her server, if the CLI is on root's PATH, the dry run should now show two lines:
+
+- **epoch:** REFUSE, "epoch 0 passed its minimum length…". This is correct while epoch 0 is overdue.
+- **activity:** PASS, "not in the selectable set".
+
+These fixes have not yet been re-run on her server.
+
 ## Usage
 
 ```
@@ -216,9 +252,9 @@ Each live run writes `/var/lib/glv-chaos/<run>/report.json` (mode 600) and appen
 cd tools/chaos && python3 -m pytest        # needs PyYAML; shell tests need root and bash
 ```
 
-**129 tests, all passing** (Python 3.13, pytest 9, shellcheck 0.11, in a build sandbox as root). There are two layers.
+**145 tests, all passing** (Python 3.13, pytest 9, shellcheck 0.11, in a build sandbox as root). There are two layers.
 
-**`tests/test_chaos.py` (123 tests)** runs against `tests/fakehost.py`, a simulated kit host on virtual time:
+**`tests/test_chaos.py` (139 tests)** runs against `tests/fakehost.py`, a simulated kit host on virtual time:
 
 - **Simulated parts:** Docker restart policy, pause and health; the node unit and transient units; iptables rule lists; tc qdiscs and filters; df and files; clock and NTP; the watchdog and gl-monitor cron jobs; node /health, /metrics and RPC; the staking contract; Prometheus alerts; glv-doctor.
 - **Each of the 11 experiments:**
@@ -241,7 +277,18 @@ cd tools/chaos && python3 -m pytest        # needs PyYAML; shell tests need root
   - after a simulated `kill -9` (no `finally` runs), the dead-man timer rolls back iptables and the clock, and `rollback --pending` does the same;
   - `rollback --all` sweeps tagged leftovers and leaves other rules alone;
   - a masked node is never started.
-- **The command gate:** 24 dangerous commands are refused, and 5 secret paths cannot be read.
+- **The command gate:** 24 dangerous commands are refused, and 5 secret paths cannot be read. The genlayer CLI is limited to two read-only commands (4 more refusals).
+- **The 3 Dec live dry run (8 tests):**
+  - the exact host is rebuilt;
+  - the permits reading no longer counts as work;
+  - the 403 is retried with the CLI's agent and still fails safe;
+  - an RPC that accepts only the CLI's agent works;
+  - the CLI fallback gives REFUSE for epoch (overdue) and PASS for activity (not selectable);
+  - CLI output the tool cannot parse stays UNKNOWN;
+  - not selectable passes even when GenVM is busy;
+  - the real `Host` sends the User-Agent and JSON headers.
+
+  Separately, the epoch-info parser has 4 tests.
 - **Other:**
   - YAML validation, 11 cases;
   - keccak and ABI decoding;
@@ -274,11 +321,11 @@ cd tools/chaos && python3 -m pytest        # needs PyYAML; shell tests need root
 These are what the first live game day should settle:
 
 - **Node metric names.**
-  - `genlayer_node_genvm_permits_current` (read as *free* permits),
-  - `genlayer_node_genvm_executions_total`,
+  - `genlayer_node_genvm_permits_current` (free permits, as the Foundation's dashboards use it; a live node exported it),
+  - `genlayer_node_genvm_executions_total` (or `_executions`),
   - `genlayer_node_consensus_submit_total{outcome}`.
 
-  These come from the Foundation's monitoring repo, through monitoring-pack. Neither pack has confirmed them on a live node. If they are missing, the activity guard reports "unknown" and refuses, and votes missed shows "not measured".
+  These come from the Foundation's monitoring repo, through monitoring-pack. Only the permits metric has been seen on a live node, in the 3 Dec dry run. Whether the counters exist on v0.6.1 is still unconfirmed. If they are missing, the activity guard reports "unknown" and refuses, and votes missed shows "not measured".
 - **Selectable as a proxy for duties.** Being in `selectableValidators()` is taken to mean "can be given duties this epoch". Strike risk is a heuristic from the run's own observations. It does not read on-chain strike events. Check `genlayer staking validator-info` after an elevated run.
 - **Docker behaviour.** The webdriver experiments exist to find these out:
   - what `.State.Health.Status` shows for a stopped container;
