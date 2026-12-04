@@ -4,7 +4,8 @@
 Reads only files already in this repository, computes exact binomial
 detection and false-positive probabilities, and writes data/*.csv and
 data/summary.json. No chain access. Deterministic: the only random numbers
-are in the Monte Carlo cross-check, seeded with SEED.
+are in the Monte Carlo cross-check and the longitudinal simulation, both
+seeded with SEED.
 
 Run:  python3 simulate.py
 """
@@ -654,6 +655,89 @@ def main():
                "exact", "monte_carlo", "standard_error", "within_3_se"], mc_rows)
     summary["mc_check"] = {"cases": len(mc_rows), "all_within_3_se": all(x[-1] for x in mc_rows),
                            "numpy": None if np is None else np.__version__}
+
+    # ---- longitudinal simulation (rolling windows, consumed misses) -----------
+    # The figures above are for one window taken alone. The specification
+    # evaluates a rolling window at the end of every epoch (5.7) and, on a flag,
+    # clears the validator's window: the misses AND the scored seats in it are
+    # removed (5.3). This simulation follows one validator at the median outside
+    # seat rate, with no timeouts, epoch by epoch.
+    #   common shock: in each epoch, independently, with probability SHOCK_P the
+    #   validator's miss rate for that epoch is SHOCK_Q (a shared model or
+    #   provider fault), otherwise a base rate chosen so the long-run mean miss
+    #   rate equals the stated one.
+    LONG_EPOCHS = 90
+    LONG_PATHS = 200000
+    SHOCK_P, SHOCK_Q = 0.10, 0.55
+    long_rows = []
+    if np is not None:
+        def longitudinal(c, sp, q, epochs, paths, rng, shock=False):
+            W = CANARY_WINDOW_EPOCHS
+            n_hist = np.zeros((paths, W), dtype=np.int64)
+            m_hist = np.zeros((paths, W), dtype=np.int64)
+            first = np.full(paths, -1, dtype=np.int64)
+            flags = np.zeros(paths, dtype=np.int64)
+            q_base = (q - SHOCK_P * SHOCK_Q) / (1 - SHOCK_P) if shock else q
+            for e in range(epochs):
+                n = rng.binomial(c, sp, size=paths)
+                if shock:
+                    qe = np.where(rng.random(paths) < SHOCK_P, SHOCK_Q, q_base)
+                else:
+                    qe = q
+                mm = rng.binomial(n, qe)
+                n_hist[:, e % W] = n
+                m_hist[:, e % W] = mm
+                N = n_hist.sum(axis=1)
+                M = m_hist.sum(axis=1)
+                flag = (M >= CANARY_MISS_THRESHOLD) & (M >= np.ceil(CANARY_MISS_RATE_MIN * N - 1e-12))
+                first[flag & (first < 0)] = e + 1
+                flags += flag
+                n_hist[flag] = 0
+                m_hist[flag] = 0
+            return first, flags
+
+        cases = []
+        for c in (30, 60):
+            for label, q, shock in (("honest, misses 1%", 0.01, False),
+                                    ("honest, misses 5%", 0.05, False),
+                                    ("honest, misses 10%", 0.10, False),
+                                    ("honest, misses 10% on average, with common shocks", 0.10, True),
+                                    ("honest, misses 25.6% (Bradbury proxy)", q_bra, False)):
+                cases.append((c, label, q, shock, LONG_EPOCHS, LONG_PATHS))
+        for c in (6, 30, 60):
+            cases.append((c, "always agrees", 1.0, False, 3000 if c == 6 else 400, 20000))
+        for i, (c, label, q, shock, epochs, paths) in enumerate(cases):
+            rng = np.random.default_rng([SEED, 100 + i])
+            first, flags = longitudinal(c, sp_mo, q, epochs, paths, rng, shock)
+            ever = first > 0
+            p_ever = float(ever.mean())
+            within3 = float(((first > 0) & (first <= 3)).mean())
+            single = flag_prob(c * CANARY_WINDOW_EPOCHS, sp_mo, q, rate_min=CANARY_MISS_RATE_MIN) if not shock else ""
+            long_rows.append([label, c, r6(q), shock, epochs, paths, r6(p_ever),
+                              r6(math.sqrt(max(p_ever * (1 - p_ever), 1e-12) / paths)),
+                              r6(float(flags.mean())),
+                              r6(float(first[ever].mean())) if p_ever > 0.999 else "",
+                              float(np.median(first[ever])) if p_ever > 0.999 else "",
+                              float(np.percentile(first[ever], 95)) if p_ever > 0.999 else "",
+                              r6(within3), r6(single) if single != "" else ""])
+    write_csv("longitudinal.csv",
+              ["validator", "canaries_per_epoch", "mean_miss_rate", "common_shock", "epochs", "paths",
+               "p_flagged_at_least_once", "standard_error", "mean_flags_over_horizon",
+               "mean_epochs_to_first_flag", "median_epochs_to_first_flag", "p95_epochs_to_first_flag",
+               "p_flagged_by_end_of_epoch_3", "single_window_exact_for_comparison"], long_rows)
+    summary["longitudinal"] = {
+        "note": ("One validator at the median outside seat rate, no timeouts. Rolling 3-epoch window "
+                 "evaluated every epoch; a flag clears the window's misses and scored seats. "
+                 "Time-to-first-flag columns are filled only when every path was flagged."),
+        "seat_rate": r6(sp_mo), "honest_horizon_epochs": LONG_EPOCHS, "honest_paths": LONG_PATHS,
+        "common_shock": {"probability_per_epoch": SHOCK_P, "miss_rate_in_shock_epoch": SHOCK_Q},
+        "rows": {f"{x[0]} | {x[1]} per epoch": {
+            "epochs": x[4], "p_flagged_at_least_once": x[6], "standard_error": x[7],
+            "mean_flags_over_horizon": x[8], "mean_epochs_to_first_flag": x[9],
+            "median_epochs_to_first_flag": x[10], "p95_epochs_to_first_flag": x[11],
+            "p_flagged_by_end_of_epoch_3": x[12], "single_window_exact": x[13]} for x in long_rows},
+        "numpy": None if np is None else np.__version__,
+    }
 
     with open(os.path.join(OUT, "summary.json"), "w") as f:
         json.dump(summary, f, indent=1)
