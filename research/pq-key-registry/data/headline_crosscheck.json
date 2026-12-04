@@ -1,0 +1,149 @@
+{
+ "controls": [
+  {
+   "as_expected": true,
+   "control": "S10_v2_reregister_slh",
+   "control_outcome": "ok",
+   "treated": "A07_tampered_slh",
+   "treated_outcome": "E_POP",
+   "varied": "same SLH-DSA key: intact proof vs one flipped byte"
+  },
+  {
+   "as_expected": true,
+   "control": "S01_v1_register_lms_m32",
+   "control_outcome": "ok",
+   "treated": "A01_replay_exact",
+   "treated_outcome": "E_SEQ",
+   "varied": "same bytes: first submission vs byte-for-byte resend"
+  },
+  {
+   "as_expected": true,
+   "control": "S06_v3_rotate_mldsa_to_lms_no_old",
+   "control_outcome": "ok",
+   "treated": "A12_locked_rotate_no_old",
+   "treated_outcome": "E_LOCKED",
+   "varied": "rotation without the old key: before vs after lock-in"
+  },
+  {
+   "as_expected": true,
+   "control": "S05_v1_rotate_lms_to_mldsa",
+   "control_outcome": "ok",
+   "treated": "A10_index_reuse",
+   "treated_outcome": "E_INDEX_REUSE",
+   "varied": "LMS old-key co-signature: fresh leaf vs already-used leaf"
+  },
+  {
+   "as_expected": true,
+   "control": "S12_v1_rotate_locked",
+   "control_outcome": "ok",
+   "treated": "A13_retired_key_signs",
+   "treated_outcome": "E_OLD_SIG",
+   "varied": "after lock-in: co-signed by current key vs retired key"
+  }
+ ],
+ "headline": [
+  {
+   "agree": true,
+   "analyze": 26,
+   "number": "transactions sent",
+   "offline_reexecution": 26,
+   "verify": 26
+  },
+  {
+   "agree": true,
+   "analyze": 13,
+   "number": "accepted as planned",
+   "offline_reexecution": 13,
+   "verify": 13
+  },
+  {
+   "agree": true,
+   "analyze": 13,
+   "number": "refused as planned",
+   "offline_reexecution": 13,
+   "verify": 13
+  },
+  {
+   "agree": true,
+   "analyze": null,
+   "number": "outcomes matched by the other derivation",
+   "offline_reexecution": 26,
+   "verify": 26
+  },
+  {
+   "agree": true,
+   "analyze": {
+    "E_ADMIN": 1,
+    "E_DUP_KEY": 1,
+    "E_INDEX_REUSE": 1,
+    "E_LOCKED": 1,
+    "E_NOT_OWNER": 1,
+    "E_OLD_SIG": 1,
+    "E_OPERATOR_SIG": 3,
+    "E_POP": 3,
+    "E_SEQ": 1
+   },
+   "number": "refusals by code",
+   "offline_reexecution": null,
+   "verify": {
+    "E_ADMIN": 1,
+    "E_DUP_KEY": 1,
+    "E_INDEX_REUSE": 1,
+    "E_LOCKED": 1,
+    "E_NOT_OWNER": 1,
+    "E_OLD_SIG": 1,
+    "E_OPERATOR_SIG": 3,
+    "E_POP": 3,
+    "E_SEQ": 1
+   }
+  },
+  {
+   "agree": true,
+   "analyze": 2044328000022103,
+   "number": "fee total, wei",
+   "offline_reexecution": null,
+   "verify": 2044328000022103
+  },
+  {
+   "agree": true,
+   "analyze": [
+    78628000000823,
+    78628000001058
+   ],
+   "number": "distinct fees, wei",
+   "offline_reexecution": null,
+   "verify": [
+    78628000000823,
+    78628000001058
+   ]
+  },
+  {
+   "agree": true,
+   "analyze": 13158,
+   "number": "storage total, bytes (chain read / offline re-execution)",
+   "offline_reexecution": 13158,
+   "verify": 13158
+  },
+  {
+   "agree": true,
+   "analyze": "f3a462d57d7186bd0ddd2a00ddc506ef2f16e590da76714425f8d3a593ae78ed",
+   "number": "log head",
+   "offline_reexecution": "f3a462d57d7186bd0ddd2a00ddc506ef2f16e590da76714425f8d3a593ae78ed",
+   "verify": "f3a462d57d7186bd0ddd2a00ddc506ef2f16e590da76714425f8d3a593ae78ed"
+  },
+  {
+   "agree": true,
+   "analyze": 5,
+   "number": "burned LMS leaves",
+   "offline_reexecution": 5,
+   "verify": 5
+  },
+  {
+   "agree": true,
+   "analyze": 9,
+   "number": "keys",
+   "offline_reexecution": 9,
+   "verify": 9
+  }
+ ]
+}
