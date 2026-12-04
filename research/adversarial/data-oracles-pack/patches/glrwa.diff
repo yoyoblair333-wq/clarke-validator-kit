@@ -1,0 +1,84 @@
+--- a/integrations/glrwa/glrwa.py
++++ b/integrations/glrwa/glrwa.py
+@@ -322,9 +322,10 @@
+     nav, aum, shares = row["nav_micro"], row["aum_micro"], row["shares_micro"]
+     value = (shares * nav + 500_000) // 1_000_000                  # shares x NAV, in micro-USD
+     tolerance = max(10_000, shares // 10 ** 8)                      # one cent per million shares, min 1 cent
++    extra = {"nav_micro": nav}
+     if abs(aum - value) > tolerance:
+-        return None                                                 # the row's own arithmetic fails
+-    return rw_fact(source, day, aum, value, shares, [], "", RW_SOURCES[source]["url"], {"nav_micro": nav})
++        extra["consistent"] = False                                # F-R1: agreed, flagged, never "ok"
++    return rw_fact(source, day, aum, value, shares, [], "", RW_SOURCES[source]["url"], extra)
+ 
+ 
+ def rw_read_superstate(source: str, day: str, latest: bool) -> dict:
+@@ -368,11 +369,13 @@
+ 
+ def rw_round_fact(r: dict):
+     value = (r["supply_micro"] * r["price_e18"] + 5 * 10 ** 17) // 10 ** 18     # supply x price, micro-USD
+-    if value <= 0 or abs(r["balance_micro"] - value) * 1000 > value:
+-        return None                                                             # off by more than 0.1%
++    if value <= 0:
++        return None
++    extra = {"round": r["round"], "price_e18": r["price_e18"], "onchain_tx": r["txhash"]}
++    if abs(r["balance_micro"] - value) * 1000 > value:
++        extra["consistent"] = False                                            # F-R1: off by more than 0.1%
+     return rw_fact("hashnote-usyc", r["day"], r["balance_micro"], value, r["supply_micro"], [], "",
+-                   RW_SOURCES["hashnote-usyc"]["url"],
+-                   {"round": r["round"], "price_e18": r["price_e18"], "onchain_tx": r["txhash"]})
++                   RW_SOURCES["hashnote-usyc"]["url"], extra)
+ 
+ 
+ def rw_read_hashnote(day: str, latest: bool) -> dict:
+--- a/integrations/glrwa/src/reserve_covenant.py
++++ b/integrations/glrwa/src/reserve_covenant.py
+@@ -48,9 +48,11 @@
+     under = cov is None or cov < min_cov or bool(fact.get("ripcord", False))
+     stale = age > max_age
+     state = "under_collateralised" if under else ("stale" if stale else "ok")
++    if state == "ok" and fact.get("consistent") is False:
++        state = "inconsistent"      # F-R1: the issuer's own arithmetic does not close; never "ok"
+     ev = {k: fact[k] for k in ("source", "issuer", "asset", "unit", "kind", "report_date", "reserves_micro",
+                                "liabilities_micro", "supply_micro", "coverage_bps", "attestor", "document")}
+-    for k in ("round", "nav_micro", "equity_micro", "ripcord", "onchain_tx"):
++    for k in ("round", "nav_micro", "equity_micro", "ripcord", "onchain_tx", "consistent"):
+         if k in fact:
+             ev[k] = fact[k]
+     ev["composition"] = fact["composition"]
+@@ -63,6 +65,7 @@
+     covenants: TreeMap[str, str]       # "<id>" -> json {source, min_coverage_bps, max_age_days, owner, status...}
+     audits: TreeMap[str, str]          # "<id>|<report_date>" -> json judgement of one dated report
+     documents: TreeMap[str, str]       # source -> json attestation report index
++    figures: TreeMap[str, str]         # F-R3: source -> json {report_date, reserves, liabilities} last agreed
+     next_id: u256
+ 
+     def __init__(self):
+@@ -97,10 +100,27 @@
+             rw_fail(UNKNOWN)
+         if not fact["found"]:
+             rw_fail("the source published no report in its window; status unchanged")
++        self._same_figures_check(c["source"], fact)
+         c.update(_judge(fact, c["min_coverage_bps"], c["max_age_days"]))
+         c["checks"] = c["checks"] + 1
+         self.covenants[key] = json.dumps(c, sort_keys=True)
+         return c
++
++    def _same_figures_check(self, source: str, fact: dict) -> None:
++        """F-R3: a quarterly page whose date moved on while every figure stayed the same is a
++        half-updated page (new date and report link, old numbers), not a new report."""
++        if fact.get("kind") != "quarterly":
++            return
++        now = {"report_date": fact["report_date"], "reserves": fact["reserves_micro"],
++               "liabilities": fact["liabilities_micro"]}
++        if source in self.figures:
++            old = json.loads(self.figures[source])
++            if (now["report_date"] > old["report_date"] and now["reserves"] == old["reserves"]
++                    and now["liabilities"] == old["liabilities"]):
++                rw_fail("the report date moved on but every figure is unchanged (half-updated page?); status unchanged")
++            if now["report_date"] < old["report_date"]:
++                return
++        self.figures[source] = json.dumps(now, sort_keys=True)
+ 
+     @gl.public.write
+     def audit(self, covenant_id: int, report_date: str) -> dict:

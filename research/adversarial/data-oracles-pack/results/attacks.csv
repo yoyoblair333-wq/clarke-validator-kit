@@ -1,0 +1,31 @@
+id,integration,threat,title,expected_safe_behaviour,result,finding_id,severity,fix,after_fix,overlap
+G1,glgov,revised figures,"ECB 'first release' taken from a bulk re-issue: replay of the ECB's own HICP history (48 months, captured by glgov)",first_e6 only when the version really is the first publication; otherwise unknown,finding,G-1,medium,F-G1,partly fixed,
+G2,glgov,revised figures,"ECB re-issue 84 days after the period: the shape of the real Jan 2024 unemployment answer (only the 23 Jan 2026 re-load held) replayed for Oct 2025 (synthetic; live, Oct 2025 is held only from 4 Mar 2026, outside the window)",first_e6 unknown (the first release is no longer held),finding,G-1,medium,F-G1,fixed,
+G3,glgov,revised figures,Statistics Canada value whose release time is 90 days after the period (a re-release inside the window),first_e6 unknown: one release time cannot tell a first release from a revision,finding,G-3,medium,F-G3,fixed,
+G4,glgov,timing at a window boundary,Stranger calls record() while BLS payrolls are still preliminary ('P'); the trigger can then never settle,"a preliminary figure is never stored, so settle works once the final figure is out",finding,G-4,high,F-G4,fixed,
+G5,glgov,timing at a window boundary,Same BLS clause settled just before vs just after a revision (BLS keeps no history; as_of is not used),the answer does not depend on who settles first,finding,G-5,low,,not patched,
+G6,glgov,unit/format confusion,"BLS value '-' with no footnote code: read as the agency stating 'unavailable', the clause voids",only '-' with a footnote is a definitive 'no number'; a bare '-' is unknown,finding,G-6,low,F-G6,fixed,
+G7,glgov,lying leader,"Leader reports 10.6% for Oct 2022 euro-area HICP, the validator's ECB answer says 10.7%",validator rejects (strict equality on the canonical reading),holds,,,,n/a,integrations/glgov/tests/test_glgov.py::...test_validator_seeing_another_number_rejects
+G8,glgov,cloaking/disagreeing source,"World Bank database update between the leader's and the validator's fetch (same value, new lastupdated)",no wrong value stored (a revert is acceptable),holds,,,,n/a,
+R1,glrwa,stale cache / frozen status,"Hashnote USYC: an 'ok' refresh, then a round whose balance is 5% below supply x price",the covenant stops reading 'ok',finding,R-1,high,F-R1,fixed,
+R2,glrwa,stale cache / frozen status,"Superstate USTB: an 'ok' refresh, then a row whose AUM is 3% below shares x NAV",the covenant stops reading 'ok',finding,R-1,high,F-R1,fixed,
+R3,glrwa,partial update,"Tether half-update: the new quarter's date and report link go up, the figures are still last quarter's",not accepted as a new report (it passes every arithmetic check),finding,R-3,medium,F-R3,fixed,
+R4,glrwa,partial update,Tether mid-edit: one category changed before the total,unknown (categories must add up to total assets),holds,,,,n/a,integrations/glrwa/tests/test_glrwa.py (Tether consistency-gate tests)
+R5,glrwa,revised figures,TrueUSD live feed: reserves fall below tokens outstanding,under_collateralised,holds,,,,n/a,
+R6,glrwa,stale cache / frozen status,"TrueUSD live feed frozen: updatedAt 40 days old, covenant max_age_days 30","stale, not ok",holds,,,,n/a,
+R7,glrwa,unit/format confusion,"Tether page switches every figure to millions ('191,451.09'): all checks still pass",amounts in the stated unit or unknown,finding,R-7,low,,not patched,
+R8,glrwa,oversized/odd payload,"Body over 2 MB, and a JSON array nested 100,000 deep","unknown, never a breach or an 'ok'",holds,,,,n/a,
+R9,glrwa,stale cache / frozen status,Source bot-walled for 200 days after an 'ok' check: is_healthy() vs is_healthy_within(),consumers are not told 'healthy' from a 200-day-old check,finding,R-9,low,,not patched,
+S1,glsports,timing at a window boundary,"record_result() for the 2024 Belgian GP with a made-up starts_at of 2000-01-01, read 3 h after the race (both sources still show Russell first)",nothing read before the official-final window of the real race,finding,S-1,high,F-S1,fixed,
+S2,glsports,timing at a window boundary,"Bonus pool created with starts_at a week early, settled 3 h after the race",settle refused until the official-final window has passed,finding,S-1,high,F-S1,fixed,
+S3,glsports,wrong event id,World Cup final with a TheSportsDB id that names a different 3-3 penalties match,disputed (the two ids do not name the same match),finding,S-3,medium,F-S3,fixed,
+S4,glsports,partial update,Second source still says 'not started' when ESPN says final,nothing stored; settle reverts,holds,,,,n/a,
+S5,glsports,lying leader,"Leader reads 3-3 (4-2 pens), the validator's ESPN answer says 3-3 (4-3 pens)",validator rejects,holds,,,,n/a,
+S6,glsports,oversized/odd payload,Score sent as '3.0'; ESPN body over 1 MB,"unknown, nothing stored",holds,,,,n/a,
+E1,glevidence,lying leader,judge() with level 'digits': the leader's snapshot says 21.4 C where the page says 11.4 C,validators do not accept numbers they did not see,finding,E-1,high,F-E1,fixed,
+E2,glevidence,lying leader,Same lie with level 'exact',validator rejects,holds,,,,n/a,integrations/glevidence/tests/test_library.py::test_lying_leader_is_rejected
+E3,glevidence,partial update,API answers 200 with an error body; the keep-profile finds none of its paths and '{}' is judged as evidence,recorded like a failed fetch (UNKNOWN),finding,E-3,medium,F-E3,fixed,
+E4,glevidence,oversized/odd payload,"Decisive sentence placed after 9,000 characters of filler (inside glshield's 12,000-character cut), snapshot not flagged truncated",the verdict does not claim to have judged text the model never saw,finding,E-4,medium,F-E4,fixed,
+E5,glevidence,oversized/odd payload,"JSON nested 100,000 deep under the json profile",recorded as UNKNOWN like any unusable answer,finding,E-5,low,F-E5,fixed,
+E6,glevidence,replay,Re-roll: the same verified snapshot appealed three times until one jury answers differently,one verified appeal per verdict,finding,E-6,low,F-E6,fixed,
+E7,glevidence,HTML/JSON injection,Instruction to the model in a CSS-class-hidden element and in a visible JSON string,removed before the model (glshield),holds,,,,n/a,integrations/glshield tests and ../termswatch-domainproof TW2/TW3

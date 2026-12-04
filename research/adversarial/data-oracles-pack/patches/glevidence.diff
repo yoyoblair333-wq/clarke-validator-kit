@@ -1,0 +1,69 @@
+--- a/integrations/glevidence/glevidence.py
++++ b/integrations/glevidence/glevidence.py
+@@ -240,7 +240,15 @@
+     if not res["ok"]:
+         res.update({"fmt": "", "size": 0, "truncated": False, "sha256": "", "cid": "", "view": ""})
+         return res
+-    fmt, snap, truncated = gle_canonical(body, ctype, profile)
++    try:
++        fmt, snap, truncated = gle_canonical(body, ctype, profile)
++    except (ValueError, RecursionError):
++        fmt, snap, truncated = "", b"", False        # F-E5: an unparseable body is no evidence
++    if not snap or (profile.get("keep") and fmt == "json" and snap == b"{}"):
++        # F-E3: an empty snapshot, or a keep-profile that found none of its paths (an error body
++        # served with 200), is evidence of nothing: recorded like a failed fetch
++        res.update({"ok": False, "fmt": "", "size": 0, "truncated": False, "sha256": "", "cid": "", "view": ""})
++        return res
+     res.update({"fmt": fmt, "size": len(snap), "truncated": truncated, "sha256": gle_sha256(snap),
+                 "cid": gle_cid(snap), "view": gle_sha256(gle_view(snap, level))})
+     if fmt == "raw":
+--- a/integrations/glevidence/src/evidence_court.py
++++ b/integrations/glevidence/src/evidence_court.py
+@@ -57,6 +57,12 @@
+     return str(gl.message_raw["datetime"])[:19] + "Z"
+ 
+ 
++def _too_long(text: str, truncated: bool) -> bool:
++    """F-E4: glshield shows the model at most GLS_MAX_CHARS characters (head and tail); evidence
++    longer than that, or cut at 64 KiB, was not judged whole."""
++    return bool(truncated) or len(gls_canon(text)) > GLS_MAX_CHARS
++
++
+ def _text_of(res: dict) -> str:
+     return res.get("snapshot", "") if res["fmt"] != "raw" else gle_snapshot_bytes(res).decode("utf-8", "replace")
+ 
+@@ -92,11 +98,15 @@
+     def judge(self, question: str, url: str, method: str, profile: str, level: str) -> dict:
+         q = _question(question)
+         p = _args(url, method, profile, level)
++        if level != "exact":
++            _fail("judge needs level exact: under digits the numbers the model reads are the leader's (F-E1)")
+         res = gle_capture_consensus(url, method, p, level)
+         rec = gle_record(res, _now())
+         if not rec["ok"]:
+             # A failed fetch is not evidence. Record UNKNOWN; never turn "could not fetch" into NO.
+             v = {"status": "UNAVAILABLE", "answer": "UNKNOWN", "digest": "", "flags": []}
++        elif _too_long(_text_of(res), rec["truncated"]):
++            v = {"status": "EVIDENCE_TOO_LONG", "answer": "UNKNOWN", "digest": "", "flags": []}
+         else:
+             r = gls_run(q, _text_of(res), SCHEMA, html=False)    # every juror judges the agreed snapshot
+             v = {"status": r["status"], "answer": r["answer"].get("answer", "UNKNOWN"), "digest": r["digest"],
+@@ -112,6 +122,8 @@
+         orig = self._entry(verdict_id)
+         if orig.get("kind") != "verdict":
+             _fail("not a verdict")
++        if orig.get("appeal_id"):
++            _fail("this verdict was already appealed on verified evidence: entry %d (F-E6)" % orig["appeal_id"])
+         chk = gle_verify(orig["evidence"], snapshot)            # deterministic: no web, no model
+         entry = {"kind": "appeal", "of": int(verdict_id), "evidence_verified": chk["ok"], "check": chk["reason"],
+                  "presented_sha256": chk.get("sha256", ""), "original_answer": orig["answer"],
+@@ -127,6 +139,9 @@
+             entry.update({"status": "EVIDENCE_REJECTED", "answer": "UNKNOWN", "upheld": None})
+         i = self._store(entry)
+         entry["id"] = i
++        if chk["ok"]:
++            orig["appeal_id"] = i                                  # F-E6: one verified appeal per verdict
++            self.entries[u256(int(verdict_id))] = json.dumps(orig, sort_keys=True)
+         return entry
+ 
+     @gl.public.write

@@ -1,0 +1,47 @@
+--- a/integrations/glsports/glsports.py
++++ b/integrations/glsports/glsports.py
+@@ -432,6 +432,17 @@
+ 
+ # ---------------------------------------------------------------- corroboration (pure)
+ 
++def sp_names(s) -> set:
++    """F-S3: words of a team name that identify it (3+ letters, lower case, no filler)."""
++    words = re.findall(r"[a-z0-9]+", str(s or "").lower())
++    return {w for w in words if len(w) >= 3 and w not in ("the", "fc", "cf", "afc", "club", "united", "city")}
++
++
++def sp_same_team(a, b) -> bool:
++    x, y = sp_names(a), sp_names(b)
++    return bool(x & y) or (not x and not y)
++
++
+ SP_COMPARE = {"soccer": ("state", "home", "away", "decided_by", "shootout", "winner"),
+               "nhl": ("state", "home", "away", "decided_by", "winner"),
+               "mlb": ("state", "home", "away", "winner"),
+@@ -451,6 +462,10 @@
+             keys = ("state",)
+         if any({k: v.get(k) for k in keys} != {k: views[0].get(k) for k in keys} for v in views[1:]):
+             return dict(base, state="disputed", views=views)
++        if sport in ("soccer", "mlb") and any(
++                not (sp_same_team(v.get("home_team"), views[0].get("home_team"))
++                     and sp_same_team(v.get("away_team"), views[0].get("away_team"))) for v in views[1:]):
++            return dict(base, state="disputed", views=views)    # F-S3: the ids name different matches
+     out = dict(base)
+     out.update(views[0])
+     if sport == "f1" and len(views) > 1 and "race" not in out and "race" in views[1]:
+@@ -511,7 +526,14 @@
+ 
+     def validator_fn(res) -> bool:
+         return isinstance(res, gl.vm.Return) and res.calldata == read()
+-    return gl.vm.run_nondet_unsafe(read, validator_fn)
++    r = gl.vm.run_nondet_unsafe(read, validator_fn)
++    # F-S1: the official-final window also runs from the day the SOURCES say the event was played
++    # (a caller-chosen starts_at alone can be any earlier time).
++    if isinstance(r, dict) and r.get("state") == "final" and SP_DAY_RE.fullmatch(str(r.get("day", ""))):
++        anchor = sp_time(str(r["day"]) + "T00:00:00Z") + timedelta(days=1, hours=SP_MARGIN_H[p[0]])
++        if sp_time(gl.message_raw["datetime"]) < anchor:
++            return {}
++    return r
+ 
+ 
+ def event_outcome(result: dict, min_sources: int = 2) -> str:
