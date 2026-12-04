@@ -1,0 +1,404 @@
+{
+ "meta": {
+  "name": "headline-mood",
+  "network": "studionet",
+  "source_sha256": "0a83ee79c8e3d3dd6c547b81a5f59627abebf22084333c359f0f21523cc670de",
+  "address": "0x6870C40bB2E7AB94e04b1494456d5efeD9c6281a",
+  "deploy_tx": "0xfab7b7a7d3278d84e1ba64c9e51ff28f7f4214904492542f9623c0063d5d52b1",
+  "runs": 4,
+  "first_sent": "2026-12-04T04:37:45Z",
+  "last_sent": "2026-12-04T04:41:26Z"
+ },
+ "findings": [
+  {
+   "rule": "PF110",
+   "severity": "medium",
+   "line": 26,
+   "method": "mood",
+   "principle": "strict_eq",
+   "title": "strict_eq on a short LLM answer that is not normalised",
+   "why": "Not measured in the benchmark; follows from how strict equality works.",
+   "evidence": "",
+   "fix": "Map the reply onto a fixed list before strict_eq compares it: lowercase it, strip punctuation and pick the allowed word it contains (return 'unknown' if none). Without that, 'Positive' and 'positive.' are different answers. The benchmark's label task did this and agreed 24 of 24.",
+   "measured": false,
+   "function": "run",
+   "extra": {}
+  }
+ ],
+ "cases": [
+  {
+   "case": "mood: record harvest",
+   "method": "mood",
+   "args": [
+    "Farmers celebrate record harvest as rains return after three dry years"
+   ],
+   "n": 4,
+   "round1_agreed": 1,
+   "round1_rate": 0.25,
+   "round1_ci": [
+    0.045586062644636216,
+    0.6993639475573634
+   ],
+   "outcomes": {
+    "accepted": 3,
+    "undetermined": 1
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 2.25,
+   "rounds_max": 4,
+   "seats": {
+    "agree": 9,
+    "disagree": 21,
+    "idle": 6,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 3,
+    "disagree": 9,
+    "idle": 4,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.16666666666666666,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 3,
+     "disagree": 2,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 3,
+     "disagree": 9,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 1,
+     "disagree": 3,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "kimi-k2.7-code": {
+     "agree": 0,
+     "disagree": 0,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "mistral-large-2512": {
+     "agree": 1,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 1,
+   "distinct_proposed_outputs": 3,
+   "accepted_outputs": [
+    {
+     "output": "\"positive\"",
+     "runs": 3
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"Positive\"",
+     "runs": 5
+    },
+    {
+     "output": "\"positive\"",
+     "runs": 3
+    },
+    {
+     "output": "\"\u672c\u7ad9\u4ec5\u9650\u4e3b\u6d41 Coding \u5ba2\u6237\u7aef/CLI \u4f7f\u7528\uff0c\u652f\u6301\uff1aCodex\u3001Claude Code\u3001OpenCode\u3001Magpie\u3001DeepSeek Harness\u3001ZCode\u3001Pi\u3001Oh My Pi\u3002\u5f53\u524d\u5ba2\u6237\u7aef\u4e0d\u652f\u6301\u3002\"",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 16.325,
+   "t_decided_p90": 28.677,
+   "t_finalized_median": 58.94,
+   "fee_mean": 177177000000000.0,
+   "fee_rounds_equiv": 2.252154569721622,
+   "txs": [
+    "0x332c011ad919b0098204c325d132974329ae55afb57afb8fc543d0cc067edc94",
+    "0x7dff92eac2fe2c89cb277b33282eeec61ab0a7c6da238f165af24cdbecf22df5",
+    "0x4804aa29123c1ed96c2ae1bfff7a7dec4db7846cb657f4a3b0533fa8a789ff95",
+    "0xc93353092807edf23be8a722da95ce4c09e8ebb7fe96f33f64a9496dbca95a67"
+   ],
+   "findings": [
+    {
+     "rule": "PF110",
+     "severity": "medium",
+     "line": 26,
+     "method": "mood",
+     "principle": "strict_eq",
+     "title": "strict_eq on a short LLM answer that is not normalised",
+     "why": "Not measured in the benchmark; follows from how strict equality works.",
+     "evidence": "",
+     "fix": "Map the reply onto a fixed list before strict_eq compares it: lowercase it, strip punctuation and pick the allowed word it contains (return 'unknown' if none). Without that, 'Positive' and 'positive.' are different answers. The benchmark's label task did this and agreed 24 of 24.",
+     "measured": false,
+     "function": "run",
+     "extra": {}
+    }
+   ],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 26,
+    "differing": 15,
+    "text_pairs": 15,
+    "same_after_normalising": 5
+   },
+   "verdict": "UNRELIABLE",
+   "headline": "Sometimes fails to reach agreement",
+   "explanation": "Sometimes fails to reach agreement: 1 of 4 runs agreed in round 1, 1 ended UNDETERMINED after 4 rounds. Likely cause: outputs that differ only in case, spacing or punctuation.",
+   "fixes": [
+    {
+     "rule": "PF110",
+     "fix": "Map the reply onto a fixed list before strict_eq compares it: lowercase it, strip punctuation and pick the allowed word it contains (return 'unknown' if none). Without that, 'Positive' and 'positive.' are different answers. The benchmark's label task did this and agreed 24 of 24.",
+     "evidence": ""
+    },
+    {
+     "rule": "",
+     "fix": "5 of 15 differing outputs were identical after lowercasing and removing punctuation: normalise the value inside the function before strict_eq compares it.",
+     "evidence": ""
+    },
+    {
+     "rule": "",
+     "fix": "These runs cost on average 2.3 rounds' worth of fee; every extra round is paid again.",
+     "evidence": "research/equivalence-benchmark/README.md, section 3"
+    }
+   ]
+  },
+  {
+   "case": "mood: mixed earnings",
+   "method": "mood",
+   "args": [
+    "Retailer beats sales forecast but warns of weaker holiday season"
+   ],
+   "n": 4,
+   "round1_agreed": 1,
+   "round1_rate": 0.25,
+   "round1_ci": [
+    0.045586062644636216,
+    0.6993639475573634
+   ],
+   "outcomes": {
+    "undetermined": 1,
+    "accepted": 3
+   },
+   "accepted": 3,
+   "rolled_back": 0,
+   "malformed": 0,
+   "rounds_mean": 2.5,
+   "rounds_max": 4,
+   "seats": {
+    "agree": 9,
+    "disagree": 24,
+    "idle": 7,
+    "timeout": 0,
+    "other": 0
+   },
+   "seats_round1": {
+    "agree": 3,
+    "disagree": 8,
+    "idle": 5,
+    "timeout": 0,
+    "other": 0
+   },
+   "idle_share": 0.175,
+   "models": {
+    "claude-sonnet-5.5": {
+     "agree": 3,
+     "disagree": 5,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "deepseek-v4.1-flash-1017": {
+     "agree": 1,
+     "disagree": 0,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "gemini-3.5-flash-lite": {
+     "agree": 2,
+     "disagree": 2,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "glm-5.3": {
+     "agree": 0,
+     "disagree": 3,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-6.1-sol": {
+     "agree": 0,
+     "disagree": 6,
+     "idle": 1,
+     "timeout": 0,
+     "other": 0
+    },
+    "gpt-oss-120b": {
+     "agree": 2,
+     "disagree": 3,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "grok-4.3": {
+     "agree": 0,
+     "disagree": 2,
+     "idle": 3,
+     "timeout": 0,
+     "other": 0
+    },
+    "minimax-m3": {
+     "agree": 0,
+     "disagree": 1,
+     "idle": 0,
+     "timeout": 0,
+     "other": 0
+    },
+    "qwen3.8-27b": {
+     "agree": 1,
+     "disagree": 2,
+     "idle": 2,
+     "timeout": 0,
+     "other": 0
+    }
+   },
+   "kind": "text",
+   "distinct_accepted_outputs": 1,
+   "distinct_proposed_outputs": 5,
+   "accepted_outputs": [
+    {
+     "output": "\"Neutral\"",
+     "runs": 3
+    }
+   ],
+   "proposed_outputs": [
+    {
+     "output": "\"Neutral\"",
+     "runs": 4
+    },
+    {
+     "output": "\"neutral\"",
+     "runs": 3
+    },
+    {
+     "output": "\"Negative\"",
+     "runs": 1
+    },
+    {
+     "output": "\"negative\\n\\nThe headline juxtaposes two facts connected by the contrastive conjunction \u201cbut.\u201d The first clause (\u201cbeats sales forecast\u201d) carries positive senti\u2026",
+     "runs": 1
+    },
+    {
+     "output": "\"negative\"",
+     "runs": 1
+    }
+   ],
+   "t_decided_median": 32.565,
+   "t_decided_p90": 44.011,
+   "t_finalized_median": 66.16,
+   "fee_mean": 197302000000000.0,
+   "fee_rounds_equiv": 2.507970001271133,
+   "txs": [
+    "0xe835517b943e04a4a0fbdb9be4aa28e8383635dc02aa9d17ddc682ac3f97fc08",
+    "0x45a8117892e713e602dd9328149a8961b46aabd6dced2087e1f21b5a998e2b43",
+    "0x2963079d60fab47193fce2b280c0140665a635727c7f4f1bbcfecce7c0dec569",
+    "0x0be706185e49b98a0453481ffcaf9744ff74bfbac8ca0e3bd4cc0730abed6d4a"
+   ],
+   "findings": [
+    {
+     "rule": "PF110",
+     "severity": "medium",
+     "line": 26,
+     "method": "mood",
+     "principle": "strict_eq",
+     "title": "strict_eq on a short LLM answer that is not normalised",
+     "why": "Not measured in the benchmark; follows from how strict equality works.",
+     "evidence": "",
+     "fix": "Map the reply onto a fixed list before strict_eq compares it: lowercase it, strip punctuation and pick the allowed word it contains (return 'unknown' if none). Without that, 'Positive' and 'positive.' are different answers. The benchmark's label task did this and agreed 24 of 24.",
+     "measured": false,
+     "function": "run",
+     "extra": {}
+    }
+   ],
+   "principles": [
+    "strict_eq"
+   ],
+   "pooled": false,
+   "disagreement": {
+    "compared": 30,
+    "differing": 18,
+    "text_pairs": 18,
+    "same_after_normalising": 4
+   },
+   "verdict": "UNRELIABLE",
+   "headline": "Sometimes fails to reach agreement",
+   "explanation": "Sometimes fails to reach agreement: 1 of 4 runs agreed in round 1, 1 ended UNDETERMINED after 4 rounds. Likely cause: outputs that differ only in case, spacing or punctuation.",
+   "fixes": [
+    {
+     "rule": "PF110",
+     "fix": "Map the reply onto a fixed list before strict_eq compares it: lowercase it, strip punctuation and pick the allowed word it contains (return 'unknown' if none). Without that, 'Positive' and 'positive.' are different answers. The benchmark's label task did this and agreed 24 of 24.",
+     "evidence": ""
+    },
+    {
+     "rule": "",
+     "fix": "4 of 18 differing outputs were identical after lowercasing and removing punctuation: normalise the value inside the function before strict_eq compares it.",
+     "evidence": ""
+    },
+    {
+     "rule": "",
+     "fix": "These runs cost on average 2.5 rounds' worth of fee; every extra round is paid again.",
+     "evidence": "research/equivalence-benchmark/README.md, section 3"
+    }
+   ]
+  }
+ ]
+}
