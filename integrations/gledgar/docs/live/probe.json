@@ -1,0 +1,226 @@
+{
+ "network": "studionet",
+ "contract": "0x85890a391Ae8102a4142946818CDc25787a2C25A",
+ "deploy_tx": "0xbb17c711d3ec1cbaf37fb00c57c2f8545e4e0e327686b457bd66d3f9e2ece1ff",
+ "source": "probe_contract.py",
+ "source_sha256": "30fce53d69663460713ad692fc748e3f3ed3692c9787a820039266bee6a5f134",
+ "note": "Each record is the LEADER's response only: the probe's validator function accepts any result, so it is a capture tool, not a consensus test.",
+ "probes": [
+  {
+   "name": "echo_ua_httpbin",
+   "tx": "0xd74abc2b9f823d5681d97d96fa6e91bcf800648685929d816acd27b234bb7d33",
+   "tx_datetime": "2026-12-04T02:44:03.138786Z",
+   "url": "https://httpbin.org/headers",
+   "user_agent": "gledgar/1 (+https://github.com/yoyoblair333-wq/clarke-validator-kit) info@foreignriches.com",
+   "status": 200,
+   "bytes": 227,
+   "sha256": "925c478e37ba646e1200759e2f3291e20236a9d4815cd6de5f6ff62f45602c22",
+   "echo_body": {
+    "headers": {
+     "Accept": "application/json",
+     "Accept-Encoding": "gzip",
+     "Host": "httpbin.org",
+     "User-Agent": "gledgar/1 (+https://github.com/yoyoblair333-wq/clarke-validator-kit) info@foreignriches.com"
+    }
+   }
+  },
+  {
+   "name": "echo_noua_httpbin",
+   "tx": "0x87dae7cf994f1c107a163098c31d93c227c45aaf80fc4fb4b4c403af38b55be4",
+   "tx_datetime": "2026-12-04T02:44:22.248364Z",
+   "url": "https://httpbin.org/headers",
+   "user_agent": "(none set: GenVM sends reqwest)",
+   "status": 200,
+   "bytes": 130,
+   "sha256": "9df3dd85e4d7399e8e890fa1264084d5224b20ce32f760558d40cef4ea1bd22c",
+   "echo_body": {
+    "headers": {
+     "Accept": "*/*",
+     "Accept-Encoding": "gzip",
+     "Host": "httpbin.org",
+     "User-Agent": "reqwest"
+    }
+   }
+  },
+  {
+   "name": "sec_concept_eps_aapl",
+   "tx": "0x7b0304f2572a4877e06e4f9e51d7c350642a29de8b32fcd7ea4e23b34339dbb0",
+   "tx_datetime": "2026-12-04T02:44:48.558789Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar/1 (+https://github.com/yoyoblair333-wq/clarke-validator-kit) info@foreignriches.com",
+   "status": 403,
+   "bytes": 4819,
+   "sha256": "8699e53357c476b24a83914495f9533dfd76eb13d7d75320551b2093aa429880"
+  },
+  {
+   "name": "sec_concept_eps_aapl_noua",
+   "tx": "0x2f30e5d7eecd5535f9c03b9d7eb11d948ef70305cc17de2dfd99cc21b39a917c",
+   "tx_datetime": "2026-12-04T02:45:14.369203Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "(none set: GenVM sends reqwest)",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "ua_a",
+   "tx": "0xcf134d234d0a0666212169a02e163c4530584f1030d6ac211b225433c3fae561",
+   "tx_datetime": "2026-12-04T02:45:51.416608Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "ForeignRiches info@foreignriches.com",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "ua_b",
+   "tx": "0x61ffe1b1d96f3b80120f70aa6e664c7c26ea798f3a879c2374c5309df6054ca8",
+   "tx_datetime": "2026-12-04T02:46:29.433225Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar info@foreignriches.com",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "ua_c",
+   "tx": "0xc6a1892d1c99678398f2e9ed88df39d172ab9af6aed7476eda0a134806e40bb7",
+   "tx_datetime": "2026-12-04T02:47:02.044877Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar https://github.com/yoyoblair333-wq/clarke-validator-kit info@foreignriches.com",
+   "status": 403,
+   "bytes": 4819,
+   "sha256": "4f5654d228fb28920d0f07e66bb2e1c63a52810a8c499151b18b6bf7a47240f3"
+  },
+  {
+   "name": "ua_full_again",
+   "tx": "0xa09c5c075cbc7ee27642b5d61a1a038f40b3ee8883e062bb7585bb5acf4b37fa",
+   "tx_datetime": "2026-12-04T02:48:47.214152Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar/1 (+https://github.com/yoyoblair333-wq/clarke-validator-kit) info@foreignriches.com",
+   "status": 403,
+   "bytes": 4819,
+   "sha256": "0d26da73d7d3ea74bec684f46ec9a61597eb7510dacf707828483a924a21176d"
+  },
+  {
+   "name": "ua_reqwest_again",
+   "tx": "0x6655885ecc1f06af3d3fe97096aef35173901a9f1874bfd5d3a81c661ba028b8",
+   "tx_datetime": "2026-12-04T02:49:21.878211Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "(none set: GenVM sends reqwest)",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "ua_d",
+   "tx": "0x7dfa115815148463a89d452139b3d23182b0330969c7e5b69d9391eafb04f257",
+   "tx_datetime": "2026-12-04T02:51:49.199115Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar github.com/yoyoblair333-wq/clarke-validator-kit info@foreignriches.com",
+   "status": 403,
+   "bytes": 4819,
+   "sha256": "8a64f3f44ca8c565bf775bd89d0ab820a4ae64fa6d8518d954a823cc52a3de59"
+  },
+  {
+   "name": "ua_e",
+   "tx": "0x2c23dc6f3a1b3302db939f97e0063f4e8122777143daa997ec6c8c650c0921b5",
+   "tx_datetime": "2026-12-04T02:53:24.528799Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "cap_eps_aapl",
+   "tx": "0xf99da37a796bdf7759ffb8e8539917c435f618a0c2083fb33e3b68c645bb1a47",
+   "tx_datetime": "2026-12-04T02:55:39.468788Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/EarningsPerShareDiluted.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 49172,
+   "sha256": "8fe9e50eadbb865ad59121a1003c08b66ee4f1d45bf3a000442cc0f0ec0aaaaf"
+  },
+  {
+   "name": "cap_rev_aapl",
+   "tx": "0xade327431da3d6c3daae641e8c23d1b439a2c5a57564b0e63520b94589e3102f",
+   "tx_datetime": "2026-12-04T02:57:27.408818Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 18811,
+   "sha256": "472558a2993a429b6a4381ff32cc278f95b3d0807c6efa6cabc508f6baf61c79"
+  },
+  {
+   "name": "cap_concept_404",
+   "tx": "0x69cc2f15ac35a172aeab07a8a3211daec5580e950ee260a62fc72d7100d8918b",
+   "tx_datetime": "2026-12-04T02:57:57.758809Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/NoSuchConceptGledgar.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 404,
+   "bytes": 362,
+   "sha256": "4cb8d626aad35b93a722513537e27033ddae65fe9fd724b35c2f3c893f69bcbb"
+  },
+  {
+   "name": "cap_sub_404",
+   "tx": "0x6a11e28ac39b9da03855106c9c6589bc025dda128d131fafedf2f0a2156f82de",
+   "tx_datetime": "2026-12-04T02:59:10.052094Z",
+   "url": "https://data.sec.gov/submissions/CIK0000000001.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 404,
+   "bytes": 301,
+   "sha256": "eb7eb7e79a639773433d15c5ef765db9916b5cb57b49d881eae67429fd96e54d"
+  },
+  {
+   "name": "cap_sub_aapl",
+   "tx": "0x74a26575324efed590c7536ff74ac63dd0d7d047a3264fc06ac340d5941bf07b",
+   "tx_datetime": "2026-12-04T03:03:50.708820Z",
+   "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 163708,
+   "sha256": "05ee6b12c463784f77618b9267b966ea74d9467ae074c97f6f4e1f62553d3ee6"
+  },
+  {
+   "name": "cap_sub_aapl_001",
+   "tx": "0x970daf08103f73712e2c98afa747f754ad0bef19b50a22d2761a4a5b18ce52e6",
+   "tx_datetime": "2026-12-04T03:05:40.438811Z",
+   "url": "https://data.sec.gov/submissions/CIK0000320193-submissions-001.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 208442,
+   "sha256": "5cbd271c177394ce950764aed5a4ac028f49f60efac14c38311556a2da01f9c9"
+  },
+  {
+   "name": "cap_efts_10ka",
+   "tx": "0x262b65026bc40097ac047231957cdfaa8b73ad400ab6046675478c7e7f6db11b",
+   "tx_datetime": "2026-12-04T03:06:54.840072Z",
+   "url": "https://efts.sec.gov/LATEST/search-index?q=%22annual%20report%22&forms=10-K/A&dateRange=custom&startdt=2026-04-01&enddt=2026-05-15",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 59899,
+   "sha256": "9440c10d9c4d361686a391b5e1be6b0400767c023ea42564f32c93eeff876c1f"
+  },
+  {
+   "name": "cap_sub_rdi",
+   "tx": "0xf1226047786d0cd56d6dc55b65a6476b05c720867ccf75257467381b55eb974f",
+   "tx_datetime": "2026-12-04T03:10:02.744356Z",
+   "url": "https://data.sec.gov/submissions/CIK0000716634.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 150602,
+   "sha256": "b963dc284f6d94ad54321d3c6e9cee81045a9bfc6411a6d746075830853eb9b1"
+  },
+  {
+   "name": "cap_rev_rdi",
+   "tx": "0xae4755840f531efeaa575ccfe8e01ec044484976b1002768744d11893f91e2df",
+   "tx_datetime": "2026-12-04T03:12:01.268882Z",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000716634/us-gaap/Revenues.json",
+   "user_agent": "gledgar/1 clarke-validator-kit info@foreignriches.com",
+   "status": 200,
+   "bytes": 42497,
+   "sha256": "e1c147ac1f2a5011e8d85a620ed64f2341b8b663896ed621bbbcb2dcb7d1efe1"
+  }
+ ]
+}

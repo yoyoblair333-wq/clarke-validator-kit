@@ -1,0 +1,3427 @@
+{
+ "": {
+  "arguments": [],
+  "commands": [
+   [
+    "init [options]",
+    "Initialize the GenLayer Environment"
+   ],
+   [
+    "up [options]",
+    "Starts GenLayer's simulator"
+   ],
+   [
+    "stop",
+    "Stop all running localnet services."
+   ],
+   [
+    "account",
+    "Manage your accounts (address, balance, keys)"
+   ],
+   [
+    "deploy [options]",
+    "Deploy intelligent contracts"
+   ],
+   [
+    "call [options] <contractAddress> <method>",
+    "Call a contract method without sending a transaction or changing the state"
+   ],
+   [
+    "write [options] <contractAddress> <method>",
+    "Sends a transaction to a contract method that modifies the state"
+   ],
+   [
+    "estimate-fees [options] [contractAddress] [method]",
+    "Build a transaction fee preset, optionally from a Studio/localnet write simulation"
+   ],
+   [
+    "schema [options] <contractAddress>",
+    "Get the schema for a deployed contract"
+   ],
+   [
+    "code [options] <contractAddress>",
+    "Get the source for a deployed contract"
+   ],
+   [
+    "config",
+    "Manage CLI configuration, including the default network"
+   ],
+   [
+    "update",
+    "Update resources like models or configurations"
+   ],
+   [
+    "localnet",
+    "Manage localnet operations"
+   ],
+   [
+    "new [options] <projectName>",
+    "Create a new GenLayer project using the default template"
+   ],
+   [
+    "network",
+    "Network configuration"
+   ],
+   [
+    "receipt [options] <txId>",
+    "Get transaction receipt by hash"
+   ],
+   [
+    "appeal [options] <txId>",
+    "Appeal a transaction by its hash"
+   ],
+   [
+    "appeal-bond [options] <txId>",
+    "Show minimum appeal bond required for a transaction"
+   ],
+   [
+    "trace [options] <txId>",
+    "Get execution trace for a transaction (return data, stdout, stderr, GenVM logs)"
+   ],
+   [
+    "staking",
+    "Staking operations for validators and delegators"
+   ],
+   [
+    "vesting",
+    "Vesting operations for beneficiaries"
+   ],
+   [
+    "wallet",
+    "Manage the persistent browser-wallet (MetaMask) signing session"
+   ],
+   [
+    "balances [options]",
+    "Show wallet + vesting balances and committed stake (read-only)"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ],
+   [
+    "lifecycle [options] <txId>",
+    "Advanced: inspect raw stored/projected lifecycle and resolution action"
+   ],
+   [
+    "finalize [options] <txId>",
+    "Advanced recovery: manually finalize an eligible transaction"
+   ],
+   [
+    "finalize-batch [options] <txIds...>",
+    "Advanced recovery: manually finalize eligible idle transactions"
+   ]
+  ],
+  "options": [
+   [
+    "-V, --version",
+    "output the version number"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer [options] [command]"
+ },
+ "account": {
+  "arguments": [],
+  "commands": [
+   [
+    "list",
+    "List all accounts"
+   ],
+   [
+    "show [options]",
+    "Show account details (address, balance)"
+   ],
+   [
+    "create [options]",
+    "Create a new account with encrypted keystore"
+   ],
+   [
+    "import [options]",
+    "Import an account from a private key or keystore file"
+   ],
+   [
+    "export [options]",
+    "Export an account to a keystore file (web3/geth/foundry compatible)"
+   ],
+   [
+    "use <name>",
+    "Set the active account"
+   ],
+   [
+    "remove [options] <name>",
+    "Remove an account"
+   ],
+   [
+    "send [options] <to> <amount>",
+    "Send GEN to an address"
+   ],
+   [
+    "unlock [options]",
+    "Unlock account by caching private key in OS keychain"
+   ],
+   [
+    "lock [options]",
+    "Lock account by removing private key from OS keychain"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account [options] [command]"
+ },
+ "account create": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--name <name>",
+    "Name for the account"
+   ],
+   [
+    "--password <password>",
+    "Password for the keystore (skips interactive prompt)"
+   ],
+   [
+    "--overwrite",
+    "Overwrite existing account (default: false)"
+   ],
+   [
+    "--no-set-active",
+    "Do not set as active account"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account create [options]"
+ },
+ "account export": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--output <path>",
+    "Output path for the keystore file"
+   ],
+   [
+    "--account <name>",
+    "Account to export (defaults to active account)"
+   ],
+   [
+    "--password <password>",
+    "Password for exported keystore (skips confirmation)"
+   ],
+   [
+    "--source-password <password>",
+    "Password to decrypt account (if not unlocked)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account export [options]"
+ },
+ "account import": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--name <name>",
+    "Name for the account"
+   ],
+   [
+    "--private-key <key>",
+    "Private key to import"
+   ],
+   [
+    "--keystore <path>",
+    "Path to keystore file to import (geth, foundry, etc.)"
+   ],
+   [
+    "--password <password>",
+    "Password for the new keystore (skips confirmation prompt)"
+   ],
+   [
+    "--source-password <password>",
+    "Password to decrypt source keystore (with --keystore)"
+   ],
+   [
+    "--overwrite",
+    "Overwrite existing account (default: false)"
+   ],
+   [
+    "--no-set-active",
+    "Do not set as active account"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account import [options]"
+ },
+ "account list": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account list [options]"
+ },
+ "account lock": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--account <name>",
+    "Account to lock"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account lock [options]"
+ },
+ "account remove": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--force",
+    "Skip confirmation prompt (default: false)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account remove [options] <name>"
+ },
+ "account send": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--account <name>",
+    "Account to send from"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account send [options] <to> <amount>"
+ },
+ "account show": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--account <name>",
+    "Account to show"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account show [options]"
+ },
+ "account unlock": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--account <name>",
+    "Account to unlock"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account unlock [options]"
+ },
+ "account use": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer account use [options] <name>"
+ },
+ "appeal": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--bond <amount>",
+    "Appeal bond amount (e.g. 500gen, 0.5gen). Auto-calculated if omitted"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer appeal [options] <txId>"
+ },
+ "appeal-bond": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer appeal-bond [options] <txId>"
+ },
+ "balances": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--beneficiary <address>",
+    "Address to inspect (defaults to the active account, no unlock)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--account <name>",
+    "Account whose address to use (no unlock)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer balances [options]"
+ },
+ "call": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--args <args...>",
+    "Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, \"multi word\" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, \"three\"]' dict: '{\"key\": \"value\"}' (default: [])"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer call [options] <contractAddress> <method>"
+ },
+ "code": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer code [options] <contractAddress>"
+ },
+ "config": {
+  "arguments": [],
+  "commands": [
+   [
+    "set <key=value>",
+    "Set a configuration value"
+   ],
+   [
+    "get [key]",
+    "Get the current configuration"
+   ],
+   [
+    "reset <key>",
+    "Reset a configuration value to its default"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer config [options] [command]"
+ },
+ "config get": {
+  "arguments": [
+   [
+    "key",
+    "Configuration key to retrieve"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer config get [options] [key]"
+ },
+ "config reset": {
+  "arguments": [
+   [
+    "key",
+    "Configuration key to reset"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer config reset [options] <key>"
+ },
+ "config set": {
+  "arguments": [
+   [
+    "key=value",
+    "Configuration key-value pair to set"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer config set [options] <key=value>"
+ },
+ "deploy": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--contract <contractPath>",
+    "Path to the smart contract to deploy"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--fees <json>",
+    "Transaction fee options JSON passed to genlayer-js."
+   ],
+   [
+    "Example:",
+    "'{\"distribution\":{\"leaderTimeunitsAllocation\":\"100\",\"validatorTimeunitsAllocation\":\"200\",\"rotations\":[\"0\"]}}'"
+   ],
+   [
+    "On fee-enabled networks without a feeValue, omitted fields are filled from the fee estimate;",
+    ""
+   ],
+   [
+    "with no fee flags at all, the estimate-fees estimate for the transaction is sent.",
+    ""
+   ],
+   [
+    "Message allocation messageType may be \"internal\", \"external\", 0, or 1.",
+    ""
+   ],
+   [
+    "Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages.",
+    ""
+   ],
+   [
+    "--fee-profile <path>",
+    "Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values."
+   ],
+   [
+    "--fee-preset <preset>",
+    "Fee profile appeal posture: low, standard, or high"
+   ],
+   [
+    "--appeal-rounds <count>",
+    "Override fee profile appeal rounds"
+   ],
+   [
+    "--fee-value <wei>",
+    "Fee deposit value to send with the transaction"
+   ],
+   [
+    "--max-fee <amount>",
+    "Refuse to send when the fee deposit exceeds this amount (wei, or e.g. 10gen); 'none' removes the limit. Defaults to the 'maxFee' config value, else 10gen."
+   ],
+   [
+    "--gas-limit <gas>",
+    "EVM gas limit; skips gas estimation and sends even if the transaction would revert"
+   ],
+   [
+    "--valid-until <unixTimestamp>",
+    "Unix timestamp after which the transaction is invalid"
+   ],
+   [
+    "--args <args...>",
+    "Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, \"multi word\" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, \"three\"]' dict: '{\"key\": \"value\"}' (default: [])"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer deploy [options]"
+ },
+ "estimate-fees": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--fees <json>",
+    "Fee estimate options JSON passed to genlayer-js estimateTransactionFees."
+   ],
+   [
+    "You may pass either flat estimate options or a transaction fee object with distribution/messageAllocations.",
+    ""
+   ],
+   [
+    "Example:",
+    "'{\"distribution\":{\"leaderTimeunitsAllocation\":\"100\",\"validatorTimeunitsAllocation\":\"200\",\"rotations\":[\"0\"]}}'"
+   ],
+   [
+    "Message allocation messageType may be \"internal\", \"external\", 0, or 1.",
+    ""
+   ],
+   [
+    "Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages.",
+    ""
+   ],
+   [
+    "--fee-profile <path>",
+    "Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values."
+   ],
+   [
+    "--fee-preset <preset>",
+    "Fee profile appeal posture: low, standard, or high"
+   ],
+   [
+    "--appeal-rounds <count>",
+    "Override fee profile appeal rounds"
+   ],
+   [
+    "--json",
+    "Print the fee estimate as JSON without spinner output"
+   ],
+   [
+    "--include-report",
+    "Include simulation fee accounting/report in the generated estimate output"
+   ],
+   [
+    "--args <args...>",
+    "Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, \"multi word\" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, \"three\"]' dict: '{\"key\": \"value\"}' (default: [])"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer estimate-fees [options] [contractAddress] [method]"
+ },
+ "finalize": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer finalize [options] <txId>"
+ },
+ "finalize-batch": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer finalize-batch [options] <txIds...>"
+ },
+ "init": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--numValidators <numValidators>",
+    "Number of validators (default: \"5\")"
+   ],
+   [
+    "--headless",
+    "Headless mode (default: false)"
+   ],
+   [
+    "--reset-db",
+    "Reset Database (default: false)"
+   ],
+   [
+    "--localnet-version <localnetVersion>",
+    "Select a specific localnet version (minimum: v0.65.0) (default: \"v0.65.0\")"
+   ],
+   [
+    "--ollama",
+    "Enable Ollama container (default: false)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer init [options]"
+ },
+ "lifecycle": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--timestamp <timestamp>",
+    "Evaluate lifecycle at a Unix timestamp"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer lifecycle [options] <txId>"
+ },
+ "localnet": {
+  "arguments": [],
+  "commands": [
+   [
+    "validators",
+    "Manage localnet validators operations"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet [options] [command]"
+ },
+ "localnet validators": {
+  "arguments": [],
+  "commands": [
+   [
+    "get [options]",
+    "Retrieve details of a specific validator or all validators"
+   ],
+   [
+    "delete [options]",
+    "Delete a specific validator or all validators"
+   ],
+   [
+    "count",
+    "Count all validators"
+   ],
+   [
+    "update [options] <validatorAddress>",
+    "Update a validator's details"
+   ],
+   [
+    "create-random [options]",
+    "Create random validators"
+   ],
+   [
+    "create [options]",
+    "Create a new validator"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators [options] [command]"
+ },
+ "localnet validators count": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators count [options]"
+ },
+ "localnet validators create": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--stake <stake>",
+    "Stake amount for the validator (default: 1) (default: \"1\")"
+   ],
+   [
+    "--config <config>",
+    "Optional JSON configuration for the validator (e.g., '{\"max_tokens\": 500, \"temperature\": 0.75}')"
+   ],
+   [
+    "--provider <provider>",
+    "Specify the provider for the validator"
+   ],
+   [
+    "--model <model>",
+    "Specify the model for the validator"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators create [options]"
+ },
+ "localnet validators create-random": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--count <count>",
+    "Number of validators to create (default: \"1\")"
+   ],
+   [
+    "--providers <providers...>",
+    "Space-separated list of provider names (e.g., openai ollama) (default: [])"
+   ],
+   [
+    "--models <models...>",
+    "Space-separated list of model names (e.g., gpt-4 gpt-4o) (default: [])"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators create-random [options]"
+ },
+ "localnet validators delete": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--address <validatorAddress>",
+    "The address of the validator to delete (omit to delete all validators)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators delete [options]"
+ },
+ "localnet validators get": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--address <validatorAddress>",
+    "The address of the validator to retrieve (omit to retrieve all validators)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators get [options]"
+ },
+ "localnet validators update": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--stake <stake>",
+    "New stake for the validator"
+   ],
+   [
+    "--provider <provider>",
+    "New provider for the validator"
+   ],
+   [
+    "--model <model>",
+    "New model for the validator"
+   ],
+   [
+    "--config <config>",
+    "New JSON config for the validator"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer localnet validators update [options] <validatorAddress>"
+ },
+ "network": {
+  "arguments": [],
+  "commands": [
+   [
+    "add [options] <alias>",
+    "Add a custom network profile"
+   ],
+   [
+    "set [network]",
+    "Set the network to use"
+   ],
+   [
+    "info",
+    "Show current network configuration and contract addresses"
+   ],
+   [
+    "list",
+    "List available networks"
+   ],
+   [
+    "remove <alias>",
+    "Remove a custom network profile"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network [options] [command]"
+ },
+ "network add": {
+  "arguments": [
+   [
+    "alias",
+    "Custom network alias"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "--base <built-in-alias>",
+    "Built-in base network alias"
+   ],
+   [
+    "--deployment <path.json>",
+    "Consensus deployments JSON file"
+   ],
+   [
+    "--deployment-key <dot.path>",
+    "Deployment JSON sub-object to scan"
+   ],
+   [
+    "--rpc <url>",
+    "Node RPC URL override"
+   ],
+   [
+    "--consensus-main <addr>",
+    "ConsensusMain contract address override"
+   ],
+   [
+    "--consensus-data <addr>",
+    "ConsensusData contract address override"
+   ],
+   [
+    "--staking <addr>",
+    "Staking contract address override"
+   ],
+   [
+    "--fee-manager <addr>",
+    "FeeManager contract address override"
+   ],
+   [
+    "--rounds-storage <addr>",
+    "RoundsStorage contract address override"
+   ],
+   [
+    "--appeals <addr>",
+    "Appeals contract address override"
+   ],
+   [
+    "--chain-id <n>",
+    "Chain ID override"
+   ],
+   [
+    "--explorer <url>",
+    "Block explorer URL for this custom network (custom networks do NOT inherit the base's explorer, to avoid misleading links)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network add [options] <alias>"
+ },
+ "network info": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network info [options]"
+ },
+ "network list": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network list [options]"
+ },
+ "network remove": {
+  "arguments": [
+   [
+    "alias",
+    "Custom network alias to remove"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network remove [options] <alias>"
+ },
+ "network set": {
+  "arguments": [
+   [
+    "network",
+    "The network to set"
+   ]
+  ],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer network set [options] [network]"
+ },
+ "new": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--path <directory>",
+    "Specify the directory for the new project (default: \".\")"
+   ],
+   [
+    "--overwrite",
+    "Overwrite existing directory if it exists (default: false)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer new [options] <projectName>"
+ },
+ "receipt": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--wait-until <stage>",
+    "Wait for a materialized decision or finalization (decided, finalized) (default: \"finalized\")"
+   ],
+   [
+    "--retries <retries>",
+    "Number of retries (default: 100)"
+   ],
+   [
+    "--interval <interval>",
+    "Interval between retries in milliseconds (default: 5000)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--stdout",
+    "Print only stdout from the receipt"
+   ],
+   [
+    "--stderr",
+    "Print only stderr from the receipt"
+   ],
+   [
+    "--raw",
+    "Show full raw receipt data"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer receipt [options] <txId>"
+ },
+ "schema": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer schema [options] <contractAddress>"
+ },
+ "staking": {
+  "arguments": [],
+  "commands": [
+   [
+    "wizard [options]",
+    "Interactive wizard to become a validator: funds the stake from your wallet or a vesting contract, and signs with a keystore key or a browser wallet (--wallet browser). Every prompt can be supplied by a flag; pass --non-interactive to run scripted with zero prompts"
+   ],
+   [
+    "validator-join [options]",
+    "Join as a validator by staking tokens"
+   ],
+   [
+    "validator-deposit [options] [validator]",
+    "Make an additional deposit to a validator wallet"
+   ],
+   [
+    "validator-exit [options] [validator]",
+    "Exit as a validator by withdrawing shares"
+   ],
+   [
+    "validator-claim [options] [validator]",
+    "Claim validator withdrawals after unbonding period"
+   ],
+   [
+    "validator-prime [options] [validator]",
+    "Prime a validator to prepare their stake record for the next epoch"
+   ],
+   [
+    "prime-all [options]",
+    "Prime all validators that need priming"
+   ],
+   [
+    "set-operator [options] [validator] [operator]",
+    "Rotate a validator operator using a possession proof"
+   ],
+   [
+    "initiate-operator-transfer [options] [validator] [operator]",
+    "Start a two-step operator rotation for a validator wallet"
+   ],
+   [
+    "complete-operator-transfer [options] [validator]",
+    "Finalise a pending operator rotation once its delay has elapsed"
+   ],
+   [
+    "set-identity [options] [validator]",
+    "Set validator identity metadata (moniker, website, socials, etc.). Replaces the whole identity: omitted fields are cleared"
+   ],
+   [
+    "delegator-join [options] [validator]",
+    "Join as a delegator by staking with a validator"
+   ],
+   [
+    "delegator-exit [options] [validator]",
+    "Exit as a delegator by withdrawing shares from a validator"
+   ],
+   [
+    "delegator-claim [options] [validator]",
+    "Claim delegator withdrawals after unbonding period"
+   ],
+   [
+    "validator-info [options] [validator]",
+    "Get information about a validator"
+   ],
+   [
+    "delegation-info [options] [validator]",
+    "Get delegation info for a delegator with a validator"
+   ],
+   [
+    "epoch-info [options]",
+    "Get current epoch and staking parameters"
+   ],
+   [
+    "active-validators [options]",
+    "List validators currently eligible for consensus duties"
+   ],
+   [
+    "joined-validators [options]",
+    "List every validator in the joined registry"
+   ],
+   [
+    "quarantined-validators [options]",
+    "List all quarantined validators"
+   ],
+   [
+    "banned-validators [options]",
+    "List all banned validators"
+   ],
+   [
+    "validators [options]",
+    "List validators with stake, status, and optional explorer performance"
+   ],
+   [
+    "validator-history [options] [validator]",
+    "Show slash and reward history for a validator (default: last 10 epochs)"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking [options] [command]"
+ },
+ "staking active-validators": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking active-validators [options]"
+ },
+ "staking banned-validators": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking banned-validators [options]"
+ },
+ "staking complete-operator-transfer": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet address"
+   ],
+   [
+    "--account <name>",
+    "Account to use (validator owner or pending operator)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking complete-operator-transfer [options] [validator]"
+ },
+ "staking delegation-info": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address (deprecated, use positional arg)"
+   ],
+   [
+    "--delegator <address>",
+    "Delegator address (defaults to signer)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default delegator address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking delegation-info [options] [validator]"
+ },
+ "staking delegator-claim": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address (deprecated, use positional arg)"
+   ],
+   [
+    "--delegator <address>",
+    "Delegator address (defaults to signer)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking delegator-claim [options] [validator]"
+ },
+ "staking delegator-exit": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to exit from (deprecated, use positional arg)"
+   ],
+   [
+    "--shares <shares>",
+    "Number of shares to withdraw"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking delegator-exit [options] [validator]"
+ },
+ "staking delegator-join": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to delegate to (deprecated, use positional arg)"
+   ],
+   [
+    "--amount <amount>",
+    "Amount to stake (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking delegator-join [options] [validator]"
+ },
+ "staking epoch-info": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--epoch <number>",
+    "Show data for specific epoch (current or previous only)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking epoch-info [options]"
+ },
+ "staking initiate-operator-transfer": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet address"
+   ],
+   [
+    "--operator <address>",
+    "Incoming operator address (key must be in the local keystore)"
+   ],
+   [
+    "--operator-account <name>",
+    "Keystore account holding the incoming operator key"
+   ],
+   [
+    "--operator-password <password>",
+    "Password to unlock the incoming operator account"
+   ],
+   [
+    "--account <name>",
+    "Account to use (must be validator owner)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking initiate-operator-transfer [options] [validator] [operator]"
+ },
+ "staking joined-validators": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking joined-validators [options]"
+ },
+ "staking prime-all": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--account <name>",
+    "Account to use (pays gas)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking prime-all [options]"
+ },
+ "staking quarantined-validators": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking quarantined-validators [options]"
+ },
+ "staking set-identity": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--moniker <name>",
+    "Validator display name"
+   ],
+   [
+    "--logo-uri <uri>",
+    "Logo URI"
+   ],
+   [
+    "--website <url>",
+    "Website URL"
+   ],
+   [
+    "--description <text>",
+    "Description"
+   ],
+   [
+    "--email <email>",
+    "Contact email"
+   ],
+   [
+    "--twitter <handle>",
+    "Twitter handle"
+   ],
+   [
+    "--telegram <handle>",
+    "Telegram handle"
+   ],
+   [
+    "--github <handle>",
+    "GitHub handle"
+   ],
+   [
+    "--extra-cid <cid>",
+    "Extra data as IPFS CID or hex bytes (0x...)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (must be validator owner)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking set-identity [options] [validator]"
+ },
+ "staking set-operator": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--operator <address>",
+    "New operator address (deprecated, use positional arg)"
+   ],
+   [
+    "--operator-account <name>",
+    "Keystore account holding the incoming operator key"
+   ],
+   [
+    "--operator-password <password>",
+    "Password to unlock the incoming operator account"
+   ],
+   [
+    "--account <name>",
+    "Account to use (must be validator owner)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking set-operator [options] [validator] [operator]"
+ },
+ "staking validator-claim": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet contract address (deprecated, use positional arg)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-claim [options] [validator]"
+ },
+ "staking validator-deposit": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet contract address (deprecated, use positional arg)"
+   ],
+   [
+    "--amount <amount>",
+    "Amount to deposit (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (must be validator owner)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--force",
+    "Proceed even if self-stake is below the minimum required to become active"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-deposit [options] [validator]"
+ },
+ "staking validator-exit": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator wallet contract address (deprecated, use positional arg)"
+   ],
+   [
+    "--shares <shares>",
+    "Number of shares to withdraw"
+   ],
+   [
+    "--account <name>",
+    "Account to use (must be validator owner)"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-exit [options] [validator]"
+ },
+ "staking validator-history": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address (deprecated, use positional arg)"
+   ],
+   [
+    "--epochs <count>",
+    "Number of recent epochs to fetch (default: 10)"
+   ],
+   [
+    "--from-epoch <epoch>",
+    "Start from this epoch number"
+   ],
+   [
+    "--from-block <block>",
+    "Start from this block number (advanced)"
+   ],
+   [
+    "--all",
+    "Fetch complete history from genesis (slow)"
+   ],
+   [
+    "--limit <count>",
+    "Maximum number of events to show (default: 50)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default validator address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-history [options] [validator]"
+ },
+ "staking validator-info": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address (deprecated, use positional arg)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default validator address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--json",
+    "Output raw validator info as machine-readable JSON"
+   ],
+   [
+    "--debug",
+    "Show raw unfiltered pending deposits/withdrawals"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-info [options] [validator]"
+ },
+ "staking validator-join": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--amount <amount>",
+    "Amount to stake (in wei or with 'eth'/'gen' suffix, e.g., '42000gen')"
+   ],
+   [
+    "--operator <address>",
+    "Operator address for an imported local CLI account (defaults to signer)"
+   ],
+   [
+    "--operator-password <password>",
+    "Password for the selected operator keystore (for non-interactive proof signing)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--force",
+    "Proceed even if self-stake is below the minimum required to become active"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-join [options]"
+ },
+ "staking validator-prime": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to prime (deprecated, use positional arg)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validator-prime [options] [validator]"
+ },
+ "staking validators": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--all",
+    "Include banned validators"
+   ],
+   [
+    "--json",
+    "Output machine-readable JSON"
+   ],
+   [
+    "--sort-by <field>",
+    "Sort validators by stake or uptime (default: stake) (default: \"stake\")"
+   ],
+   [
+    "--explorer-url <url>",
+    "Explorer backend or explorer base URL for optional performance enrichment"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking validators [options]"
+ },
+ "staking wizard": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--account <name>",
+    "Account to use (skip selection)"
+   ],
+   [
+    "--network <network>",
+    "Network to use (skip selection)"
+   ],
+   [
+    "--skip-identity",
+    "Skip identity setup step"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--staking-address <address>",
+    "Staking contract address (overrides chain config)"
+   ],
+   [
+    "--non-interactive",
+    "Run end-to-end with no prompts; every choice must come from a flag"
+   ],
+   [
+    "--yes",
+    "Alias for --non-interactive (assume yes to confirmations)"
+   ],
+   [
+    "--funding-source <source>",
+    "Where the self-stake is funded from: 'wallet' (default) or 'vesting'"
+   ],
+   [
+    "--vesting-contract <address>",
+    "Vesting contract to fund from (with --funding-source vesting)"
+   ],
+   [
+    "--operator <address>",
+    "Operator address for an imported local CLI account (0x...)"
+   ],
+   [
+    "--create-operator <name>",
+    "Create a new operator account and export its keystore"
+   ],
+   [
+    "--operator-same",
+    "Use the owner address as the operator"
+   ],
+   [
+    "--operator-password <password>",
+    "Password for the exported operator keystore (with --create-operator)"
+   ],
+   [
+    "--operator-keystore-out <path>",
+    "Output filename for the exported operator keystore"
+   ],
+   [
+    "--amount <amount>",
+    "Self-stake amount (GEN, e.g. '42' or '42gen')"
+   ],
+   [
+    "--moniker <name>",
+    "Validator display name (enables the identity step)"
+   ],
+   [
+    "--logo-uri <uri>",
+    "Logo URI"
+   ],
+   [
+    "--website <url>",
+    "Website URL"
+   ],
+   [
+    "--description <text>",
+    "Description"
+   ],
+   [
+    "--email <email>",
+    "Contact email"
+   ],
+   [
+    "--twitter <handle>",
+    "Twitter handle"
+   ],
+   [
+    "--telegram <handle>",
+    "Telegram handle"
+   ],
+   [
+    "--github <handle>",
+    "GitHub handle"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer staking wizard [options]"
+ },
+ "stop": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer stop [options]"
+ },
+ "trace": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--round <round>",
+    "Consensus round number (default: 0) (default: 0)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer trace [options] <txId>"
+ },
+ "up": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--reset-validators",
+    "Remove all current validators and create new random ones (default: false)"
+   ],
+   [
+    "--numValidators <numValidators>",
+    "Number of validators (default: \"5\")"
+   ],
+   [
+    "--headless",
+    "Headless mode (default: false)"
+   ],
+   [
+    "--reset-db",
+    "Reset Database (default: false)"
+   ],
+   [
+    "--ollama",
+    "Enable Ollama container (default: false)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer up [options]"
+ },
+ "update": {
+  "arguments": [],
+  "commands": [
+   [
+    "ollama [options]",
+    "Manage Ollama models (update or remove)"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer update [options] [command]"
+ },
+ "update ollama": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--model [model-name]",
+    "Specify the model to update or remove (default: \"\")"
+   ],
+   [
+    "--remove",
+    "Remove the specified model instead of updating"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer update ollama [options]"
+ },
+ "vesting": {
+  "arguments": [],
+  "commands": [
+   [
+    "list [options]",
+    "List beneficiary vesting contracts and state"
+   ],
+   [
+    "delegate [options] [validator]",
+    "Delegate vesting-held tokens to a validator"
+   ],
+   [
+    "undelegate [options] [validator]",
+    "Undelegate all vesting delegation shares from a validator"
+   ],
+   [
+    "claim [options] [validator]",
+    "Claim vesting delegation withdrawals after unbonding period"
+   ],
+   [
+    "withdraw [options]",
+    "Withdraw vested tokens to the beneficiary"
+   ],
+   [
+    "validator",
+    "Vesting-backed validator operations"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting [options] [command]"
+ },
+ "vesting claim": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to claim from (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting claim [options] [validator]"
+ },
+ "vesting delegate": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to delegate to (deprecated, use positional arg)"
+   ],
+   [
+    "--amount <amount>",
+    "Amount to delegate (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting delegate [options] [validator]"
+ },
+ "vesting list": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--beneficiary <address>",
+    "Beneficiary address (defaults to signer)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default beneficiary address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting list [options]"
+ },
+ "vesting undelegate": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator <address>",
+    "Validator address to undelegate from (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting undelegate [options] [validator]"
+ },
+ "vesting validator": {
+  "arguments": [],
+  "commands": [
+   [
+    "create [options] [operator]",
+    "Create a vesting-backed validator"
+   ],
+   [
+    "join [options] [operator]",
+    "Create a vesting-backed validator"
+   ],
+   [
+    "deposit [options] [wallet]",
+    "Deposit more vesting-held tokens to a validator wallet"
+   ],
+   [
+    "exit [options] [wallet]",
+    "Exit vesting validator self-stake by withdrawing shares"
+   ],
+   [
+    "claim [options] [wallet]",
+    "Claim vesting validator withdrawals after unbonding period"
+   ],
+   [
+    "operator-transfer",
+    "Manage vesting validator operator transfers"
+   ],
+   [
+    "set-identity [options] [wallet]",
+    "Set vesting validator identity metadata"
+   ],
+   [
+    "list [options]",
+    "List validator wallets owned by a vesting contract"
+   ],
+   [
+    "status [options]",
+    "Show validator wallets owned by a vesting contract"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator [options] [command]"
+ },
+ "vesting validator claim": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator claim [options] [wallet]"
+ },
+ "vesting validator create": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--operator <address>",
+    "Operator address for an imported local CLI account (deprecated, use positional arg)"
+   ],
+   [
+    "--amount <amount>",
+    "Amount to self-stake (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--force",
+    "Proceed even if self-stake is below the minimum required to become active"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator create [options] [operator]"
+ },
+ "vesting validator deposit": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--amount <amount>",
+    "Amount to deposit (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--force",
+    "Proceed even if self-stake is below the minimum required to become active"
+   ],
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator deposit [options] [wallet]"
+ },
+ "vesting validator exit": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--shares <shares>",
+    "Number of shares to withdraw"
+   ],
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator exit [options] [wallet]"
+ },
+ "vesting validator join": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--operator <address>",
+    "Operator address for an imported local CLI account (deprecated, use positional arg)"
+   ],
+   [
+    "--amount <amount>",
+    "Amount to self-stake (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--force",
+    "Proceed even if self-stake is below the minimum required to become active"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator join [options] [operator]"
+ },
+ "vesting validator list": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--beneficiary <address>",
+    "Beneficiary address (defaults to signer)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default beneficiary address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator list [options]"
+ },
+ "vesting validator operator-transfer": {
+  "arguments": [],
+  "commands": [
+   [
+    "initiate [options] [wallet] [newOperator]",
+    "Initiate a vesting validator operator transfer; the new operator must be an imported local CLI account so its proof of possession can be signed"
+   ],
+   [
+    "complete [options] [wallet]",
+    "Complete a vesting validator operator transfer"
+   ],
+   [
+    "cancel [options] [wallet]",
+    "Cancel a vesting validator operator transfer"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator operator-transfer [options] [command]"
+ },
+ "vesting validator operator-transfer cancel": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator operator-transfer cancel [options] [wallet]"
+ },
+ "vesting validator operator-transfer complete": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator operator-transfer complete [options] [wallet]"
+ },
+ "vesting validator operator-transfer initiate": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--new-operator <address>",
+    "New operator address (deprecated, use positional arg)"
+   ],
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator operator-transfer initiate [options] [wallet] [newOperator]"
+ },
+ "vesting validator set-identity": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--moniker <name>",
+    "Validator display name"
+   ],
+   [
+    "--logo-uri <uri>",
+    "Logo URI"
+   ],
+   [
+    "--website <url>",
+    "Website URL"
+   ],
+   [
+    "--description <text>",
+    "Description"
+   ],
+   [
+    "--email <email>",
+    "Contact email"
+   ],
+   [
+    "--twitter <handle>",
+    "Twitter handle"
+   ],
+   [
+    "--telegram <handle>",
+    "Telegram handle"
+   ],
+   [
+    "--github <handle>",
+    "GitHub handle"
+   ],
+   [
+    "--extra-cid <cid>",
+    "Extra data as IPFS CID or hex bytes (0x...)"
+   ],
+   [
+    "--validator-wallet <address>",
+    "Validator wallet address (deprecated, use positional arg)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator set-identity [options] [wallet]"
+ },
+ "vesting validator status": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--beneficiary <address>",
+    "Beneficiary address (defaults to signer)"
+   ],
+   [
+    "--account <name>",
+    "Account to use (for default beneficiary address)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting validator status [options]"
+ },
+ "vesting withdraw": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--amount <amount>",
+    "Amount to withdraw (in wei or with 'eth'/'gen' suffix)"
+   ],
+   [
+    "--vesting <address>",
+    "Vesting contract address (overrides beneficiary lookup)"
+   ],
+   [
+    "--account <name>",
+    "Account to use"
+   ],
+   [
+    "--password <password>",
+    "Password to unlock account (skips interactive prompt)"
+   ],
+   [
+    "--network <network>",
+    "built-in or custom network alias (see: genlayer network list)"
+   ],
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--factory <address>",
+    "VestingFactory address (overrides AddressManager lookup)"
+   ],
+   [
+    "--address-manager <address>",
+    "AddressManager address (overrides consensus lookup)"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer vesting withdraw [options]"
+ },
+ "wallet": {
+  "arguments": [],
+  "commands": [
+   [
+    "connect [options]",
+    "Start a persistent browser-wallet session (connect once, reuse across commands)"
+   ],
+   [
+    "status",
+    "Show the current browser-wallet session (address, network, heartbeat, queue)"
+   ],
+   [
+    "disconnect",
+    "End the active browser-wallet session"
+   ],
+   [
+    "help [command]",
+    "display help for command"
+   ]
+  ],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer wallet [options] [command]"
+ },
+ "wallet connect": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--network <network>",
+    "Network alias to connect on (defaults to config network)"
+   ],
+   [
+    "--rpc <rpc>",
+    "Override the RPC URL"
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer wallet connect [options]"
+ },
+ "wallet disconnect": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer wallet disconnect [options]"
+ },
+ "wallet status": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer wallet status [options]"
+ },
+ "write": {
+  "arguments": [],
+  "commands": [],
+  "options": [
+   [
+    "--rpc <rpcUrl>",
+    "RPC URL for the network"
+   ],
+   [
+    "--fees <json>",
+    "Transaction fee options JSON passed to genlayer-js."
+   ],
+   [
+    "Example:",
+    "'{\"distribution\":{\"leaderTimeunitsAllocation\":\"100\",\"validatorTimeunitsAllocation\":\"200\",\"rotations\":[\"0\"]}}'"
+   ],
+   [
+    "On fee-enabled networks without a feeValue, omitted fields are filled from the fee estimate;",
+    ""
+   ],
+   [
+    "with no fee flags at all, the estimate-fees estimate for the transaction is sent.",
+    ""
+   ],
+   [
+    "Message allocation messageType may be \"internal\", \"external\", 0, or 1.",
+    ""
+   ],
+   [
+    "Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages.",
+    ""
+   ],
+   [
+    "--fee-profile <path>",
+    "Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values."
+   ],
+   [
+    "--fee-preset <preset>",
+    "Fee profile appeal posture: low, standard, or high"
+   ],
+   [
+    "--appeal-rounds <count>",
+    "Override fee profile appeal rounds"
+   ],
+   [
+    "--fee-value <wei>",
+    "Fee deposit value to send with the transaction"
+   ],
+   [
+    "--max-fee <amount>",
+    "Refuse to send when the fee deposit exceeds this amount (wei, or e.g. 10gen); 'none' removes the limit. Defaults to the 'maxFee' config value, else 10gen."
+   ],
+   [
+    "--gas-limit <gas>",
+    "EVM gas limit; skips gas estimation and sends even if the transaction would revert"
+   ],
+   [
+    "--valid-until <unixTimestamp>",
+    "Unix timestamp after which the transaction is invalid"
+   ],
+   [
+    "--args <args...>",
+    "Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, \"multi word\" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, \"three\"]' dict: '{\"key\": \"value\"}' (default: [])"
+   ],
+   [
+    "--wallet <mode>",
+    "Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L <port>:127.0.0.1:<port>). Defaults to the 'walletMode' config value, else 'keystore'."
+   ],
+   [
+    "-h, --help",
+    "display help for command"
+   ]
+  ],
+  "usage": "genlayer write [options] <contractAddress> <method>"
+ }
+}

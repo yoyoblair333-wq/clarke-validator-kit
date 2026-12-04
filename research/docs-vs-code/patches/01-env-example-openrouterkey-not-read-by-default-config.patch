@@ -1,0 +1,72 @@
+diff --git a/content/validators/env.example b/content/validators/env.example
+index 9922ee5..83abacb 100644
+--- a/content/validators/env.example
++++ b/content/validators/env.example
+@@ -32,19 +32,27 @@ NODE_DATA_PATH=./data
+ NODE_RPC_PORT=9151
+ NODE_OPS_PORT=9153
+ 
+-# LLM API Keys (required for GenVM LLM module)
+-OPENROUTERKEY=
++# LLM API Keys (set at least two providers for the GenVM LLM module)
++# Which variables are read depends on opt/genvm/current/config/genvm-module-llm.yaml.
++# Read by the DEFAULT config (as shipped):
+ HEURISTKEY=
+ ANTHROPICKEY=
+ XAIKEY=
+ GEMINIKEY=
+-ATOMAKEY=
++# OPENAIKEY: in the default config only the `dev` backend reads it, and it
++# calls openrouter.ai, so it takes an OpenRouter key (see GenVM Configuration)
++OPENAIKEY=
++# Read only by the RELEASE config (genvm-modules-llm-release.yaml), after you
++# copy it over genvm-module-llm.yaml (Greybox Setup, step 3). With the default
++# config these are ignored: a node with only OPENROUTERKEY set has no LLM backend.
++OPENROUTERKEY=
+ COMPUT3KEY=
+ IOINTELLIGENCEKEY=
+ LIBERTAI_API_KEY=
+ MORPHEUS_API_KEY=
+-OPENAIKEY=
+ UNHARDCODED_API_KEY=
++# Disabled in both configs unless you set `enabled: true` on its backend
++ATOMAKEY=
+ 
+ # Optional logging level override
+ GENLAYERNODE_LOGGING_LEVEL=INFO
+diff --git a/pages/validators/setup-guide.mdx b/pages/validators/setup-guide.mdx
+index 33cf0d6..d76279a 100644
+--- a/pages/validators/setup-guide.mdx
++++ b/pages/validators/setup-guide.mdx
+@@ -1197,19 +1197,27 @@ NODE_DATA_PATH=./data
+ NODE_RPC_PORT=9151
+ NODE_OPS_PORT=9153
+ 
+-# LLM API Keys (required for GenVM LLM module)
+-OPENROUTERKEY=
++# LLM API Keys (set at least two providers for the GenVM LLM module)
++# Which variables are read depends on opt/genvm/current/config/genvm-module-llm.yaml.
++# Read by the DEFAULT config (as shipped):
+ HEURISTKEY=
+ ANTHROPICKEY=
+ XAIKEY=
+ GEMINIKEY=
+-ATOMAKEY=
++# OPENAIKEY: in the default config only the `dev` backend reads it, and it
++# calls openrouter.ai, so it takes an OpenRouter key (see GenVM Configuration)
++OPENAIKEY=
++# Read only by the RELEASE config (genvm-modules-llm-release.yaml), after you
++# copy it over genvm-module-llm.yaml (Greybox Setup, step 3). With the default
++# config these are ignored: a node with only OPENROUTERKEY set has no LLM backend.
++OPENROUTERKEY=
+ COMPUT3KEY=
+ IOINTELLIGENCEKEY=
+ LIBERTAI_API_KEY=
+ MORPHEUS_API_KEY=
+-OPENAIKEY=
+ UNHARDCODED_API_KEY=
++# Disabled in both configs unless you set `enabled: true` on its backend
++ATOMAKEY=
+ 
+ # Optional logging level override
+ GENLAYERNODE_LOGGING_LEVEL=INFO

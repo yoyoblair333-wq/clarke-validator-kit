@@ -1,0 +1,877 @@
+diff --git a/pages/api-references/genlayer-cli/_meta.json b/pages/api-references/genlayer-cli/_meta.json
+index 0edde34..5509a94 100644
+--- a/pages/api-references/genlayer-cli/_meta.json
++++ b/pages/api-references/genlayer-cli/_meta.json
+@@ -6,6 +6,7 @@
+   "configuration": "Configuration",
+   "accounts": "Accounts",
+   "staking": "Staking",
++  "vesting": "Vesting",
+   "localnet": "Localnet",
+   "finalize": "finalize",
+   "finalize-batch": "finalize-batch"
+diff --git a/pages/api-references/genlayer-cli/accounts/balances.mdx b/pages/api-references/genlayer-cli/accounts/balances.mdx
+new file mode 100644
+index 0000000..16c32c0
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/accounts/balances.mdx
+@@ -0,0 +1,19 @@
++---
++title: balances
++---
++
++Show wallet + vesting balances and committed stake (read-only)
++
++### Usage
++
++`$ genlayer balances [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --beneficiary &lt;address&gt; | Address to inspect (defaults to the active account, no unlock) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --account &lt;name&gt; | Account whose address to use (no unlock) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/_meta.json b/pages/api-references/genlayer-cli/configuration/_meta.json
+index 29713c3..4ed0649 100644
+--- a/pages/api-references/genlayer-cli/configuration/_meta.json
++++ b/pages/api-references/genlayer-cli/configuration/_meta.json
+@@ -1,4 +1,5 @@
+ {
+   "config": "config",
+-  "network": "network"
+-}
+\ No newline at end of file
++  "network": "network",
++  "wallet": "wallet"
++}
+diff --git a/pages/api-references/genlayer-cli/configuration/network/add.mdx b/pages/api-references/genlayer-cli/configuration/network/add.mdx
+new file mode 100644
+index 0000000..3bd34fe
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/configuration/network/add.mdx
+@@ -0,0 +1,31 @@
++---
++title: network add
++---
++
++Add a custom network profile
++
++### Usage
++
++`$ genlayer network add [options] <alias>`
++
++### Arguments
++
++- `<alias>`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --base &lt;built-in-alias&gt; | Built-in base network alias | Yes |  |
++|  | --deployment &lt;path.json&gt; | Consensus deployments JSON file | No |  |
++|  | --deployment-key &lt;dot.path&gt; | Deployment JSON sub-object to scan | No |  |
++|  | --rpc &lt;url&gt; | Node RPC URL override | No |  |
++|  | --consensus-main &lt;addr&gt; | ConsensusMain contract address override | No |  |
++|  | --consensus-data &lt;addr&gt; | ConsensusData contract address override | No |  |
++|  | --staking &lt;addr&gt; | Staking contract address override | No |  |
++|  | --fee-manager &lt;addr&gt; | FeeManager contract address override | No |  |
++|  | --rounds-storage &lt;addr&gt; | RoundsStorage contract address override | No |  |
++|  | --appeals &lt;addr&gt; | Appeals contract address override | No |  |
++|  | --chain-id &lt;n&gt; | Chain ID override | No |  |
++|  | --explorer &lt;url&gt; | Block explorer URL for this custom network (custom networks do NOT inherit the base's explorer, to avoid misleading links) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/network/remove.mdx b/pages/api-references/genlayer-cli/configuration/network/remove.mdx
+new file mode 100644
+index 0000000..2abb299
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/configuration/network/remove.mdx
+@@ -0,0 +1,19 @@
++---
++title: network remove
++---
++
++Remove a custom network profile
++
++### Usage
++
++`$ genlayer network remove [options] <alias>`
++
++### Arguments
++
++- `<alias>`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/wallet/connect.mdx b/pages/api-references/genlayer-cli/configuration/wallet/connect.mdx
+new file mode 100644
+index 0000000..a5da010
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/configuration/wallet/connect.mdx
+@@ -0,0 +1,17 @@
++---
++title: wallet connect
++---
++
++Start a persistent browser-wallet session (connect once, reuse across commands)
++
++### Usage
++
++`$ genlayer wallet connect [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --network &lt;network&gt; | Network alias to connect on (defaults to config network) | No |  |
++|  | --rpc &lt;rpc&gt; | Override the RPC URL | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/wallet/disconnect.mdx b/pages/api-references/genlayer-cli/configuration/wallet/disconnect.mdx
+new file mode 100644
+index 0000000..8c2554e
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/configuration/wallet/disconnect.mdx
+@@ -0,0 +1,15 @@
++---
++title: wallet disconnect
++---
++
++End the active browser-wallet session
++
++### Usage
++
++`$ genlayer wallet disconnect [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/configuration/wallet/status.mdx b/pages/api-references/genlayer-cli/configuration/wallet/status.mdx
+new file mode 100644
+index 0000000..00bdea3
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/configuration/wallet/status.mdx
+@@ -0,0 +1,15 @@
++---
++title: wallet status
++---
++
++Show the current browser-wallet session (address, network, heartbeat, queue)
++
++### Usage
++
++`$ genlayer wallet status [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/complete-operator-transfer.mdx b/pages/api-references/genlayer-cli/staking/staking/complete-operator-transfer.mdx
+new file mode 100644
+index 0000000..9d7d1b2
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/staking/staking/complete-operator-transfer.mdx
+@@ -0,0 +1,25 @@
++---
++title: staking complete-operator-transfer
++---
++
++Finalise a pending operator rotation once its delay has elapsed
++
++### Usage
++
++`$ genlayer staking complete-operator-transfer [options] [validator]`
++
++### Arguments
++
++- `[validator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator &lt;address&gt; | Validator wallet address | No |  |
++|  | --account &lt;name&gt; | Account to use (validator owner or pending operator) | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/initiate-operator-transfer.mdx b/pages/api-references/genlayer-cli/staking/staking/initiate-operator-transfer.mdx
+new file mode 100644
+index 0000000..e4d8db9
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/staking/staking/initiate-operator-transfer.mdx
+@@ -0,0 +1,29 @@
++---
++title: staking initiate-operator-transfer
++---
++
++Start a two-step operator rotation for a validator wallet
++
++### Usage
++
++`$ genlayer staking initiate-operator-transfer [options] [validator] [operator]`
++
++### Arguments
++
++- `[validator]`
++- `[operator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator &lt;address&gt; | Validator wallet address | No |  |
++|  | --operator &lt;address&gt; | Incoming operator address (key must be in the local keystore) | No |  |
++|  | --operator-account &lt;name&gt; | Keystore account holding the incoming operator key | No |  |
++|  | --operator-password &lt;password&gt; | Password to unlock the incoming operator account | No |  |
++|  | --account &lt;name&gt; | Account to use (must be validator owner) | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/staking/staking/joined-validators.mdx b/pages/api-references/genlayer-cli/staking/staking/joined-validators.mdx
+new file mode 100644
+index 0000000..2485944
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/staking/staking/joined-validators.mdx
+@@ -0,0 +1,18 @@
++---
++title: staking joined-validators
++---
++
++List every validator in the joined registry
++
++### Usage
++
++`$ genlayer staking joined-validators [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --staking-address &lt;address&gt; | Staking contract address (overrides chain config) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/transactions/estimate-fees.mdx b/pages/api-references/genlayer-cli/transactions/estimate-fees.mdx
+new file mode 100644
+index 0000000..c39233e
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/transactions/estimate-fees.mdx
+@@ -0,0 +1,28 @@
++---
++title: estimate-fees
++---
++
++Build a transaction fee preset, optionally from a Studio/localnet write simulation
++
++### Usage
++
++`$ genlayer estimate-fees [options] [contractAddress] [method]`
++
++### Arguments
++
++- `[contractAddress]`
++- `[method]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --fees &lt;json&gt; | Fee estimate options JSON passed to genlayer-js estimateTransactionFees. You may pass either flat estimate options or a transaction fee object with distribution/messageAllocations. Example: '\{"distribution":\{"leaderTimeunitsAllocation":"100","validatorTimeunitsAllocation":"200","rotations":["0"]\}\}' Message allocation messageType may be "internal", "external", 0, or 1. Use callKeyMethod for internal messages, or callKeySelector/callKeyCalldata for external messages. | No |  |
++|  | --fee-profile &lt;path&gt; | Path to a fee profile generated by gltest --fee-profile. Deploy uses the profile deploy entry; write and targeted estimate-fees use the matching method entry. --fees can still be provided to override profile values. | No |  |
++|  | --fee-preset &lt;preset&gt; | Fee profile appeal posture: low, standard, or high | No |  |
++|  | --appeal-rounds &lt;count&gt; | Override fee profile appeal rounds | No |  |
++|  | --json | Print the fee estimate as JSON without spinner output | No |  |
++|  | --include-report | Include simulation fee accounting/report in the generated estimate output | No |  |
++|  | --args &lt;args...&gt; | Contract arguments. Supported types: bool: true, false null: null int: 42, -1, 0x1a (large values auto-use BigInt) str: hello, "multi word" address: 0x6857...a0 (40 hex chars) or addr#6857...a0 bytes: b#deadbeef array: '[1, 2, "three"]' dict: '\{"key": "value"\}' | No | `[]` |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/transactions/lifecycle.mdx b/pages/api-references/genlayer-cli/transactions/lifecycle.mdx
+new file mode 100644
+index 0000000..ba409a8
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/transactions/lifecycle.mdx
+@@ -0,0 +1,21 @@
++---
++title: lifecycle
++---
++
++Advanced: inspect raw stored/projected lifecycle and resolution action
++
++### Usage
++
++`$ genlayer lifecycle [options] <txId>`
++
++### Arguments
++
++- `<txId>`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --timestamp &lt;timestamp&gt; | Evaluate lifecycle at a Unix timestamp | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/_meta.json b/pages/api-references/genlayer-cli/vesting/_meta.json
+new file mode 100644
+index 0000000..4566a4a
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/_meta.json
+@@ -0,0 +1,3 @@
++{
++  "vesting": "vesting"
++}
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/claim.mdx b/pages/api-references/genlayer-cli/vesting/vesting/claim.mdx
+new file mode 100644
+index 0000000..0d068d8
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/claim.mdx
+@@ -0,0 +1,28 @@
++---
++title: vesting claim
++---
++
++Claim vesting delegation withdrawals after unbonding period
++
++### Usage
++
++`$ genlayer vesting claim [options] [validator]`
++
++### Arguments
++
++- `[validator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator &lt;address&gt; | Validator address to claim from (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/delegate.mdx b/pages/api-references/genlayer-cli/vesting/vesting/delegate.mdx
+new file mode 100644
+index 0000000..e37441d
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/delegate.mdx
+@@ -0,0 +1,29 @@
++---
++title: vesting delegate
++---
++
++Delegate vesting-held tokens to a validator
++
++### Usage
++
++`$ genlayer vesting delegate [options] [validator]`
++
++### Arguments
++
++- `[validator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator &lt;address&gt; | Validator address to delegate to (deprecated, use positional arg) | No |  |
++|  | --amount &lt;amount&gt; | Amount to delegate (in wei or with 'eth'/'gen' suffix) | Yes |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/list.mdx b/pages/api-references/genlayer-cli/vesting/vesting/list.mdx
+new file mode 100644
+index 0000000..3613132
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/list.mdx
+@@ -0,0 +1,21 @@
++---
++title: vesting list
++---
++
++List beneficiary vesting contracts and state
++
++### Usage
++
++`$ genlayer vesting list [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --beneficiary &lt;address&gt; | Beneficiary address (defaults to signer) | No |  |
++|  | --account &lt;name&gt; | Account to use (for default beneficiary address) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/undelegate.mdx b/pages/api-references/genlayer-cli/vesting/vesting/undelegate.mdx
+new file mode 100644
+index 0000000..c1c602c
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/undelegate.mdx
+@@ -0,0 +1,28 @@
++---
++title: vesting undelegate
++---
++
++Undelegate all vesting delegation shares from a validator
++
++### Usage
++
++`$ genlayer vesting undelegate [options] [validator]`
++
++### Arguments
++
++- `[validator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator &lt;address&gt; | Validator address to undelegate from (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/claim.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/claim.mdx
+new file mode 100644
+index 0000000..8b359a8
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/claim.mdx
+@@ -0,0 +1,28 @@
++---
++title: vesting validator claim
++---
++
++Claim vesting validator withdrawals after unbonding period
++
++### Usage
++
++`$ genlayer vesting validator claim [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/create.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/create.mdx
+new file mode 100644
+index 0000000..a4adba6
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/create.mdx
+@@ -0,0 +1,30 @@
++---
++title: vesting validator create
++---
++
++Create a vesting-backed validator
++
++### Usage
++
++`$ genlayer vesting validator create [options] [operator]`
++
++### Arguments
++
++- `[operator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --operator &lt;address&gt; | Operator address for an imported local CLI account (deprecated, use positional arg) | No |  |
++|  | --amount &lt;amount&gt; | Amount to self-stake (in wei or with 'eth'/'gen' suffix) | Yes |  |
++|  | --force | Proceed even if self-stake is below the minimum required to become active | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/deposit.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/deposit.mdx
+new file mode 100644
+index 0000000..614ede9
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/deposit.mdx
+@@ -0,0 +1,30 @@
++---
++title: vesting validator deposit
++---
++
++Deposit more vesting-held tokens to a validator wallet
++
++### Usage
++
++`$ genlayer vesting validator deposit [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --amount &lt;amount&gt; | Amount to deposit (in wei or with 'eth'/'gen' suffix) | Yes |  |
++|  | --force | Proceed even if self-stake is below the minimum required to become active | No |  |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/exit.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/exit.mdx
+new file mode 100644
+index 0000000..8c331a2
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/exit.mdx
+@@ -0,0 +1,29 @@
++---
++title: vesting validator exit
++---
++
++Exit vesting validator self-stake by withdrawing shares
++
++### Usage
++
++`$ genlayer vesting validator exit [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --shares &lt;shares&gt; | Number of shares to withdraw | Yes |  |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/join.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/join.mdx
+new file mode 100644
+index 0000000..d076d6f
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/join.mdx
+@@ -0,0 +1,30 @@
++---
++title: vesting validator join
++---
++
++Create a vesting-backed validator
++
++### Usage
++
++`$ genlayer vesting validator join [options] [operator]`
++
++### Arguments
++
++- `[operator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --operator &lt;address&gt; | Operator address for an imported local CLI account (deprecated, use positional arg) | No |  |
++|  | --amount &lt;amount&gt; | Amount to self-stake (in wei or with 'eth'/'gen' suffix) | Yes |  |
++|  | --force | Proceed even if self-stake is below the minimum required to become active | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/list.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/list.mdx
+new file mode 100644
+index 0000000..9cdc9e7
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/list.mdx
+@@ -0,0 +1,22 @@
++---
++title: vesting validator list
++---
++
++List validator wallets owned by a vesting contract
++
++### Usage
++
++`$ genlayer vesting validator list [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --beneficiary &lt;address&gt; | Beneficiary address (defaults to signer) | No |  |
++|  | --account &lt;name&gt; | Account to use (for default beneficiary address) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/cancel.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/cancel.mdx
+new file mode 100644
+index 0000000..504afe5
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/cancel.mdx
+@@ -0,0 +1,28 @@
++---
++title: vesting validator operator-transfer cancel
++---
++
++Cancel a vesting validator operator transfer
++
++### Usage
++
++`$ genlayer vesting validator operator-transfer cancel [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/complete.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/complete.mdx
+new file mode 100644
+index 0000000..20af875
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/complete.mdx
+@@ -0,0 +1,28 @@
++---
++title: vesting validator operator-transfer complete
++---
++
++Complete a vesting validator operator transfer
++
++### Usage
++
++`$ genlayer vesting validator operator-transfer complete [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/initiate.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/initiate.mdx
+new file mode 100644
+index 0000000..379073b
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/operator-transfer/initiate.mdx
+@@ -0,0 +1,30 @@
++---
++title: vesting validator operator-transfer initiate
++---
++
++Initiate a vesting validator operator transfer; the new operator must be an imported local CLI account so its proof of possession can be signed
++
++### Usage
++
++`$ genlayer vesting validator operator-transfer initiate [options] [wallet] [newOperator]`
++
++### Arguments
++
++- `[wallet]`
++- `[newOperator]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --new-operator &lt;address&gt; | New operator address (deprecated, use positional arg) | No |  |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/set-identity.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/set-identity.mdx
+new file mode 100644
+index 0000000..2379836
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/set-identity.mdx
+@@ -0,0 +1,37 @@
++---
++title: vesting validator set-identity
++---
++
++Set vesting validator identity metadata
++
++### Usage
++
++`$ genlayer vesting validator set-identity [options] [wallet]`
++
++### Arguments
++
++- `[wallet]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --moniker &lt;name&gt; | Validator display name | No |  |
++|  | --logo-uri &lt;uri&gt; | Logo URI | No |  |
++|  | --website &lt;url&gt; | Website URL | No |  |
++|  | --description &lt;text&gt; | Description | No |  |
++|  | --email &lt;email&gt; | Contact email | No |  |
++|  | --twitter &lt;handle&gt; | Twitter handle | No |  |
++|  | --telegram &lt;handle&gt; | Telegram handle | No |  |
++|  | --github &lt;handle&gt; | GitHub handle | No |  |
++|  | --extra-cid &lt;cid&gt; | Extra data as IPFS CID or hex bytes (0x...) | No |  |
++|  | --validator-wallet &lt;address&gt; | Validator wallet address (deprecated, use positional arg) | No |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/validator/status.mdx b/pages/api-references/genlayer-cli/vesting/vesting/validator/status.mdx
+new file mode 100644
+index 0000000..8ce0d44
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/validator/status.mdx
+@@ -0,0 +1,22 @@
++---
++title: vesting validator status
++---
++
++Show validator wallets owned by a vesting contract
++
++### Usage
++
++`$ genlayer vesting validator status [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --beneficiary &lt;address&gt; | Beneficiary address (defaults to signer) | No |  |
++|  | --account &lt;name&gt; | Account to use (for default beneficiary address) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++| -h | --help | display help for command | No |  |
+diff --git a/pages/api-references/genlayer-cli/vesting/vesting/withdraw.mdx b/pages/api-references/genlayer-cli/vesting/vesting/withdraw.mdx
+new file mode 100644
+index 0000000..89620e7
+--- /dev/null
++++ b/pages/api-references/genlayer-cli/vesting/vesting/withdraw.mdx
+@@ -0,0 +1,24 @@
++---
++title: vesting withdraw
++---
++
++Withdraw vested tokens to the beneficiary
++
++### Usage
++
++`$ genlayer vesting withdraw [options]`
++
++### Options
++
++| Short | Long | Description | Required | Default |
++| --- | --- | --- | :---: | --- |
++|  | --amount &lt;amount&gt; | Amount to withdraw (in wei or with 'eth'/'gen' suffix) | Yes |  |
++|  | --vesting &lt;address&gt; | Vesting contract address (overrides beneficiary lookup) | No |  |
++|  | --account &lt;name&gt; | Account to use | No |  |
++|  | --password &lt;password&gt; | Password to unlock account (skips interactive prompt) | No |  |
++|  | --network &lt;network&gt; | built-in or custom network alias (see: genlayer network list) | No |  |
++|  | --rpc &lt;rpcUrl&gt; | RPC URL for the network | No |  |
++|  | --factory &lt;address&gt; | VestingFactory address (overrides AddressManager lookup) | No |  |
++|  | --address-manager &lt;address&gt; | AddressManager address (overrides consensus lookup) | No |  |
++|  | --wallet &lt;mode&gt; | Signing mode: 'keystore' or 'browser' (sign in MetaMask via a local bridge; forward the port for remote/SSH: ssh -L &lt;port&gt;:127.0.0.1:&lt;port&gt;). Defaults to the 'walletMode' config value, else 'keystore'. | No |  |
++| -h | --help | display help for command | No |  |
