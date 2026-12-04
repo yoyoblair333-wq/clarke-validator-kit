@@ -1,0 +1,53 @@
+# Modelled on GenVM's default LLM config (modules/install/config/genvm-module-llm.yaml,
+# v0.3.0-rc7, as quoted in research/docs-vs-code/data/genvm_evidence.txt) plus the
+# `dev` backend the node release still ships (finding F02). Models trimmed.
+lua_script_path: ${exeDir}/../config/genvm-llm-default.lua
+backends:
+  dev:
+    host: https://openrouter.ai/api
+    provider: openai-compatible
+    key: ${ENV[OPENAIKEY]}
+    meta:
+      priority: 100
+    models:
+      openai/gpt-4o-mini:
+        supports_json: true
+  openai:
+    enabled: false
+    host: https://api.openai.com
+    provider: openai-compatible
+    key: ${ENV[OPENAIKEY]}
+    models:
+      gpt-4o-mini: {supports_json: true}
+  heurist:
+    host: https://llm-gateway.heurist.xyz
+    provider: openai-compatible
+    key: ${ENV[HEURISTKEY]}
+    models:
+      meta-llama/llama-3.3-70b-instruct: {supports_json: true}
+  anthropic:
+    enabled: true
+    host: https://api.anthropic.com
+    provider: anthropic
+    key: ${ENV[ANTHROPICKEY]}
+    models:
+      claude-haiku-4-5: {supports_json: true}
+  xai:
+    host: https://api.x.ai
+    provider: openai-compatible
+    key: ${ENV[XAIKEY]}
+    models:
+      grok-3-mini: {supports_json: true}
+  google:
+    host: https://generativelanguage.googleapis.com
+    provider: google
+    key: ${ENV[GEMINIKEY]}
+    models:
+      gemini-2.5-flash: {supports_json: true}
+  atoma:
+    enabled: false
+    host: https://api.atoma.network
+    provider: openai-compatible
+    key: ${ENV[ATOMAKEY]}
+    models:
+      meta-llama/Llama-3.3-70B-Instruct: {}
