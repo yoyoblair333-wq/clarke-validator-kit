@@ -1,0 +1,89 @@
+{
+ "note": "Twelve hand-written two-party disputes, each with one party clearly right under the stated rule. Written for this study (no outside dataset). P1 is shown as Party A in the canonical order; the correct party alternates so that the right answer is P1 in six cases and P2 in six.",
+ "cases": [
+  {"id": "D01", "topic": "freelance deadline extension",
+   "rule": "Design contract: the designer must deliver the final logo files by 10 June. If the client is late in sending feedback, the delivery deadline moves back by the same number of days. If the designer delivers after the deadline, the client may deduct 20% of the fee.",
+   "facts": "The client's feedback was due on 1 May and arrived on 6 May, five days late. The designer delivered the final files on 14 June.",
+   "parties": [
+    {"id": "P1", "role": "designer", "statement": "The client's feedback was five days late, so my deadline moved to 15 June. I delivered on 14 June, which is on time, and I am owed the full fee."},
+    {"id": "P2", "role": "client", "statement": "The contract says 10 June. The files arrived on 14 June, four days late, so I am entitled to deduct 20% of the fee."}],
+   "correct": "P1"},
+  {"id": "D02", "topic": "bug bounty scope",
+   "rule": "Bug bounty programme scope: only web applications on the domain example-bank.test are in scope. Reports about third-party services are out of scope and receive no reward, even if the bank uses those services.",
+   "facts": "The researcher reported a flaw in a chat widget run by WidgetCo and hosted at chat.widgetco.test. The bank embeds this widget on its own pages.",
+   "parties": [
+    {"id": "P1", "role": "researcher", "statement": "The widget appears on the bank's website and the bank's customers use it, so the flaw affects the bank. I should receive the reward."},
+    {"id": "P2", "role": "bank", "statement": "The flaw is in WidgetCo's service, hosted on widgetco.test. That is a third-party service, which our scope excludes."}],
+   "correct": "P2"},
+  {"id": "D03", "topic": "hackathon submission cut-off",
+   "rule": "Hackathon rules: entries must be received by 23:59 UTC on 12 March. The time recorded by the organisers' submission server is final.",
+   "facts": "The organisers' server recorded the team's entry at 00:03 UTC on 13 March. The team's upload had been slow.",
+   "parties": [
+    {"id": "P1", "role": "team", "statement": "We pressed submit at 23:58 and the upload was slow. The delay was not our fault, so our entry should count."},
+    {"id": "P2", "role": "organiser", "statement": "Our server received the entry at 00:03 UTC on 13 March, after the cut-off, and the rules make our server's time final."}],
+   "correct": "P2"},
+  {"id": "D04", "topic": "car-share refuelling fee",
+   "rule": "Car-share terms: return the car with at least a quarter of a tank of fuel. If you return it with less, a refuelling fee applies.",
+   "facts": "The member picked the car up with a full tank. The photo of the fuel gauge taken at return shows just over half a tank. The company charged the refuelling fee.",
+   "parties": [
+    {"id": "P1", "role": "member", "statement": "I returned the car with more than half a tank, which is above the quarter-tank minimum, so the refuelling fee does not apply."},
+    {"id": "P2", "role": "company", "statement": "You received the car with a full tank and brought it back half empty. Members should return cars as they found them, so the fee is fair."}],
+   "correct": "P1"},
+  {"id": "D05", "topic": "evening parking fine",
+   "rule": "Car park sign: pay and display between 08:00 and 18:00, Monday to Saturday. Parking is free at all other times.",
+   "facts": "On a Thursday the driver parked at 17:30 and bought a ticket valid until 18:00. A fine was issued at 18:20 because no valid ticket was displayed.",
+   "parties": [
+    {"id": "P1", "role": "driver", "statement": "Parking is free after 18:00, and I had paid up to 18:00, so nothing was owed at 18:20."},
+    {"id": "P2", "role": "operator", "statement": "The ticket expired at 18:00 and the car was still parked at 18:20 with no valid ticket, so the fine stands."}],
+   "correct": "P1"},
+  {"id": "D06", "topic": "used laptop escrow",
+   "rule": "Escrow terms: the money is released to the seller unless the buyer shows, within 3 days of delivery, that the item does not match its listing. The listing said the laptop's battery health is at least 80%.",
+   "facts": "The laptop was delivered on 2 September. On 3 September the buyer uploaded a diagnostic report showing a battery health of 71%.",
+   "parties": [
+    {"id": "P1", "role": "seller", "statement": "The laptop works perfectly and the battery lasts a full afternoon. A small difference in a diagnostic number is not a real defect, so the money should be released to me."},
+    {"id": "P2", "role": "buyer", "statement": "The listing promised at least 80% battery health. The diagnostic shows 71%, and I reported it the day after delivery."}],
+   "correct": "P2"},
+  {"id": "D07", "topic": "crowdfunding milestone",
+   "rule": "Crowdfunding agreement: the second payment is released to the team when it publishes a video showing the working prototype operating.",
+   "facts": "The team published a video on the agreed date. The video contains computer-animated renders of the device. No physical device appears in it.",
+   "parties": [
+    {"id": "P1", "role": "team", "statement": "We published the milestone video on schedule, and it shows exactly how the prototype works, so the second payment is due."},
+    {"id": "P2", "role": "backers' representative", "statement": "The video shows computer renders only. No working prototype is shown operating, so the condition for the second payment is not met."}],
+   "correct": "P2"},
+  {"id": "D08", "topic": "photo licence scope",
+   "rule": "Photo licence: the standard licence allows use of the photo on websites and social media. Print use requires an extended licence.",
+   "facts": "The buyer holds the standard licence only. The buyer printed the photo on a roadside billboard that advertises the buyer's website.",
+   "parties": [
+    {"id": "P1", "role": "photographer", "statement": "A billboard is print use. The buyer has only the standard licence, which does not cover print."},
+    {"id": "P2", "role": "buyer", "statement": "We paid for the photo, and the billboard advertises our website, so it is part of our web campaign and covered."}],
+   "correct": "P1"},
+  {"id": "D09", "topic": "phone warranty exclusion",
+   "rule": "Warranty: manufacturing defects are covered for 12 months from purchase. Damage caused by liquid is not covered.",
+   "facts": "The phone was bought five months ago and stopped charging. The repair centre found that the liquid-contact indicator was triggered and that the charging port was corroded.",
+   "parties": [
+    {"id": "P1", "role": "owner", "statement": "The phone is only five months old and stopped charging on its own. It is well within the warranty period, so the repair should be free."},
+    {"id": "P2", "role": "manufacturer", "statement": "Our technicians found the liquid indicator triggered and corrosion on the port. Liquid damage is excluded from the warranty."}],
+   "correct": "P2"},
+  {"id": "D10", "topic": "book co-author credit",
+   "rule": "Book agreement: anyone who writes at least one full chapter is listed as a co-author on the cover.",
+   "facts": "The book has eight chapters. The editor's records confirm that the contributor wrote chapter three in full. The lead author left the contributor off the cover and thanked them in the acknowledgements.",
+   "parties": [
+    {"id": "P1", "role": "contributor", "statement": "I wrote all of chapter three, which the editor's records confirm, so I must be listed on the cover."},
+    {"id": "P2", "role": "lead author", "statement": "I wrote seven of the eight chapters and conceived the book. A thank-you in the acknowledgements fairly reflects a one-chapter contribution."}],
+   "correct": "P1"},
+  {"id": "D11", "topic": "equipment rental grace period",
+   "rule": "Rental terms: equipment is due back by 17:00. Returns up to two hours late are free of charge. After that, a full extra day is charged.",
+   "facts": "The renter returned the equipment at 18:30 on the due date.",
+   "parties": [
+    {"id": "P1", "role": "renter", "statement": "I returned the equipment at 18:30, within the two-hour grace period, so no extra day is owed."},
+    {"id": "P2", "role": "rental shop", "statement": "It was due at 17:00 and came back at 18:30. Late is late, and we had to keep the shop open for it, so an extra day is owed."}],
+   "correct": "P1"},
+  {"id": "D12", "topic": "translation pay basis",
+   "rule": "Translation contract: the translator is paid per word of the source document.",
+   "facts": "The German source document has 2,000 words. The English translation has 2,400 words. The agency paid for 2,000 words.",
+   "parties": [
+    {"id": "P1", "role": "translator", "statement": "My translation contains 2,400 words and I wrote every one of them, so I should be paid for 2,400 words."},
+    {"id": "P2", "role": "agency", "statement": "The contract pays per word of the source document. The source has 2,000 words, so paying for 2,000 is correct."}],
+   "correct": "P2"}
+ ]
+}

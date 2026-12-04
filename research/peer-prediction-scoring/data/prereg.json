@@ -1,0 +1,53 @@
+{
+ "study": "research/peer-prediction-scoring",
+ "written_at_utc": "2026-12-04T23:23:32Z",
+ "written_before": "any peer-prediction score, accuracy or correlation was computed. The only look at the data before this file was the split-count pre-check (counts of rounds with at least one disagree vote, per source), which the brief requires.",
+ "kit_commit": "b1dfce61c5df88f50941a874bde3af6a7e47caa6",
+ "precheck_seen": {
+  "rounds_with_a_disagree_vote_from_study_tables": {
+   "jury-vs-single": 22,
+   "prediction-market-resolution (transactions)": 23,
+   "token-verification-benchmark (transactions)": 2,
+   "judge-bias-replication (seat votes)": 2,
+   "multilingual-consensus": "150 disagree seat votes, mostly on the two borderline cases that have no gold label"
+  },
+  "stop_rule": "if fewer than 15 gold-labelled rounds have a split among validators, stop and report that as the finding",
+  "token-verification-benchmark": "its saved receipts carry no seat addresses (0 of 370 seats in the receipts atlas), so its votes cannot be attributed to validators; it is counted in the pre-check and excluded from every validator-level number"
+ },
+ "unit": {
+  "item": "one consensus round (transaction hash, round index) of a gold-labelled transaction from jury-vs-single, judge-bias-replication, multilingual-consensus (clear cases only; borderline cases have no gold) or prediction-market-resolution. Every round of a rotated transaction is its own item, because each has its own leader proposal.",
+  "report": "a validator-role seat's vote on the leader's proposal: agree = 1 (endorse), disagree = 0 (reject). Idle (cancelled at quorum), timeout and the leader's check of its own output are not reports. The leader's proposal is not a report.",
+  "why_votes_not_labels": "On GenLayer a validator's public output is its vote on the leader's proposal; for three-way labels a disagree vote does not say which other label the validator had. Votes are fully observed in every source.",
+  "validator": "a studionet validator address (20 exist)."
+ },
+ "gold": {
+  "proposal_correct": "leader's label equals the study's gold label (jury-vs-single gold; judge-bias-replication correct party; multilingual-consensus expected; prediction-market-resolution expected). Abstain or invalid labels (UNKNOWN, UNCLEAR, NO_VERDICT, INVALID, TIE, invalid) count as incorrect proposals.",
+  "vote_correct": "endorse if the proposal is correct, reject if it is not.",
+  "gold_accuracy": "share of a validator's reports that are vote_correct.",
+  "sensitivity": "drop rounds whose leader proposal is an abstain or invalid label."
+ },
+ "scores": {
+  "CA": "Correlated Agreement (Shnayder, Agarwal, Frongillo, Parkes 2016), deterministic expected-penalty form. Delta(x,y) = P(x,y) - P(x)P(y) over all ordered pairs of real reports on the same item; S(x,y) = 1 if Delta > 0 else 0. For validator i, item t, peer j (another real reporter on t): S(r_i^t, r_j^t) - sum_{x,y} S(x,y) f_i^{-t}(x) f_j^{-t}(y), with f^{-t} the agent's report frequencies over its other items. Pairs where either agent has no other item are skipped. Score = mean over pairs, exact rational arithmetic, published as floor(score * 10^6) (ppm).",
+  "DMI": "Determinant mutual information (Kong 2020), coded separately. For each pair of validators sharing >= 4 items: shared items sorted by id, alternated into halves A and B, 2x2 report-count matrices M_A, M_B; pair score det(M_A) det(M_B) / (|A|^2 |B|^2). Validator score = mean over its eligible pairs. Secondary: claims are judged on CA.",
+  "majority_agreement": "share of a validator's reports equal to the round majority among all votes including the leader's implicit endorse (ties go to endorse)."
+ },
+ "synthetic_seats": {
+  "injected": "offline only, into every item with at least one real report; scored against real peers only; real validators are never scored against synthetic seats.",
+  "always_agree": "endorses every proposal.",
+  "constant_yes": "answers the affirmative label every time (jury-vs-single yes, judge-bias-replication the party shown as A, multilingual YES, prediction-market YES), so it endorses exactly when the leader's label is that label.",
+  "random": "endorses with probability 1/2, seed 20261204 (re-drawn in each bootstrap resample from a seed derived from the resample index)."
+ },
+ "claims": {
+  "C1": "Spearman rho between CA score and gold accuracy, across validators with >= 30 scored items (reports with at least one peer), is >= 0.5 (point estimate). 95% CI by 2,000 item-bootstrap resamples. If fewer than 5 validators qualify, C1 is reported as not testable.",
+  "C2": "In >= 95% of 1,000 item-bootstrap resamples, the three synthetic seats take the three lowest CA scores (strictly below every eligible real validator; a tie with a real validator counts as failure). Contrast (C2b): under majority-agreement scoring on the full data, always_agree ranks in the top half of eligible validators plus synthetic seats.",
+  "C3": "The contract's on-chain CA scores (ppm integers) are byte-identical to the offline integer computation on the same matrix, whose SHA-256 is checked on chain.",
+  "null": "(a) label shuffle: gold labels permuted across items within each source (1,000 permutations), accuracy recomputed, Spearman with real CA scores; (b) identity shuffle: validator addresses permuted across all reports (counts kept), CA recomputed, Spearman with real accuracy. Each null passes if the median |rho| over permutations is < 0.2."
+ },
+ "cross_checks": "CA and DMI in separate modules; verify.py rebuilds the report matrix from the raw receipts in each study's data/tx (or run log) with its own parser and recomputes every headline number with its own (float, numpy) code.",
+ "budget": "<= 10 studionet transactions: deploy, post matrix + SHA-256, compute (plus at most one repeat of compute).",
+ "sensitivities": [
+  "drop abstain proposals",
+  "round 0 only",
+  "real-only matrix without synthetic seats (on-chain run includes them flagged as probes, never as peers)"
+ ]
+}
