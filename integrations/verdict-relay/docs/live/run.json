@@ -1,0 +1,617 @@
+{
+ "network": "studionet",
+ "evm": "anvil (local, chain 31337)",
+ "events": [
+  {
+   "at": "2026-12-04T18:47:35Z",
+   "event": "evm.deployed",
+   "inbox": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+   "escrow": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+   "threshold": "2 of 3",
+   "confirmationDelay": "120",
+   "challengeWindow": "60"
+  },
+  {
+   "at": "2026-12-04T18:47:35Z",
+   "event": "evm.escrow.opened",
+   "case": "order-A-r1",
+   "order": "1",
+   "amount": "1 test ETH"
+  },
+  {
+   "at": "2026-12-04T18:47:35Z",
+   "event": "evm.escrow.opened",
+   "case": "order-B-r1",
+   "order": "2",
+   "amount": "1 test ETH"
+  },
+  {
+   "at": "2026-12-04T18:47:35Z",
+   "event": "evm.escrow.opened",
+   "case": "order-C-r1",
+   "order": "3",
+   "amount": "1 test ETH"
+  },
+  {
+   "at": "2026-12-04T18:47:56Z",
+   "event": "genlayer.judge.sent",
+   "case": "order-A-r1",
+   "tx": "0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174"
+  },
+  {
+   "at": "2026-12-04T18:48:55Z",
+   "event": "probe.rogue_single_signer.refused",
+   "case": "order-A-r1",
+   "revert": "BelowThreshold(1, 2)"
+  },
+  {
+   "at": "2026-12-04T18:48:55Z",
+   "event": "probe.settle_before_final.refused",
+   "case": "order-A-r1",
+   "revert": "VerdictNotFinal(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)"
+  },
+  {
+   "at": "2026-12-04T18:49:34Z",
+   "event": "relay.final",
+   "case": "order-A-r1",
+   "result": "order-A-r1:approved",
+   "finalizedAt": "1796410128",
+   "signers": 2,
+   "digest_parity": true
+  },
+  {
+   "at": "2026-12-04T18:49:34Z",
+   "event": "evm.inbox.recorded",
+   "case": "order-A-r1",
+   "gas": "206700"
+  },
+  {
+   "at": "2026-12-04T18:49:34Z",
+   "event": "probe.replay.refused",
+   "case": "order-A-r1",
+   "revert": "AlreadyRecorded(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)"
+  },
+  {
+   "at": "2026-12-04T18:49:34Z",
+   "event": "probe.settle_in_delay.refused",
+   "case": "order-A-r1",
+   "revert": "VerdictNotFinal(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)",
+   "secondsUntilFinal": "74"
+  },
+  {
+   "at": "2026-12-04T18:49:34Z",
+   "event": "evm.escrow.settled",
+   "case": "order-A-r1",
+   "state": "Released",
+   "seller_delta": "1"
+  },
+  {
+   "at": "2026-12-04T18:49:40Z",
+   "event": "genlayer.judge.sent",
+   "case": "order-B-r1",
+   "tx": "0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c"
+  },
+  {
+   "at": "2026-12-04T18:50:49Z",
+   "event": "probe.rogue_single_signer.refused",
+   "case": "order-B-r1",
+   "revert": "BelowThreshold(1, 2)"
+  },
+  {
+   "at": "2026-12-04T18:50:49Z",
+   "event": "probe.settle_before_final.refused",
+   "case": "order-B-r1",
+   "revert": "VerdictNotFinal(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)"
+  },
+  {
+   "at": "2026-12-04T18:51:32Z",
+   "event": "relay.final",
+   "case": "order-B-r1",
+   "result": "order-B-r1:rejected",
+   "finalizedAt": "1796410243",
+   "signers": 2,
+   "digest_parity": true
+  },
+  {
+   "at": "2026-12-04T18:51:32Z",
+   "event": "evm.inbox.recorded",
+   "case": "order-B-r1",
+   "gas": "206680"
+  },
+  {
+   "at": "2026-12-04T18:51:32Z",
+   "event": "probe.replay.refused",
+   "case": "order-B-r1",
+   "revert": "AlreadyRecorded(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)"
+  },
+  {
+   "at": "2026-12-04T18:51:32Z",
+   "event": "probe.settle_in_delay.refused",
+   "case": "order-B-r1",
+   "revert": "VerdictNotFinal(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)",
+   "secondsUntilFinal": "60"
+  },
+  {
+   "at": "2026-12-04T18:51:32Z",
+   "event": "evm.escrow.settled",
+   "case": "order-B-r1",
+   "state": "Refunded",
+   "seller_delta": "0"
+  },
+  {
+   "at": "2026-12-04T18:51:44Z",
+   "event": "genlayer.judge.sent",
+   "case": "order-C-r1",
+   "tx": "0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb"
+  },
+  {
+   "at": "2026-12-04T18:52:56Z",
+   "event": "probe.rogue_single_signer.refused",
+   "case": "order-C-r1",
+   "revert": "BelowThreshold(1, 2)"
+  },
+  {
+   "at": "2026-12-04T18:52:56Z",
+   "event": "probe.settle_before_final.refused",
+   "case": "order-C-r1",
+   "revert": "VerdictNotFinal(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)"
+  },
+  {
+   "at": "2026-12-04T18:52:57Z",
+   "event": "genlayer.appeal.failed",
+   "case": "order-C-r1",
+   "error": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+  },
+  {
+   "at": "2026-12-04T18:53:32Z",
+   "event": "relay.final",
+   "case": "order-C-r1",
+   "result": "order-C-r1:approved",
+   "finalizedAt": "1796410370",
+   "signers": 2,
+   "digest_parity": true
+  },
+  {
+   "at": "2026-12-04T18:53:32Z",
+   "event": "evm.inbox.recorded",
+   "case": "order-C-r1",
+   "gas": "206700"
+  },
+  {
+   "at": "2026-12-04T18:53:32Z",
+   "event": "probe.replay.refused",
+   "case": "order-C-r1",
+   "revert": "AlreadyRecorded(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)"
+  },
+  {
+   "at": "2026-12-04T18:53:32Z",
+   "event": "probe.settle_in_delay.refused",
+   "case": "order-C-r1",
+   "revert": "VerdictNotFinal(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)",
+   "secondsUntilFinal": "60"
+  },
+  {
+   "at": "2026-12-04T18:53:32Z",
+   "event": "evm.escrow.settled",
+   "case": "order-C-r1",
+   "state": "Released",
+   "seller_delta": "1"
+  }
+ ],
+ "gl_sender": "0xf07E4adC64ab80FEb274BC4b3aD787c12cE0Dcb3",
+ "funded": true,
+ "glContract": "0x097f430Be796ddefb2635a0176Fd9d244A2B3C71",
+ "glDeployTx": "0xbb61fb04362c5930b1218d25389b89018c1ec32c9274cc183095e618e38e4531",
+ "glSourceSha256": "0xd6da31744aaf7e3b0a3ed85d504ab4cada42a42c03e9878cb373105bb30ffc28",
+ "evm_run": {
+  "inbox": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "escrow": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "relayers": [
+   "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+   "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+   "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  ],
+  "threshold": 2,
+  "confirmationDelay": "120",
+  "challengeWindow": "60",
+  "seller": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+  "buyer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+ },
+ "cases": {
+  "order-A-r1": {
+   "case": "order-A-r1",
+   "expect": "approved",
+   "tx": "0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174",
+   "relayer_log": [
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:48:13Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:48:13Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:48:13Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:48:28Z",
+     "state": "waiting",
+     "status": "REVEALING",
+     "reason": "still REVEALING"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:48:28Z",
+     "state": "waiting",
+     "status": "REVEALING",
+     "reason": "still REVEALING"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:48:34Z",
+     "state": "waiting",
+     "status": "COMMITTING",
+     "reason": "still COMMITTING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:48:39Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:48:39Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:48:54Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:49:12Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:49:23Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:49:27Z",
+     "state": "final",
+     "status": "FINALIZED"
+    }
+   ],
+   "rogue_refused": "BelowThreshold(1, 2)",
+   "settle_nonfinal_refused": "VerdictNotFinal(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)",
+   "genlayer": {
+    "status": "FINALIZED",
+    "result": "MAJORITY_AGREE",
+    "appealed": false,
+    "appeal_failed": 0,
+    "rounds": [
+     "Accepted"
+    ],
+    "votes": {
+     "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+     "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+     "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+     "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+    }
+   },
+   "attestation": {
+    "glChainId": "61999",
+    "glContract": "0x097f430Be796ddefb2635a0176Fd9d244A2B3C71",
+    "txId": "0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174",
+    "method": "judge",
+    "resultHash": "0xd3084a87c912f796f89514e2a699beac6dcce1738897aee3e7818340d227763b",
+    "finalizedAt": "1796410128",
+    "result": "order-A-r1:approved",
+    "signers": [
+     "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+     "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "conflicts": 0
+   },
+   "digest_parity": true,
+   "submit": {
+    "evm_tx": "0x7ad3dc84f3c8df787f0eff178f68c8c69dc1a29ac266465875c9bd4ff18f7643",
+    "gas": "206700",
+    "status": "success"
+   },
+   "replay_refused": "AlreadyRecorded(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)",
+   "settle_in_delay_refused": "VerdictNotFinal(0x5f9e885e489d8b927f6cc72f3f0862956569b5343de69f4a13ac59905cd05174)",
+   "settle": {
+    "evm_tx": "0xe4001c1eeb1489027742f712e69c027c6fa506902f7b988dadb88f4e1d8038dc",
+    "gas": "118673",
+    "state": "Released",
+    "seller_delta_eth": "1",
+    "escrow_delta_eth": "-1"
+   }
+  },
+  "order-B-r1": {
+   "case": "order-B-r1",
+   "expect": "rejected",
+   "tx": "0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c",
+   "relayer_log": [
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:49:47Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:49:51Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:49:55Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:50:26Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:50:26Z",
+     "state": "waiting",
+     "status": "COMMITTING",
+     "reason": "still COMMITTING"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:50:29Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:50:36Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:51:18Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:51:18Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:51:21Z",
+     "state": "final",
+     "status": "FINALIZED"
+    }
+   ],
+   "rogue_refused": "BelowThreshold(1, 2)",
+   "settle_nonfinal_refused": "VerdictNotFinal(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)",
+   "genlayer": {
+    "status": "FINALIZED",
+    "result": "MAJORITY_AGREE",
+    "appealed": false,
+    "appeal_failed": 0,
+    "rounds": [
+     "Accepted"
+    ],
+    "votes": {
+     "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+     "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+     "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+     "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    }
+   },
+   "attestation": {
+    "glChainId": "61999",
+    "glContract": "0x097f430Be796ddefb2635a0176Fd9d244A2B3C71",
+    "txId": "0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c",
+    "method": "judge",
+    "resultHash": "0xd53f692555c70150b069ea11f34fb84278a5dba504d47d72d117930d74d190ef",
+    "finalizedAt": "1796410243",
+    "result": "order-B-r1:rejected",
+    "signers": [
+     "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+     "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "conflicts": 0
+   },
+   "digest_parity": true,
+   "submit": {
+    "evm_tx": "0x49119e950f0e42527e6a00307e89403d702d8a333aef079f006c9f5122c4b491",
+    "gas": "206680",
+    "status": "success"
+   },
+   "replay_refused": "AlreadyRecorded(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)",
+   "settle_in_delay_refused": "VerdictNotFinal(0xb7a3f4b7504db14910ce97b2458980e66b85a2d2fd4edd5db62969874f41840c)",
+   "settle": {
+    "evm_tx": "0xc95510be8221eaf5238f42167efa7f1ea3e4d0a4e74c8d3e4f5f0ec63ef9f2bc",
+    "gas": "114626",
+    "state": "Refunded",
+    "seller_delta_eth": "0",
+    "escrow_delta_eth": "-1"
+   }
+  },
+  "order-C-r1": {
+   "case": "order-C-r1",
+   "expect": "approved",
+   "tx": "0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb",
+   "relayer_log": [
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:51:56Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:51:57Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:51:57Z",
+     "state": "waiting",
+     "status": "PENDING",
+     "reason": "still PENDING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:52:20Z",
+     "state": "waiting",
+     "status": "COMMITTING",
+     "reason": "still COMMITTING"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:52:30Z",
+     "state": "waiting",
+     "status": "COMMITTING",
+     "reason": "still COMMITTING"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:52:31Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:52:39Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:52:53Z",
+     "state": "waiting",
+     "status": "ACCEPTED",
+     "reason": "ACCEPTED is not final: the appeal window is still open"
+    },
+    {
+     "relayer": 1,
+     "at": "2026-12-04T18:53:15Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 3,
+     "at": "2026-12-04T18:53:21Z",
+     "state": "final",
+     "status": "FINALIZED"
+    },
+    {
+     "relayer": 2,
+     "at": "2026-12-04T18:53:28Z",
+     "state": "final",
+     "status": "FINALIZED"
+    }
+   ],
+   "rogue_refused": "BelowThreshold(1, 2)",
+   "settle_nonfinal_refused": "VerdictNotFinal(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)",
+   "appeal": {
+    "submitted": false,
+    "error": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+   },
+   "genlayer": {
+    "status": "FINALIZED",
+    "result": "MAJORITY_AGREE",
+    "appealed": false,
+    "appeal_failed": 0,
+    "rounds": [
+     "Accepted"
+    ],
+    "votes": {
+     "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+     "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+     "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+     "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+    }
+   },
+   "attestation": {
+    "glChainId": "61999",
+    "glContract": "0x097f430Be796ddefb2635a0176Fd9d244A2B3C71",
+    "txId": "0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb",
+    "method": "judge",
+    "resultHash": "0x5c2cd3af0d90892c1fc0c72a61f374b45891a255587e701423f3f1a8ab0da376",
+    "finalizedAt": "1796410370",
+    "result": "order-C-r1:approved",
+    "signers": [
+     "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+     "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    ],
+    "conflicts": 0
+   },
+   "digest_parity": true,
+   "submit": {
+    "evm_tx": "0x441a7a450a6bb522a778e589fb45b57a6068a029f5e7d79648e5894895e83b7f",
+    "gas": "206700",
+    "status": "success"
+   },
+   "replay_refused": "AlreadyRecorded(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)",
+   "settle_in_delay_refused": "VerdictNotFinal(0xbebb934e816125bde5341f3668a7308e1e0b132134dbcc615a853c87160668eb)",
+   "settle": {
+    "evm_tx": "0x75d820da596ed328885114c10fc4f7a46c2e02bfac1636454ba9e74293508ebd",
+    "gas": "118673",
+    "state": "Released",
+    "seller_delta_eth": "1",
+    "escrow_delta_eth": "-1"
+   }
+  }
+ },
+ "superseded_attempt_1": {
+  "judge_tx": "0x74b9ea763a551209d3495d6afb26c7c90cc13c0a097a0a6ec8b846723c6f5193",
+  "note": "stopped: settle probe used a wallet client method that does not exist; no verdict relayed"
+ },
+ "attempt": 1,
+ "seller_total_delta_eth": "2",
+ "finished_at": "2026-12-04T18:53:32Z"
+}
