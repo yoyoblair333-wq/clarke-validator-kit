@@ -1,0 +1,31 @@
+#!/bin/bash
+# glv-chaos wrapper: runs glv_chaos.py and, if it dies in the middle of a live experiment
+# (Ctrl-C, SSH drop, kill), runs the recorded rollback before exiting.
+# Third safety layer: the Python harness rolls back in `finally` and on signals; systemd's
+# dead-man timer rolls back at the hard limit even if both of these are gone.
+set -u
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PY="${GLV_CHAOS_PYTHON:-python3}"
+STATE_DIR=/var/lib/glv-chaos
+prev=""
+for a in "$@"; do
+  case "$a" in --state-dir=*) STATE_DIR="${a#--state-dir=}" ;; esac
+  [ "$prev" = "--state-dir" ] && STATE_DIR="$a"
+  prev="$a"
+done
+
+cleanup() {
+  rc=$?
+  trap - EXIT INT TERM HUP
+  if [ -s "$STATE_DIR/ACTIVE" ]; then
+    echo "glv-chaos: run $(cat "$STATE_DIR/ACTIVE") did not finish cleanly; rolling back now" >&2
+    "$PY" "$HERE/glv_chaos.py" rollback --pending --state-dir "$STATE_DIR" >&2
+  fi
+  exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+"$PY" "$HERE/glv_chaos.py" "$@"

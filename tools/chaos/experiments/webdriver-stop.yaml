@@ -1,0 +1,27 @@
+name: webdriver-stop
+title: The webdriver container is stopped
+description: >
+  Stops the webdriver container cleanly. Docker's restart policy does not restart a container
+  that was stopped on purpose, so recovery depends on the kit's webdriver-watchdog.sh (cron,
+  every 5 minutes), which restarts the container when it is unhealthy or missing.
+risk: low
+fault:
+  type: webdriver-stop
+  duration_s: 0
+steady_state:
+  - {probe: node_active}
+  - {probe: webdriver}
+detectors:
+  - watchdog
+  - {prometheus_alert: WebdriverContainerMissing}
+  - {doctor: webdriver.health}
+expect:
+  recover_within_s: 420        # one watchdog interval plus a minute
+  detect_within_s: 360
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 720}
+abort_if: {node_down_s: 60, blocks_behind: 100}
+learn: >
+  Whether the watchdog treats a stopped (not removed) container as missing. It reads
+  .State.Health.Status, and what Docker reports for a stopped container decides the answer.

@@ -1,0 +1,27 @@
+name: node-restart
+title: The node service restarts
+description: >
+  Restarts genlayer-node with systemctl, as an upgrade, a crash under Restart=always or a
+  reboot would. Measures how long the node is down, how long until /health and the RPC answer
+  again, and how far behind it falls while GenVM starts.
+risk: medium
+fault:
+  type: node-restart
+  duration_s: 0
+steady_state:
+  - {probe: node_active}
+  - {probe: health_http}
+  - {probe: rpc_chain_id}
+  - {probe: blocks_behind, max: 5}
+detectors:
+  - gl_monitor
+  - {prometheus_alert: GenLayerMetricsEndpointDown}
+expect:
+  recover_within_s: 600
+  max_failed_submissions: 0
+observe: {interval_s: 5, stable_for_s: 60}
+limits: {hard_limit_s: 900, max_node_down_s: 180}
+abort_if: {blocks_behind: 500}
+learn: >
+  Your real restart cost: the number to plan upgrades around, and to compare with the
+  failover standby's threshold (5 failed one-minute checks by default).

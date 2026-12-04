@@ -1,0 +1,28 @@
+name: webdriver-crash
+title: The webdriver container crashes
+description: >
+  Kills the webdriver container's main process from the host with SIGKILL, the way an
+  out-of-memory kill or a Chrome crash ends it. Docker's restart policy (restart:
+  unless-stopped in the kit's compose file) should bring it back within seconds; the kit's
+  watchdog cron is the second line of defence.
+risk: low
+fault:
+  type: webdriver-kill
+  duration_s: 0
+steady_state:
+  - {probe: node_active}
+  - {probe: webdriver}
+  - {probe: blocks_behind, max: 5}
+detectors:
+  - docker_restart
+  - watchdog
+  - {prometheus_alert: WebdriverContainerMissing}
+expect:
+  recover_within_s: 360        # Docker restart, or at worst the next 5-minute watchdog pass
+  max_failed_submissions: 0
+observe: {interval_s: 5, stable_for_s: 30}
+limits: {hard_limit_s: 600}
+abort_if: {node_down_s: 60, blocks_behind: 100}
+learn: >
+  Whether a crashed browser container comes back on its own, how long contracts that read the
+  web would have failed with WEBDRIVER_UNAVAILABLE, and which layer (Docker or the watchdog) fixed it.

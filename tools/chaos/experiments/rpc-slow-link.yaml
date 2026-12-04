@@ -1,0 +1,28 @@
+name: rpc-slow-link
+title: The link to the chain RPC gets slow and lossy
+description: >
+  Adds 300 ms (+/- 50 ms) delay and 2% packet loss to packets this server sends to the chain
+  RPC addresses only (tc prio + netem + u32 filters on the egress interface). SSH and other
+  traffic are not touched. Refused if the interface already has custom shaping.
+risk: medium
+fault:
+  type: rpc-netem
+  duration_s: 600
+  params: {delay_ms: 300, jitter_ms: 50, loss_pct: 2}
+steady_state:
+  - {probe: node_active}
+  - {probe: blocks_behind, max: 5}
+  - {probe: chain_rpc_ms, max: 2000}
+during: [node_active, blocks_behind]
+detectors:
+  - {prometheus_alert: GenLayerRPCSlow}
+  - {prometheus_alert: GenLayerRollupWebsocketFlapping}
+expect:
+  recover_within_s: 120
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 900}
+abort_if: {node_down_s: 30, blocks_behind: 50}
+learn: >
+  How much latency your node absorbs before it falls behind. Raise delay_ms in steps on later
+  game days (the tool caps it at 2000 ms and loss at 30%).

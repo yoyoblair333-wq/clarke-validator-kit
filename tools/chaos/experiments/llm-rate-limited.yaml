@@ -1,0 +1,28 @@
+name: llm-rate-limited
+title: The primary LLM provider answers 429 Too Many Requests
+description: >
+  Points one backend in genvm-module-llm.yaml at a local stub (127.0.0.1) that answers 429
+  with Retry-After to every call, and restarts the node so GenVM reads it. The original file
+  is backed up byte for byte and restored, its sha256 checked, and the node restarted again.
+  Keys stay as ${ENV[...]} references; the stub never logs headers. Refused if the config
+  holds a literal key.
+risk: high
+fault:
+  type: llm-429
+  duration_s: 600
+  params: {backend: openrouter, status: 429}
+steady_state:
+  - {probe: node_active}
+  - {probe: health_http}
+  - {probe: blocks_behind, max: 5}
+during: []                     # the inject itself restarts the node, so node_active cannot be held
+detectors: []
+expect:
+  recover_within_s: 600
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 60}
+limits: {hard_limit_s: 1500, max_node_down_s: 180}
+abort_if: {blocks_behind: 200}
+learn: >
+  Whether GenVM falls through a rate-limited provider (its scripts log 408/429/503/504/529 as
+  overloaded and try the next candidate) and what that costs in time per call.

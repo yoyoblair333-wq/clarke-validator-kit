@@ -1,0 +1,26 @@
+name: webdriver-hang
+title: The webdriver hangs but its container keeps running
+description: >
+  Freezes every process in the webdriver container with docker pause. The container still
+  shows as running, which is the failure the kit's watchdog was written for: a hung headless
+  Chrome whose health check fails while Docker never restarts it.
+risk: low
+fault:
+  type: webdriver-pause
+  duration_s: 0
+steady_state:
+  - {probe: node_active}
+  - {probe: webdriver}
+detectors:
+  - watchdog
+  - {doctor: webdriver.health}
+expect:
+  recover_within_s: 480
+  detect_within_s: 420
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 780}
+abort_if: {node_down_s: 60, blocks_behind: 100}
+learn: >
+  Whether Docker marks a frozen container unhealthy and whether `docker restart` from the
+  watchdog clears a paused container. If neither happens, the rollback unpauses it at the
+  deadline and the report says the self-healing did not cover this case.

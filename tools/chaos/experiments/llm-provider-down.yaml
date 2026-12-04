@@ -1,0 +1,26 @@
+name: llm-provider-down
+title: The primary LLM provider is unreachable
+description: >
+  Rejects new TCP connections from this server to the addresses of one LLM backend (iptables
+  REJECT with a TCP reset, OUTPUT chain, tagged with the run id). GenVM should move on to the
+  next provider in its chain. Check that chain first with tools/llm-chain lint. Set
+  params.backend to the backend name in your genvm-module-llm.yaml.
+risk: medium
+fault:
+  type: llm-blackhole
+  duration_s: 600
+  params: {backend: openrouter, port: 443}
+steady_state:
+  - {probe: node_active}
+  - {probe: blocks_behind, max: 5}
+during: [node_active, health_http, provider_reachable]
+detectors: []
+expect:
+  recover_within_s: 120
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 900}
+abort_if: {node_down_s: 30, blocks_behind: 100}
+learn: >
+  Whether your fallback chain really crosses providers. With a single provider every
+  LLM transaction times out, and timeouts are what turn into idleness strikes.

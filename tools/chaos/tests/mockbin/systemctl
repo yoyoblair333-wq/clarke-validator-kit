@@ -1,0 +1,11 @@
+#!/bin/bash
+# shellcheck source=/dev/null
+. "$(dirname "$0")/_log"
+case "$1" in
+  is-active) case "$2" in genlayer-node*) echo active; exit 0 ;; *) echo inactive; exit 3 ;; esac ;;
+  is-enabled) echo enabled ;;
+  show) echo 0 ;;
+  stop) [[ "$2" == glv-chaos-deadman-* ]] && : > "$GLV_CHAOS_MOCK/deadman.cmd" ;;
+  list-units) : ;;
+esac
+exit 0

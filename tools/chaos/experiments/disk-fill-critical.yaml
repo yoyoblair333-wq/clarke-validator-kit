@@ -1,0 +1,29 @@
+name: disk-fill-critical
+title: The node's disk drops below 10% free
+description: >
+  Allocates one file next to the node's data until the filesystem has 9% free, holds it for
+  5 minutes, then deletes it. Never goes below 5% or 2 GiB free, and aborts early if the node
+  itself pushes free space under 6%.
+risk: medium
+fault:
+  type: disk-fill
+  duration_s: 300
+  params: {target_free_pct: 9}
+steady_state:
+  - {probe: node_active}
+  - {probe: disk_free_pct, min: 10}
+  - {probe: blocks_behind, max: 5}
+during: [node_active]
+detectors:
+  - {prometheus_alert: HostDiskSpaceCritical}
+  - {doctor: host.disk}
+expect:
+  recover_within_s: 60
+  detect_within_s: 300
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 600}
+abort_if: {disk_free_pct_below: 6, node_down_s: 30}
+learn: >
+  Whether your alerting fires before a full disk stops the node (HostDiskSpaceCritical waits
+  5 minutes), and that the node keeps running at 9% free.
