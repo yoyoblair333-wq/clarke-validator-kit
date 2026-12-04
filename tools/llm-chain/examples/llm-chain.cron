@@ -1,0 +1,4 @@
+# /etc/cron.d/glv-llm-chain  (mode 600). Every 30 minutes: probe the chain, write metrics for
+# node exporter's textfile collector. The keys reach the tool through systemd, which reads the
+# node's env file itself; the tool never opens that file. Each run costs one tiny prompt per model.
+*/30 * * * * root systemd-run --quiet --pipe --wait --collect -p EnvironmentFile=/opt/genlayer/node.env /usr/bin/python3 /root/clarke-validator-kit/tools/llm-chain/glv_llm_chain.py health /opt/genlayer/current/opt/genvm/current/config/genvm-module-llm.yaml --prom /var/lib/node_exporter/textfile/glv_llm.prom --state /var/lib/glv-llm-chain.state >/dev/null 2>&1

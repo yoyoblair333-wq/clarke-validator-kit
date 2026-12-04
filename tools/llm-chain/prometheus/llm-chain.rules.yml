@@ -1,0 +1,41 @@
+groups:
+  - name: glv-llm-chain
+    rules:
+      - alert: LlmRouteDown
+        expr: glv_llm_route_healthy == 0
+        labels: {severity: critical}
+        annotations:
+          summary: "No LLM candidate answers {{ $labels.request_type }} requests"
+          description: "Every model in the chain for {{ $labels.request_type }} failed the last probe. The node will vote Timeout on these calls. Run glv_llm_chain.py health for the per-model reasons."
+      - alert: LlmPrimaryFailing
+        expr: glv_llm_route_first_healthy_position > 1
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "First LLM candidate for {{ $labels.request_type }} is failing"
+          description: "Calls reach a working model only at position {{ $value }}. Each call spends time on the failing ones first. Fix or move them down the chain."
+      - alert: LlmNoSecondProvider
+        expr: glv_llm_healthy_hosts < 2
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Fewer than two LLM providers are answering"
+          description: "One rate limit, outage or empty balance away from Timeout votes. Add or repair a second provider."
+      - alert: LlmCreditLow
+        expr: glv_llm_credit_remaining < 2
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM credit on {{ $labels.backend }} is {{ $value }}"
+          description: "Top up before it reaches zero; at zero the provider returns 402 and the chain skips it."
+      - alert: LlmCreditRunningOut
+        expr: glv_llm_credit_seconds_left < 3 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM credit on {{ $labels.backend }} lasts under 3 days at the current burn"
+          description: "Projected from the provider's own usage figures."
+      - alert: LlmHealthCheckStale
+        expr: time() - glv_llm_last_run_timestamp_seconds > 3 * 3600
+        labels: {severity: warning}
+        annotations:
+          summary: "glv-llm-chain health has not run for 3 hours"
+          description: "Check the cron job and that the textfile directory is writable."

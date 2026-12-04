@@ -1,0 +1,25 @@
+# Example chain spec for: glv_llm_chain.py chain genvm-module-llm.yaml --spec chain.yaml -o new.yaml
+# Entries are backend:model, as named in YOUR genvm-module-llm.yaml. Position 1 is tried first.
+# Change the order and the models: identical chains on every validator defeat the point of greyboxing.
+strategy: greybox          # sets lua_script_path to genvm-llm-greybox.lua (or: default)
+
+text:                      # requests without images (free text and JSON)
+  - openrouter:deepseek/deepseek-v3.2
+  - heurist:meta-llama/llama-3.3-70b-instruct    # different provider, different credit balance
+  - openrouter:qwen/qwen3-235b-a22b-2507
+  - google:gemini-2.5-flash                       # third provider
+
+image:                     # requests with images
+  - google:gemini-2.5-flash
+  - openrouter:anthropic/claude-haiku-4.5
+  - openrouter:google/gemini-3-flash-preview
+
+# Optional: add a backend that is not in the config yet. Give the NAME of the
+# environment variable that holds its key, never the key itself.
+# backends:
+#   chutes:
+#     host: https://llm.chutes.ai
+#     provider: openai-compatible
+#     key_env: CHUTES_API_KEY
+#     models:
+#       deepseek-ai/DeepSeek-V3-0324: {supports_json: true}

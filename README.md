@@ -65,6 +65,7 @@ genlayer staking validator-info <VALIDATOR_WALLET_ADDRESS> --network testnet-cla
 ## Intelligent Contracts
 
 - [`contracts/upgrade-sentinel/`](contracts/upgrade-sentinel/): **UpgradeSentinel** reads GitHub release notes, has validators agree on whether an upgrade is security / mandatory / optional (plus deadline and CVEs), and answers `must_upgrade(repo, version)` on chain. Includes a tutorial, 29 tests on real GenLayer CLI releases, and genvm-lint.
+- [`contracts/release-attest/`](contracts/release-attest/): **ReleaseAttest** has validators attest GenLayer node and GenVM releases: publish time, SHA-256 of the artifacts (checksum file, downloads, GitHub digests), the Docker image digest, and breaking changes and operator actions quoted verbatim from the notes. Outages give `unknown`, never `false`. 60 tests on real captured payloads, with a live studionet run on node v0.6.1, v0.6.0 and v0.5.14 and GenVM v0.3.0-rc7.
 
 ## Research
 
