@@ -1,0 +1,15 @@
+#!/bin/sh
+# Test stand-in for systemctl. State lives in $FAKE_STATE; nothing real is touched.
+S="$FAKE_STATE"; echo "systemctl $*" >> "$S/calls.log"
+case "$1" in
+  is-active) st=$(cat "$S/node.state" 2>/dev/null || echo inactive); echo "$st"
+             [ "$st" = active ] && exit 0 || exit 3 ;;
+  show) case "$*" in *NRestarts*) echo 0 ;; *UnitFileState*) cat "$S/unitfilestate" 2>/dev/null || echo enabled ;; esac; exit 0 ;;
+  stop) case "$2" in *.timer) exit 0 ;; esac
+        [ -f "$S/stop-hangs" ] && exit 0
+        echo inactive > "$S/node.state"; exit 0 ;;
+  start) if [ -e "$FAKE_CURRENT/BROKEN_START" ]; then echo failed > "$S/node.state"
+         else echo active > "$S/node.state"; fi
+         date +%s > "$S/started_at"; exit 0 ;;
+esac
+exit 0
