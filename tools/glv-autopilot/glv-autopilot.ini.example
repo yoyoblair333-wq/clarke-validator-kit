@@ -1,0 +1,58 @@
+# glv-autopilot configuration. Copy to /etc/glv-autopilot/glv-autopilot.ini (mode 600).
+# Every setting has a safe default; you only have to fill in chat_id.
+
+[telegram]
+# Your bot token goes in this file, alone, mode 600. Never in this .ini.
+token_file = /etc/glv-autopilot/telegram.token
+# The ONE chat allowed to talk to the bot (your private chat with it). Messages from any
+# other chat are ignored without a reply. Find it with the steps in README "Install".
+chat_id =
+# Optional: if chat_id is a group, list the Telegram user ids allowed to approve.
+allowed_user_ids =
+api_base = https://api.telegram.org
+
+[autopilot]
+# approve  = alert, and offer reviewed fixes that run only after you reply YES <code>
+# notify   = alert only; fixes are shown as commands for you to run yourself
+# dry-run  = like approve, but YES only shows what would have run
+mode = approve
+# A short name for this server in messages. No IP addresses.
+label = validator
+interval_s = 60
+# How long a YES code stays valid.
+approval_ttl_s = 900
+# Repeat an unchanged alert after this long (6 hours).
+realert_after_s = 21600
+# Wait this long after a fix before checking it worked.
+verify_after_s = 45
+# The same fix will not run twice within this window, and never more than max_fixes_per_day.
+fix_cooldown_s = 1800
+max_fixes_per_day = 6
+state_dir = /var/lib/glv-autopilot
+
+[node]
+install_dir = /opt/genlayer
+# Defaults (leave empty unless your layout differs):
+#   config             = <install_dir>/current/configs/node/config.yaml
+#   env_file           = <install_dir>/node.env   (never opened; only key NAMES are listed)
+#   llm_config         = <install_dir>/current/opt/genvm/current/config/genvm-module-llm.yaml
+#   llm_release_config = <folder of llm_config>/genvm-modules-llm-release.yaml
+config =
+env_file =
+llm_config =
+llm_release_config =
+
+[checks]
+# false = no requests to the internet from the checks (the node's own ports only).
+doctor_online = false
+# glv-doctor check ids to leave out of alerts (static or optional items).
+ignore = node.version, host.cpu, mon.alloy, mon.alloy_ui, mon.alerts
+journal_window_min = 15
+# Warn when the operator account holds less GEN than this. 0 turns the check off.
+min_operator_balance_gen = 1
+# Read from config.yaml (node.operatorAddress) when empty.
+operator_address =
+
+[fixes]
+# all, none, or a list of fix ids from `glv-autopilot fixes`.
+enabled = all

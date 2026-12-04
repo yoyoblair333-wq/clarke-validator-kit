@@ -1,0 +1,19 @@
+# Stand-in for the node release's genvm-modules-llm-release.yaml. The real file was not
+# available offline; on our Clarke validator it read OPENROUTERKEY (suspected S4 in
+# research/docs-vs-code). Shape follows tools/chaos/tests/fakehost.py.
+lua_script_path: ${exeDir}/../config/genvm-llm-default.lua
+backends:
+  openrouter:
+    enabled: true
+    host: https://openrouter.ai/api
+    provider: openai-compatible
+    key: ${ENV[OPENROUTERKEY]}
+    models:
+      deepseek/deepseek-v3.2: {supports_json: true}
+  heurist:
+    enabled: true
+    host: https://llm-gateway.heurist.xyz
+    provider: openai-compatible
+    key: ${ENV[HEURISTKEY]}
+    models:
+      meta-llama/llama-3.3-70b-instruct: {supports_json: true}

@@ -1,0 +1,28 @@
+[Unit]
+Description=glv-autopilot: GenLayer validator watchdog with Telegram approval
+Documentation=https://github.com/yoyoblair333-wq/clarke-validator-kit/tree/main/tools/glv-autopilot
+After=network-online.target genlayer-node.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Root is needed to read the journal and ufw and to run the approved fixes
+# (systemctl, docker, ufw). What it may run is fixed in glv_autopilot.py: see `glv-autopilot fixes`.
+ExecStart=/usr/bin/python3 /opt/glv-autopilot/glv_autopilot.py --config /etc/glv-autopilot/glv-autopilot.ini run
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Restart=always
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+StateDirectory=glv-autopilot
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target
