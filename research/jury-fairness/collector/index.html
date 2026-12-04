@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jury-fairness collector · GenLayer chain 4221</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dee7; --accent:#2f5fb3; --ok:#23794f; --warn:#a3590f; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: #fff; margin: 0 0 16px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  label { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; margin: 6px 0; }
+  input { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .bar { height: 10px; background: #e7ebf2; border-radius: 5px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #status { font: 13px ui-monospace, monospace; color: var(--muted); margin-top: 8px; white-space: pre-wrap; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); }
+  ol { padding-left: 20px; } code { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jury-fairness collector</h1>
+  <p class="lead">Reads the committee, leader and appeal records the <em>jury-fairness</em> study needs from GenLayer's
+  chain 4221 and saves them as one JSON file. Read-only: it calls <code>eth_blockNumber</code> and <code>eth_getLogs</code>
+  and nothing else. No wallet, no transactions, nothing is sent anywhere except the RPC.</p>
+
+  <fieldset>
+    <legend>Source</legend>
+    <label>RPC <input id="rpc"></label>
+    <label>Consensus contract <input id="consensus"></label>
+    <label>Staking contract <input id="staking"></label>
+    <label>From block <input id="from"></label>
+    <label>To block <input id="to"></label>
+  </fieldset>
+
+  <div class="row">
+    <button id="start">Collect</button>
+    <button id="stop" class="secondary" disabled>Stop</button>
+    <button id="save" class="secondary" disabled>Download JSON</button>
+  </div>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="status">Ready. A full Bradbury scan takes a few minutes.</div>
+
+  <fieldset style="margin-top:24px">
+    <legend>Then</legend>
+    <ol>
+      <li>Save the file into <code>research/jury-fairness/data/collected/</code> (any name ending in <code>.json</code>).</li>
+      <li>Run <code>./run_all.sh</code>. The analysis picks the file up, prints its coverage and adds the
+      leader-by-epoch, member and appeal-committee tests to <code>data/summary.json</code> and the README tables.</li>
+    </ol>
+    <p style="color:var(--muted);margin:0">If the browser blocks the RPC when this page is opened as a file, serve the folder:
+    <code>python3 -m http.server -d research/jury-fairness/collector 8000</code> and open <code>http://localhost:8000</code>.</p>
+  </fieldset>
+</main>
+<script src="collect.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const D = { rpc: DEFAULTS.rpc, consensus: DEFAULTS.consensus, staking: DEFAULTS.staking, from: DEFAULTS.fromBlock, to: 'latest' };
+  for (const k of Object.keys(D)) $(k).value = D[k];
+  let result = null; let state = null; let phase = 0;
+  $('start').onclick = async () => {
+    $('start').disabled = true; $('stop').disabled = false; $('save').disabled = true; result = null; phase = 0;
+    state = { stop: false };
+    const lastAddr = { a: null };
+    try {
+      result = await collect({ rpc: $('rpc').value.trim(), consensus: $('consensus').value.trim().toLowerCase(),
+        staking: $('staking').value.trim().toLowerCase(), fromBlock: $('from').value.trim(), toBlock: $('to').value.trim(), state },
+        (p) => {
+          if (lastAddr.a !== p.address) { phase += lastAddr.a ? 1 : 0; lastAddr.a = p.address; }
+          const from = parseInt($('from').value, 10);
+          const frac = (phase + (p.block - from) / Math.max(1, p.head - from)) / 2;
+          $('fill').style.width = (100 * Math.min(1, frac)).toFixed(1) + '%';
+          $('status').textContent = `${phase === 0 ? 'consensus' : 'staking'} logs · block ${p.block.toLocaleString()} of ${p.head.toLocaleString()} · ${p.logs.toLocaleString()} logs · chunk ${p.chunk} · retries ${state.errors.length}`;
+        });
+      const m = result.meta;
+      const cls = m.complete ? 'ok' : 'warn';
+      $('status').innerHTML = `<span class="${cls}">${m.complete ? 'Complete' : 'Incomplete'}</span>: ` +
+        `${result.consensus.length.toLocaleString()} consensus logs, ${result.staking.length.toLocaleString()} staking logs, ` +
+        `blocks ${m.from_block.toLocaleString()}–${m.to_block.toLocaleString()}, chain id ${m.chain_id_reported}. ` +
+        `${result.gaps.length ? result.gaps.length + ' block range(s) could not be read; they are listed in the file and the analysis reports them.' : 'No gaps.'}`;
+      $('fill').style.width = '100%';
+      $('save').disabled = false;
+    } catch (e) {
+      $('status').innerHTML = `<span class="warn">Stopped: ${String(e)}</span>`;
+    }
+    $('start').disabled = false; $('stop').disabled = true;
+  };
+  $('stop').onclick = () => { if (state) state.stop = true; };
+  $('save').onclick = () => {
+    if (!result) return;
+    const blob = new Blob([JSON.stringify(result)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jury_logs_${result.meta.from_block}_${result.meta.to_block}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+</script>
+</body>
+</html>
