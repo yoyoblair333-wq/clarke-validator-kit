@@ -1,0 +1,146 @@
+{
+ "note": "Claims checked live. Paths are relative to the kit root; raw URLs are pinned to the kit commit recorded in data/live_run.json (ref). expected=false marks a deliberately altered control. followups and repeats were sent after the main run and are reported separately; they are not in the headline counts.",
+ "claims": [
+  {
+   "id": "C01",
+   "study": "research/vote-independence",
+   "claim": "Bradbury had 4,945 five-validator rounds and the retired third deployment 21,627",
+   "data_path": "research/vote-independence/data/stats.json",
+   "readme_path": "research/vote-independence/README.md",
+   "expected": true,
+   "readme_line": 33,
+   "origin": "hand-shortened from the README's table row"
+  },
+  {
+   "id": "C02",
+   "study": "research/bradbury-consensus",
+   "claim": "All 238 transactions finalized; 233 (97.9%) ended MAJORITY_AGREE",
+   "data_path": "research/bradbury-consensus/data/stats.json",
+   "readme_path": "research/bradbury-consensus/README.md",
+   "expected": true,
+   "readme_line": 15,
+   "origin": "extracted by cvr.py extract, trimmed to the first clause"
+  },
+  {
+   "id": "C03",
+   "study": "research/slash-enforcement",
+   "claim": "Bradbury's 12 slashes landed 128 to 361 blocks into the epoch (median 226)",
+   "data_path": "research/slash-enforcement/data/stats.json",
+   "readme_path": "research/slash-enforcement/README.md",
+   "expected": true,
+   "readme_line": 82,
+   "origin": "hand-shortened from the README sentence"
+  },
+  {
+   "id": "C04",
+   "study": "research/determinism-replay",
+   "claim": "1,451 of 1,465 replays reproduced exactly",
+   "data_path": "research/determinism-replay/data/stats.json",
+   "readme_path": "research/determinism-replay/README.md",
+   "expected": true,
+   "readme_line": 3,
+   "origin": "hand-shortened from the headline"
+  },
+  {
+   "id": "C05",
+   "study": "research/verdict-cost",
+   "claim": "408 studionet transactions were re-read and 1,965 LLM calls rebuilt",
+   "data_path": "research/verdict-cost/data/summary.json",
+   "readme_path": "research/verdict-cost/README.md",
+   "expected": true,
+   "readme_line": 19,
+   "origin": "hand-shortened from the Key numbers row"
+  },
+  {
+   "id": "C06",
+   "study": "research/verdict-cost",
+   "claim": "Studio cancelled 898 of 3,066 validator seats (29%) at quorum",
+   "data_path": "research/verdict-cost/data/summary.json",
+   "readme_path": "research/verdict-cost/README.md",
+   "expected": true,
+   "readme_line": 28,
+   "origin": "hand-shortened from the Key numbers row; 898 is not in the file (3,066 - 2,168)"
+  },
+  {
+   "id": "C07",
+   "study": "research/idleness-bans",
+   "claim": "Ban events: 6 on Bradbury and 224 on the retired third deployment",
+   "data_path": "research/idleness-bans/data/stats.json",
+   "readme_path": "research/idleness-bans/README.md",
+   "expected": true,
+   "readme_line": 5,
+   "origin": "extracted by cvr.py extract, trimmed"
+  },
+  {
+   "id": "C08",
+   "study": "research/studio-validators",
+   "claim": "1,380 of 5,345 rounds (26%) had the leader's execution end in ERROR",
+   "data_path": "research/studio-validators/data/stats.json",
+   "readme_path": "research/studio-validators/README.md",
+   "expected": true,
+   "readme_line": 16,
+   "origin": "extracted by cvr.py extract, trimmed"
+  },
+  {
+   "id": "C09",
+   "study": "research/three-strikes",
+   "claim": "Every first ban came on exactly the third strike: 441 of 441 validator-epochs",
+   "data_path": "research/three-strikes/data/stats.json",
+   "readme_path": "research/three-strikes/README.md",
+   "expected": true,
+   "readme_line": 11,
+   "origin": "extracted by cvr.py extract, trimmed"
+  },
+  {
+   "id": "C10",
+   "study": "research/reveal-timing",
+   "claim": "The final reveal could still decide 0.52% to 2.53% of Bradbury's 4,945 five-seat rounds",
+   "data_path": "research/reveal-timing/data/pivotality.csv",
+   "readme_path": "research/reveal-timing/README.md",
+   "expected": true,
+   "readme_line": 16,
+   "origin": "hand-shortened from the Key numbers row"
+  },
+  {
+   "id": "F01",
+   "study": "research/vote-independence",
+   "claim": "Bradbury had 4,954 five-validator rounds and the retired third deployment 21,627",
+   "data_path": "research/vote-independence/data/stats.json",
+   "readme_path": "research/vote-independence/README.md",
+   "expected": false,
+   "readme_line": 33,
+   "origin": "FALSE CONTROL: C01 with 4,945 changed to 4,954"
+  },
+  {
+   "id": "F02",
+   "study": "research/determinism-replay",
+   "claim": "1,465 of 1,465 replays reproduced exactly",
+   "data_path": "research/determinism-replay/data/stats.json",
+   "readme_path": "research/determinism-replay/README.md",
+   "expected": false,
+   "readme_line": 3,
+   "origin": "FALSE CONTROL: C04 with 1,451 changed to 1,465 (both numbers still appear in the data file)"
+  }
+ ],
+ "followups": [
+  {
+   "id": "C09b",
+   "study": "research/three-strikes",
+   "claim": "Counting strikes by the epoch in which they were recorded, 441 of 441 validator-epochs with a ban had their first ban on exactly the third strike",
+   "data_path": "research/three-strikes/data/stats.json",
+   "readme_path": "research/three-strikes/README.md",
+   "expected": true,
+   "readme_line": 14,
+   "origin": "follow-up written after C09 was UNDETERMINED: C09 reworded to name the counting rule the README states on line 14"
+  }
+ ],
+ "repeats": [
+  "C03",
+  "C06",
+  "C09",
+  "C01",
+  "C08",
+  "F02"
+ ],
+ "repeats_note": "C03, C06 and C09 were repeated because their first run was contested; C01, C08 and F02 (unanimous first runs) were repeated afterwards as a stability control."
+}
