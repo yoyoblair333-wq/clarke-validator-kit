@@ -1,0 +1,47 @@
+{
+ "$comment": "Canonical output schema compiled by eqsynth from invoice_extraction.yaml (sha256 514ed7c6c525853cc4a61b89ba26b7c8c7e93fa5546cb8f48e56042030c4bf2a)",
+ "additionalProperties": false,
+ "consensus_value": "es_dump(canon(output)) over all fields; decisive fields compared, informative fields checked only",
+ "description": "The payment due date and the total amount due on one invoice, as stated in its text. A due date one day off changes when a late fee applies; an amount one cent off is a different payment.",
+ "properties": {
+  "amount_due": {
+   "canonical": "[minor_units:int, currency:str]",
+   "compare": {
+    "currency": "equal",
+    "tolerance": {
+     "abs": 0.0,
+     "rel": 0.0
+    }
+   },
+   "currencies": [
+    "USD"
+   ],
+   "eqsynth_type": "money",
+   "materiality": {
+    "abs": 0.01,
+    "rel": 0.0
+   },
+   "minor": 2,
+   "role": "decisive",
+   "type": "array"
+  },
+  "due_date": {
+   "canonical": "YYYY-MM-DD",
+   "compare": {
+    "tolerance_days": 0
+   },
+   "eqsynth_type": "date",
+   "format": "date",
+   "materiality_days": 1,
+   "role": "decisive",
+   "slash_order": null,
+   "type": "string"
+  }
+ },
+ "required": [
+  "due_date",
+  "amount_due"
+ ],
+ "title": "Invoice due date and amount extraction",
+ "type": "object"
+}

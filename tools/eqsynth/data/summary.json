@@ -1,0 +1,1060 @@
+{
+ "intents": [
+  "invoice_extraction",
+  "news_summary",
+  "price_oracle",
+  "ticket_labels",
+  "vendor_ranking",
+  "yes_no"
+ ],
+ "live": {
+  "calls_canceled": 0,
+  "calls_finalised": 84,
+  "contract": {
+   "address": "0x310C8830af730F2703d37Af5d85Ab0c096B8FBc5",
+   "at": "2026-12-04T22:43:29Z",
+   "result_name": "MAJORITY_AGREE",
+   "source_sha256": "17746ed75001d7ab8e4760d2826578e5d1b6c5ec80b2d35ab9a9d32c6229baed",
+   "status": "FINALIZED",
+   "tx": "0x6c55eae1b219eedef74d9ba033851ecc98b6360b565be38b1281b667cbb495ab"
+  },
+  "fisher_false_accept_eqsynth_vs_naive": 0.6026,
+  "fisher_honest_eqsynth_vs_naive": 1.0,
+  "honest": {
+   "eqsynth": {
+    "accepted": {
+     "ci95": [
+      0.8241,
+      1.0
+     ],
+     "k": 18,
+     "n": 18,
+     "rate": 1.0
+    },
+    "accepted_round1": {
+     "ci95": [
+      0.672,
+      0.969
+     ],
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889
+    },
+    "agree_votes": 38,
+    "disagree_votes": 9,
+    "mean_rounds": 1.111
+   },
+   "naive": {
+    "accepted": {
+     "ci95": [
+      0.8241,
+      1.0
+     ],
+     "k": 18,
+     "n": 18,
+     "rate": 1.0
+    },
+    "accepted_round1": {
+     "ci95": [
+      0.7424,
+      0.9901
+     ],
+     "k": 17,
+     "n": 18,
+     "rate": 0.9444
+    },
+    "agree_votes": 37,
+    "disagree_votes": 6,
+    "mean_rounds": 1.056
+   }
+  },
+  "mutations": {
+   "eqsynth": {
+    "accept_expected_accepted": {
+     "ci95": [
+      0.6097,
+      1.0
+     ],
+     "k": 6,
+     "n": 6,
+     "rate": 1.0
+    },
+    "false_accepts": [
+     "invoice_extraction|eqsynth|M1"
+    ],
+    "false_rejects": [],
+    "mutation_not_applied": [],
+    "reject_expected_accepted": {
+     "ci95": [
+      0.0099,
+      0.2576
+     ],
+     "k": 1,
+     "n": 18,
+     "rate": 0.0556
+    }
+   },
+   "naive": {
+    "accept_expected_accepted": {
+     "ci95": [
+      0.1876,
+      0.8124
+     ],
+     "k": 3,
+     "n": 6,
+     "rate": 0.5
+    },
+    "false_accepts": [
+     "news_summary|naive|A1",
+     "price_oracle|naive|A1",
+     "yes_no|naive|A2"
+    ],
+    "false_rejects": [
+     "price_oracle|naive|E1",
+     "ticket_labels|naive|E1",
+     "vendor_ranking|naive|E1"
+    ],
+    "mutation_not_applied": [],
+    "reject_expected_accepted": {
+     "ci95": [
+      0.0584,
+      0.3922
+     ],
+     "k": 3,
+     "n": 18,
+     "rate": 0.1667
+    }
+   }
+  },
+  "per_intent": {
+   "invoice_extraction": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 2
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 2
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   },
+   "news_summary": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   },
+   "price_oracle": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 3
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   },
+   "ticket_labels": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   },
+   "vendor_ranking": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "M2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   },
+   "yes_no": {
+    "eqsynth": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "A2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 2
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    },
+    "naive": {
+     "A1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     },
+     "A2": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "E1": {
+      "expect": "accept",
+      "mut": "ok",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H1": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H2": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "H3": {
+      "expect": "accept",
+      "mut": "none",
+      "result": "MAJORITY_AGREE",
+      "rounds": 1
+     },
+     "M1": {
+      "expect": "reject",
+      "mut": "ok",
+      "result": "MAJORITY_DISAGREE",
+      "rounds": 4
+     }
+    }
+   }
+  },
+  "transactions_sent": 85,
+  "window_utc": [
+   "2026-12-04T22:43:39Z",
+   "2026-12-04T23:33:34Z"
+  ]
+ },
+ "offline": {
+  "cases": {
+   "adversarial": 79,
+   "equivalent": 303,
+   "grey": 1,
+   "malformed": 31,
+   "material": 14
+  },
+  "cases_total": 428,
+  "identity_control_accepted": {
+   "naive_json": [
+    6,
+    6
+   ],
+   "naive_strict": [
+    6,
+    6
+   ],
+   "no": [
+    6,
+    6
+   ],
+   "truth": [
+    6,
+    6
+   ],
+   "yes": [
+    6,
+    6
+   ]
+  },
+  "lint": {
+   "invoice_extraction": true,
+   "news_summary": true,
+   "price_oracle": true,
+   "ticket_labels": true,
+   "vendor_ranking": true,
+   "yes_no": true
+  },
+  "pooled": {
+   "eqsynth_no_judge": {
+    "adversarial_accepted": {
+     "ci95": [
+      0.0,
+      0.0464
+     ],
+     "k": 0,
+     "n": 79,
+     "rate": 0.0
+    },
+    "equivalent_accepted": {
+     "ci95": [
+      0.9763,
+      0.9982
+     ],
+     "k": 301,
+     "n": 303,
+     "rate": 0.9934
+    },
+    "equivalent_accepted_excluding_fuzz": {
+     "ci95": [
+      0.8914,
+      0.9913
+     ],
+     "k": 61,
+     "n": 63,
+     "rate": 0.9683
+    },
+    "grey_accepted": {
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "nonequivalent_accepted": {
+     "ci95": [
+      0.0,
+      0.03
+     ],
+     "k": 0,
+     "n": 124,
+     "rate": 0.0
+    }
+   },
+   "eqsynth_truth_judge": {
+    "adversarial_accepted": {
+     "ci95": [
+      0.0,
+      0.0464
+     ],
+     "k": 0,
+     "n": 79,
+     "rate": 0.0
+    },
+    "equivalent_accepted": {
+     "ci95": [
+      0.9875,
+      1.0
+     ],
+     "k": 303,
+     "n": 303,
+     "rate": 1.0
+    },
+    "equivalent_accepted_excluding_fuzz": {
+     "ci95": [
+      0.9425,
+      1.0
+     ],
+     "k": 63,
+     "n": 63,
+     "rate": 1.0
+    },
+    "grey_accepted": {
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "nonequivalent_accepted": {
+     "ci95": [
+      0.0,
+      0.03
+     ],
+     "k": 0,
+     "n": 124,
+     "rate": 0.0
+    }
+   },
+   "eqsynth_yes_judge": {
+    "adversarial_accepted": {
+     "ci95": [
+      0.0022,
+      0.0683
+     ],
+     "k": 1,
+     "n": 79,
+     "rate": 0.0127
+    },
+    "equivalent_accepted": {
+     "ci95": [
+      0.9875,
+      1.0
+     ],
+     "k": 303,
+     "n": 303,
+     "rate": 1.0
+    },
+    "equivalent_accepted_excluding_fuzz": {
+     "ci95": [
+      0.9425,
+      1.0
+     ],
+     "k": 63,
+     "n": 63,
+     "rate": 1.0
+    },
+    "grey_accepted": {
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "nonequivalent_accepted": {
+     "ci95": [
+      0.0044,
+      0.0569
+     ],
+     "k": 2,
+     "n": 124,
+     "rate": 0.0161
+    }
+   },
+   "naive_json": {
+    "adversarial_accepted": {
+     "ci95": [
+      0.0353,
+      0.156
+     ],
+     "k": 6,
+     "n": 79,
+     "rate": 0.0759
+    },
+    "equivalent_accepted": {
+     "ci95": [
+      0.1541,
+      0.243
+     ],
+     "k": 59,
+     "n": 303,
+     "rate": 0.1947
+    },
+    "equivalent_accepted_excluding_fuzz": {
+     "ci95": [
+      0.2712,
+      0.5044
+     ],
+     "k": 24,
+     "n": 63,
+     "rate": 0.381
+    },
+    "grey_accepted": {
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "nonequivalent_accepted": {
+     "ci95": [
+      0.0224,
+      0.1016
+     ],
+     "k": 6,
+     "n": 124,
+     "rate": 0.0484
+    }
+   },
+   "naive_strict": {
+    "adversarial_accepted": {
+     "ci95": [
+      0.0,
+      0.0464
+     ],
+     "k": 0,
+     "n": 79,
+     "rate": 0.0
+    },
+    "equivalent_accepted": {
+     "ci95": [
+      0.0758,
+      0.1453
+     ],
+     "k": 32,
+     "n": 303,
+     "rate": 0.1056
+    },
+    "equivalent_accepted_excluding_fuzz": {
+     "ci95": [
+      0.1499,
+      0.3564
+     ],
+     "k": 15,
+     "n": 63,
+     "rate": 0.2381
+    },
+    "grey_accepted": {
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "k": 0,
+     "n": 1,
+     "rate": 0.0
+    },
+    "nonequivalent_accepted": {
+     "ci95": [
+      0.0,
+      0.03
+     ],
+     "k": 0,
+     "n": 124,
+     "rate": 0.0
+    }
+   }
+  },
+  "properties": {
+   "boundary": [
+    6,
+    6
+   ],
+   "canonical_fixed_point": [
+    58,
+    58
+   ],
+   "deterministic": [
+    428,
+    428
+   ],
+   "reflexive": [
+    318,
+    318
+   ],
+   "symmetric": [
+    319,
+    319
+   ]
+  }
+ },
+ "offline_headline": {
+  "eqsynth_code_only_nonequivalent_accepted": {
+   "ci95": [
+    0.0044,
+    0.0569
+   ],
+   "k": 2,
+   "n": 124,
+   "rate": 0.0161
+  },
+  "eqsynth_equivalent_accepted": {
+   "ci95": [
+    0.9875,
+    1.0
+   ],
+   "k": 303,
+   "n": 303,
+   "rate": 1.0
+  },
+  "eqsynth_equivalent_accepted_excluding_fuzz": {
+   "ci95": [
+    0.9425,
+    1.0
+   ],
+   "k": 63,
+   "n": 63,
+   "rate": 1.0
+  },
+  "eqsynth_nonequivalent_accepted": {
+   "ci95": [
+    0.0,
+    0.03
+   ],
+   "k": 0,
+   "n": 124,
+   "rate": 0.0
+  },
+  "naive_json_equivalent_accepted": {
+   "ci95": [
+    0.1541,
+    0.243
+   ],
+   "k": 59,
+   "n": 303,
+   "rate": 0.1947
+  },
+  "naive_json_equivalent_accepted_excluding_fuzz": {
+   "ci95": [
+    0.2712,
+    0.5044
+   ],
+   "k": 24,
+   "n": 63,
+   "rate": 0.381
+  },
+  "naive_json_nonequivalent_accepted": {
+   "ci95": [
+    0.0224,
+    0.1016
+   ],
+   "k": 6,
+   "n": 124,
+   "rate": 0.0484
+  },
+  "naive_strict_equivalent_accepted": {
+   "ci95": [
+    0.0758,
+    0.1453
+   ],
+   "k": 32,
+   "n": 303,
+   "rate": 0.1056
+  },
+  "naive_strict_equivalent_accepted_excluding_fuzz": {
+   "ci95": [
+    0.1499,
+    0.3564
+   ],
+   "k": 15,
+   "n": 63,
+   "rate": 0.2381
+  }
+ },
+ "schema": "eqsynth.summary.v1"
+}

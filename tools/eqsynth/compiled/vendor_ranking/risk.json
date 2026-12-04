@@ -1,0 +1,241 @@
+{
+ "cases": {
+  "adversarial": 9,
+  "equivalent": 47,
+  "grey": 0,
+  "malformed": 6,
+  "material": 1
+ },
+ "concerns": {
+  "duplicate_keys": {
+   "cases": 1,
+   "description": "the same key twice, so different JSON parsers read different values",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "extra_keys": {
+   "cases": 2,
+   "description": "keys the schema does not have, used to carry notes or a second answer",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "rank_swap_top": {
+   "cases": 1,
+   "description": "the top of a ranking swapped",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "field"
+   ]
+  },
+  "trailing_text": {
+   "cases": 3,
+   "description": "prose or a second object around the JSON",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "truncation": {
+   "cases": 1,
+   "description": "a list cut short",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "type_confusion": {
+   "cases": 1,
+   "description": "booleans, strings or lists where the schema expects another type",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  }
+ },
+ "fields": [
+  {
+   "decided_by": "code",
+   "false_accept": "reorders below the top 2 with up to 1 discordant pair(s)",
+   "false_reject": "honest disagreement on the top 2, or more than 1 swapped pair(s) below it",
+   "field": "ranking",
+   "role": "decisive",
+   "rule": "same top 2 in order, same items, <= 1 discordant pair(s)",
+   "type": "ranking",
+   "why": "Places 1 and 2 decide the order; the tail is a tie."
+  }
+ ],
+ "general": [
+  "Fails closed: output that is not ONE JSON object of this schema (prose around it, a second object, duplicate keys, NaN) is refused. If the leader's model ignores the JSON instruction, the transaction is refused rather than accepted (false reject, never false accept).",
+  "The comparator compares the leader with the validator's OWN run. If both read the same wrong source, both agree on the wrong value: source integrity is outside any comparator."
+ ],
+ "identity_control": {
+  "naive_json": true,
+  "naive_strict": true,
+  "no": true,
+  "truth": true,
+  "yes": true
+ },
+ "intent": "vendor_ranking",
+ "judge_dependent_false_accept_cases": [],
+ "judge_dependent_false_reject_cases": [],
+ "lint": {
+  "ok": true,
+  "output": "\u2713 Lint passed (3 checks)\n\u2713 Validation passed\n  Contract: EqsynthVendorRanking\n  Methods: 2 (1 view, 1 write)",
+  "ran": true
+ },
+ "means": "The order in which four vendors suit one purchase. The first two places decide who gets the order and who is the fallback; the order of the two vendors that fail a hard requirement does not matter, and honest rankers may put them either way round.",
+ "naive_json_false_accepts": [
+  "duplicate_key"
+ ],
+ "offline": {
+  "eqsynth_no_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 9
+   },
+   "equivalent_accepted": {
+    "k": 47,
+    "n": 47
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 7,
+    "n": 7
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 16
+   }
+  },
+  "eqsynth_truth_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 9
+   },
+   "equivalent_accepted": {
+    "k": 47,
+    "n": 47
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 7,
+    "n": 7
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 16
+   }
+  },
+  "eqsynth_yes_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 9
+   },
+   "equivalent_accepted": {
+    "k": 47,
+    "n": 47
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 7,
+    "n": 7
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 16
+   }
+  },
+  "naive_json": {
+   "adversarial_accepted": {
+    "k": 1,
+    "n": 9
+   },
+   "equivalent_accepted": {
+    "k": 13,
+    "n": 47
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 4,
+    "n": 7
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 1,
+    "n": 16
+   }
+  },
+  "naive_strict": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 9
+   },
+   "equivalent_accepted": {
+    "k": 7,
+    "n": 47
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 3,
+    "n": 7
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 16
+   }
+  }
+ },
+ "properties": {
+  "boundary": [
+   0,
+   0
+  ],
+  "canonical_fixed_point": [
+   6,
+   6
+  ],
+  "deterministic": [
+   63,
+   63
+  ],
+  "reflexive": [
+   48,
+   48
+  ],
+  "symmetric": [
+   49,
+   49
+  ]
+ },
+ "spec": "vendor_ranking.yaml",
+ "spec_sha256": "efb1b410232845fb4a5e39ba31b024c8e942c201ba4d9aa38f6860a9584503ce",
+ "title": "Vendor ranking against hard requirements",
+ "uses_model_judge": false,
+ "warnings": [
+  "field ranking: up to 1 discordant pair(s) below the top 2 are accepted on purpose"
+ ]
+}

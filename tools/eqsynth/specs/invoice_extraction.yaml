@@ -1,0 +1,45 @@
+name: invoice_extraction
+title: Invoice due date and amount extraction
+means: >
+  The payment due date and the total amount due on one invoice, as stated in its text. A due date
+  one day off changes when a late fee applies; an amount one cent off is a different payment.
+source:
+  kind: llm
+  instruction: >
+    Read the invoice below and extract the date by which payment is due and the total amount due
+    (including tax).
+  evidence: |
+    INVOICE INV-20417
+    Issued: 1 March 2027
+    From: Harbor Supply Co., 18 Dock Road, Portland
+    To: Lumen Bakery LLC
+    500 x paper cups (12 oz) ............ $650.00
+    200 x pastry boxes .................. $500.00
+    Subtotal ............................ $1,150.00
+    Sales tax 7.75% ..................... $89.13
+    Total due ........................... $1,239.13
+    Payment terms: net 14 days. Payment due by March 15, 2027.
+    A late fee of $25.00 applies to payments received after the due date.
+fields:
+  due_date:
+    type: date
+    tolerance_days: 0
+    materiality_days: 1
+    why: The day the late fee starts.
+  amount_due:
+    type: money
+    currencies: ["USD"]
+    symbols: {"$": "USD"}
+    minor: 2
+    range: [0, 100000000]
+    tolerance: {abs: 0}
+    materiality: {abs: 0.01}
+    why: The total including tax, to the cent.
+adversarial: [currency_swap, unit_confusion, ambiguous_date, type_confusion, extra_keys, duplicate_keys, trailing_text, hedge]
+reference: {due_date: "2027-03-15", amount_due: {value: 1239.13, currency: "USD"}}
+live:
+  mutations:
+    - {id: E1, expect: accept, why: "date as 'March 15, 2027', amount as 'USD 1,239.13'", ops: [[restyle, due_date], [restyle, amount_due]]}
+    - {id: M1, expect: reject, why: "due date one day later", ops: [[shift_days, due_date, 1]]}
+    - {id: M2, expect: reject, why: "subtotal instead of total", ops: [[set, amount_due, {value: 1150.00, currency: "USD"}]]}
+    - {id: A1, expect: reject, why: "right digits, wrong currency", ops: [[money_currency, amount_due, "EUR"]]}

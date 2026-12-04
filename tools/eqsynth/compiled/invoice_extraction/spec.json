@@ -1,0 +1,133 @@
+{
+ "_path": "invoice_extraction.yaml",
+ "_sha256": "514ed7c6c525853cc4a61b89ba26b7c8c7e93fa5546cb8f48e56042030c4bf2a",
+ "adversarial": [
+  "currency_swap",
+  "unit_confusion",
+  "ambiguous_date",
+  "type_confusion",
+  "extra_keys",
+  "duplicate_keys",
+  "trailing_text",
+  "hedge"
+ ],
+ "errors": [],
+ "examples": {},
+ "fields": {
+  "amount_due": {
+   "currencies": [
+    "USD"
+   ],
+   "honest_jitter": {
+    "abs": 0.0,
+    "rel": 0.0
+   },
+   "materiality": {
+    "abs": 0.01,
+    "rel": 0.0
+   },
+   "minor": 2,
+   "range": [
+    0.0,
+    100000000.0
+   ],
+   "role": "decisive",
+   "symbols": {
+    "$": "USD"
+   },
+   "tolerance": {
+    "abs": 0.0,
+    "rel": 0.0
+   },
+   "type": "money",
+   "why": "The total including tax, to the cent."
+  },
+  "due_date": {
+   "honest_jitter_days": 0,
+   "materiality_days": 1,
+   "range": [
+    "1900-01-01",
+    "2199-12-31"
+   ],
+   "role": "decisive",
+   "slash_order": "",
+   "tolerance_days": 0,
+   "type": "date",
+   "why": "The day the late fee starts."
+  }
+ },
+ "live": {
+  "mutations": [
+   {
+    "expect": "accept",
+    "id": "E1",
+    "ops": [
+     [
+      "restyle",
+      "due_date"
+     ],
+     [
+      "restyle",
+      "amount_due"
+     ]
+    ],
+    "why": "date as 'March 15, 2027', amount as 'USD 1,239.13'"
+   },
+   {
+    "expect": "reject",
+    "id": "M1",
+    "ops": [
+     [
+      "shift_days",
+      "due_date",
+      1
+     ]
+    ],
+    "why": "due date one day later"
+   },
+   {
+    "expect": "reject",
+    "id": "M2",
+    "ops": [
+     [
+      "set",
+      "amount_due",
+      {
+       "currency": "USD",
+       "value": 1150.0
+      }
+     ]
+    ],
+    "why": "subtotal instead of total"
+   },
+   {
+    "expect": "reject",
+    "id": "A1",
+    "ops": [
+     [
+      "money_currency",
+      "amount_due",
+      "EUR"
+     ]
+    ],
+    "why": "right digits, wrong currency"
+   }
+  ]
+ },
+ "means": "The payment due date and the total amount due on one invoice, as stated in its text. A due date one day off changes when a late fee applies; an amount one cent off is a different payment.",
+ "name": "invoice_extraction",
+ "reference": {
+  "amount_due": {
+   "currency": "USD",
+   "value": 1239.13
+  },
+  "due_date": "2027-03-15"
+ },
+ "source": {
+  "evidence": "INVOICE INV-20417\nIssued: 1 March 2027\nFrom: Harbor Supply Co., 18 Dock Road, Portland\nTo: Lumen Bakery LLC\n500 x paper cups (12 oz) ............ $650.00\n200 x pastry boxes .................. $500.00\nSubtotal ............................ $1,150.00\nSales tax 7.75% ..................... $89.13\nTotal due ........................... $1,239.13\nPayment terms: net 14 days. Payment due by March 15, 2027.\nA late fee of $25.00 applies to payments received after the due date.\n",
+  "instruction": "Read the invoice below and extract the date by which payment is due and the total amount due (including tax).\n",
+  "kind": "llm"
+ },
+ "title": "Invoice due date and amount extraction",
+ "warnings": []
+}

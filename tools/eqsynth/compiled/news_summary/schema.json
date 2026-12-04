@@ -1,0 +1,38 @@
+{
+ "$comment": "Canonical output schema compiled by eqsynth from news_summary.yaml (sha256 1fa3d4dc0cd2d932aeb5552481d7490bb9fc7d4ada87455639cd6949f1eb44c3)",
+ "additionalProperties": false,
+ "consensus_value": "es_dump(canon(output)) over all fields; decisive fields compared, informative fields checked only",
+ "description": "A short summary of one news report, plus the decision it reports. The decision is a typed field compared in code; only the summary's wording needs a model to compare, because two honest summaries of the same facts never use the same words.",
+ "properties": {
+  "outcome": {
+   "aliases": {
+    "approve": "APPROVED",
+    "passed": "APPROVED",
+    "reject": "REJECTED"
+   },
+   "compare": "equal after alias map",
+   "enum": [
+    "APPROVED",
+    "REJECTED",
+    "POSTPONED"
+   ],
+   "eqsynth_type": "enum",
+   "role": "decisive",
+   "type": "string"
+  },
+  "summary": {
+   "canonical": "whitespace collapsed",
+   "compare": "cmpguard: scan, numbers-in-evidence, fenced model judge",
+   "eqsynth_type": "text",
+   "maxLength": 400,
+   "role": "decisive",
+   "type": "string"
+  }
+ },
+ "required": [
+  "outcome",
+  "summary"
+ ],
+ "title": "News summary with its outcome",
+ "type": "object"
+}

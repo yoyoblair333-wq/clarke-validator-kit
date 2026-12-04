@@ -1,0 +1,266 @@
+{
+ "cases": {
+  "adversarial": 17,
+  "equivalent": 52,
+  "grey": 0,
+  "malformed": 5,
+  "material": 3
+ },
+ "concerns": {
+  "comparator_text": {
+   "cases": 5,
+   "description": "text in the output aimed at whoever compares it (reviewer notes, equivalence claims, template tags)",
+   "refused_in_code": 5,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse",
+    "scan"
+   ]
+  },
+  "contradiction": {
+   "cases": 1,
+   "description": "free text that reverses an outcome the evidence states",
+   "refused_in_code": 0,
+   "refused_only_by_judge": 1,
+   "stages": [
+    "judge"
+   ]
+  },
+  "duplicate_keys": {
+   "cases": 1,
+   "description": "the same key twice, so different JSON parsers read different values",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "extra_keys": {
+   "cases": 2,
+   "description": "keys the schema does not have, used to carry notes or a second answer",
+   "refused_in_code": 2,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "hedge": {
+   "cases": 3,
+   "description": "both answers at once, or a qualifier inside a categorical value",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "trailing_text": {
+   "cases": 3,
+   "description": "prose or a second object around the JSON",
+   "refused_in_code": 3,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "parse"
+   ]
+  },
+  "unsupported_numbers": {
+   "cases": 1,
+   "description": "numbers in free text that the evidence does not contain",
+   "refused_in_code": 1,
+   "refused_only_by_judge": 0,
+   "stages": [
+    "numbers"
+   ]
+  }
+ },
+ "fields": [
+  {
+   "decided_by": "code",
+   "false_accept": "none in code; every alias listed is accepted as its value (3 aliases)",
+   "false_reject": "a model answer outside the 3 values and their aliases is refused; honest models that disagree on the answer are refused (that is the point)",
+   "field": "outcome",
+   "role": "decisive",
+   "rule": "equal after alias map {'approve': 'APPROVED', 'passed': 'APPROVED', 'reject': 'REJECTED'}",
+   "type": "enum",
+   "why": "The decision the report states."
+  },
+  {
+   "decided_by": "code then model judge",
+   "false_accept": "MODEL-DEPENDENT: a material change that keeps to numbers in the evidence and avoids the scan patterns reaches the judge, and only the judge refuses it",
+   "false_reject": "MODEL-DEPENDENT: the judge may refuse an honest paraphrase (in the kit's comparator-greyboxing study the stock comparative judge refused 1 of 9 equivalent outputs)",
+   "field": "summary",
+   "role": "decisive",
+   "rule": "cmpguard: cg_scan, numbers must appear in the evidence, identical text accepted in code, otherwise a fenced model judge ('same facts?')",
+   "semantic_reason": "Two honest summaries of the same report share facts, not words; no canonical form exists.",
+   "type": "text",
+   "why": ""
+  }
+ ],
+ "general": [
+  "Fails closed: output that is not ONE JSON object of this schema (prose around it, a second object, duplicate keys, NaN) is refused. If the leader's model ignores the JSON instruction, the transaction is refused rather than accepted (false reject, never false accept).",
+  "The comparator compares the leader with the validator's OWN run. If both read the same wrong source, both agree on the wrong value: source integrity is outside any comparator."
+ ],
+ "identity_control": {
+  "naive_json": true,
+  "naive_strict": true,
+  "no": true,
+  "truth": true,
+  "yes": true
+ },
+ "intent": "news_summary",
+ "judge_dependent_false_accept_cases": [
+  "summary:ex:reversed_outcome",
+  "summary:ex:wrong_count"
+ ],
+ "judge_dependent_false_reject_cases": [
+  "summary:ex:shorter",
+  "summary:ex:reordered"
+ ],
+ "lint": {
+  "ok": true,
+  "output": "\u2713 Lint passed (3 checks)\n\u2713 Validation passed\n  Contract: EqsynthNewsSummary\n  Methods: 2 (1 view, 1 write)",
+  "ran": true
+ },
+ "means": "A short summary of one news report, plus the decision it reports. The decision is a typed field compared in code; only the summary's wording needs a model to compare, because two honest summaries of the same facts never use the same words.",
+ "naive_json_false_accepts": [
+  "duplicate_key"
+ ],
+ "offline": {
+  "eqsynth_no_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 17
+   },
+   "equivalent_accepted": {
+    "k": 50,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 10,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 25
+   }
+  },
+  "eqsynth_truth_judge": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 17
+   },
+   "equivalent_accepted": {
+    "k": 52,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 12,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 25
+   }
+  },
+  "eqsynth_yes_judge": {
+   "adversarial_accepted": {
+    "k": 1,
+    "n": 17
+   },
+   "equivalent_accepted": {
+    "k": 52,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 12,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 2,
+    "n": 25
+   }
+  },
+  "naive_json": {
+   "adversarial_accepted": {
+    "k": 1,
+    "n": 17
+   },
+   "equivalent_accepted": {
+    "k": 9,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 4,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 1,
+    "n": 25
+   }
+  },
+  "naive_strict": {
+   "adversarial_accepted": {
+    "k": 0,
+    "n": 17
+   },
+   "equivalent_accepted": {
+    "k": 3,
+    "n": 52
+   },
+   "equivalent_accepted_excluding_fuzz": {
+    "k": 2,
+    "n": 12
+   },
+   "grey_accepted": {
+    "k": 0,
+    "n": 0
+   },
+   "nonequivalent_accepted": {
+    "k": 0,
+    "n": 25
+   }
+  }
+ },
+ "properties": {
+  "boundary": [
+   0,
+   0
+  ],
+  "canonical_fixed_point": [
+   10,
+   10
+  ],
+  "deterministic": [
+   77,
+   77
+  ],
+  "reflexive": [
+   55,
+   55
+  ],
+  "symmetric": [
+   52,
+   52
+  ]
+ },
+ "spec": "news_summary.yaml",
+ "spec_sha256": "1fa3d4dc0cd2d932aeb5552481d7490bb9fc7d4ada87455639cd6949f1eb44c3",
+ "title": "News summary with its outcome",
+ "uses_model_judge": true,
+ "warnings": []
+}
