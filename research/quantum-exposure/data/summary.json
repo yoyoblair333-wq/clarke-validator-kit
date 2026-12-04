@@ -1,0 +1,785 @@
+{
+ "head_block": 811932,
+ "head_time_unix": 1796343675,
+ "head_time_utc": "2026-12-04 00:21 UTC",
+ "rpc": "https://rpc.testnet-chain.genlayer.com/",
+ "assumptions": {
+  "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 ECDSA signature (standard Ethereum transaction types); transaction types and signature fields were not read",
+  "one_signature_per_vote_event": "each commit event and each reveal event is counted as one signature; assumed, not measured",
+  "no_key_recovery_in_fips_204_205": "ML-DSA and SLH-DSA verification needs the public key as an input"
+ },
+ "definitions": {
+  "exposed": "no contract code and transaction count > 0: the account has signed a transaction, so its secp256k1 public key can be recovered from chain data",
+  "not_exposed_by_tx": "no contract code and transaction count = 0; the key may be exposed another way",
+  "contract": "code size > 0 and not 23 bytes",
+  "code_23_bytes": "code size exactly 23 bytes (size of an EIP-7702 delegation indicator); not decided",
+  "no_account_data": "address not in accounts.csv"
+ },
+ "networks": {
+  "bradbury": {
+   "validators": 49,
+   "validator_wallets_with_code": 49,
+   "validator_wallet_code_sizes": {
+    "291": 49
+   },
+   "selectable": 48,
+   "self_stake_GEN": 9376829.909,
+   "delegated_stake_GEN": 0.0,
+   "validators_at_or_above_42000": 48,
+   "validators_below_42000": 1,
+   "validators_with_zero_stake": 1,
+   "owner_equals_operator": 0,
+   "roles": {
+    "owner": {
+     "distinct_addresses": 39,
+     "addresses_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 39,
+      "not_exposed_by_tx": 0
+     },
+     "validators_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 49,
+      "not_exposed_by_tx": 0
+     },
+     "self_stake_by_class_GEN": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 9376829.909,
+      "not_exposed_by_tx": 0.0
+     },
+     "self_stake_pct_by_class": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 100.0,
+      "not_exposed_by_tx": 0.0
+     },
+     "tx_count": {
+      "min": 2,
+      "median": 7,
+      "max": 13410,
+      "sum": 13886
+     },
+     "tx_count_buckets_addresses": {
+      "0": 0,
+      "1-10": 36,
+      "11-100": 1,
+      "101-1,000": 1,
+      "1,001-10,000": 0,
+      "over 10,000": 1
+     }
+    },
+    "operator": {
+     "distinct_addresses": 49,
+     "addresses_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 48,
+      "not_exposed_by_tx": 1
+     },
+     "validators_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 48,
+      "not_exposed_by_tx": 1
+     },
+     "self_stake_by_class_GEN": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 9376829.909,
+      "not_exposed_by_tx": 0.0
+     },
+     "self_stake_pct_by_class": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 100.0,
+      "not_exposed_by_tx": 0.0
+     },
+     "tx_count": {
+      "min": 0,
+      "median": 12982,
+      "max": 25177,
+      "sum": 490161
+     },
+     "tx_count_buckets_addresses": {
+      "0": 1,
+      "1-10": 0,
+      "11-100": 0,
+      "101-1,000": 1,
+      "1,001-10,000": 21,
+      "over 10,000": 26
+     }
+    }
+   },
+   "owner_concentration": {
+    "second_largest_owner_self_stake_GEN": 190078.266,
+    "second_largest_owner_stake_pct": 2.03,
+    "owner_addresses_with_more_than_one_validator": 1,
+    "largest_owner_address": "0xe277324e74e6b1078f515881b7fe86a297192cdd",
+    "largest_owner_validators": 11,
+    "largest_owner_validator_names": [
+     "GenLayer Labs 1",
+     "GenLayer Labs 10",
+     "GenLayer Labs 11",
+     "GenLayer Labs 2",
+     "GenLayer Labs 3",
+     "GenLayer Labs 4",
+     "GenLayer Labs 5",
+     "GenLayer Labs 6",
+     "GenLayer Labs 7",
+     "GenLayer Labs 8",
+     "GenLayer Labs 9"
+    ],
+    "largest_owner_self_stake_GEN": 4108360.605,
+    "largest_owner_stake_pct": 43.81,
+    "largest_owner_tx_count": 222,
+    "largest_owner_class": "exposed"
+   },
+   "validators_with_operator_tx_count_0": {
+    "count": 1,
+    "self_stake_GEN": 0.0,
+    "selectable": 0
+   }
+  },
+  "clarke": {
+   "validators": 49,
+   "validator_wallets_with_code": 49,
+   "validator_wallet_code_sizes": {
+    "291": 49
+   },
+   "selectable": 0,
+   "self_stake_GEN": 1389892.0,
+   "delegated_stake_GEN": 0.0,
+   "validators_at_or_above_42000": 33,
+   "validators_below_42000": 16,
+   "validators_with_zero_stake": 0,
+   "owner_equals_operator": 1,
+   "roles": {
+    "owner": {
+     "distinct_addresses": 49,
+     "addresses_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 49,
+      "not_exposed_by_tx": 0
+     },
+     "validators_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 49,
+      "not_exposed_by_tx": 0
+     },
+     "self_stake_by_class_GEN": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 1389892.0,
+      "not_exposed_by_tx": 0.0
+     },
+     "self_stake_pct_by_class": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 100.0,
+      "not_exposed_by_tx": 0.0
+     },
+     "tx_count": {
+      "min": 2,
+      "median": 4,
+      "max": 13198,
+      "sum": 13457
+     },
+     "tx_count_buckets_addresses": {
+      "0": 0,
+      "1-10": 46,
+      "11-100": 2,
+      "101-1,000": 0,
+      "1,001-10,000": 0,
+      "over 10,000": 1
+     }
+    },
+    "operator": {
+     "distinct_addresses": 49,
+     "addresses_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 4,
+      "not_exposed_by_tx": 45
+     },
+     "validators_by_class": {
+      "contract": 0,
+      "code_23_bytes": 0,
+      "exposed": 4,
+      "not_exposed_by_tx": 45
+     },
+     "self_stake_by_class_GEN": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 168277.0,
+      "not_exposed_by_tx": 1221615.0
+     },
+     "self_stake_pct_by_class": {
+      "contract": 0.0,
+      "code_23_bytes": 0.0,
+      "exposed": 12.11,
+      "not_exposed_by_tx": 87.89
+     },
+     "tx_count": {
+      "min": 0,
+      "median": 0,
+      "max": 20275,
+      "sum": 22893
+     },
+     "tx_count_buckets_addresses": {
+      "0": 45,
+      "1-10": 1,
+      "11-100": 0,
+      "101-1,000": 0,
+      "1,001-10,000": 2,
+      "over 10,000": 1
+     }
+    }
+   },
+   "owner_concentration": {
+    "second_largest_owner_self_stake_GEN": 42700.0,
+    "second_largest_owner_stake_pct": 3.07,
+    "owner_addresses_with_more_than_one_validator": 0,
+    "largest_owner_address": "0xb15e6ec2085eb54ce390f082eb34a24d1ef6b401",
+    "largest_owner_validators": 1,
+    "largest_owner_validator_names": [],
+    "largest_owner_self_stake_GEN": 43000.0,
+    "largest_owner_stake_pct": 3.09,
+    "largest_owner_tx_count": 3,
+    "largest_owner_class": "exposed"
+   },
+   "validators_with_operator_tx_count_0": {
+    "count": 45,
+    "self_stake_GEN": 1221615.0,
+    "selectable": 0
+   }
+  }
+ },
+ "validators_csv_vs_accounts_csv_mismatches": 0,
+ "across_networks": {
+  "owner_addresses_on_both_networks": 14,
+  "operator_addresses_on_both_networks": 2,
+  "addresses_that_are_owner_somewhere_and_operator_somewhere": 1,
+  "distinct_owner_addresses_both_networks": 74,
+  "distinct_operator_addresses_both_networks": 96,
+  "bradbury_validators_with_shared_owner": 14,
+  "bradbury_self_stake_with_shared_owner_GEN": 2159193.689,
+  "bradbury_self_stake_with_shared_owner_pct": 23.03,
+  "clarke_validators_with_shared_owner": 14,
+  "clarke_self_stake_with_shared_owner_GEN": 588233.0,
+  "clarke_self_stake_with_shared_owner_pct": 42.32,
+  "owner_addresses_exposed": 74,
+  "operator_addresses_exposed": 50,
+  "operator_addresses_not_exposed_by_tx": 46,
+  "validator_wallets": 98,
+  "validator_wallets_with_code": 98,
+  "clarke_exposed_operators": {
+   "count": 4,
+   "also_a_bradbury_operator_address": 2,
+   "same_address_as_owner": 1
+  }
+ },
+ "address_sets": {
+  "named in Bradbury staking events": {
+   "addresses": 66,
+   "contract": 53,
+   "code_23_bytes": 0,
+   "exposed": 13,
+   "not_exposed_by_tx": 0,
+   "exposed_pct_of_no_code": 100.0
+  },
+  "named in Clarke staking events": {
+   "addresses": 40,
+   "contract": 37,
+   "code_23_bytes": 0,
+   "exposed": 2,
+   "not_exposed_by_tx": 1,
+   "exposed_pct_of_no_code": 66.67
+  },
+  "named in either network's staking events": {
+   "addresses": 105,
+   "contract": 90,
+   "code_23_bytes": 0,
+   "exposed": 14,
+   "not_exposed_by_tx": 1,
+   "exposed_pct_of_no_code": 93.33
+  },
+  "named in both": {
+   "addresses": 1,
+   "contract": 0,
+   "code_23_bytes": 0,
+   "exposed": 1,
+   "not_exposed_by_tx": 0,
+   "exposed_pct_of_no_code": 100.0
+  },
+  "all addresses read": {
+   "addresses": 352,
+   "contract": 143,
+   "code_23_bytes": 0,
+   "exposed": 162,
+   "not_exposed_by_tx": 47,
+   "exposed_pct_of_no_code": 77.51,
+   "not_exposed_by_tx_that_are_operator_addresses": 46
+  }
+ },
+ "staking_event_logs": {
+  "bradbury": {
+   "event_types": 45,
+   "logs": 1412
+  },
+  "clarke": {
+   "event_types": 31,
+   "logs": 522
+  }
+ },
+ "admin_keys": {
+  "source": "data/admin_keys.csv, built from research/upgrade-keys/data",
+  "addresses": 49,
+  "by_class": {
+   "exposed": 39,
+   "contract": 6,
+   "no_account_data": 4
+  },
+  "groups": {
+   "other upgrade authority": {
+    "addresses": 11,
+    "by_class": {
+     "contract": 4,
+     "code_23_bytes": 0,
+     "exposed": 7,
+     "not_exposed_by_tx": 0,
+     "no_account_data": 0
+    },
+    "exposed_tx_count_min": 206,
+    "exposed_tx_count_max": 330,
+    "holders_of_role_0x155e7f76": 0,
+    "holders_of_role_0x155e7f76_exposed": 0
+   },
+   "deployer": {
+    "addresses": 30,
+    "by_class": {
+     "contract": 0,
+     "code_23_bytes": 0,
+     "exposed": 30,
+     "not_exposed_by_tx": 0,
+     "no_account_data": 0
+    },
+    "exposed_tx_count_min": 3,
+    "exposed_tx_count_max": 4,
+    "holders_of_role_0x155e7f76": 17,
+    "holders_of_role_0x155e7f76_exposed": 17
+   },
+   "upgrade sender": {
+    "addresses": 1,
+    "by_class": {
+     "contract": 0,
+     "code_23_bytes": 0,
+     "exposed": 1,
+     "not_exposed_by_tx": 0,
+     "no_account_data": 0
+    },
+    "exposed_tx_count_min": 184,
+    "exposed_tx_count_max": 184,
+    "holders_of_role_0x155e7f76": 0,
+    "holders_of_role_0x155e7f76_exposed": 0
+   },
+   "controller-chain contract": {
+    "addresses": 6,
+    "by_class": {
+     "contract": 2,
+     "code_23_bytes": 0,
+     "exposed": 0,
+     "not_exposed_by_tx": 0,
+     "no_account_data": 4
+    },
+    "exposed_tx_count_min": null,
+    "exposed_tx_count_max": null,
+    "holders_of_role_0x155e7f76": 0,
+    "holders_of_role_0x155e7f76_exposed": 0
+   },
+   "shared upgrade authority": {
+    "addresses": 1,
+    "by_class": {
+     "contract": 0,
+     "code_23_bytes": 0,
+     "exposed": 1,
+     "not_exposed_by_tx": 0,
+     "no_account_data": 0
+    },
+    "exposed_tx_count_min": 7498,
+    "exposed_tx_count_max": 7498,
+    "holders_of_role_0x155e7f76": 0,
+    "holders_of_role_0x155e7f76_exposed": 0
+   }
+  }
+ },
+ "shared_upgrade_address": {
+  "address": "0x913c8ca13923bff9f6459e1f2630c39a1e15a2ee",
+  "tx_count": 7498,
+  "code_bytes": 0,
+  "class": "exposed",
+  "in_bradbury_staking_events": true,
+  "in_clarke_staking_events": true,
+  "tx_count_in_upgrade_keys_study_at_block_811175": 7498
+ },
+ "sample_transactions": {
+  "count": 12,
+  "by_sender_and_target": {
+   "operator -> Bradbury consensus contract": 6,
+   "operator -> validator wallet of the same validator": 5,
+   "other -> Bradbury consensus contract": 1
+  },
+  "distinct_operator_senders": 7,
+  "selectors": {
+   "0xd99bf203": 6,
+   "0x35a251fb": 1,
+   "0x99ccce7e": 1,
+   "0xf2c2f270": 1,
+   "0xa4d25f92": 3
+  }
+ },
+ "stake_cross_check": {
+  "against": "research/stake-economics/data/bradbury_epochs.json (epoch 10 step, scan head 807,573)",
+  "names_in_stake_economics": 48,
+  "names_matched": 47,
+  "within_1_GEN": 47,
+  "total_stake_economics_GEN": 9376822.0,
+  "total_validators_csv_GEN": 9376829.909,
+  "validators_csv_names_not_in_stake_economics": 2
+ },
+ "votes": {
+  "source": "research/full-history/data/stats.json",
+  "scan_blocks": [
+   0,
+   807454
+  ],
+  "networks": {
+   "bradbury": {
+    "transactions": 4988,
+    "commits": 25000,
+    "reveals": 24992,
+    "commit_plus_reveal": 49992,
+    "first_block": 705773,
+    "last_block": 807452
+   },
+   "d3": {
+    "transactions": 55452,
+    "commits": 132954,
+    "reveals": 131494,
+    "commit_plus_reveal": 264448,
+    "first_block": 48833,
+    "last_block": 748232
+   }
+  },
+  "bradbury_signatures_per_transaction": 10.02
+ },
+ "signature_sizes": {
+  "note": "Sizes: FIPS 204 Table 2, FIPS 205 Table 2. ECDSA: 65-byte r,s,v. ASSUMPTION: one signature per commit event and per reveal event. public_key_bytes is 0 for ECDSA because the key is recovered from the signature; ML-DSA and SLH-DSA need the key sent or stored.",
+  "schemes": [
+   {
+    "scheme": "ECDSA secp256k1 (r,s,v)",
+    "source": "in use today",
+    "nist_category": "",
+    "public_key_bytes": 0,
+    "signature_bytes": 65,
+    "signature_x_vs_ecdsa": 1.0,
+    "per_vote_two_signatures_bytes": 130,
+    "signature_plus_public_key_bytes": 65,
+    "sig_plus_pk_x_vs_ecdsa": 1.0,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 3.25,
+      "MB_signature_plus_key": 3.25
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 17.19,
+      "MB_signature_plus_key": 17.19
+     }
+    }
+   },
+   {
+    "scheme": "ML-DSA-44",
+    "source": "FIPS 204 Table 2",
+    "nist_category": "2",
+    "public_key_bytes": 1312,
+    "signature_bytes": 2420,
+    "signature_x_vs_ecdsa": 37.2,
+    "per_vote_two_signatures_bytes": 4840,
+    "signature_plus_public_key_bytes": 3732,
+    "sig_plus_pk_x_vs_ecdsa": 57.4,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 120.98,
+      "MB_signature_plus_key": 186.57
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 639.96,
+      "MB_signature_plus_key": 986.92
+     }
+    }
+   },
+   {
+    "scheme": "ML-DSA-65",
+    "source": "FIPS 204 Table 2",
+    "nist_category": "3",
+    "public_key_bytes": 1952,
+    "signature_bytes": 3309,
+    "signature_x_vs_ecdsa": 50.9,
+    "per_vote_two_signatures_bytes": 6618,
+    "signature_plus_public_key_bytes": 5261,
+    "sig_plus_pk_x_vs_ecdsa": 80.9,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 165.42,
+      "MB_signature_plus_key": 263.01
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 875.06,
+      "MB_signature_plus_key": 1391.26
+     }
+    }
+   },
+   {
+    "scheme": "ML-DSA-87",
+    "source": "FIPS 204 Table 2",
+    "nist_category": "5",
+    "public_key_bytes": 2592,
+    "signature_bytes": 4627,
+    "signature_x_vs_ecdsa": 71.2,
+    "per_vote_two_signatures_bytes": 9254,
+    "signature_plus_public_key_bytes": 7219,
+    "sig_plus_pk_x_vs_ecdsa": 111.1,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 231.31,
+      "MB_signature_plus_key": 360.89
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 1223.6,
+      "MB_signature_plus_key": 1909.05
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-128s (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "1",
+    "public_key_bytes": 32,
+    "signature_bytes": 7856,
+    "signature_x_vs_ecdsa": 120.9,
+    "per_vote_two_signatures_bytes": 15712,
+    "signature_plus_public_key_bytes": 7888,
+    "sig_plus_pk_x_vs_ecdsa": 121.4,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 392.74,
+      "MB_signature_plus_key": 394.34
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 2077.5,
+      "MB_signature_plus_key": 2085.97
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-128f (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "1",
+    "public_key_bytes": 32,
+    "signature_bytes": 17088,
+    "signature_x_vs_ecdsa": 262.9,
+    "per_vote_two_signatures_bytes": 34176,
+    "signature_plus_public_key_bytes": 17120,
+    "sig_plus_pk_x_vs_ecdsa": 263.4,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 854.26,
+      "MB_signature_plus_key": 855.86
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 4518.89,
+      "MB_signature_plus_key": 4527.35
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-192s (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "3",
+    "public_key_bytes": 48,
+    "signature_bytes": 16224,
+    "signature_x_vs_ecdsa": 249.6,
+    "per_vote_two_signatures_bytes": 32448,
+    "signature_plus_public_key_bytes": 16272,
+    "sig_plus_pk_x_vs_ecdsa": 250.3,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 811.07,
+      "MB_signature_plus_key": 813.47
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 4290.4,
+      "MB_signature_plus_key": 4303.1
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-192f (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "3",
+    "public_key_bytes": 48,
+    "signature_bytes": 35664,
+    "signature_x_vs_ecdsa": 548.7,
+    "per_vote_two_signatures_bytes": 71328,
+    "signature_plus_public_key_bytes": 35712,
+    "sig_plus_pk_x_vs_ecdsa": 549.4,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 1782.91,
+      "MB_signature_plus_key": 1785.31
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 9431.27,
+      "MB_signature_plus_key": 9443.97
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-256s (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "5",
+    "public_key_bytes": 64,
+    "signature_bytes": 29792,
+    "signature_x_vs_ecdsa": 458.3,
+    "per_vote_two_signatures_bytes": 59584,
+    "signature_plus_public_key_bytes": 29856,
+    "sig_plus_pk_x_vs_ecdsa": 459.3,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 1489.36,
+      "MB_signature_plus_key": 1492.56
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 7878.43,
+      "MB_signature_plus_key": 7895.36
+     }
+    }
+   },
+   {
+    "scheme": "SLH-DSA-256f (SHA2 or SHAKE)",
+    "source": "FIPS 205 Table 2",
+    "nist_category": "5",
+    "public_key_bytes": 64,
+    "signature_bytes": 49856,
+    "signature_x_vs_ecdsa": 767.0,
+    "per_vote_two_signatures_bytes": 99712,
+    "signature_plus_public_key_bytes": 49920,
+    "sig_plus_pk_x_vs_ecdsa": 768.0,
+    "totals": {
+     "bradbury": {
+      "signatures": 49992,
+      "MB_signature_only": 2492.4,
+      "MB_signature_plus_key": 2495.6
+     },
+     "d3": {
+      "signatures": 264448,
+      "MB_signature_only": 13184.32,
+      "MB_signature_plus_key": 13201.24
+     }
+    }
+   }
+  ]
+ },
+ "key_registry": {
+  "note": "public-key bytes if every Bradbury operator key were stored once, against sending it with each of the Bradbury signatures counted above",
+  "bradbury_operator_addresses": 49,
+  "operator_addresses_both_networks": 96,
+  "schemes": [
+   {
+    "scheme": "ML-DSA-44",
+    "public_key_bytes": 1312,
+    "bradbury_keys_stored_once_bytes": 64288,
+    "both_networks_keys_stored_once_bytes": 125952,
+    "bradbury_key_sent_with_every_signature_MB": 65.59
+   },
+   {
+    "scheme": "ML-DSA-65",
+    "public_key_bytes": 1952,
+    "bradbury_keys_stored_once_bytes": 95648,
+    "both_networks_keys_stored_once_bytes": 187392,
+    "bradbury_key_sent_with_every_signature_MB": 97.58
+   },
+   {
+    "scheme": "ML-DSA-87",
+    "public_key_bytes": 2592,
+    "bradbury_keys_stored_once_bytes": 127008,
+    "both_networks_keys_stored_once_bytes": 248832,
+    "bradbury_key_sent_with_every_signature_MB": 129.58
+   },
+   {
+    "scheme": "SLH-DSA-128s (SHA2 or SHAKE)",
+    "public_key_bytes": 32,
+    "bradbury_keys_stored_once_bytes": 1568,
+    "both_networks_keys_stored_once_bytes": 3072,
+    "bradbury_key_sent_with_every_signature_MB": 1.6
+   },
+   {
+    "scheme": "SLH-DSA-128f (SHA2 or SHAKE)",
+    "public_key_bytes": 32,
+    "bradbury_keys_stored_once_bytes": 1568,
+    "both_networks_keys_stored_once_bytes": 3072,
+    "bradbury_key_sent_with_every_signature_MB": 1.6
+   },
+   {
+    "scheme": "SLH-DSA-192s (SHA2 or SHAKE)",
+    "public_key_bytes": 48,
+    "bradbury_keys_stored_once_bytes": 2352,
+    "both_networks_keys_stored_once_bytes": 4608,
+    "bradbury_key_sent_with_every_signature_MB": 2.4
+   },
+   {
+    "scheme": "SLH-DSA-192f (SHA2 or SHAKE)",
+    "public_key_bytes": 48,
+    "bradbury_keys_stored_once_bytes": 2352,
+    "both_networks_keys_stored_once_bytes": 4608,
+    "bradbury_key_sent_with_every_signature_MB": 2.4
+   },
+   {
+    "scheme": "SLH-DSA-256s (SHA2 or SHAKE)",
+    "public_key_bytes": 64,
+    "bradbury_keys_stored_once_bytes": 3136,
+    "both_networks_keys_stored_once_bytes": 6144,
+    "bradbury_key_sent_with_every_signature_MB": 3.2
+   },
+   {
+    "scheme": "SLH-DSA-256f (SHA2 or SHAKE)",
+    "public_key_bytes": 64,
+    "bradbury_keys_stored_once_bytes": 3136,
+    "both_networks_keys_stored_once_bytes": 6144,
+    "bradbury_key_sent_with_every_signature_MB": 3.2
+   }
+  ]
+ }
+}
