@@ -1,0 +1,176 @@
+Settled studionet transactions compared: 46
+Exact per-round match, leader vote as recorded by Studio: 46/46
+Exact per-round match, leader vote forced to AGREE:       29/46
+Simulator invariants pass: 46/46
+Sender bill identity (execution + units x price + overlay + appellant profit): 46/46
+Overlay = floor(units x 1500 / 8500): 46/46
+
+MATCH S01_agree_100_200                    0xc68c684e52 FINALIZED attempts=['Accepted']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      simulator burns {0: 200}  invariants pass
+MATCH S01_agree_300_300                    0x298cabc559 FINALIZED attempts=['Accepted']
+      round 0: network 1200 (normal)  sim 1200 (NORMAL_ROUND)
+      simulator burns {0: 600}  invariants pass
+MATCH S01_agree_30_600                     0xe2ed608b55 FINALIZED attempts=['Accepted']
+      round 0: network 1830 (normal)  sim 1830 (NORMAL_ROUND)
+      simulator burns {0: 1200}  invariants pass
+MATCH S02_minority_disagree_try1           0xa73720c329 FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S02_minority_disagree_try2           0xa7735ee693 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S02_minority_disagree_try3           0xf3cda99276 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S03_undetermined_r0                  0xe951b246ae FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 1100)]
+      simulator burns {0: 400}  invariants pass
+MATCH S04_undetermined_r2                  0x8e4947d340 FINALIZED attempts=['Leader Rotation', 'Leader Rotation', 'Undetermined']
+      round 0: network 1600 (normal)  sim 1600 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(1600, 1200)]
+      simulator burns {0: 1200}  invariants pass
+MATCH S05_no_majority_try1                 0x6656a7f8e0 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 900)]
+      simulator burns {0: 400}  invariants pass
+MATCH S05_no_majority_try2                 0xa8eee3d78d FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S05_no_majority_try3                 0x083391a902 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 900)]
+      simulator burns {0: 400}  invariants pass
+MATCH S05_no_majority_try4                 0x78af12cbf9 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 900)]
+      simulator burns {0: 400}  invariants pass
+MATCH S05_no_majority_try5                 0x7b9176f3be FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S05_no_majority_try6                 0x6274aaaa83 FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S06_appeal_kept_try1                 0xc30c2a95e1 FINALIZED attempts=['Accepted', 'Validator Appeal Failed']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      round 1: network 2800 incl. bond 1400 (validator_appeal_failed_redistribution)  sim 2800 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      appellant: bond 1400=1400  payout 0=0
+      simulator burns {0: 400, 1: 600}  invariants pass
+MATCH S07_appeal_flipped_try1              0xe336c3a572 FINALIZED attempts=['Accepted']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      simulator burns {0: 200}  invariants pass
+MATCH S07_appeal_flipped_try2              0x27d4be093c FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S07_appeal_flipped_try3              0x95cd23f7c6 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S07_appeal_flipped_try4              0xe748d7d39b FINALIZED attempts=['Accepted', 'Validator Appeal Successful', 'Accepted']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 1200 (validator_appeal_success_with_vindication)  sim 1200 (APPEAL_VALIDATOR_SUCCESSFUL)
+      round 2: network 2500 (normal)  sim 2500 (NORMAL_ROUND)
+      appellant: bond 1400=1400  payout 3500=3500
+      simulator burns {1: 200, 2: 1400}  invariants pass
+MATCH S08_undetermined_appeal_success_try1 0xd9a9619476 FINALIZED attempts=['Undetermined']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(900, 700)]
+      simulator burns {0: 200}  invariants pass
+MATCH S08_undetermined_appeal_success_try2 0x93c0b06493 FINALIZED attempts=['Undetermined']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(900, 700)]
+      simulator burns {0: 200}  invariants pass
+MATCH S08_undetermined_appeal_success_try3 0x3274711894 FINALIZED attempts=['Undetermined', 'Leader Appeal Successful']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 0 (leader_appeal)  sim 0 (APPEAL_LEADER_SUCCESSFUL)
+      round 2: network 1300 (leader_appeal_replay)  sim 1300 (NORMAL_ROUND)
+      appellant: bond 2300=2300  payout 5750=5750
+      simulator burns {2: 1000}  invariants pass
+MATCH S09_undetermined_appeal_fail_try1    0xe4cd155719 FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 1100)]
+      simulator burns {0: 400}  invariants pass
+MATCH S09_undetermined_appeal_fail_try2    0x4e9ad36ffc FINALIZED attempts=['Undetermined', 'Leader Appeal Failed']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      round 1: network 0 (leader_appeal)  sim 0 (APPEAL_LEADER_UNSUCCESSFUL)
+      round 2: network 3598 incl. bond 2298 (leader_appeal_replay)  sim 3598 (SPLIT_PREVIOUS_APPEAL_BOND)
+      leader forced to AGREE: differs: [(700, 1100), (0, 0), (3598, 4599)]
+      appellant: bond 2300=2300  payout 0=0
+      simulator burns {0: 400, 2: 1000}  invariants pass
+MATCH S10_leader_timeout_r1                0x5967ee9d93 FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH S11_validators_timeout               0x4229dfd788 FINALIZED attempts=['Validators Timeout']
+      round 0: network 1100 (normal)  sim 1100 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(1100, 900)]
+      simulator burns {}  invariants pass
+MATCH S12_leader_timeout_appeal_success_try1 0x3b4e878ae9 FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH S12_leader_timeout_appeal_success_try2 0xcff06f6f9e FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH S13_no_majority_split_try1           0x78405398f6 FINALIZED attempts=['Validators Timeout']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 1100)]
+      simulator burns {0: 400}  invariants pass
+MATCH S13_no_majority_split_try2           0x815d81d68a FINALIZED attempts=['Validators Timeout']
+      round 0: network 1100 (normal)  sim 1100 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(1100, 900)]
+      simulator burns {}  invariants pass
+MATCH S13_no_majority_split_try3           0x7db6da9018 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 900)]
+      simulator burns {0: 400}  invariants pass
+MATCH S13_no_majority_split_try4           0xe291c34ffe FINALIZED attempts=['Validators Timeout']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S13_no_majority_split_try5           0xec31d9f647 FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH S13_no_majority_split_try6           0x4283c97d64 FINALIZED attempts=['Validators Timeout']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH X_extra_4abe8795                     0x4abe879571 FINALIZED attempts=['Undetermined', 'Leader Appeal Successful']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 0 (leader_appeal)  sim 0 (APPEAL_LEADER_SUCCESSFUL)
+      round 2: network 1300 (leader_appeal_replay)  sim 1300 (NORMAL_ROUND)
+      appellant: bond 2300=2300  payout 5750=5750
+      simulator burns {2: 1000}  invariants pass
+MATCH X_unappealed_079e4b43                0x079e4b4367 FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH X_unappealed_704fb8ac                0x704fb8acb2 FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH X_unappealed_8861369a                0x8861369acc FINALIZED attempts=['Undetermined']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 1100)]
+      simulator burns {0: 400}  invariants pass
+MATCH X_unappealed_8ac3a2f4                0x8ac3a2f4cd FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH X_unappealed_ff435e07                0xff435e07ca FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      simulator burns {0: 400}  invariants pass
+MATCH probe_agree                          0xee754f4757 FINALIZED attempts=['Accepted']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      simulator burns {0: 200}  invariants pass
+MATCH probe_appeal_quote                   0x169c0a6b0f FINALIZED attempts=['Undetermined']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(900, 700)]
+      simulator burns {0: 200}  invariants pass
+MATCH probe_flag                           0x6c07a9b5a4 FINALIZED attempts=['Accepted']
+      round 0: network 1100 (normal)  sim 1100 (NORMAL_ROUND)
+      simulator burns {}  invariants pass
+MATCH probe_slow_leader20                  0x020cf81402 FINALIZED attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+      simulator burns {}  invariants pass
+MATCH probe_vote0                          0xe394d5c254 FINALIZED attempts=['Leader Rotation', 'Undetermined']
+      round 0: network 1550 (normal)  sim 1550 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(1550, 1350)]
+      simulator burns {0: 400}  invariants pass
+MATCH probe_vote60                         0x7d10627186 FINALIZED attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      leader forced to AGREE: differs: [(700, 900)]
+      simulator burns {0: 400}  invariants pass

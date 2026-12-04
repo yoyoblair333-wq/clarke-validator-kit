@@ -1,0 +1,57 @@
+{
+ "scenario": "leader timeout, appeal succeeds",
+ "method": "stall_if",
+ "args": [
+  "0x2FD7c6adbAB9fd3307798fc74D98e1CE11EeaB22"
+ ],
+ "attempt": 2,
+ "note": "the runner hit its own wait limit while this transaction was queued behind three earlier stalled ones; the decision was watched and appealed by the same code path run by hand",
+ "decided_as": "LEADER_TIMEOUT",
+ "timeline": {
+  "decision_seen": "2026-12-04T04:33:21Z",
+  "switch_done": "2026-12-04T04:33:22Z",
+  "appeal_submitted": "2026-12-04T04:33:26Z"
+ },
+ "switch": {
+  "stall_parity_now": 1
+ },
+ "appeal": "submitted 4.0s after the switch",
+ "appeal_value": 20000,
+ "appeal_value_source": "fixed value above every quote seen (quote skipped to save time)",
+ "appeal_quote": null,
+ "name": "S12_leader_timeout_appeal_success_try2",
+ "tx": "0xcff06f6f9ee8913b8f43d2321814d354b4e2cfae6b0e9c15939bc602ea8c42a4",
+ "recorded_at": "2026-12-04T04:33:59Z",
+ "status": "FINALIZED",
+ "result_name": "TIMEOUT",
+ "appealed": false,
+ "rounds": [
+  "Leader Timeout"
+ ],
+ "settlement_rounds": [
+  {
+   "rule": "leader_timeout",
+   "round": 0,
+   "outcome": "Leader Timeout",
+   "rotations": 0,
+   "timeUnitAmount": 50
+  }
+ ],
+ "votes_last_round": {},
+ "fees_distribution": {
+  "rotations": [
+   0,
+   0
+  ],
+  "appealRounds": 1,
+  "totalMessageFees": 0,
+  "executionConsumed": 0,
+  "receiptFeeMaxGasPrice": 300000000,
+  "storageFeeMaxGasPrice": 300000000,
+  "maxPriceGenPerTimeUnit": 2,
+  "executionBudgetPerRound": "25000000000000000",
+  "leaderTimeunitsAllocation": 100,
+  "validatorTimeunitsAllocation": 200
+ },
+ "appeal_bond_settlements": []
+}
