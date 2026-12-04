@@ -4,7 +4,7 @@
  "head_time_utc": "2026-12-04 00:21 UTC",
  "rpc": "https://rpc.testnet-chain.genlayer.com/",
  "assumptions": {
-  "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 ECDSA signature (standard Ethereum transaction types); transaction types and signature fields were not read",
+  "signature_recovery": "an account with no code can only originate a transaction carrying a secp256k1 ECDSA signature (standard Ethereum transaction types); checked by signature fields only on the 12 sample transactions (see signature_check); for owner addresses it is inferred from the transaction count and the transaction format",
   "one_signature_per_vote_event": "each commit event and each reveal event is counted as one signature; assumed, not measured",
   "no_key_recovery_in_fips_204_205": "ML-DSA and SLH-DSA verification needs the public key as an input"
  },
@@ -441,6 +441,17 @@
    "0xf2c2f270": 1,
    "0xa4d25f92": 3
   }
+ },
+ "signature_check": {
+  "source": "data/signature_check.csv, read by hand at about block 812,000",
+  "client_version": "nitro/vlocal+unknown-unknown/linux-amd64/go1.25.12",
+  "chain_id_hex": "0x107d",
+  "transactions_checked": 12,
+  "type_0x2_with_r_s_yParity": 12,
+  "checked_that_are_in_the_sample": 12,
+  "sent_by_operator_addresses": 11,
+  "sent_by_owner_addresses": 0,
+  "public_key_recovery_run": false
  },
  "stake_cross_check": {
   "against": "research/stake-economics/data/bradbury_epochs.json (epoch 10 step, scan head 807,573)",
