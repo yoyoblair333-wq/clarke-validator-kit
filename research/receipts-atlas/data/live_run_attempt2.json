@@ -1,0 +1,671 @@
+{
+ "api": "https://studio.genlayer.com/api",
+ "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+ "chain_id": 61999,
+ "claims_sha256": "8394809d2ef3545dcbb802608ab599ba88b5e4ca0348c4aff2bca9bd055547bb",
+ "contract": "0x226f299587c43f91af325dc5c93583310498b1b0",
+ "contract_sha256": "5c81b8baaa1dbff029d2c839ac33a55a7e49e5d43e9529b3a589e0221a633ffb",
+ "finished_at": "2026-12-04T22:52:58Z",
+ "network": "studionet",
+ "note": "Attempt 2, stopped after C5 on purpose: the independent verifier found that the atlas builder had inferred a round count from last_round.round, which Studio leaves at 0 even after rotations. That changed the early-quorum and rotation slices (C6, C7) and the atlas root, so the final run (live_run.json) redeployed and re-sent every claim against the corrected atlas. The five cmh slices sent here are byte-identical to the final ones.",
+ "requests_made_last_session": 3,
+ "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+ "steps": [
+  {
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:50:17Z",
+   "name": "deploy",
+   "result": "MAJORITY_AGREE",
+   "returned": null,
+   "rotations": null,
+   "seats": [
+    {
+     "address": "0xe358f855c96d8e7243836cf986eb037175b9467e",
+     "configured_model": "policy:prd-mistral-large-2512",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0xe358f855c96d8e7243836cf986eb037175b9467e",
+     "configured_model": "policy:prd-mistral-large-2512",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f",
+     "configured_model": "policy:prd-deepseek-v4.1-flash-1017",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x1b490819e040562a5fb40cd64b1c70d4419c38d1",
+     "configured_model": "policy:prd-minimax-m3",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+     "configured_model": "anthropic/claude-sonnet-5.5",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xee46b9dc4c860149b1d140840284e5374854e746",
+     "configured_model": "policy:prd-gemini-3.5-flash-lite",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    }
+   ],
+   "sent_at": "2026-12-04T22:50:14Z",
+   "source_sha256": "5c81b8baaa1dbff029d2c839ac33a55a7e49e5d43e9529b3a589e0221a633ffb",
+   "status": null,
+   "tx": "0x29b01f8ab4d5255a13ca3846438ffd6f2f52b392731b6c16e6c47ef79246076a",
+   "votes": {
+    "0x1b490819e040562a5fb40cd64b1c70d4419c38d1": "agree",
+    "0x22eda431b7fbc1216bae3b077a78c973a8719c58": "agree",
+    "0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f": "agree",
+    "0xe358f855c96d8e7243836cf986eb037175b9467e": "agree",
+    "0xee46b9dc4c860149b1d140840284e5374854e746": "idle"
+   }
+  },
+  {
+   "args_sha256": "ce7ecd78867cd98559eff4193302912f3cef0707e7d651a75ba4875ae44bbf80",
+   "claim_id": "C1",
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:50:47Z",
+   "kind": "claim",
+   "method": "certify",
+   "name": "certify_C1",
+   "result": "MAJORITY_AGREE",
+   "returned": {
+    "at": "2026-12-04T22:50:34Z",
+    "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+    "certified": true,
+    "claim": "On studionet, a validator disagreed less often with a leader of its own model family than with other leaders on the same contract: 20.6% vs 30.2% of votes, stratified odds ratio 0.39.",
+    "claim_direction": "lower",
+    "claim_id": "C1",
+    "expected_direction": "lower",
+    "faithful": true,
+    "gate": true,
+    "n": 1,
+    "params": {
+     "alpha": "0.05",
+     "direction": "less"
+    },
+    "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+    "slice_sha256": "276b98dac4eab31f46917189d35c4532a4b7ad3ed8d675bbefe967050c50ca06",
+    "stats": {
+     "chi2": "29.352",
+     "exposed_events": 98,
+     "exposed_n": 475,
+     "exposed_share": "0.2063",
+     "or_mh": "0.3894",
+     "p": "6.04e-08",
+     "strata": 82,
+     "unexposed_events": 635,
+     "unexposed_n": 2100,
+     "unexposed_share": "0.3024"
+    },
+    "test": "cmh"
+   },
+   "rotations": null,
+   "run_id": "C1",
+   "seats": [
+    {
+     "address": "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+     "configured_model": "policy:prd-glm-5.3",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+     "configured_model": "policy:prd-glm-5.3",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xee46b9dc4c860149b1d140840284e5374854e746",
+     "configured_model": "policy:prd-gemini-3.5-flash-lite",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+     "configured_model": "policy:prd-claude-sonnet-5.5",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x725ab89db6a9dd886ba71bc5e63a01070c325be3",
+     "configured_model": "policy:prd-grok-4.3",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+     "configured_model": "policy:prd-kimi-k2.7-code",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    }
+   ],
+   "sent_at": "2026-12-04T22:50:36Z",
+   "status": null,
+   "tx": "0x2347fa240c70688d039493ec8aa9fa8095e2f417cd8e11ad4c2512d9e28eacc6",
+   "votes": {
+    "0x19a02f95418a6c76091cda37c4fc542ca82805c9": "agree",
+    "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969": "agree",
+    "0x23a15a452f19d1b616276fedc5b8b51d69082959": "idle",
+    "0x725ab89db6a9dd886ba71bc5e63a01070c325be3": "agree",
+    "0xee46b9dc4c860149b1d140840284e5374854e746": "idle"
+   }
+  },
+  {
+   "args_sha256": "3070ca4da62d8f37da6bf7b5bd7f7e64f1b827d7ba767d49b5b412e7ec64bb34",
+   "claim_id": "C2",
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:51:22Z",
+   "kind": "claim",
+   "method": "certify",
+   "name": "certify_C2",
+   "result": "MAJORITY_AGREE",
+   "returned": {
+    "at": "2026-12-04T22:51:00Z",
+    "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+    "certified": true,
+    "claim": "Validator seats configured with claude-sonnet-5.5 timed out more often than the other seats in the same consensus round: 52 of 1215 seats vs 12 of 2942, odds ratio about 13.",
+    "claim_direction": "higher",
+    "claim_id": "C2",
+    "expected_direction": "higher",
+    "faithful": true,
+    "gate": true,
+    "n": 2,
+    "params": {
+     "alpha": "0.05",
+     "direction": "greater"
+    },
+    "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+    "slice_sha256": "f3508046fe722775ae834cf7cafb3cc904f8a1d5d1ed69cc3d50b02a1e9c2511",
+    "stats": {
+     "chi2": "79.705",
+     "exposed_events": 52,
+     "exposed_n": 1215,
+     "exposed_share": "0.0428",
+     "or_mh": "13.2",
+     "p": "4.35e-19",
+     "strata": 1038,
+     "unexposed_events": 12,
+     "unexposed_n": 2942,
+     "unexposed_share": "0.0041"
+    },
+    "test": "cmh"
+   },
+   "rotations": null,
+   "run_id": "C2",
+   "seats": [
+    {
+     "address": "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+     "configured_model": "policy:prd-claude-sonnet-5.5",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+     "configured_model": "policy:prd-claude-sonnet-5.5",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "timeout"
+    },
+    {
+     "address": "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa",
+     "configured_model": "policy:prd-gemini-3.5-flash-lite",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xe358f855c96d8e7243836cf986eb037175b9467e",
+     "configured_model": "policy:prd-mistral-large-2512",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+     "configured_model": "policy:prd-kimi-k2.7-code",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x5e880d85a70de78ddef86236d57c42e73f560615",
+     "configured_model": "policy:prd-gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    }
+   ],
+   "sent_at": "2026-12-04T22:51:03Z",
+   "status": null,
+   "tx": "0x3322d5916b0e1e1868c23dcb1a2c7687928d5348b96a29b9948b30b77e4ea564",
+   "votes": {
+    "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969": "idle",
+    "0x23a15a452f19d1b616276fedc5b8b51d69082959": "timeout",
+    "0x5e880d85a70de78ddef86236d57c42e73f560615": "agree",
+    "0xe358f855c96d8e7243836cf986eb037175b9467e": "agree",
+    "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa": "agree"
+   }
+  },
+  {
+   "args_sha256": "8258b9d66c2a7110a5b6f8b0b7d4dac9f2e911b40db99cb13b79fcc68bb7a84e",
+   "claim_id": "C3",
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:51:48Z",
+   "kind": "claim",
+   "method": "certify",
+   "name": "certify_C3",
+   "result": "MAJORITY_AGREE",
+   "returned": {
+    "at": "2026-12-04T22:51:35Z",
+    "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+    "certified": true,
+    "claim": "Validators that reach their model through the LLM router had their vote cancelled at early quorum more often than OpenRouter validators in the same round: 44.6% vs 25.9%, odds ratio 2.08.",
+    "claim_direction": "higher",
+    "claim_id": "C3",
+    "expected_direction": "higher",
+    "faithful": true,
+    "gate": true,
+    "n": 3,
+    "params": {
+     "alpha": "0.05",
+     "direction": "greater"
+    },
+    "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+    "slice_sha256": "180123cf957298fd703db52c84a4b7ece4b48d1ab3b7e5676e9d657b3c95a9f8",
+    "stats": {
+     "chi2": "111.928",
+     "exposed_events": 1288,
+     "exposed_n": 2891,
+     "exposed_share": "0.4455",
+     "or_mh": "2.0832",
+     "p": "3.7e-26",
+     "strata": 1065,
+     "unexposed_events": 353,
+     "unexposed_n": 1362,
+     "unexposed_share": "0.2592"
+    },
+    "test": "cmh"
+   },
+   "rotations": null,
+   "run_id": "C3",
+   "seats": [
+    {
+     "address": "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+     "configured_model": "openai/gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+     "configured_model": "openai/gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+     "configured_model": "policy:prd-claude-sonnet-5.5",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0",
+     "configured_model": "google/gemini-3.5-flash-lite",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xee46b9dc4c860149b1d140840284e5374854e746",
+     "configured_model": "policy:prd-gemini-3.5-flash-lite",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x5e880d85a70de78ddef86236d57c42e73f560615",
+     "configured_model": "policy:prd-gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    }
+   ],
+   "sent_at": "2026-12-04T22:51:38Z",
+   "status": null,
+   "tx": "0xad047413bc4aa9fbc59fad25872074bec97fe63e31f45967e35c8b9292c60d95",
+   "votes": {
+    "0x23a15a452f19d1b616276fedc5b8b51d69082959": "idle",
+    "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0": "agree",
+    "0x5e880d85a70de78ddef86236d57c42e73f560615": "agree",
+    "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3": "agree",
+    "0xee46b9dc4c860149b1d140840284e5374854e746": "idle"
+   }
+  },
+  {
+   "args_sha256": "d37adda84878322229dc291a74f5380b5a358f09c9b8e8de743791ed308d9981",
+   "claim_id": "C4",
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:52:15Z",
+   "kind": "claim",
+   "method": "certify",
+   "name": "certify_C4",
+   "result": "MAJORITY_AGREE",
+   "returned": {
+    "at": "2026-12-04T22:52:01Z",
+    "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+    "certified": true,
+    "claim": "grok-4.3 validator seats were cancelled before voting more often than other seats in the same round: 223 of 390 vs 417 of 1191, odds ratio 2.22.",
+    "claim_direction": "higher",
+    "claim_id": "C4",
+    "expected_direction": "higher",
+    "faithful": true,
+    "gate": true,
+    "n": 4,
+    "params": {
+     "alpha": "0.05",
+     "direction": "greater"
+    },
+    "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+    "slice_sha256": "7811f14b75d84f5b8e8fd165885c8356a9ba8e4683df57926b91852c6cfaafd9",
+    "stats": {
+     "chi2": "51.524",
+     "exposed_events": 223,
+     "exposed_n": 390,
+     "exposed_share": "0.5718",
+     "or_mh": "2.2184",
+     "p": "7.07e-13",
+     "strata": 390,
+     "unexposed_events": 417,
+     "unexposed_n": 1191,
+     "unexposed_share": "0.3501"
+    },
+    "test": "cmh"
+   },
+   "rotations": null,
+   "run_id": "C4",
+   "seats": [
+    {
+     "address": "0xe358f855c96d8e7243836cf986eb037175b9467e",
+     "configured_model": "policy:prd-mistral-large-2512",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0xe358f855c96d8e7243836cf986eb037175b9467e",
+     "configured_model": "policy:prd-mistral-large-2512",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+     "configured_model": "policy:prd-kimi-k2.7-code",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+     "configured_model": "openai/gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xbe58b43df1d991e054f743cc5571dd7029f3b888",
+     "configured_model": "policy:prd-gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+     "configured_model": "anthropic/claude-sonnet-5.5",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "timeout"
+    }
+   ],
+   "sent_at": "2026-12-04T22:52:04Z",
+   "status": null,
+   "tx": "0xa7e6bbcbe919b14bbda8b0168c5c829fa060692fb1ed7ad587ebebbbee4d8b66",
+   "votes": {
+    "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969": "idle",
+    "0x22eda431b7fbc1216bae3b077a78c973a8719c58": "timeout",
+    "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3": "agree",
+    "0xbe58b43df1d991e054f743cc5571dd7029f3b888": "agree",
+    "0xe358f855c96d8e7243836cf986eb037175b9467e": "agree"
+   }
+  },
+  {
+   "args_sha256": "ed161452fb356e7bbd26334bdd27a2720c019d7ebd938e76c2f0f7f4af866c67",
+   "claim_id": "C5",
+   "contract_address": "0x226f299587c43f91af325dc5c93583310498b1b0",
+   "decided_at": "2026-12-04T22:52:58Z",
+   "kind": "claim",
+   "method": "certify",
+   "name": "certify_C5",
+   "result": "MAJORITY_AGREE",
+   "returned": {
+    "at": "2026-12-04T22:52:28Z",
+    "atlas_sha256": "739370208bf39e10d1acf64bc505d4837f9c4ba2c6007175880de9bd3afe89aa",
+    "certified": true,
+    "claim": "mistral-large-2512 validators disagreed with the leader in 105 of 281 votes (37.4%), but compared with other validators judging the same round they did not disagree significantly more often (odds ratio 1.26, p = 0.53).",
+    "claim_direction": "higher",
+    "claim_id": "C5",
+    "expected_direction": "none",
+    "faithful": true,
+    "gate": true,
+    "n": 5,
+    "params": {
+     "alpha": "0.05",
+     "direction": "none"
+    },
+    "sender": "0x1Aa9d84f1965192Bd5B313098484DE1ed7701642",
+    "slice_sha256": "59df24e5c8b0d05119d2baa6f532f6066619745f568ec2dac6e11097eef7368a",
+    "stats": {
+     "chi2": "0.396",
+     "exposed_events": 105,
+     "exposed_n": 281,
+     "exposed_share": "0.3737",
+     "or_mh": "1.2593",
+     "p": "0.529",
+     "strata": 281,
+     "unexposed_events": 165,
+     "unexposed_n": 455,
+     "unexposed_share": "0.3626"
+    },
+    "test": "cmh"
+   },
+   "rotations": null,
+   "run_id": "C5",
+   "seats": [
+    {
+     "address": "0x534af64ffb6796bc69abf4c26c50788f1ffafe56",
+     "configured_model": "openai/gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": null
+    },
+    {
+     "address": "0x534af64ffb6796bc69abf4c26c50788f1ffafe56",
+     "configured_model": "openai/gpt-6.1-sol",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "leader_check",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0xbe58b43df1d991e054f743cc5571dd7029f3b888",
+     "configured_model": "policy:prd-gpt-6.1-sol",
+     "execution_result": "ERROR",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "idle"
+    },
+    {
+     "address": "0x1b490819e040562a5fb40cd64b1c70d4419c38d1",
+     "configured_model": "policy:prd-minimax-m3",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    },
+    {
+     "address": "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+     "configured_model": "anthropic/claude-sonnet-5.5",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "disagree"
+    },
+    {
+     "address": "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0",
+     "configured_model": "google/gemini-3.5-flash-lite",
+     "execution_result": "SUCCESS",
+     "processing_ms": null,
+     "role": "validator",
+     "tokens_in": null,
+     "tokens_out": null,
+     "vote": "agree"
+    }
+   ],
+   "sent_at": "2026-12-04T22:52:30Z",
+   "status": null,
+   "tx": "0x5ab518d8009ca86b32e4bf66c353bc87f267e0445a960e64a0ef3f311f9569cf",
+   "votes": {
+    "0x1b490819e040562a5fb40cd64b1c70d4419c38d1": "agree",
+    "0x22eda431b7fbc1216bae3b077a78c973a8719c58": "disagree",
+    "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0": "agree",
+    "0x534af64ffb6796bc69abf4c26c50788f1ffafe56": "agree",
+    "0xbe58b43df1d991e054f743cc5571dd7029f3b888": "idle"
+   }
+  }
+ ]
+}

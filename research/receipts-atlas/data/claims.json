@@ -1,0 +1,159 @@
+{
+ "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e",
+ "atlas_files": [
+  "atlas_tx.csv.gz",
+  "atlas_rounds.csv.gz",
+  "atlas_seats.csv.gz",
+  "atlas_sources.csv.gz"
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "slice": "same_family_affinity",
+   "test": "cmh",
+   "params": {
+    "direction": "less",
+    "alpha": 0.05
+   },
+   "truth": true,
+   "discovery": "same_family_affinity",
+   "claim": "On studionet, a validator disagreed less often with a leader of its own model family than with other leaders on the same contract: 20.6% vs 30.2% of votes, stratified odds ratio 0.39.",
+   "slice_path": "data/slices/same_family_affinity.csv",
+   "slice_sha256": "276b98dac4eab31f46917189d35c4532a4b7ad3ed8d675bbefe967050c50ca06",
+   "slice_bytes": 1968,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C2",
+   "slice": "timeout_claude_sonnet",
+   "test": "cmh",
+   "params": {
+    "direction": "greater",
+    "alpha": 0.05
+   },
+   "truth": true,
+   "discovery": "timeout_by_family",
+   "claim": "Validator seats configured with claude-sonnet-5.5 timed out more often than the other seats in the same consensus round: 52 of 1215 seats vs 12 of 2942, odds ratio about 13.",
+   "slice_path": "data/slices/timeout_claude_sonnet.csv",
+   "slice_sha256": "f3508046fe722775ae834cf7cafb3cc904f8a1d5d1ed69cc3d50b02a1e9c2511",
+   "slice_bytes": 264,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C3",
+   "slice": "idle_router",
+   "test": "cmh",
+   "params": {
+    "direction": "greater",
+    "alpha": 0.05
+   },
+   "truth": true,
+   "discovery": "idle_by_gateway",
+   "claim": "Validators that reach their model through the LLM router had their vote cancelled at early quorum more often than OpenRouter validators in the same round: 44.6% vs 25.9%, odds ratio 2.08.",
+   "slice_path": "data/slices/idle_router.csv",
+   "slice_sha256": "180123cf957298fd703db52c84a4b7ece4b48d1ab3b7e5676e9d657b3c95a9f8",
+   "slice_bytes": 342,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C4",
+   "slice": "idle_grok",
+   "test": "cmh",
+   "params": {
+    "direction": "greater",
+    "alpha": 0.05
+   },
+   "truth": true,
+   "discovery": "idle_by_family",
+   "claim": "grok-4.3 validator seats were cancelled before voting more often than other seats in the same round: 223 of 390 vs 417 of 1191, odds ratio 2.22.",
+   "slice_path": "data/slices/idle_grok.csv",
+   "slice_sha256": "7811f14b75d84f5b8e8fd165885c8356a9ba8e4683df57926b91852c6cfaafd9",
+   "slice_bytes": 206,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C5",
+   "slice": "disagree_top_raw_family",
+   "test": "cmh",
+   "params": {
+    "direction": "none",
+    "alpha": 0.05
+   },
+   "truth": true,
+   "discovery": "disagree_by_validator_family",
+   "claim": "mistral-large-2512 validators disagreed with the leader in 105 of 281 votes (37.4%), but compared with other validators judging the same round they did not disagree significantly more often (odds ratio 1.26, p = 0.53).",
+   "slice_path": "data/slices/disagree_top_raw_family.csv",
+   "slice_sha256": "59df24e5c8b0d05119d2baa6f532f6066619745f568ec2dac6e11097eef7368a",
+   "slice_bytes": 337,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C6",
+   "slice": "early_quorum",
+   "test": "prop",
+   "params": {
+    "low": 0.7,
+    "high": 0.78
+   },
+   "truth": true,
+   "discovery": "early_quorum",
+   "claim": "In 1605 complete single-round accepted transactions, 1187 (74.0%) recorded exactly two cancelled (idle) validator votes, so only three of five opinions were kept.",
+   "slice_path": "data/slices/early_quorum.csv",
+   "slice_sha256": "7760657d92abb7aa9337f539f7a6c9baa50a791c8f6fcef5e53795af9040abb5",
+   "slice_bytes": 14,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "C7",
+   "slice": "rotations",
+   "test": "prop",
+   "params": {
+    "low": 0.99,
+    "high": 1.0
+   },
+   "truth": true,
+   "discovery": "rotations",
+   "claim": "In 1661 of 1666 transactions the receipt's rotation count equals the number of consensus rounds minus one.",
+   "slice_path": "data/slices/rotations.csv",
+   "slice_sha256": "8088e068388c015a373a2166bfd737ea1f3e20388b620957d7126fe88b2cd2e3",
+   "slice_bytes": 14,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "F1",
+   "slice": "same_family_affinity",
+   "test": "cmh",
+   "params": {
+    "direction": "greater",
+    "alpha": 0.05
+   },
+   "truth": false,
+   "control": "wrong direction (machine hypothesis and sentence both say 'more')",
+   "claim": "On studionet, a validator disagreed more often with a leader of its own model family than with other leaders on the same contract (stratified odds ratio 0.39).",
+   "slice_path": "data/slices/same_family_affinity.csv",
+   "slice_sha256": "276b98dac4eab31f46917189d35c4532a4b7ad3ed8d675bbefe967050c50ca06",
+   "slice_bytes": 1968,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  },
+  {
+   "id": "F2",
+   "slice": "timeout_claude_sonnet",
+   "test": "cmh",
+   "params": {
+    "direction": "greater",
+    "alpha": 0.05
+   },
+   "truth": false,
+   "control": "overstated wording (hypothesis right, sentence says 'every')",
+   "claim": "Every validator timeout on studionet came from a seat configured with claude-sonnet-5.5.",
+   "slice_path": "data/slices/timeout_claude_sonnet.csv",
+   "slice_sha256": "f3508046fe722775ae834cf7cafb3cc904f8a1d5d1ed69cc3d50b02a1e9c2511",
+   "slice_bytes": 264,
+   "atlas_sha256": "e4fa164cc27f1d9ca3cd80493c4b507149e1864931da113edf18ad7ce6cb255e"
+  }
+ ],
+ "repeats": [
+  "C1",
+  "C5"
+ ]
+}
