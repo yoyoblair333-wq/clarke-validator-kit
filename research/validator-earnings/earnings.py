@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What validators actually earn on Bradbury: realised per-validator rewards,
-inequality measures and a break-even calculation.
+inequality measures and a unit-free break-even ratio (no price is used).
 
 No chain access. Inputs are files already in this repository:
   ../stake-economics/data/bradbury_epochs.json   stake and seats per validator per epoch
@@ -35,7 +35,6 @@ DEPLOYMENT = "Bradbury"
 LABS_DEPOSIT = 100000        # 42,000 + 58,000, from stats.json labs_reward_history
 SMALL_CHANGE_GEN = 1500      # a stake change below this is not a reward (see README)
 EPOCHS_PER_MONTH = 30.44     # one epoch per day: the contract minimum is 86,400 s
-COST_SCENARIOS_USD_MONTH = [50, 150, 500]   # assumed operating cost, not sourced
 
 
 def load(rel):
@@ -249,6 +248,12 @@ def main():
         }
         ineq_by_epoch[e] = row
         ineq.append(row)
+    # fixed population: validators with a reward in every epoch from 5 to the last
+    panel = [v for v in names if all(reward[v][e] > 0 for e in epochs if e >= 5)]
+    for r in ineq:
+        e = r["epoch"]
+        r["fixed_panel_validators"] = len(panel) if e >= 5 else 0
+        r["gini_fixed_panel"] = gini([reward[v][e] for v in panel]) if e >= 5 else float("nan")
     cols = list(ineq[0].keys())
     write_csv("inequality_by_epoch.csv", cols,
               [[(round(r[c], 4) if isinstance(r[c], float) else r[c]) for c in cols] for r in ineq])
@@ -387,24 +392,56 @@ def main():
         ("median reward", sorted(last_earn, key=last_earn.get)[len(last_earn) // 2]),
         ("largest reward", max(last_earn, key=last_earn.get)),
     ]
+    # Unit-free: a validator with share s of the pool covers a cost C when the pool is
+    # worth C / s over the same period. No price and no cost figure is used.
     be = []
     be_summary = {}
     for label, v in profiles:
         r = last_earn[v]
         share = r / pool_last
-        for c in COST_SCENARIOS_USD_MONTH:
-            price = c / (EPOCHS_PER_MONTH * r)
-            pool_year = 12.0 * c / share
-            be.append([DEPLOYMENT, last, label, v, r, round(share, 5), c, EPOCHS_PER_MONTH,
-                       float("%.3g" % price), round(1.0 / price), round(pool_year)])
-            be_summary["%s|%d" % (label, c)] = {
-                "validator": v, "reward_gen_per_epoch": r, "share_of_pool": round(share, 5),
-                "break_even_usd_per_gen": float("%.3g" % price), "gen_per_usd_at_break_even": round(1.0 / price),
-                "validator_pool_usd_per_year_at_break_even": round(pool_year)}
+        be.append([DEPLOYMENT, last, label, v, r, round(share, 5), round(1.0 / share, 1)])
+        be_summary[label] = {"validator": v, "reward_gen_per_epoch": r, "share_of_pool": round(share, 5),
+                             "pool_value_over_this_validators_cost_at_break_even": round(1.0 / share, 1)}
     write_csv("breakeven.csv",
               ["deployment", "epoch", "profile", "validator", "reward_gen_per_epoch", "share_of_validator_pool",
-               "assumed_cost_usd_per_month", "assumed_epochs_per_month", "break_even_usd_per_gen",
-               "gen_per_usd_at_break_even", "validator_pool_usd_per_year_at_which_this_validator_breaks_even"], be)
+               "pool_value_over_this_validators_cost_at_break_even"], be)
+
+    # reward and return at the last epoch by first-reward cohort (launch cohort = first reward at epoch 3)
+    def cohort_label(v):
+        fe = first_earn[v]
+        return ("launch cohort (first reward at epoch 3)" if fe == 3 else
+                "first reward at epoch 5" if fe == 5 else "first reward at epoch 6 or later")
+    co_rows = []
+    co_summary = {}
+    for lab in ("launch cohort (first reward at epoch 3)", "first reward at epoch 5", "first reward at epoch 6 or later"):
+        vs = [v for v in last_earn if cohort_label(v) == lab]
+        lagst = [stake[v][last - 2] for v in vs if stake[v][last - 2] > 0]
+        ys = [reward[v][last] / stake[v][last - 2] for v in vs if stake[v][last - 2] > 0]
+        row = [DEPLOYMENT, last, lab, len(vs), sum(1 for v in vs if group_of(v) == "Labs-named"),
+               int(statistics.median(lagst)), int(statistics.median([last_earn[v] for v in vs])),
+               round(statistics.median(ys), 4), round(sum(last_earn[v] for v in vs) / pool_last, 4),
+               round(len(vs) / len(last_earn), 4)]
+        # per eligible epoch: an epoch counts for a validator from its first reward on
+        n_el = [sum(1 for e in epochs if e >= first_earn[v]) for v in vs]
+        per_el = [cum[v] / n for v, n in zip(vs, n_el)]
+        n_el5 = [sum(1 for e in epochs if e >= max(5, first_earn[v])) for v in vs]
+        per_el5 = [sum(reward[v][e] for e in epochs if e >= 5) / n for v, n in zip(vs, n_el5)]
+        row += [statistics.median(n_el), int(statistics.median(per_el)), int(statistics.median(per_el5)),
+                int(statistics.median([cum[v] for v in vs])), round(sum(cum[v] for v in vs) / total, 4)]
+        co_rows.append(row)
+        co_summary[lab] = {"validators": row[3], "labs_named": row[4], "median_stake_two_epochs_back": row[5],
+                           "median_reward": row[6], "median_return": row[7], "share_of_pool": row[8],
+                           "share_of_earners": row[9], "median_eligible_epochs": row[10],
+                           "median_reward_per_eligible_epoch": row[11],
+                           "median_reward_per_eligible_epoch_from_epoch_5": row[12],
+                           "median_cumulative_reward": row[13], "share_of_cumulative_rewards": row[14]}
+    write_csv("cohorts_at_latest_epoch.csv",
+              ["deployment", "epoch", "cohort", "validators", "of_which_labs_named", "median_stake_two_epochs_back_gen",
+               "median_reward_gen", "median_reward_over_stake_two_epochs_back", "share_of_pool", "share_of_earners",
+               "median_eligible_epochs_from_first_reward", "median_reward_per_eligible_epoch_gen",
+               "median_reward_per_eligible_epoch_epochs_5_to_10_gen", "median_cumulative_reward_gen",
+               "share_of_cumulative_rewards"],
+              co_rows)
 
     # workload behind the cost: seats per epoch for outside validators, full epochs 5-9
     seat_obs = [seats[v][e] for v in names for e in (5, 6, 7, 8, 9)
@@ -450,7 +487,7 @@ def main():
         },
         "assumptions": {
             "labs_deposit_gen": LABS_DEPOSIT, "small_change_threshold_gen": SMALL_CHANGE_GEN,
-            "epochs_per_month": EPOCHS_PER_MONTH, "cost_scenarios_usd_month": COST_SCENARIOS_USD_MONTH,
+            "epochs_per_month_if_one_epoch_a_day": EPOCHS_PER_MONTH,
             "bootstrap_resamples": BOOT, "seed": SEED,
         },
         "reconciliation": {
@@ -475,7 +512,9 @@ def main():
             "max": {"validator": max(last_earn, key=last_earn.get), "reward_gen": max(last_earn.values())},
             "p10_reward_gen": round(pct(list(last_earn.values()), 0.10)),
             "p90_reward_gen": round(pct(list(last_earn.values()), 0.90)),
-            "gini": r4(e10["gini_earners"]), "top_decile_n": e10["top_decile_n"],
+            "gini": r4(e10["gini_earners"]), "gini_all_staked": r4(e10["gini_all_registered"]),
+            "gini_fixed_panel": r4(e10["gini_fixed_panel"]), "fixed_panel_validators": len(panel),
+            "top_decile_n": e10["top_decile_n"],
             "top_decile_share": r4(e10["top_decile_share"]),
             "top_decile_equal_split_share": r4(e10["top_decile_equal_split_share"]),
             "labs_named_share": r4(e10["labs_named_share"]),
@@ -547,6 +586,7 @@ def main():
                                 "min": r[6], "median": r[7], "max": r[8], "median_on_stake_one_epoch_back": r[9]}
                   for k, r in ysum.items()},
         "breakeven": be_summary,
+        "cohorts_at_latest_epoch": co_summary,
         "breakeven_median_validators_equivalent": round(pool_last / statistics.median(last_earn.values()), 1),
         "workload": {
             "outside_seats_per_epoch_epochs_5_to_9": {"validator_epochs": len(seat_obs),
@@ -554,9 +594,7 @@ def main():
                                                       "p10": round(pct(seat_obs, 0.1)), "p90": round(pct(seat_obs, 0.9))},
             "labs_named_seats_per_epoch_epochs_5_to_9": {"validator_epochs": len(seat_obs_l),
                                                          "median": statistics.median(seat_obs_l)},
-            "median_outside_seats_per_month": round(statistics.median(seat_obs) * EPOCHS_PER_MONTH),
-            "assumed_cost_usd_per_seat": {str(c): round(c / (statistics.median(seat_obs) * EPOCHS_PER_MONTH), 3)
-                                          for c in COST_SCENARIOS_USD_MONTH},
+            "median_outside_seats_per_month_if_one_epoch_a_day": round(statistics.median(seat_obs) * EPOCHS_PER_MONTH),
         },
         "gini_bootstrap": boot,
         "fees": {
