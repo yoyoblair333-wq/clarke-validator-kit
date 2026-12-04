@@ -1,0 +1,9 @@
+# G6  https://github.com/genlayerlabs/genvm
+# commit b84d5b83b54a90ae40070636f285b8e0321abfbe
+# file doc/website/src/impl-spec/02-vm/02-version-management.rst  lines 38-42
+# file sha256 7487ac2a2da96bfafdcdcbe2617c1caa88be2be19ee24ed44a1f35cbaa4bc798
+   38  The node MUST store the returned value in the contract's :ref:`genvm-def-root-slot` at
+   39  offset ``4`` (the ``major`` field — see :doc:`/spec/04-contract-interface/03-storage`).
+   40  On every subsequent load :term:`GenVM` re-reads that byte and refuses to execute when it
+   41  does not match its own ``CURRENT_MAJOR``. Without this check a node running a newer
+   42  GenVM could silently mis-interpret an older contract's calldata or storage.

@@ -1,0 +1,20 @@
+# S6  https://github.com/genlayerlabs/genlayer-studio
+# commit c94072951e483510329670aa427fba3fa6944f45
+# file backend/node/types.py  lines 275-290
+# file sha256 2e9bc469269b1e50834dd6aac87548244ee90354e14e4589f69784c3d15890ca
+  275  class Receipt:
+  276      result: bytes
+  277      calldata: bytes
+  278      gas_used: int
+  279      mode: ExecutionMode
+  280      contract_state: dict[str, str]
+  281      node_config: dict
+  282      execution_result: ExecutionResultStatus
+  283      eq_outputs: dict[int, str] | None = None
+  284      vote: Optional[Vote] = None
+  285      pending_transactions: Iterable[PendingTransaction] = ()
+  286      genvm_result: dict[str, str] | None = None
+  287      processing_time: Optional[int] = None
+  288      nondet_disagree: int | None = None
+  289      execution_stats: dict | None = None
+  290      contract_state_hash: str | None = field(default=None, repr=False)

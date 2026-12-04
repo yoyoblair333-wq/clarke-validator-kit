@@ -1,0 +1,7 @@
+# D6  https://github.com/genlayerlabs/genlayer-docs
+# commit 264e880c4b432e29166db62d8d6d6266b65ebfd5
+# file pages/validators/genvm-configuration.mdx  lines 423-425
+# file sha256 02bb69c7f3711d7343a23930d8210c87e3a20047faac41fa0925885236ff948c
+  423  A GenVM release ships several executor lines side by side, one directory per version under `opt/genvm/current/executor/` (for example `v0.2.17`, `v0.3.0`). A schedule of forks decides when each line (`genvm/executor/v0.2`, `v0.3`, `v0.4`) is active. The schedule shipped in the GenVM tree (`opt/genvm/current/data/genvm-chainforks.json`) defines only a `dev` network and is not used by the node.
+  424  
+  425  The node computes the schedule itself from its fork rules and the deployment's genesis (`consensus.genesis`), writes it to `<datadir>/chainforks.json` at every start, and starts the manager with `--chainforks-path <that file> --default-network node`. Before running contracts it checks that the manager runs the same schedule; a manager with a different one is refused. `./bin/genlayernode doctor` shows the schedule as `GenVM Network: node and GenVM agree`.

@@ -1,0 +1,16 @@
+# G8  https://github.com/genlayerlabs/genvm
+# commit b84d5b83b54a90ae40070636f285b8e0321abfbe
+# file executor/src/rt/supervisor/actions.rs  lines 90-101
+# file sha256 2bf591ac2d9aad5778fec25e7653447df6a7070280404a37a67dd07fcd90212c
+   90          let runner_hash = if runner_hash == "test" || runner_hash == "latest" {
+   91              if !self.supervisor.shared_data.debug_mode {
+   92                  log_warn!(":test/ :latest runner used in non-debug mode, this is not allowed");
+   93                  None
+   94              } else {
+   95                  let new_latest = self.supervisor.runner_cache.get_latest(runner_id);
+   96                  log_info!(runner_id = runner_id.as_str(), new_latest:? = new_latest; "resolving :latest runner");
+   97                  new_latest
+   98              }
+   99          } else {
+  100              Some(GlobalSymbol::new(runner_hash))
+  101          };
