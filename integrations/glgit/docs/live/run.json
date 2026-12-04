@@ -1,0 +1,334 @@
+{
+ "network": "studionet",
+ "steps": [
+  {
+   "name": "deploy_repo_facts",
+   "tx": "0xbcd0bfe4efeaa26bae867760fea45d004f3309789ae82057a98e670a056f8da4",
+   "at": "2026-12-04T02:06:56Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "returned": "null",
+   "source_sha256": "d7fe78c258d46978c8504bbb076265ff90756cc136ad8718e493682114ea219b"
+  },
+  {
+   "name": "record_commit_exists",
+   "tx": "0xe2db979c91dc4c3d99e6f49cd8c4b501d50c7922f403822c6197f8aaea2ce1b8",
+   "at": "2026-12-04T02:07:18Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_commit",
+   "args": [
+    "octocat",
+    "Hello-World",
+    "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
+   ],
+   "returned": "{\"found\":true}"
+  },
+  {
+   "name": "record_commit_that_does_not_exist",
+   "tx": "0x01dbe7aff3651e6908cbd0f4ae32efc57cb04562cc9a59bb7bff054208ec0df4",
+   "at": "2026-12-04T02:07:38Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_commit",
+   "args": [
+    "octocat",
+    "Hello-World",
+    "0000000000000000000000000000000000000001"
+   ],
+   "returned": "{\"found\":false}"
+  },
+  {
+   "name": "record_file_readme",
+   "tx": "0x30bfaa9eeba1f613433853a96c6db93d26552c6b3be44e39940d2f66869d85e3",
+   "at": "2026-12-04T02:07:52Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_file",
+   "args": [
+    "octocat",
+    "Hello-World",
+    "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "README"
+   ],
+   "returned": "{\"found\":true,\"git_blob_sha1\":\"980a0d5f19a64b4b30a87d4206aade58726b60e3\",\"sha256\":\"03ba204e50d126e4674c005e04d82e84c21366780af1f43bd54a37816b6ab340\",\"size\":13}"
+  },
+  {
+   "name": "record_file_that_does_not_exist",
+   "tx": "0x801d5eb107733b21e429efe69f9ac60c9ae4f35da23db3faf98a01f9b674358d",
+   "at": "2026-12-04T02:08:04Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_file",
+   "args": [
+    "octocat",
+    "Hello-World",
+    "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "NOPE"
+   ],
+   "returned": "{\"found\":false}"
+  },
+  {
+   "name": "record_file_glfeeds_in_this_repo",
+   "tx": "0xbd5c5ca77f35c3349503b3520d14c30817c7d387546e55f8734e5e7c4213207c",
+   "at": "2026-12-04T02:08:17Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_file",
+   "args": [
+    "yoyoblair333-wq",
+    "clarke-validator-kit",
+    "51e1d398760a6198ae513a724093bd62b0df3eb1",
+    "integrations/glfeeds/glfeeds.py"
+   ],
+   "returned": "{\"found\":true,\"git_blob_sha1\":\"986973f1be7e2e64a07ca4b38b547c3e48d4b2e3\",\"sha256\":\"cc841f87a7238ea0e13de3686e9323b2c3e5d3e16cced2f15682f9bbd5c27bba\",\"size\":8160}"
+  },
+  {
+   "name": "record_pr_6_merged",
+   "tx": "0xfa333da0adac4e6f16d97b29d6cea424161b10b1059158309f7ad64f3f0d1ac4",
+   "at": "2026-12-04T02:08:31Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_pr",
+   "args": [
+    "octocat",
+    "Hello-World",
+    6
+   ],
+   "returned": "{\"found\":true,\"merge_commit_sha\":\"ca63dc8d9a40887bda7b670c5ce947b84e600de7\",\"merged\":true,\"merged_at\":\"2012-03-06T23:06:50Z\"}"
+  },
+  {
+   "name": "record_pr_1_closed_unmerged",
+   "tx": "0x6bece893b77d2a1da2b184c7c1db524588c2678fa4551188231f42ff41b7ccb6",
+   "at": "2026-12-04T02:08:42Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_pr",
+   "args": [
+    "octocat",
+    "Hello-World",
+    1
+   ],
+   "returned": "{\"found\":true,\"merge_commit_sha\":\"\",\"merged\":false,\"merged_at\":\"\"}"
+  },
+  {
+   "name": "record_release_by_tag",
+   "tx": "0x71ae909ad91304a6bae28bea79042387f86d005b8e47e347b642b44f361249e4",
+   "at": "2026-12-04T02:08:55Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "record_release",
+   "args": [
+    "genlayerlabs",
+    "genvm",
+    "v0.3.0-rc7"
+   ],
+   "returned": "{\"found\":true,\"prerelease\":false,\"published_at\":\"2026-06-19T12:26:42Z\",\"tag\":\"v0.3.0-rc7\"}"
+  },
+  {
+   "name": "check_latest_release",
+   "tx": "0x81906ab8aa12f407aaac2e368fc593bcb110131fe7133232a514f7525c6a991f",
+   "at": "2026-12-04T02:09:09Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0x371231De8645284c0b945B808cDd805865798eE5",
+   "method": "check_latest_release",
+   "args": [
+    "genlayerlabs",
+    "genvm"
+   ],
+   "returned": "{\"found\":true,\"prerelease\":false,\"published_at\":\"2026-06-19T12:26:42Z\",\"read_at\":\"2026-12-04T02:08:57Z\",\"tag\":\"v0.3.0-rc7\"}"
+  }
+ ],
+ "reads": [
+  {
+   "name": "fact_commit",
+   "at": "2026-12-04T02:07:19Z",
+   "method": "fact",
+   "args": [
+    "commit",
+    "octocat/hello-world@7fd1a60b01f91b314f59955a4e4d4e80d8edf11d"
+   ],
+   "value": {
+    "found": true
+   }
+  },
+  {
+   "name": "fact_commit_missing_not_stored",
+   "at": "2026-12-04T02:07:39Z",
+   "method": "fact",
+   "args": [
+    "commit",
+    "octocat/hello-world@0000000000000000000000000000000000000001"
+   ],
+   "value": {}
+  },
+  {
+   "name": "fact_file_readme",
+   "at": "2026-12-04T02:07:52Z",
+   "method": "fact",
+   "args": [
+    "file",
+    "octocat/hello-world@7fd1a60b01f91b314f59955a4e4d4e80d8edf11d:README"
+   ],
+   "value": {
+    "found": true,
+    "git_blob_sha1": "980a0d5f19a64b4b30a87d4206aade58726b60e3",
+    "sha256": "03ba204e50d126e4674c005e04d82e84c21366780af1f43bd54a37816b6ab340",
+    "size": 13
+   }
+  },
+  {
+   "name": "fact_file_glfeeds",
+   "at": "2026-12-04T02:08:18Z",
+   "method": "fact",
+   "args": [
+    "file",
+    "yoyoblair333-wq/clarke-validator-kit@51e1d398760a6198ae513a724093bd62b0df3eb1:integrations/glfeeds/glfeeds.py"
+   ],
+   "value": {
+    "found": true,
+    "git_blob_sha1": "986973f1be7e2e64a07ca4b38b547c3e48d4b2e3",
+    "sha256": "cc841f87a7238ea0e13de3686e9323b2c3e5d3e16cced2f15682f9bbd5c27bba",
+    "size": 8160
+   }
+  },
+  {
+   "name": "fact_pr_6",
+   "at": "2026-12-04T02:08:32Z",
+   "method": "fact",
+   "args": [
+    "pr",
+    "octocat/hello-world#6"
+   ],
+   "value": {
+    "found": true,
+    "merge_commit_sha": "ca63dc8d9a40887bda7b670c5ce947b84e600de7",
+    "merged": true,
+    "merged_at": "2012-03-06T23:06:50Z"
+   }
+  },
+  {
+   "name": "fact_pr_1_not_stored",
+   "at": "2026-12-04T02:08:43Z",
+   "method": "fact",
+   "args": [
+    "pr",
+    "octocat/hello-world#1"
+   ],
+   "value": {}
+  },
+  {
+   "name": "fact_release",
+   "at": "2026-12-04T02:08:56Z",
+   "method": "fact",
+   "args": [
+    "release",
+    "genlayerlabs/genvm@v0.3.0-rc7"
+   ],
+   "value": {
+    "found": true,
+    "prerelease": false,
+    "published_at": "2026-06-19T12:26:42Z",
+    "tag": "v0.3.0-rc7"
+   }
+  },
+  {
+   "name": "fact_latest",
+   "at": "2026-12-04T02:09:09Z",
+   "method": "fact",
+   "args": [
+    "latest",
+    "genlayerlabs/genvm"
+   ],
+   "value": {
+    "found": true,
+    "prerelease": false,
+    "published_at": "2026-06-19T12:26:42Z",
+    "read_at": "2026-12-04T02:08:57Z",
+    "tag": "v0.3.0-rc7"
+   }
+  }
+ ],
+ "sender": "0xf6D418D1ab9BEA0E41bFC683F57FE253Aa36dafb",
+ "finished_at": "2026-12-04T02:09:09Z"
+}

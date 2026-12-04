@@ -1,0 +1,306 @@
+{
+ "network": "studionet",
+ "steps": [
+  {
+   "name": "deploy_fx_oracle",
+   "tx": "0x682767b7ae4379c563e7ea5e4d753fa5db07fc0ce8e80845ab5a7ea047444e45",
+   "at": "2026-12-04T02:12:52Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "null",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "source_sha256": "cdae30d2551a795eba7fbee3cc6fe745fe89bb4c46d6a22f821e2e30ac669a15"
+  },
+  {
+   "name": "record_usd_jpy_fri_27_nov",
+   "tx": "0xd334f8eee89b94211a68c42c2c69d8627da3675aa5e4a42896309e721a4dfdb4",
+   "at": "2026-12-04T02:13:22Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "{\"base\":\"USD\",\"day\":\"2026-11-27\",\"fixing_day\":\"2026-11-27\",\"quote\":\"JPY\",\"rate_e9\":159541845396,\"rate_micro\":159541845}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_rate",
+   "args": [
+    "USD",
+    "JPY",
+    "2026-11-27",
+    0
+   ]
+  },
+  {
+   "name": "record_eur_usd_sat_28_nov_refused",
+   "tx": "0x33e92ca92f89878e854d97dc79dc34a9b2c4c1b3abd93a5b5247a963e6a70ef9",
+   "at": "2026-12-04T02:13:51Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "ERROR",
+   "error": "{\"status\": \"rollback\", \"payload\": \"[EXPECTED] no agreed ECB fixing for that day (weekend or holiday, unknown currency, or sources unavailable)\"}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_rate",
+   "args": [
+    "EUR",
+    "USD",
+    "2026-11-28",
+    0
+   ]
+  },
+  {
+   "name": "record_eur_usd_sun_29_nov_lookback_3",
+   "tx": "0x60cc0fb530e546cddaace986deeda75be6dd610217cd1a173bc77e1894f04b29",
+   "at": "2026-12-04T02:14:23Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "{\"base\":\"EUR\",\"day\":\"2026-11-29\",\"fixing_day\":\"2026-11-27\",\"quote\":\"USD\",\"rate_e9\":1095700000,\"rate_micro\":1095700}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_rate",
+   "args": [
+    "EUR",
+    "USD",
+    "2026-11-29",
+    3
+   ]
+  },
+  {
+   "name": "record_gbp_chf_mon_30_nov",
+   "tx": "0xd8bd78cb442404cf54519a2996db6ea3e1e6228bbc8d1de661b1151a686506e5",
+   "at": "2026-12-04T02:14:44Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "{\"base\":\"GBP\",\"day\":\"2026-11-30\",\"fixing_day\":\"2026-11-30\",\"quote\":\"CHF\",\"rate_e9\":1096298958,\"rate_micro\":1096299}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_rate",
+   "args": [
+    "GBP",
+    "CHF",
+    "2026-11-30",
+    0
+   ]
+  },
+  {
+   "name": "record_deu_inflation_2023",
+   "tx": "0x23ee1360a351b4beba2e83af58e205511a1c0611c44c17f37d7cdd589f5af958",
+   "at": "2026-12-04T02:15:03Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "{\"country\":\"DEU\",\"indicator\":\"FP.CPI.TOTL.ZG\",\"last_updated\":\"2026-11-11\",\"value_micro\":5946437,\"year\":2023}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_indicator",
+   "args": [
+    "DEU",
+    "FP.CPI.TOTL.ZG",
+    2023
+   ]
+  },
+  {
+   "name": "record_usa_gdp_2020",
+   "tx": "0x748d124256a069c0e7e259dd4fe3a3dfd05db070f81c89d204165392c07d6b7b",
+   "at": "2026-12-04T02:15:13Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "returned": "{\"country\":\"USA\",\"indicator\":\"NY.GDP.MKTP.CD\",\"last_updated\":\"2026-11-11\",\"value_micro\":21375281000000000000,\"year\":2020}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_indicator",
+   "args": [
+    "USA",
+    "NY.GDP.MKTP.CD",
+    2020
+   ]
+  },
+  {
+   "name": "record_unknown_country_refused",
+   "tx": "0x4bee19d8392c8803f4c2eb53a7da55caf16f91afb43af72418828c45ae8d3de4",
+   "at": "2026-12-04T02:15:27Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "ERROR",
+   "error": "{\"status\": \"rollback\", \"payload\": \"[EXPECTED] the World Bank has no agreed value for that country, indicator and year\"}",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "address": "0xBC290ccae1e78107E8FDC10F07E241145056A82d",
+   "method": "record_indicator",
+   "args": [
+    "XXQ",
+    "NY.GDP.MKTP.CD",
+    2020
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "name": "rate_usd_jpy",
+   "at": "2026-12-04T02:13:22Z",
+   "method": "rate",
+   "args": [
+    "USD",
+    "JPY",
+    "2026-11-27"
+   ],
+   "value": {
+    "base": "USD",
+    "day": "2026-11-27",
+    "fixing_day": "2026-11-27",
+    "quote": "JPY",
+    "rate_e9": 159541845396,
+    "rate_micro": 159541845
+   }
+  },
+  {
+   "name": "convert_2_5_usd_to_jpy",
+   "at": "2026-12-04T02:13:23Z",
+   "method": "convert",
+   "args": [
+    "USD",
+    "JPY",
+    "2026-11-27",
+    2500000
+   ],
+   "value": 398854613
+  },
+  {
+   "name": "rate_eur_usd_sat",
+   "at": "2026-12-04T02:13:52Z",
+   "method": "rate",
+   "args": [
+    "EUR",
+    "USD",
+    "2026-11-28"
+   ],
+   "value": {}
+  },
+  {
+   "name": "rate_eur_usd_sun",
+   "at": "2026-12-04T02:14:24Z",
+   "method": "rate",
+   "args": [
+    "EUR",
+    "USD",
+    "2026-11-29"
+   ],
+   "value": {
+    "base": "EUR",
+    "day": "2026-11-29",
+    "fixing_day": "2026-11-27",
+    "quote": "USD",
+    "rate_e9": 1095700000,
+    "rate_micro": 1095700
+   }
+  },
+  {
+   "name": "rate_gbp_chf",
+   "at": "2026-12-04T02:14:44Z",
+   "method": "rate",
+   "args": [
+    "GBP",
+    "CHF",
+    "2026-11-30"
+   ],
+   "value": {
+    "base": "GBP",
+    "day": "2026-11-30",
+    "fixing_day": "2026-11-30",
+    "quote": "CHF",
+    "rate_e9": 1096298958,
+    "rate_micro": 1096299
+   }
+  },
+  {
+   "name": "indicator_deu_inflation_2023",
+   "at": "2026-12-04T02:15:03Z",
+   "method": "indicator",
+   "args": [
+    "DEU",
+    "FP.CPI.TOTL.ZG",
+    2023
+   ],
+   "value": {
+    "country": "DEU",
+    "indicator": "FP.CPI.TOTL.ZG",
+    "last_updated": "2026-11-11",
+    "value_micro": 5946437,
+    "year": 2023
+   }
+  },
+  {
+   "name": "indicator_usa_gdp_2020",
+   "at": "2026-12-04T02:15:13Z",
+   "method": "indicator",
+   "args": [
+    "USA",
+    "NY.GDP.MKTP.CD",
+    2020
+   ],
+   "value": {
+    "country": "USA",
+    "indicator": "NY.GDP.MKTP.CD",
+    "last_updated": "2026-11-11",
+    "value_micro": 21375281000000000000,
+    "year": 2020
+   }
+  },
+  {
+   "name": "indicator_unknown_country",
+   "at": "2026-12-04T02:15:28Z",
+   "method": "indicator",
+   "args": [
+    "XXQ",
+    "NY.GDP.MKTP.CD",
+    2020
+   ],
+   "value": {}
+  }
+ ],
+ "sender": "0x914B9306cE952da3bAEf170728232ecB5F0FcE71",
+ "finished_at": "2026-12-04T02:15:28Z"
+}
