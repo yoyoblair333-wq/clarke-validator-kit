@@ -50,6 +50,11 @@ NETEM_MAX_DELAY_MS = 2000
 NETEM_MAX_LOSS_PCT = 30.0
 CLARKE_STAKING = "0x711d111510Af2Bb35c3929b709677a1E9f8ffce2"  # genlayer-js testnetClarke (CLI 0.40.3)
 CHAIN_ID_HEX = "0x107d"              # 4221
+# Python's default "Python-urllib/3.x" User-Agent got HTTP 403 from the public chain RPC on a live
+# Clarke server (3 Dec 2026). Send our own; the one retry uses "node", what the genlayer CLI's fetch sends.
+USER_AGENT = "glv-chaos/%s" % VERSION
+RETRY_USER_AGENT = "node"
+CLI_NETWORK = "testnet-clarke"
 
 # --------------------------------------------------------------------------- keccak / ABI
 # Function selectors are computed, not copied, so a typo cannot select the wrong function.
@@ -122,7 +127,7 @@ DENY = re.compile(r"(node\.env|keystore|/\.genlayer(/|$)|passw|\.ntfy_topic|\.ss
 ALLOWED_PROGRAMS = {
     "docker", "systemctl", "systemd-run", "journalctl", "iptables", "ip6tables", "tc", "ip",
     "ss", "df", "fallocate", "rm", "cp", "sha256sum", "kill", "timedatectl", "date",
-    "stress-ng", "nproc", sys.executable, "/usr/bin/python3", "python3", "true",
+    "stress-ng", "nproc", "genlayer", sys.executable, "/usr/bin/python3", "python3", "true",
 }
 SHELL_META = re.compile(r"[;&|`$<>\n\\]")
 
@@ -163,6 +168,11 @@ def _check_argv_base(argv, state_dir, install_dir):
             raise SafetyError("%s may only add or delete rules tagged glv-chaos:<run>" % prog)
     if prog == "tc" and argv[1:3] not in (["qdisc", "show"], ["qdisc", "add"], ["qdisc", "del"], ["filter", "add"]):
         raise SafetyError("tc is limited to qdisc show/add/del and filter add")
+    if prog == "genlayer":
+        if len(argv) not in (5, 7) or argv[1] != "staking" or argv[2] not in ("epoch-info", "active-validators") \
+                or argv[3] != "--network" or not NAME_RE.match(argv[4]) or \
+                (len(argv) == 7 and (argv[5] != "--staking-address" or not re.match(r"^0x[0-9a-fA-F]{40}$", argv[6]))):
+            raise SafetyError("genlayer CLI is limited to read-only `staking epoch-info|active-validators --network X`")
     if prog == "kill":
         pid = argv[-1]
         if not pid.isdigit() or int(pid) <= 1:
@@ -259,7 +269,9 @@ class Host:
     def http(self, url, body=None, timeout=4, method=None, headers=None, source_ip=None):
         """(status or None, text, headers dict)."""
         data = json.dumps(body).encode() if body is not None else None
-        hdr = {"Content-Type": "application/json"} if body is not None else {}
+        hdr = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+        if body is not None:
+            hdr["Content-Type"] = "application/json"
         hdr.update(headers or {})
         req = urllib.request.Request(url, data=data, headers=hdr, method=method)
         try:
@@ -411,6 +423,15 @@ def msum(metrics, name, where=None):
     return sum(v for lb, v in rows if where is None or where(lb))
 
 
+def executions(m):
+    """GenVM execution counter; the Foundation's repo uses both names."""
+    if not m:
+        return None
+    vals = [msum(m, n) for n in ("genlayer_node_genvm_executions_total", "genlayer_node_genvm_executions")]
+    vals = [v for v in vals if v is not None]
+    return sum(vals) if vals else None
+
+
 SUCCESS_OUTCOMES = {"success", "ok", "succeeded", "accepted"}
 
 
@@ -423,9 +444,9 @@ class Probe:
         return {"value": self.value, "ok": self.ok, "detail": self.detail}
 
 
-def rpc_call(host, url, method, params=None, timeout=4):
+def rpc_call(host, url, method, params=None, timeout=4, headers=None):
     st, text, hdr = host.http(url, {"jsonrpc": "2.0", "method": method, "params": params or [], "id": 1},
-                              timeout=timeout)
+                              timeout=timeout, headers=headers)
     if st != 200:
         return None, ("no answer" if st is None else "HTTP %s" % st), hdr
     try:
@@ -1480,6 +1501,7 @@ class Ctx:
         self.baseline_nrestarts = None
         self.doctor_cache = {}
         self.hard_limit = (exp or {}).get("limits", {}).get("hard_limit_s", 60)
+        self.rpc_headers = None
 
     def chain_rpc(self):
         return self.st.chain_rpc or next((u for u in self.node_cfg["rpc_urls"] if u.startswith("http")), None)
@@ -1487,14 +1509,101 @@ class Ctx:
     def eth_call(self, data):
         if not self.chain_rpc():
             raise RuntimeError("no chain RPC URL (config.yaml not readable; pass --chain-rpc)")
-        res, err, _ = rpc_call(self.host, self.chain_rpc(), "eth_call",
-                               [{"to": self.st.staking, "data": data}, "latest"], timeout=8)
+        params = [{"to": self.st.staking, "data": data}, "latest"]
+        res, err, _ = rpc_call(self.host, self.chain_rpc(), "eth_call", params, timeout=8,
+                               headers=self.rpc_headers)
+        if (not isinstance(res, str) or not res.startswith("0x")) and not self.rpc_headers:
+            # one retry, with the User-Agent the genlayer CLI sends; keep it if it works
+            retry = {"User-Agent": RETRY_USER_AGENT}
+            res, err2, _ = rpc_call(self.host, self.chain_rpc(), "eth_call", params, timeout=8, headers=retry)
+            if isinstance(res, str) and res.startswith("0x"):
+                self.rpc_headers = retry
+            else:
+                err = "%s, retry: %s" % (err, err2)
         if not isinstance(res, str) or not res.startswith("0x"):
             raise RuntimeError(err or "eth_call returned no data")
         return res
 
 
+def own_validator(ctx):
+    v = (ctx.host.read_text(ctx.st.validator_file) or "").strip().lower()
+    return v if re.match(r"^0x[0-9a-f]{40}$", v) else None
+
+
 def epoch_info(ctx):
+    """Epoch timing and selectable status: eth_call first, the genlayer CLI if the RPC refuses us."""
+    try:
+        info = epoch_info_rpc(ctx)
+        info["source"] = "eth_call"
+        return info
+    except Exception as e:  # noqa: BLE001
+        rpc_err = str(e)[:100]
+    try:
+        info = epoch_info_cli(ctx)
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError("eth_call: %s; genlayer CLI: %s" % (rpc_err, str(e)[:100]))
+    info["source"] = "genlayer CLI (eth_call failed: %s)" % rpc_err
+    return info
+
+
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
+
+def parse_cli_duration(text):
+    """genlayer CLI formatDuration: 'Hh Mm', or 'Dd Hh Mm' above 24 hours. Returns seconds."""
+    m = re.match(r"^\s*(?:(\d+)d\s+)?(\d+)h\s+(\d+)m\s*$", text or "")
+    if not m:
+        raise ValueError("unreadable duration %r" % text)
+    return int(m.group(1) or 0) * 86400 + int(m.group(2)) * 3600 + int(m.group(3)) * 60
+
+
+def parse_epoch_info_text(text, now):
+    """Parse `genlayer staking epoch-info` (genlayer CLI 0.40.3, src/commands/staking/stakingInfo.ts):
+         Current Epoch: <n> (started <dur> ago)
+         Next Epoch:    in <dur> | N/A | Next epoch started
+    N/A is printed when the estimate is in the past (minimum length passed, next epoch can start at any block).
+    Precision is one minute, so the guard's margins absorb it."""
+    t = ANSI.sub("", text or "")
+    m = re.search(r"Current Epoch:\s*(\d+)\s*\(started\s+([^)]*?)\s+ago\)", t)
+    n = re.search(r"Next Epoch:\s*(.+)", t)
+    if not m or not n:
+        raise ValueError("epoch-info output not recognised")
+    epoch, start = int(m.group(1)), int(now - parse_cli_duration(m.group(2)))
+    nxt = n.group(1).strip()
+    info = {"epoch": epoch, "start": start, "end": 0, "min_duration_s": None, "next_epoch_earliest": None,
+            "overdue": False, "selectable": None}
+    if nxt.startswith("in "):
+        info["next_epoch_earliest"] = int(now + parse_cli_duration(nxt[3:]))
+        info["min_duration_s"] = info["next_epoch_earliest"] - start
+    elif nxt.startswith("Next epoch started"):
+        info["end"] = 1
+    elif nxt.startswith("N/A"):
+        info["overdue"] = True
+    else:
+        raise ValueError("Next Epoch line not recognised")
+    return info
+
+
+def epoch_info_cli(ctx):
+    h = ctx.host
+    if not h.which("genlayer"):
+        raise RuntimeError("genlayer CLI not installed")
+    rc, out, err = h.run(["genlayer", "staking", "epoch-info", "--network", CLI_NETWORK], timeout=90)
+    if rc != 0:
+        raise RuntimeError("epoch-info rc=%d %s" % (rc, (err or out or "").strip()[:80]))
+    info = parse_epoch_info_text(out + "\n" + (err or ""), h.wall())
+    v = own_validator(ctx)
+    if v:
+        rc, out, err = h.run(["genlayer", "staking", "active-validators", "--network", CLI_NETWORK], timeout=90)
+        text = ANSI.sub("", (out or "") + (err or ""))
+        if rc == 0 and re.search(r"count:\s*\d+", text):
+            addrs = [a.lower() for a in re.findall(r"0x[0-9a-fA-F]{40}", text)]
+            info["selectable"] = v in addrs
+            info["selectable_count"] = len(addrs)
+    return info
+
+
+def epoch_info_rpc(ctx):
     """Reads the staking contract the way genlayer-js getEpochInfo() does (CLI 0.40.3)."""
     w = lambda sig: abi_words(ctx.eth_call(selector(sig)))  # noqa: E731
     epoch = w("epoch()")[0]
@@ -1505,9 +1614,8 @@ def epoch_info(ctx):
     dur = zero_dur if epoch == 0 else min_dur
     info = {"epoch": epoch, "start": start, "end": end, "min_duration_s": dur,
             "next_epoch_earliest": start + dur if end == 0 else None, "selectable": None}
-    vfile = ctx.host.read_text(ctx.st.validator_file)
-    v = (vfile or "").strip().lower()
-    if re.match(r"^0x[0-9a-f]{40}$", v):
+    v = own_validator(ctx)
+    if v:
         sel = abi_address_array(ctx.eth_call(selector("selectableValidators()")))
         info["selectable"] = v in [a.lower() for a in sel]
         info["selectable_count"] = len(sel)
@@ -1584,54 +1692,59 @@ def evaluate_guards(ctx, exp, fault, live, overrides, watcher_fn=failover_watche
             g.append(Guard("epoch", Guard.REFUSE, "epoch %d has ended on chain and the next has not started: "
                            "a transition is in progress" % info["epoch"], overridable=True))
         else:
-            since, until = now - info["start"], info["next_epoch_earliest"] - now
+            since = now - info["start"]
+            until = (info["next_epoch_earliest"] - now) if info.get("next_epoch_earliest") is not None else None
             need = st.epoch_margin_before_s + ctx.hard_limit
             if since < st.epoch_margin_after_s:
                 g.append(Guard("epoch", Guard.REFUSE, "epoch %d started %d min ago (margin %d min)" % (
                     info["epoch"], since // 60, st.epoch_margin_after_s // 60), overridable=True))
-            elif until < 0:
-                g.append(Guard("epoch", Guard.REFUSE, "epoch %d passed its minimum length %s ago, so the next "
-                               "epoch can begin at any block" % (info["epoch"], _dur(-until)), overridable=True))
+            elif info.get("overdue") or until is None or until < 0:
+                ago = "" if until is None or until >= 0 else " %s ago" % _dur(-until)
+                g.append(Guard("epoch", Guard.REFUSE, "epoch %d passed its minimum length%s, so the next "
+                               "epoch can begin at any block" % (info["epoch"], ago), overridable=True))
             elif until < need:
                 g.append(Guard("epoch", Guard.REFUSE, "the next epoch can begin in %s; need %s of room" % (
                     _dur(until), _dur(need)), overridable=True))
             else:
-                g.append(Guard("epoch", Guard.PASS, "epoch %d; next epoch no earlier than in %s" % (
-                    info["epoch"], _dur(until))))
+                g.append(Guard("epoch", Guard.PASS, "epoch %d; next epoch no earlier than in %s%s" % (
+                    info["epoch"], _dur(until), "" if info.get("source") == "eth_call" else " (via genlayer CLI)")))
     except Exception as e:  # noqa: BLE001
         info = {"selectable": None}
         ctx.fault_data["epoch"] = None
-        g.append(Guard("epoch", Guard.UNKNOWN, "could not read the epoch from the chain: %s" % str(e)[:120],
+        g.append(Guard("epoch", Guard.UNKNOWN, "could not read the epoch from the chain: %s" % str(e)[:220],
                        overridable=True))
     sel = info.get("selectable")
     # seated in an active round?
     m1 = scrape(ctx)
     h.sleep(st.activity_sample_s)
     m2 = scrape(ctx)
+    # genlayer_node_genvm_permits_current is FREE permits (the Foundation's dashboards: "Free GenVM
+    # execution slots"; their alert fires at 0). The node exports no capacity metric, and on a live
+    # idle Clarke node it read 13 with genvm.permits: 32, so "in use" cannot be derived from it.
+    # Only 0 (pool exhausted) is a certain sign of work; otherwise use counters sampled over time.
     free = msum(m2 or {}, "genlayer_node_genvm_permits_current")
     s1, _ = submit_counts(m1)
     s2, _ = submit_counts(m2)
-    e1 = msum(m1 or {}, "genlayer_node_genvm_executions_total")
-    e2 = msum(m2 or {}, "genlayer_node_genvm_executions_total")
+    e1, e2 = executions(m1), executions(m2)
     busy = []
-    if free is not None and free < ctx.node_cfg["permits"]:
-        busy.append("%d GenVM permit(s) in use" % (ctx.node_cfg["permits"] - free))
+    if free is not None and free <= 0:
+        busy.append("GenVM has no free execution permits")
     if s1 is not None and s2 is not None and s2 > s1:
         busy.append("%d consensus submission(s) in the last %d s" % (s2 - s1, st.activity_sample_s))
     if e1 is not None and e2 is not None and e2 > e1:
-        busy.append("%d GenVM execution(s) started in the last %d s" % (e2 - e1, st.activity_sample_s))
-    known = free is not None and s2 is not None
-    if busy:
+        busy.append("%d GenVM execution(s) in the last %d s" % (e2 - e1, st.activity_sample_s))
+    known = (s1 is not None and s2 is not None) or (e1 is not None and e2 is not None)
+    if sel is False:
+        g.append(Guard("activity", Guard.PASS, "validator is not in the selectable set this epoch, so it has "
+                       "no consensus duties to miss%s" % (" (seen: %s)" % "; ".join(busy) if busy else "")))
+    elif busy:
         g.append(Guard("activity", Guard.REFUSE, "the node is working on a round: " + "; ".join(busy),
                        overridable=True))
-    elif sel is False:
-        g.append(Guard("activity", Guard.PASS, "validator is not in the selectable set this epoch, so it has "
-                       "no consensus duties to miss"))
     elif known:
-        g.append(Guard("activity", Guard.PASS, "no GenVM work in flight and no submissions in %d s"
+        g.append(Guard("activity", Guard.PASS, "no GenVM executions and no consensus submissions in %d s"
                        % st.activity_sample_s))
     else:
-        g.append(Guard("activity", Guard.UNKNOWN, "the node's metrics do not show GenVM permits and consensus "
+        g.append(Guard("activity", Guard.UNKNOWN, "the node's metrics show neither GenVM executions nor consensus "
                        "submissions, so an active round cannot be ruled out", overridable=True))
     # strike budget: one elevated-risk run per epoch
     ep = (ctx.fault_data.get("epoch") or {}).get("epoch")
@@ -2004,8 +2117,8 @@ class Runner:
 def _public_epoch(info):
     if not info:
         return None
-    return {k: info.get(k) for k in ("epoch", "start", "end", "min_duration_s", "next_epoch_earliest", "selectable",
-                                      "selectable_count")}
+    return {k: info.get(k) for k in ("epoch", "start", "end", "min_duration_s", "next_epoch_earliest", "overdue",
+                                      "selectable", "selectable_count", "source")}
 
 
 def _jsonable(x):

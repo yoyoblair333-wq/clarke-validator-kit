@@ -40,7 +40,7 @@ Ran: True. Server clean afterwards: **True** (0 glv-chaos rule(s) left).
 | named | pass | experiment named explicitly: llm-provider-down |
 | consent | pass | --i-understand given |
 | epoch | pass | epoch 3; next epoch no earlier than in 19h 00m |
-| activity | pass | no GenVM work in flight and no submissions in 10 s |
+| activity | pass | no GenVM executions and no consensus submissions in 10 s |
 | baseline | pass | steady state holds (2 probe(s)) |
 | fault.fallback | pass | other provider host(s) configured: 1 |
 

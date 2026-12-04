@@ -541,11 +541,11 @@ def test_clarke_epoch_zero_uses_the_zero_epoch_length():
     assert rep["epoch"]["min_duration_s"] == 1209600
 
 
-def test_activity_guard_refuses_while_genvm_is_busy():
-    h = FakeHost(permits_free=30)
+def test_activity_guard_refuses_when_genvm_has_no_free_permits():
+    h = FakeHost(permits_free=0)
     code, out, rep = live(h, "metrics-port-blocked")
     assert_refused_cleanly(h, code, rep, "activity")
-    assert "2 GenVM permit(s) in use" in out
+    assert "no free execution permits" in out
 
 
 def test_activity_guard_refuses_when_submissions_are_happening():
@@ -814,3 +814,139 @@ def test_webdriver_stop_when_docker_keeps_a_stale_healthy_status_is_a_finding():
     assert rep["result"]["verdict"] == "FAIL"
     assert "watchdog" not in rep["result"]["detected_by"]
     assert rep["result"]["recovered_by"] == "rollback" and h.wd["status"] == "running"
+
+
+# =========================================================================== live dry run, 3 Dec 2026
+# Server 1 (Clarke, node v0.6.1, epoch 0, not selectable), commit 798fef4, verbatim:
+#   UNKNOWN  epoch       could not read the epoch from the chain: HTTP 403
+#   REFUSE   activity    the node is working on a round: 19 GenVM permit(s) in use
+# The tests below reproduce that host (403 from the chain RPC, 13 free permits against genvm.permits: 32,
+# epoch 0 past its minimum, not selectable) and check what the fixed guards say now.
+DAY = 86400
+
+
+def clarke_epoch0(**kw):
+    """Epoch 0 past its 14-day minimum, validator not selectable, 13 free permits with genvm.permits: 32."""
+    b = dict(epoch=0, epoch_min=1209600, epoch_start_ago=16 * DAY, selectable=False, permits_free=13)
+    b.update(kw)
+    return FakeHost(**b)
+
+
+def test_live_3dec_permits_reading_no_longer_means_work_in_progress():
+    h = clarke_epoch0(chain_403_agents=("*",))
+    code, out = cli(h, "run", "metrics-port-blocked")
+    assert code == 0
+    assert "GenVM permit(s) in use" not in out and "working on a round" not in out
+    act = [ln for ln in out.splitlines() if " activity " in ln][0]
+    assert act.split()[0] == "PASS" and "no GenVM executions and no consensus submissions" in act
+    assert mutating(h) == []
+
+
+def test_live_3dec_rpc_403_is_retried_with_the_cli_user_agent_then_reported():
+    h = clarke_epoch0(chain_403_agents=("*",))
+    code, out = cli(h, "run", "metrics-port-blocked")
+    ep = [ln for ln in out.splitlines() if " epoch " in ln][0]
+    assert ep.split()[0] == "UNKNOWN" and "HTTP 403" in ep and "retry: HTTP 403" in ep
+    assert "genlayer CLI not installed" in ep
+    assert h.chain_agents_seen[:2] == [gc.USER_AGENT, gc.RETRY_USER_AGENT]
+    assert "would be refused by: epoch" in out                   # still fail-safe
+
+
+def test_rpc_that_rejects_our_agent_but_accepts_the_cli_agent():
+    h = FakeHost(chain_403_agents=(gc.USER_AGENT, "Python-urllib/3.13"))
+    code, out, rep = live(h, "metrics-port-blocked")
+    assert any(g["id"] == "epoch" and g["status"] == "pass" for g in rep["guards"])
+    assert rep["epoch"]["source"] == "eth_call"
+    assert set(h.chain_agents_seen[2:]) == {gc.RETRY_USER_AGENT}  # the working agent is kept for later calls
+
+
+def test_cli_fallback_on_the_live_3dec_server_reports_the_real_reasons():
+    h = clarke_epoch0(chain_403_agents=("*",), cli=True)
+    code, out = cli(h, "run", "metrics-port-blocked")
+    g = {ln.split()[1]: ln for ln in out.splitlines() if ln.startswith("  ") and len(ln.split()) > 2
+         and ln.split()[0] in ("PASS", "REFUSE", "UNKNOWN", "INFO")}
+    assert g["epoch"].split()[0] == "REFUSE" and "passed its minimum length" in g["epoch"]
+    assert g["activity"].split()[0] == "PASS" and "not in the selectable set" in g["activity"]
+    assert "genlayer staking epoch-info --network testnet-clarke" in h.command_lines()
+    assert "genlayer staking active-validators --network testnet-clarke" in h.command_lines()
+
+
+def test_cli_fallback_allows_a_live_run_when_the_epoch_has_room():
+    h = FakeHost(chain_403_agents=("*",), cli=True, selectable=False)
+    code, out, rep = live(h, "metrics-port-blocked")
+    assert rep["result"]["verdict"] in ("PASS", "FAIL")          # ran (FAIL = the documented blind spot)
+    assert "via genlayer CLI" in [g for g in rep["guards"] if g["id"] == "epoch"][0]["detail"]
+    assert rep["epoch"]["source"].startswith("genlayer CLI")
+    assert rep["result"]["strike_risk"]["level"] == "none"
+
+
+def test_cli_output_that_cannot_be_parsed_stays_unknown():
+    h = clarke_epoch0(chain_403_agents=("*",), cli=True, cli_text="✖ Failed to get epoch info\n")
+    code, out = cli(h, "run", "metrics-port-blocked")
+    assert "UNKNOWN  epoch" in out and "not recognised" in out
+
+
+def test_not_selectable_passes_even_when_genvm_is_busy():
+    h = FakeHost(selectable=False, permits_free=0)
+    code, out = cli(h, "run", "metrics-port-blocked")
+    act = [ln for ln in out.splitlines() if " activity " in ln][0]
+    assert act.split()[0] == "PASS" and "not in the selectable set" in act and "seen:" in act
+
+
+@pytest.mark.parametrize("text,now,want", [
+    ("  Current Epoch: 0 (started 16d 2h 5m ago)\n  Next Epoch:    N/A\n", 10 ** 9,
+     {"epoch": 0, "overdue": True, "end": 0, "start": 10 ** 9 - (16 * DAY + 2 * 3600 + 300)}),
+    ("\x1b[32m✔\x1b[0m Epoch info\n  Current Epoch: 12 (started 5h 0m ago)\n  Next Epoch:    in 19h 0m\n", 10 ** 9,
+     {"epoch": 12, "overdue": False, "next_epoch_earliest": 10 ** 9 + 19 * 3600, "min_duration_s": DAY}),
+    ("  Current Epoch: 3 (started 1d 0h 1m ago)\n  Next Epoch:    Next epoch started\n", 10 ** 9,
+     {"epoch": 3, "end": 1}),
+])
+def test_parse_genlayer_cli_epoch_info(text, now, want):
+    got = gc.parse_epoch_info_text(text, now)
+    for k, v in want.items():
+        assert got[k] == v, (k, got)
+
+
+def test_parse_genlayer_cli_epoch_info_rejects_other_text():
+    with pytest.raises(ValueError):
+        gc.parse_epoch_info_text("Current Epoch: x\n", 0)
+
+
+@pytest.mark.parametrize("argv", [
+    ["genlayer", "staking", "validator-deposit", "--network", "testnet-clarke"],
+    ["genlayer", "account", "export", "--network", "testnet-clarke"],
+    ["genlayer", "staking", "epoch-info", "--network", "testnet-clarke", "--password", "x"],
+    ["genlayer", "staking", "epoch-info", "--rpc", "http://evil"],
+])
+def test_genlayer_cli_is_read_only(argv):
+    with pytest.raises(gc.SafetyError):
+        FakeHost().run(argv)
+
+
+def test_real_host_sends_a_user_agent_and_json_headers():
+    import http.server
+    import threading
+    seen = {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            seen.update(self.headers)
+            self.rfile.read(int(self.headers["Content-Length"]))
+            b = b'{"jsonrpc":"2.0","id":1,"result":"0x107d"}'
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        res, err, _ = gc.rpc_call(gc.Host(), "http://127.0.0.1:%d/" % srv.server_address[1], "eth_chainId")
+    finally:
+        srv.shutdown()
+    assert res == "0x107d"
+    assert seen["User-Agent"] == gc.USER_AGENT and not seen["User-Agent"].startswith("Python-urllib")
+    assert seen["Content-Type"] == "application/json" and seen["Accept"] == "application/json"
+

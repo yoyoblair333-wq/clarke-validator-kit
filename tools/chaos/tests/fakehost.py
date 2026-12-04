@@ -98,7 +98,7 @@ class FakeHost(gc.Host):
                  pause_unhealthy_after=90, node_start_s=20, behind_after_restart=40, prometheus=True,
                  round_active=False, permits_free=32, selectable=True, epoch=3, epoch_start_ago=5 * 3600,
                  epoch_min=86400, epoch_end=0, chain_up=True, systemd_run_ok=True, fail_rollback_cmd=None,
-                 raise_on_probe_at=None, gl_monitor=True)
+                 raise_on_probe_at=None, gl_monitor=True, chain_403_agents=(), cli=False, cli_text=None)
         b.update(beh)
         self.b = b
         self.wd = {"exists": True, "status": "running", "paused": False, "health": "healthy", "restarts": 0,
@@ -116,6 +116,9 @@ class FakeHost(gc.Host):
         self.deadman_fired = []
         self.stub_status = None
         self.llm_bad_calls = 0
+        self.chain_agents_seen = []
+        if self.b["cli"]:
+            self.programs.add("genlayer")
 
     # ------------------------------------------------------------------ time
     def true_wall(self):
@@ -323,6 +326,10 @@ class FakeHost(gc.Host):
         if url == CHAIN or url.rstrip("/") == CHAIN.rstrip("/"):
             if not self.b["chain_up"]:
                 return None, "unreachable", {}
+            ua = (headers or {}).get("User-Agent", gc.USER_AGENT)
+            self.chain_agents_seen.append(ua)
+            if "*" in self.b["chain_403_agents"] or ua in self.b["chain_403_agents"]:
+                return 403, "error code: 1010", {}
             self.t += self._netem_delay(url)
             hdr = {"Date": email.utils.formatdate(self.true_wall(), usegmt=True)}
             if body.get("method") == "eth_chainId":
@@ -593,6 +600,26 @@ class FakeHost(gc.Host):
             ]
             return 0, json.dumps({"tool": "glv-doctor", "checks": checks}), ""
         return 1, "", ""
+
+    def _c_genlayer(self, a):
+        """genlayer CLI 0.40.3 output formats (src/commands/staking/stakingInfo.ts)."""
+        if a[1] == "epoch-info":
+            if self.b["cli_text"] is not None:
+                return 0, self.b["cli_text"], ""
+            b = self.b
+
+            def fmt(sec):
+                h, m = int(sec // 3600), int(sec % 3600 // 60)
+                return "%dd %dh %dm" % (h // 24, h % 24, m) if h > 24 else "%dh %dm" % (h, m)
+            until = b["epoch_min"] - b["epoch_start_ago"]
+            nxt = "in " + fmt(until) if until > 0 else ("Next epoch started" if b["epoch_end"] else "N/A")
+            return 0, ("\n  Current Epoch: %d (started %s ago)\n  Next Epoch:    %s\n  Active Validators: 2\n"
+                       "  Weight:        0\n" % (b["epoch"], fmt(b["epoch_start_ago"]), nxt)), "- Epoch info\n"
+        if a[1] == "active-validators":
+            vals = ["0x" + "cd" * 20] + ([VALIDATOR] if self.b["selectable"] else [])
+            return 0, "{\n  count: %d,\n  validators: [ %s ]\n}\n" % (
+                len(vals), ", ".join("'%s'" % v for v in vals)), "- Active validators retrieved\n"
+        return 1, "", "unknown command"
 
     def command_lines(self):
         return [" ".join(argv) for argv, _ in self.log]
