@@ -1,0 +1,51 @@
+--- a/integrations/glgov/glgov.py
++++ b/integrations/glgov/glgov.py
+@@ -51,6 +51,10 @@
+ GG_MAX_BODY = 2_000_000
+ GG_SETTLE_DAYS = 2
+ GG_FIRST_DAYS = 120
++# F-G1/F-G3: a version is accepted as the FIRST release only if it is dated within the normal
++# first-release lag for the period's frequency. A bulk re-issue or re-load can sit inside a flat
++# 120-day window (the ECB's own HICP history holds June 2024 only in a version of 2024-09-18).
++GG_FIRST_DAYS_BY = {"M": 45, "Q": 75, "A": GG_FIRST_DAYS}
+ GG_DAY_RE = re.compile(r"(19|20)\d\d-\d\d-\d\d")
+ GG_PERIOD_RE = re.compile(r"((?:19|20)\d\d)(?:-(0[1-9]|1[0-2])|-Q([1-4]))?")
+ GG_DEC_RE = re.compile(r"(-?)(\d{1,30})(?:\.(\d{1,30}))?(?:[eE]([+-]?\d{1,3}))?")
+@@ -260,6 +264,8 @@
+                 notes.append(str(f["code"]))
+         note = ",".join(sorted(notes))
+         if r.get("value") == "-":
++            if not notes:
++                return None                               # F-G6: "-" without a footnote says nothing
+             return {"found": False, "status": "unavailable", "footnotes": note}
+         v = gg_dec(r.get("value"))
+         if v is None:
+@@ -320,7 +326,7 @@
+         if order[0][:10] > as_of:
+             return None              # nothing held on as_of: maybe unpublished, maybe history dropped
+         upto = [t for t in order if t[:10] <= as_of]
+-        first_ok = gg_days(p[5], order[0]) <= GG_FIRST_DAYS
++        first_ok = gg_days(p[5], order[0]) <= GG_FIRST_DAYS_BY[p[1]]          # F-G1
+         return {"found": True, "value_e6": versions[upto[-1]],
+                 "first_e6": versions[order[0]] if first_ok else None,
+                 "first_published": order[0], "preliminary": False, "footnotes": "",
+@@ -388,7 +394,7 @@
+         v = gg_dec(x.get("value"))
+         if v is None or str(x.get("scalarFactorCode")) != "0":
+             return None
+-        early = gg_days(p[5], rt) <= GG_FIRST_DAYS
++        early = gg_days(p[5], rt) <= GG_FIRST_DAYS_BY[p[1]]                     # F-G3
+         return {"found": True, "value_e6": v, "first_e6": v if early else None, "preliminary": False,
+                 "footnotes": "status%s,symbol%s" % (x.get("statusCode"), x.get("symbolCode")),
+                 "vintage": rt, "vintages": 0}
+--- a/integrations/glgov/src/indexed_clauses.py
++++ b/integrations/glgov/src/indexed_clauses.py
+@@ -114,6 +114,8 @@
+         r = stat(ref, period, as_of)
+         if not r:
+             gg_fail(UNKNOWN)
++        if r.get("preliminary"):
++            return r              # F-G4: never store a preliminary figure (it would freeze the clause)
+         self.readings[key] = json.dumps(r, sort_keys=True)
+         return r
+ 
