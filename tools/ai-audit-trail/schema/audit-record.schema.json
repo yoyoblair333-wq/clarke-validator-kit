@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yoyoblair333-wq/clarke-validator-kit/tree/main/tools/ai-audit-trail/schema/audit-record.schema.json",
+  "title": "GenLayer AI decision record",
+  "description": "One GenLayer transaction as a regulator-ready decision record. Schema version 1.0.0. Additive changes bump the minor version; renamed or removed fields bump the major version.",
+  "type": "object",
+  "required": ["@context", "@type", "@id", "schema", "schemaVersion", "generatedAt", "generator", "disclaimer", "source", "context", "subject", "system", "evidence", "deliberation", "outcome", "oversight", "retention", "compliance", "gaps", "integrity"],
+  "additionalProperties": false,
+  "$defs": {
+    "hex64": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "hex64OrNull": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "addressOrNull": { "type": ["string", "null"], "pattern": "^0x[0-9a-f]{40}$" },
+    "isoOrNull": { "type": ["string", "null"], "format": "date-time" },
+    "tally": {
+      "type": "object",
+      "required": ["agree", "disagree", "timeout", "idle", "other"],
+      "properties": { "agree": { "type": "integer" }, "disagree": { "type": "integer" }, "timeout": { "type": "integer" }, "idle": { "type": "integer" }, "other": { "type": "integer" } }
+    },
+    "vote": {
+      "type": "object",
+      "required": ["address", "role", "vote", "model", "provider", "modelsBilled", "executionResult", "durationMs", "resultSha256", "resultMatchesLeader", "stateHashMatchesLeader", "nondetDisagreeBlock"],
+      "properties": {
+        "address": { "$ref": "#/$defs/addressOrNull" },
+        "role": { "enum": ["leader-as-validator", "validator"] },
+        "vote": { "type": ["string", "null"], "description": "agree, disagree, timeout, idle (Studio: stopped once the majority was fixed), or a chain vote name" },
+        "stoppedEarly": { "type": "boolean" },
+        "note": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"], "description": "Configured primary model (node_config.primary_model.model)" },
+        "provider": { "type": ["string", "null"] },
+        "fallbackModel": { "type": ["string", "null"] },
+        "modelsBilled": { "type": "array", "items": { "type": "string" }, "description": "Models that billed tokens in this execution (execution_stats.llm.tokens keys)" },
+        "tokens": { "type": ["integer", "null"] },
+        "executionResult": { "type": ["string", "null"] },
+        "errorCode": { "type": ["string", "null"] },
+        "durationMs": { "type": ["number", "null"] },
+        "resultSha256": { "$ref": "#/$defs/hex64OrNull" },
+        "resultMatchesLeader": { "type": ["boolean", "null"] },
+        "stateHashMatchesLeader": { "type": ["boolean", "null"] },
+        "nondetDisagreeBlock": { "type": ["integer", "null"], "description": "Studio field nondet_disagree: index of the equivalence block whose check failed for this validator" },
+        "block": { "type": ["integer", "null"] }
+      }
+    },
+    "round": {
+      "type": "object",
+      "required": ["index", "label", "kind", "appeal", "outcome", "startedAt", "decidedAt", "committee", "leader", "votes", "tally"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "label": { "type": ["string", "null"] },
+        "kind": { "type": "string" },
+        "appeal": { "type": "boolean" },
+        "outcome": { "type": ["string", "null"] },
+        "decision": { "type": ["string", "null"] },
+        "startedAt": { "$ref": "#/$defs/isoOrNull" },
+        "decidedAt": { "$ref": "#/$defs/isoOrNull" },
+        "startBlock": { "type": ["integer", "null"] },
+        "closeBlock": { "type": ["integer", "null"] },
+        "committee": { "type": ["integer", "null"] },
+        "leader": {
+          "type": ["object", "null"],
+          "required": ["address", "model", "resultSha256", "eqOutputSha256"],
+          "properties": {
+            "address": { "$ref": "#/$defs/addressOrNull" },
+            "model": { "type": ["string", "null"] },
+            "provider": { "type": ["string", "null"] },
+            "fallbackModel": { "type": ["string", "null"] },
+            "modelsBilled": { "type": "array", "items": { "type": "string" } },
+            "tokens": { "type": ["integer", "null"] },
+            "executionResult": { "type": ["string", "null"] },
+            "errorCode": { "type": ["string", "null"] },
+            "durationMs": { "type": ["number", "null"] },
+            "resultStatus": { "type": ["string", "null"] },
+            "resultSha256": { "$ref": "#/$defs/hex64OrNull" },
+            "eqOutputSha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/hex64OrNull" } },
+            "contractStateHash": { "type": ["string", "null"] }
+          }
+        },
+        "votes": { "type": "array", "items": { "$ref": "#/$defs/vote" } },
+        "tally": { "$ref": "#/$defs/tally" }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "required": ["id", "framework", "ref", "title", "quote", "source", "status", "fields", "note"],
+      "properties": {
+        "id": { "type": "string" },
+        "framework": { "enum": ["EU AI Act", "NIST AI RMF", "ISO/IEC 42001"] },
+        "ref": { "type": "string" },
+        "title": { "type": "string" },
+        "quote": { "type": ["string", "null"], "maxLength": 140, "description": "Short phrase of the official text (never ISO text)" },
+        "source": { "type": "string", "format": "uri" },
+        "status": { "enum": ["evidenced", "partial", "gap", "deployer", "context"] },
+        "fields": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["who", "id", "title", "text", "closes"],
+      "properties": { "who": { "enum": ["genlayer", "deployer"] }, "id": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" }, "closes": { "type": "array", "items": { "type": "string" } } }
+    }
+  },
+  "properties": {
+    "@context": { "type": "string", "format": "uri" },
+    "@type": { "const": "AIDecisionRecord" },
+    "@id": { "type": "string", "pattern": "^urn:genlayer:(studionet|bradbury|clarke):tx:0x[0-9a-f]{64}$" },
+    "schema": { "type": "string", "format": "uri" },
+    "schemaVersion": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "generator": {
+      "type": "object", "required": ["name", "version", "home", "autopsyCore"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "home": { "type": "string" }, "autopsyCore": { "type": "object", "required": ["repo", "path", "commit"] } }
+    },
+    "disclaimer": { "type": "string", "minLength": 40 },
+    "source": {
+      "type": "object", "required": ["network", "chainId", "rpc", "reads", "readAt", "rawSha256", "rawDigestExcludes"],
+      "properties": {
+        "network": { "enum": ["studionet", "bradbury", "clarke"] },
+        "chainId": { "type": "integer" },
+        "rpc": { "type": "string" },
+        "reads": { "type": "array", "items": { "type": "string" } },
+        "readAt": { "type": "string", "format": "date-time" },
+        "rawSha256": { "$ref": "#/$defs/hex64OrNull" },
+        "rawDigestExcludes": { "type": "array", "items": { "type": "string" } },
+        "blocks": { "type": ["object", "null"] }
+      }
+    },
+    "context": {
+      "type": "object", "required": ["deployer", "intendedPurpose", "riskClassification", "affectedPersonsNotice"],
+      "properties": {
+        "deployer": { "type": ["string", "null"] },
+        "intendedPurpose": { "type": ["string", "null"] },
+        "riskClassification": { "enum": ["not-assessed", "high-risk-annex-iii", "high-risk-annex-i", "limited-risk-art-50", "minimal-risk", "out-of-scope"] },
+        "affectedPersonsNotice": { "type": ["string", "null"] }
+      }
+    },
+    "subject": {
+      "type": "object", "required": ["txId", "kind", "contract", "sender", "method", "args", "calldataSha256", "leaderOnly", "inputUrls"],
+      "properties": {
+        "txId": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+        "evmHash": { "type": ["string", "null"] },
+        "kind": { "enum": ["call", "deploy"] },
+        "contract": { "$ref": "#/$defs/addressOrNull" },
+        "sender": { "$ref": "#/$defs/addressOrNull" },
+        "method": { "type": ["string", "null"] },
+        "args": {},
+        "kwargs": {},
+        "calldataSha256": { "$ref": "#/$defs/hex64OrNull" },
+        "contractCodeSha256": { "$ref": "#/$defs/hex64OrNull" },
+        "leaderOnly": { "type": "boolean" },
+        "executionMode": { "type": ["string", "null"] },
+        "inputUrls": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "system": {
+      "type": "object", "required": ["contractSourceAvailable", "contractSourceSha256", "equivalence", "aiCalls", "webCalls", "modelsObserved", "providersObserved"],
+      "properties": {
+        "contractSourceAvailable": { "type": "boolean" },
+        "contractSourceSha256": { "$ref": "#/$defs/hex64OrNull" },
+        "equivalence": { "type": ["object", "null"] },
+        "aiCalls": { "type": "array", "items": { "type": "object", "required": ["line", "code"] } },
+        "webCalls": { "type": "array", "items": { "type": "object", "required": ["line", "code"] } },
+        "modelsObserved": { "type": "array", "items": { "type": "string" } },
+        "providersObserved": { "type": "array", "items": { "type": "string" } },
+        "committee": { "type": "object" }
+      }
+    },
+    "evidence": {
+      "type": "object", "required": ["items", "sources", "note"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "round", "kind", "block", "producedBy", "status", "sha256", "bytes", "preview", "urls"],
+            "properties": {
+              "id": { "type": "string" }, "round": { "type": "integer" }, "kind": { "enum": ["equivalence-output", "leader-result"] }, "block": { "type": ["integer", "null"] },
+              "producedBy": { "$ref": "#/$defs/addressOrNull" }, "status": { "type": ["string", "null"] }, "sha256": { "$ref": "#/$defs/hex64OrNull" }, "bytes": { "type": "integer" },
+              "preview": { "type": ["string", "null"], "maxLength": 400 }, "urls": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "sources": { "type": "array", "items": { "type": "object", "required": ["url", "template", "provenance", "line"], "properties": { "url": { "type": "string" }, "template": { "type": "boolean" }, "provenance": { "enum": ["contract-source", "call-input", "agreed-output"] }, "line": { "type": ["integer", "null"] } } } },
+        "note": { "type": "string" }
+      }
+    },
+    "deliberation": {
+      "type": "object", "required": ["rounds", "appeals", "signals"],
+      "properties": {
+        "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } },
+        "appeals": { "type": "array", "items": { "type": "object", "required": ["round", "kind", "outcome"] } },
+        "signals": { "type": "array", "items": { "type": "object", "required": ["code", "text"], "properties": { "code": { "enum": ["DISSENT", "ROTATION", "APPEAL", "TIMEOUT", "LEADER_TIMEOUT", "NO_AGREEMENT", "LEADER_ONLY", "CONTRACT_STOPPED", "AGREE_DIFFERENT_OUTPUT", "NONDET_DISAGREE", "MODEL_SUBSTITUTED"] }, "text": { "type": "string" } } } }
+      }
+    },
+    "outcome": {
+      "type": "object", "required": ["status", "outcome", "final", "verdict", "output", "agreement", "timestamps"],
+      "properties": {
+        "status": { "type": ["string", "null"] },
+        "outcome": { "enum": ["accepted", "undetermined", "leader_timeout", "validators_timeout", "cancelled", "pending"] },
+        "final": { "type": "boolean" },
+        "resultName": { "type": ["string", "null"] },
+        "verdict": { "type": "object", "required": ["code", "headline", "text"] },
+        "output": { "type": ["object", "null"] },
+        "contractStateHash": { "type": ["string", "null"] },
+        "agreement": { "type": ["object", "null"] },
+        "timestamps": {
+          "type": "object", "required": ["submitted", "firstDecision", "decided", "appealDeadline", "finalized"],
+          "properties": { "submitted": { "$ref": "#/$defs/isoOrNull" }, "firstDecision": { "$ref": "#/$defs/isoOrNull" }, "decided": { "$ref": "#/$defs/isoOrNull" }, "appealDeadline": { "$ref": "#/$defs/isoOrNull" }, "finalized": { "$ref": "#/$defs/isoOrNull" } }
+        }
+      }
+    },
+    "oversight": {
+      "type": "object", "required": ["appealWindowSeconds", "appealsFiled", "leaderOnly", "protocolInterventions", "reviews"],
+      "properties": {
+        "appealWindowSeconds": { "type": ["number", "null"] },
+        "appealsFiled": { "type": "integer" },
+        "leaderOnly": { "type": "boolean" },
+        "protocolInterventions": { "type": "array", "items": { "type": "string" } },
+        "reviews": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reviewer", "decision", "at", "signsDigest"], "properties": { "reviewer": { "type": "string" }, "role": { "type": ["string", "null"] }, "decision": { "enum": ["confirmed", "overridden", "escalated", "noted"] }, "note": { "type": ["string", "null"] }, "at": { "type": "string", "format": "date-time" }, "signsDigest": { "$ref": "#/$defs/hex64" } } }
+        }
+      }
+    },
+    "retention": {
+      "type": "object", "required": ["minimumMonths", "keepUntil", "basis", "networkPersistence"],
+      "properties": { "minimumMonths": { "type": "integer", "minimum": 6 }, "keepUntil": { "type": "string", "format": "date" }, "basis": { "type": "string" }, "networkPersistence": { "type": "string" } }
+    },
+    "compliance": {
+      "type": "object", "required": ["frameworks", "applicationDates", "summary", "mappings", "gaps", "recommendations"],
+      "properties": {
+        "frameworks": { "type": "array" },
+        "applicationDates": { "type": "array" },
+        "summary": { "type": "object", "required": ["evidenced", "partial", "gap", "deployer", "context"] },
+        "mappings": { "type": "array", "items": { "$ref": "#/$defs/mapping" } },
+        "gaps": { "type": "array" },
+        "recommendations": { "type": "object", "required": ["genlayer", "deployer"], "properties": { "genlayer": { "type": "array", "items": { "$ref": "#/$defs/recommendation" } }, "deployer": { "type": "array", "items": { "$ref": "#/$defs/recommendation" } } } }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "integrity": {
+      "type": "object", "required": ["algorithm", "recordDigest", "previousDigest"],
+      "properties": { "algorithm": { "type": "string" }, "recordDigest": { "$ref": "#/$defs/hex64" }, "previousDigest": { "$ref": "#/$defs/hex64OrNull" } }
+    }
+  }
+}
