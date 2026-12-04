@@ -1,0 +1,18 @@
+# S2  https://github.com/genlayerlabs/genlayer-studio
+# commit c94072951e483510329670aa427fba3fa6944f45
+# file backend/node/genvm/origin/base_host.py  lines 542-555
+# file sha256 0818ac9b707fbc54c7a0e55bb54670d49e148c809b9edf1358723711d4fcaa74
+  542          timestamp = message.get("datetime", "2024-11-26T06:42:42.424242Z")
+  543  
+  544          async with aiohttp.request(
+  545              "POST",
+  546              f"{manager_uri}/genvm/run",
+  547              data=gvm_calldata.encode(
+  548                  {
+  549                      "major": 0,  # FIXME
+  550                      "message": message,
+  551                      "is_sync": is_sync,
+  552                      "debug_mode": effective_debug_mode,
+  553                      "host_data": host_data,
+  554                      "max_execution_minutes": max_exec_mins,  # this parameter is needed to prevent zombie genvms
+  555                      "timestamp": timestamp,

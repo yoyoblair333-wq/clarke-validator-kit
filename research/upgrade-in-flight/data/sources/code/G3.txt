@@ -1,0 +1,17 @@
+# G3  https://github.com/genlayerlabs/genvm
+# commit b84d5b83b54a90ae40070636f285b8e0321abfbe
+# file modules/implementation/src/manager/run.rs  lines 383-395
+# file sha256 c198e67ebdab8b5c625fcc5df4f22f1e4f22c5087eb75366e123a44a7e29b3ce
+  383  pub struct Request {
+  384      pub major: u32,
+  385      pub message: genvm_common::domain::MessageData,
+  386      pub is_sync: bool,
+  387      pub capture_output: bool,
+  388      #[serde(default = "default_max_execution_minutes")]
+  389      #[calldata(default = default_max_execution_minutes)]
+  390      pub max_execution_minutes: u64,
+  391      pub bucket_totals: Vec<num_bigint::BigInt>,
+  392      pub host_data: String,
+  393      #[calldata(serialize_with = encode_datetime_rfc3339, deserialize_with = decode_datetime_rfc3339)]
+  394      pub timestamp: chrono::DateTime<chrono::Utc>,
+  395      pub host: String,

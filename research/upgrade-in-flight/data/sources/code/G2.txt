@@ -1,0 +1,33 @@
+# G2  https://github.com/genlayerlabs/genvm
+# commit b84d5b83b54a90ae40070636f285b8e0321abfbe
+# file modules/implementation/src/manager/versioning.rs  lines 135-163
+# file sha256 fd5eb15a1e8868f4eb6fd1f560b93e0f42f9d7565b8283cee0c4d97d712175b1
+  135      pub async fn get_version(
+  136          &self,
+  137          major: u32,
+  138          timestamp: chrono::DateTime<chrono::Utc>,
+  139      ) -> Option<ResolvedVersion> {
+  140          let lock = self.manifest.read().await;
+  141  
+  142          let mut ver = lock
+  143              .executor_versions
+  144              .iter()
+  145              .filter(|(ver, ev)| ver.major == major && ev.available_after <= timestamp)
+  146              .map(|(ver, _)| *ver)
+  147              .max()?;
+  148  
+  149          loop {
+  150              let mut next = ver;
+  151              next.patch += 1;
+  152              if lock.executor_versions.contains_key(&next) {
+  153                  ver = next;
+  154              } else {
+  155                  break;
+  156              }
+  157          }
+  158  
+  159          Some(ResolvedVersion {
+  160              version: ver,
+  161              orig_key: lock.version_orig_keys.get(&ver)?.clone(),
+  162          })
+  163      }
