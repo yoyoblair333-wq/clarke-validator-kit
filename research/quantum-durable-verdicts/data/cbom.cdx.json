@@ -1,0 +1,557 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:e40b8064-9054-5de1-8846-ad1636bcdb72",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-04T00:00:00Z",
+  "component": {
+   "type": "platform",
+   "bom-ref": "genlayer-public-stack",
+   "name": "GenLayer public stack",
+   "description": "SDKs, CLI, GenVM, Studio RPC and documented consensus/settlement, as read on 2026-12-04"
+  },
+  "properties": [
+   {
+    "name": "qdv:scope",
+    "value": "public code and documentation only; the node source is not public"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "sw-genlayer-py",
+   "name": "genlayer-py",
+   "version": "0.19.2",
+   "description": "/tmp/glv site-packages; git genlayerlabs/genlayer-py@38dc2bec"
+  },
+  {
+   "type": "library",
+   "bom-ref": "sw-genlayer-js",
+   "name": "genlayer-js",
+   "version": "2.2.0",
+   "description": "npm tarball sha256 ad59601694d2d333f34b404f218a3c3becbee7dc7ed99ffcfc1f980ae7a64d58; git genlayerlabs/genlayer-js@1b7f50a3"
+  },
+  {
+   "type": "library",
+   "bom-ref": "sw-genlayer-cli",
+   "name": "genlayer-cli",
+   "version": "0.40.3",
+   "description": "npm tarball sha256 25cca14c179c7d5767e6733bf462532b9b7d2049d44e469ed87a5f068f7abb56; git genlayerlabs/genlayer-cli@3396474b"
+  },
+  {
+   "type": "library",
+   "bom-ref": "sw-ethers",
+   "name": "ethers",
+   "version": "6.17.0",
+   "description": "npm tarball (CLI dependency ^6.13.4)"
+  },
+  {
+   "type": "library",
+   "bom-ref": "sw-genvm",
+   "name": "genvm",
+   "version": "v0.3.0-rc7",
+   "description": "git tag v0.3.0-rc7 = b84d5b83b54a90ae40070636f285b8e0321abfbe"
+  },
+  {
+   "type": "library",
+   "bom-ref": "sw-genlayer-studio",
+   "name": "genlayer-studio",
+   "version": "c94072951e48",
+   "description": "git genlayerlabs/genlayer-studio@c9407295"
+  },
+  {
+   "type": "data",
+   "bom-ref": "sw-docs",
+   "name": "docs",
+   "version": "read 2026-12-04",
+   "description": "https://docs.genlayer.com/"
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-ecdsa-secp256k1",
+   "name": "ECDSA-secp256k1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "curve": "secp256k1",
+     "cryptoFunctions": [
+      "sign",
+      "verify"
+     ],
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A1,A2,A3,A4,A5,A6,B2,B5,C1,C3"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-ecvrf",
+   "name": "ECVRF (curve not stated)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "other",
+     "cryptoFunctions": [
+      "generate",
+      "verify"
+     ],
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B4"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-bls12-381",
+   "name": "BLS-BLS12-381",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "curve": "bls12-381",
+     "cryptoFunctions": [
+      "sign",
+      "verify"
+     ],
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "C2,C3"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-ecdh-x25519",
+   "name": "ECDH-X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "curve": "x25519",
+     "cryptoFunctions": [
+      "keyderive"
+     ],
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B6,B8"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "hndl"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-aes-128-ctr",
+   "name": "AES-128-CTR",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher",
+     "mode": "ctr",
+     "parameterSetIdentifier": "128",
+     "cryptoFunctions": [
+      "encrypt",
+      "decrypt"
+     ],
+     "nistQuantumSecurityLevel": 1
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A7,B1"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "hndl"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-scrypt",
+   "name": "scrypt",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "kdf",
+     "cryptoFunctions": [
+      "keyderive"
+     ]
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A7,B1"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "hndl"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-keccak-256",
+   "name": "Keccak-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "parameterSetIdentifier": "256",
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "nistQuantumSecurityLevel": 2
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A3,A4,A5,A7,C5"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery,hash,hndl"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-sha3-256",
+   "name": "SHA3-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "parameterSetIdentifier": "256",
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "nistQuantumSecurityLevel": 2
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B7"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "hash"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-sha-256",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "parameterSetIdentifier": "256",
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "nistQuantumSecurityLevel": 2
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B9,B11"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery,hash"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-sigstore-unknown",
+   "name": "Sigstore keyless signature (algorithm not stated)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "cryptoFunctions": [
+      "verify"
+     ]
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B9"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "alg-lms-sha256-192",
+   "name": "LMS_SHA256_M24_H10 / LMOTS_SHA256_N24_W8",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "parameterSetIdentifier": "LMS_SHA256_M24_H10+LMOTS_SHA256_N24_W8",
+     "cryptoFunctions": [
+      "keygen",
+      "sign",
+      "verify"
+     ],
+     "executionEnvironment": "software-plain-ram"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "C4"
+    },
+    {
+     "name": "qdv:exposure",
+     "value": "forgery"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "proto-tls13-rustls",
+   "name": "TLS 1.3 (rustls 0.23.38, ring provider)",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls",
+     "version": "1.3",
+     "cryptoRefArray": [
+      "alg-ecdh-x25519"
+     ]
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B6"
+    },
+    {
+     "name": "qdv:note",
+     "value": "no ML-KEM group in the ring provider's kx_group module"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "key-owner",
+   "name": "validator owner key",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "private-key",
+     "algorithmRef": "alg-ecdsa-secp256k1"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A1"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "key-operator",
+   "name": "validator operator key (hot, signs votes, ECVRF key)",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "private-key",
+     "algorithmRef": "alg-ecdsa-secp256k1"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B2"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "pub-operator",
+   "name": "operator public key stored in the validator wallet",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "algorithmRef": "alg-ecdsa-secp256k1"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A6"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "pwd-keystore",
+   "name": "keystore password (CLI / node)",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "password",
+     "algorithmRef": "alg-scrypt"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "A7"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cred-llm",
+   "name": "LLM provider API keys sent over TLS",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "credential",
+     "algorithmRef": "alg-ecdh-x25519"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B6"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "cred-rpc",
+   "name": "Conduit RPC access key",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "credential",
+     "algorithmRef": "alg-ecdh-x25519"
+    }
+   },
+   "properties": [
+    {
+     "name": "qdv:inventory-rows",
+     "value": "B8"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "genlayer-public-stack",
+   "dependsOn": [
+    "sw-docs",
+    "sw-ethers",
+    "sw-genlayer-cli",
+    "sw-genlayer-js",
+    "sw-genlayer-py",
+    "sw-genlayer-studio",
+    "sw-genvm"
+   ]
+  },
+  {
+   "ref": "sw-genlayer-py",
+   "dependsOn": [
+    "alg-ecdsa-secp256k1",
+    "alg-keccak-256"
+   ]
+  },
+  {
+   "ref": "sw-genlayer-js",
+   "dependsOn": [
+    "alg-ecdsa-secp256k1",
+    "alg-keccak-256"
+   ]
+  },
+  {
+   "ref": "sw-genlayer-cli",
+   "dependsOn": [
+    "alg-aes-128-ctr",
+    "alg-keccak-256",
+    "alg-scrypt"
+   ]
+  },
+  {
+   "ref": "sw-genvm",
+   "dependsOn": [
+    "alg-ecdh-x25519",
+    "alg-ecdsa-secp256k1",
+    "alg-sha3-256",
+    "proto-tls13-rustls"
+   ]
+  },
+  {
+   "ref": "sw-genlayer-studio",
+   "dependsOn": [
+    "alg-ecdsa-secp256k1",
+    "alg-keccak-256"
+   ]
+  },
+  {
+   "ref": "sw-docs",
+   "dependsOn": [
+    "alg-aes-128-ctr",
+    "alg-bls12-381",
+    "alg-ecdh-x25519",
+    "alg-ecdsa-secp256k1",
+    "alg-scrypt",
+    "alg-sha-256",
+    "alg-sigstore-unknown"
+   ]
+  }
+ ]
+}

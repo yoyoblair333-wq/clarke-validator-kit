@@ -1,0 +1,256 @@
+# Quantum-durable verdicts: a post-quantum readiness audit of GenLayer's public stack, a CycloneDX CBOM, a roadmap mapped to NIST, NSA and U.S. federal deadlines, and LMS co-signed verdict receipts on studionet
+
+> **Note for reviewers.** This is a readiness assessment and a defence-in-depth prototype, not a vulnerability report and not a claim that GenLayer is or can be made quantum-safe by a contract. The audit reads public code (pinned revisions below) and public documentation; it probes nothing. The prototype sent 40 studionet transactions with throw-away keys. Every date about standards and government deadlines below was read from its source in this session; where I could not open a source, I say so and give no date from it. GenLayer is not a federal system, so the federal dates are a benchmark, not an obligation. If the team sees an error or wants wording changed, I will correct it the same day: open an issue or message me on Telegram (@yoyofx333).
+
+**Can a GenLayer verdict (a court-style ruling, an oracle answer, an agent-payment adjudication) still be proven authentic in 2040, when the signatures that protect it today may be forgeable? Today, no: in the public stack I found 24 places where cryptography is used, and every one that authenticates something and names its algorithm is elliptic-curve or pairing based (ECDSA on secp256k1 for accounts, votes, operator registration and node HTTP signatures; an ECVRF for committee randomness; BLS on the data-availability committee; the same on Ethereum underneath). A verdict carries no signature of its own; its integrity is the chain's. This study adds a second, hash-based record next to it. An Intelligent Contract keeps verdicts in a SHA-256 hash chain, and a 2-of-3 committee co-signs each receipt with LMS (NIST SP 800-208, the SHA-256/192 parameters NSA's CNSA 2.0 recommends). The contract verifies those signatures inside GenVM before storing them, and refuses a reused one-time key. On studionet all 14 co-signed verdicts verified in GenVM, all 5 forged or broken co-signatures were rejected on chain, and all 17 receipt bundles check offline, with no ECDSA and no network, in 90 ms. A co-signature costs 1,021 bytes (65 for ECDSA, 3,732 for ML-DSA-44 with its key), and on studionet it cost nothing extra: every transaction was charged the same 0.000078628 GEN.**
+
+Date: December 4, 2026 (UTC). Author: 3books / ForeignRiches Capital, Clarke validator operator. Network: GenLayer studionet (chain 61999), contract `0x089B9139E1127DAd2dA5A0d218C057Edb79Fbe2A`. Committee root (pin this): `d15925c4eb4515a6fff240ab92e585628a736d5288f51788605f3ef93ab56654`. Code: [`qdv/`](qdv/) (Python, standard library), contract [`contracts/pq_verdict_registry.py`](contracts/pq_verdict_registry.py), [`scripts/`](scripts/). Data: [`data/`](data/), headline numbers in [`data/summary.json`](data/summary.json). Checks: [`verify.py`](verify.py) (independent), [`tests/`](tests/) (35 offline tests), [`MANIFEST.json`](MANIFEST.json) (SHA-256 of every file).
+
+## Key numbers
+
+| What | Number | Kind |
+|---|---:|---|
+| Cryptographic uses inventoried in the public stack ([`data/inventory.csv`](data/inventory.csv)) | **24** | read from code, ABI and docs |
+| ...that authenticate something and fall to a quantum computer running Shor's algorithm (forgery) | 15 | classified |
+| ...of those, high impact: account transactions (py, js), operator key on chain, consensus votes, committee randomness, release signing, settlement, Ethereum, verdict records | **9** | classified |
+| ...confidentiality only, "harvest now, decrypt later" (validator TLS to LLM providers, keystores, RPC key, vote commit) | 5 | classified |
+| Post-quantum key exchange offered by GenVM's TLS for LLM and web calls (rustls 0.23.38, ring provider, v0.3.0-rc7) | **none** (X25519, P-256, P-384) | read from Cargo.lock + rustls docs |
+| CBOM: CycloneDX 1.6, components / cryptographic assets / schema errors ([`data/cbom.cdx.json`](data/cbom.cdx.json)) | 25 / 18 / **0** | validated against the official schema |
+| LMS implementation vs published vectors: RFC 8554 App. F HSS cases; NIST ACVP keyGen, sigGen, sigVer | **2/2; 9/9, 20/20, 8/8** | tested |
+| Studionet transactions (budget 100): deploy, 3 LLM verdicts, 14 recorded verdicts, 22 co-signature attaches or anchors | **40** | sent |
+| Co-signed verdicts verified **inside GenVM** before storage / anchored as a hash only | **14** / 3 | on chain |
+| Broken co-signatures rejected on chain: below threshold, flipped bit, wrong verdict, key outside committee, reused one-time key | **5 of 5** | on chain, each with the expected error |
+| ...the same 5 detected offline by the bundle checker | 5 of 5 | offline |
+| Receipt bundles that check offline with no network and no ECDSA / hash chain equals the contract's head | **17 of 17** / yes | `verify.py` (own LMS code) and `qdv` |
+| LMS public key / signature / co-signature with key and Merkle proof (LMS_SHA256_M24_H10, LMOTS_SHA256_N24_W8) | 48 / **900** / 1,021 bytes | exact |
+| Same, for comparison: ECDSA signature; ML-DSA-44 signature + key; SLH-DSA-SHA2-128s signature | 65; 2,420 + 1,312; 7,856 bytes | exact |
+| Signatures per co-signer key / key generation / sign / verify (CPython) | 1,024 / 3.7 s / 2.6 ms / 3.1 ms | measured |
+| Fee charged on studionet: `record`, `attach` with 2 or 3 co-signatures (4.1 KB / 6.2 KB calldata), `anchor` | **78,628 Gwei each** (0.000078628 GEN) | measured, all 40 receipts |
+| Storage fee charged, any transaction | 0 | measured |
+| Leader execution time, median: `record` / `attach` with 3 GenVM-verified co-signatures | 223 / 255 ms | studionet receipts (noisy) |
+
+## How this differs from existing kit work
+
+| Study | What it asks | Relation to this one |
+|---|---|---|
+| [quantum-exposure](../quantum-exposure/) | Which **on-chain addresses** on chain 4221 have exposed public keys, and how much stake sits behind them | Complementary. That study counts keys on chain; this one inventories **where cryptography sits in the software** (SDKs, CLI, GenVM, Studio, docs) and adds a working mitigation for one class of data, verdict records. One finding here refines it: the 0.19.x staking ABI stores the operator's secp256k1 public key in the validator wallet at join (row A6), so an operator key can be exposed before its first transaction. I could not read chain 4221 from this sandbox to confirm which deployments use that ABI. |
+| [glevidence](../../integrations/glevidence/) | Makes the **evidence** a verdict was judged on durable (consensus on a SHA-256 snapshot hash) | Complementary. glevidence makes the input durable; this makes the **authentication of the output** durable. A bundle here can carry glevidence's evidence hash in its `detail` field. |
+| [proof-of-model](../proof-of-model/) | Which AI model actually answered | No overlap in question. Shared design idea: a verifier that needs nothing but saved data. |
+| [verdict-relay](../../integrations/verdict-relay/) | Carries finalized verdicts to EVM chains with k-of-n **ECDSA** (EIP-712) relayer signatures | Same k-of-n shape, different purpose and scheme: relay is for acting on a verdict now; this is for proving it later without ECDSA. |
+| pq-verify-cost, pq-key-registry (sibling studies in progress in this kit at the time of writing; no README yet) | Per their code: the compute cost of verifying XMSS, SLH-DSA and ML-DSA in GenVM; and a registry binding PQ keys (LMS, ML-DSA, SLH-DSA) to operators | Overlap in tools, not in question. For the **cost of PQ verification inside GenVM**, defer to pq-verify-cost: this study measured only the fee and leader time of its own transactions. For **binding a PQ key to a validator**, defer to pq-key-registry. New here: the stack inventory, the CBOM, the standards roadmap, and a verdict-receipt format with a hash chain, threshold co-signatures, on-chain one-time-key reuse detection, and offline bundles. |
+
+## In plain language
+
+A digital signature proves who approved something. Most blockchains, GenLayer included, use elliptic-curve signatures (ECDSA). A large enough quantum computer running Shor's algorithm could work out an elliptic-curve private key from its public key and then sign anything as that key. No such machine is known to exist, and this study makes no prediction about when or whether one will. Two different risks follow if one is built:
+
+- **Forgery.** New signatures that look valid. For a verdict, the worry is not that today's record changes; it is that in 2040 nobody can tell a genuine 2026 ruling from a well-forged one, if the only proof is an ECDSA signature or a chain secured by ECDSA and BLS.
+- **Harvest now, decrypt later.** Encrypted traffic recorded today could be decrypted then. This matters for secrets (API keys, private prompts), not for signatures.
+
+**Hash-based signatures** rest only on the strength of a hash function such as SHA-256, the most conservative assumption on offer. **LMS** (Leighton-Micali) is one: NIST approves it in SP 800-208, and NSA's CNSA 2.0 lists it for software and firmware signing. Its catch is that each key is really 1,024 one-time keys, and using one of them twice weakens the key. The signer must keep a counter and never roll it back. That is why the contract here records every one-time key it has seen and refuses a second use.
+
+A **CBOM** (cryptographic bill of materials) is a machine-readable list of every cryptographic algorithm, key and protocol a system uses. U.S. federal migration programmes start from one (section 3).
+
+## 1. Readiness audit: where cryptography sits in GenLayer's public stack
+
+**Sources read** (all public):
+
+| Component | Revision |
+|---|---|
+| genlayer-py | 0.19.2 from PyPI (installed), and git `genlayerlabs/genlayer-py@38dc2bec` (2026-12-01) |
+| genlayer-js | 2.2.0 from npm (tarball sha256 `ad596016…a64d58`), and git `@1b7f50a3` |
+| genlayer CLI | 0.40.3 from npm (sha256 `25cca14c…abb56`), git `@3396474b`; its keystore dependency ethers 6.17.0 |
+| GenVM | tag `v0.3.0-rc7` = `b84d5b83`, the version this kit pins elsewhere |
+| GenLayer Studio | git `@c9407295` |
+| Docs | docs.genlayer.com pages on transaction signing, validators, protocol randomness, rollup integration and the validator setup guide, read 2026-12-04; Arbitrum's AnyTrust page; ethereum.org's quantum-resistance page |
+| Not public | the genlayer-node source (only its docs) |
+
+**Classification.** *Exposure*: forgery (Shor breaks the key, so new valid signatures can be made), hndl (confidentiality of recorded traffic or files), hash (only generic Grover-type speed-ups apply). *Lifetime*: how long the protected thing must stay trustworthy. *Migration*: Easy, Moderate or Hard, and who controls it. Full table with file and line evidence: [`data/inventory.csv`](data/inventory.csv).
+
+| ID | Where | Primitive | Protects | Exposure | Impact | Migration |
+|---|---|---|---|---|---|---|
+| A1, A2 | genlayer-py, genlayer-js: every deploy and write | ECDSA secp256k1 | the sender's authority, while the account controls anything | forgery | **High** | Hard: chain-level account abstraction |
+| A3 | genlayer-js `cancelTransaction` → Studio | EIP-191 over keccak("cancel_transaction" ‖ hash) | that only the sender cancels | forgery | Low (minutes) | Easy once accounts have a PQ key |
+| A4 | Studio upgrade endpoint | EIP-191 over keccak(contract ‖ nonce ‖ code hash) | contract code on Studio | forgery | Medium | Easy |
+| A5 | operator registration (py, js, CLI) | EIP-191 proof of possession, domain `GenLayer/operatorPubKey/proof-of-possession/v1` | binding operator key to validator | forgery | Medium | Moderate: the proof is already versioned |
+| A6 | validator wallet ABI (genlayer-py 0.19.2) | secp256k1 public key stored on chain; `operatorKeyAt` keeps history | which key may act as operator, per point in time | forgery | **High** | Moderate: a PQ key slot fits the existing per-generation design |
+| A7, B1 | CLI keystore, node `operator.json` | scrypt (N = 2^17) + AES-128-CTR (Web3 v3) | keys at rest | hndl | Low: the bound is the password | Easy (AES-256) |
+| B2 | consensus votes (docs: proposal, commit, reveal transactions) | ECDSA operator account | every vote | forgery | **High**: hot key, signs constantly | Hard: votes are chain transactions |
+| B3 | vote commit ("encrypted vote") | not named | vote secrecy for one round | hndl | Low: revealed minutes later | none needed |
+| B4 | protocol randomness (docs: ECVRF, consensus v0.6) | ECVRF keyed by the registered operator key | fair committee draws | forgery | **High** | Hard: no standard PQ VRF exists |
+| B5 | GenVM web module | RFC 9421 HTTP signatures, `ES256K` | that a request came from a node for a transaction | forgery | Low | Easy-Moderate: RFC 9421 is algorithm-agile |
+| B6 | GenVM LLM and web calls | TLS 1.3, rustls 0.23.38, ring provider: X25519, P-256, P-384 | API keys, prompts, responses | **hndl** | Medium | Easy-Moderate: rustls's aws-lc-rs provider offers X25519MLKEM768 |
+| B7 | GenVM executor | SHA3-256 | determinism of results | hash | Low | none needed |
+| B8 | node RPC access key (Conduit) | header over TLS | credential | hndl | Low | rotate; PQ TLS |
+| B9 | node release signing (docs) | cosign + Sigstore bundle over SHA256SUMS; algorithm not stated in the docs | every binary validators run | forgery | **High**: artefacts live for years | Moderate: LMS/XMSS co-signing is possible today |
+| B10 | protocol manifest download (docs) | TLS only; the docs give no checksum or signature (the node does check the manifest against its configured consensus address and chain id) | which contracts a node trusts | forgery | Medium | Easy: sign it like the releases |
+| B11 | Docker image pins | SHA-256 digests | image integrity | hash | Low | none needed |
+| C1 | settlement: Arbitrum Orbit assertions to Ethereum | ECDSA parent-chain accounts | withdrawals and messages | forgery | **High** | Hard: Offchain Labs and Ethereum |
+| C2 | data availability (AnyTrust committee) | BLS12-381 aggregate signatures | batch availability | forgery | Medium: Arbitrum's docs say the committee can withhold data but cannot forge transactions | Hard: outside GenLayer |
+| C3 | Ethereum itself | ECDSA, BLS, KZG | everything settled | forgery | **High** | Ethereum's roadmap |
+| C4 | Intelligent Contract verdicts | **no record-level signature**; integrity = B2 + C1-C3 | what was decided | forgery | **High**: verdicts must stay checkable for years | Easy as defence in depth (section 2); full fix needs B2 and C1-C3 |
+| C5 | addresses, selectors, storage | keccak-256 | hides unused public keys | hash | Low | none needed |
+| A8 | CLI OS keychain cache of an unlocked key | (not a quantum issue; listed for completeness) | | none | Low | n/a |
+
+**What the audit shows.**
+
+- **Every authentication path is elliptic-curve or pairing based, and three of the high-impact ones are outside GenLayer's control** (C1 to C3: Arbitrum and Ethereum). GenLayer cannot finish a migration alone, which makes record-level, scheme-agnostic protection (section 2) the one piece it can deploy now without waiting.
+- **The fastest wins are confidentiality and supply chain, not consensus.** B6 is a dependency switch (rustls already ships an ML-KEM hybrid in its other provider), and B9/B10 can carry an LMS co-signature beside the existing cosign signature. Those three are also the categories governments put first (section 3).
+- **The design already has hooks a migration needs.** The operator-registration proof is versioned (`.../v1`), the wallet keeps a key per generation with `operatorKeyAt`, and the operator can be rotated. A post-quantum key slot is an extension of an existing pattern, not a redesign.
+- **Committee randomness (B4) is the hardest item.** No NIST-standard post-quantum VRF exists. It needs research, not a library upgrade.
+
+**Grades of evidence.** Rows marked `code` or `abi` were read in source at the pinned revision; `doc` rows are what the documentation states; B4's curve is my inference (the docs do not name it; the operator key it binds to is a secp256k1 point, row A6). For B6 I read the lockfile, not a running node: a node built differently could link another TLS provider.
+
+## 2. The prototype: LMS co-signed verdict receipts
+
+### Design
+
+1. **Committee.** Three co-signers each hold an LMS key (`LMS_SHA256_M24_H10` with `LMOTS_SHA256_N24_W8`: SHA-256/192, 1,024 signatures per key). The contract is deployed with a Merkle root over their public keys (domain-separated SHA-256), a threshold (2) and the committee size (3). The root is the one thing a future verifier must obtain from somewhere other than the chain; it is printed at the top of this README and in [`data/committee.json`](data/committee.json).
+2. **Verdict → receipt body.** `record()` (deterministic) or `decide()` (an LLM YES/NO verdict under GenLayer consensus) stores the verdict and builds a canonical JSON receipt body: chain id, contract, sequence number, SHA-256 of the verdict, the previous body's hash (a hash chain), the committee root, threshold and size, and the transaction time. Each body links to the last, so a removed or reordered verdict is detectable offline.
+3. **Co-sign.** After the verdict is decided, co-signers read the body and sign `GLQDV/v1/verdict-receipt\0 ‖ canonical(body)` with LMS. Each co-signature carries the signer's index, public key, Merkle path and signature: 1,021 bytes.
+4. **`attach()` verifies in GenVM.** In deterministic Python (`hashlib` only), the contract checks each key's Merkle path to the committee root, each LMS signature (RFC 8554 Algorithm 6), distinct signers, the threshold, and that no (key, one-time-key index `q`) was used before for a different verdict. Only then does it store the bundle's hash and the `(index, q)` list. `anchor()` is the cheaper alternative: store a hash of the bundle, verify nothing.
+5. **Offline, years later.** [`qdv/receipt.py`](qdv/receipt.py) `check_chain()` or [`verify.py`](verify.py) takes the bundles in [`data/bundles/`](data/bundles/) and the pinned root and checks everything above, plus one-time-key reuse across bundles. No network, no ECDSA, no GenLayer SDK.
+
+```
+verdict ──► record()/decide() ──► body_n = {…, verdict_sha256, prev = H(body_{n-1}), committee_root}
+                                          │
+             co-signer i (LMS, offline) ──┴─► sig_i over body_n ──► attach(): Merkle ✓ LMS ✓ threshold ✓ leaf unused ✓
+                                                                     │
+           2040: bundle {body, verdict, cosigs} + pinned root ──► check: hashes + LMS + Merkle + chain, no ECDSA
+```
+
+**Why LMS and these parameters.** SP 800-208 approves LMS and XMSS; CNSA 2.0 lists both for software and firmware signing and recommends LMS with SHA-256/192, which is the M24/N24 family used here (typecodes 0x0B and 0x08 from RFC 9858, per the IANA registry). LMS verification needs only SHA-256, which GenVM's Python already has, so the contract can check it on chain. SLH-DSA (FIPS 205, stateless) would avoid the state problem; I did not implement it, but I measured a third-party implementation for comparison and checked that implementation against NIST's ACVP vectors (42 of 42). ML-DSA (FIPS 204) is likewise in the comparison table only.
+
+**Implementation and test vectors.** [`qdv/lms.py`](qdv/lms.py) is written from RFC 8554, with standard library only. It passes RFC 8554 Appendix F test cases 1 and 2 (two-level HSS) and the NIST ACVP LMS sample vectors: keyGen 9 of 9 (this checks the pseudorandom key derivation from SEED and I), sigGen 20 of 20 (verification of NIST's signatures), and sigVer 8 of 8, including the cases where the message, signature or header is modified. The contract's verifier is a separate copy; the tests run it outside GenVM on the same vectors. [`verify.py`](verify.py) contains a third, independently written LMS verifier and checks it on the same RFC and ACVP vectors before using it. Key generation follows the pseudorandom method of RFC 8554 Appendix A, which the ACVP keyGen vectors exercise. The per-signature randomiser `C` is a PRF of the secret seed (my choice; the standard asks only that it be unpredictable). The signer writes the next index to disk, with fsync, before it returns a signature, the order SP 800-208 section 8.1 asks for.
+
+### Results on studionet
+
+40 transactions in all (budget 100), one throw-away sender and one deployment. Every hash is in [`data/tx_log.jsonl`](data/tx_log.jsonl) and [`data/tx_table.csv`](data/tx_table.csv). The full transactions are in [`data/txs/`](data/txs/).
+
+| Step | Transactions | Outcome |
+|---|---:|---|
+| Deploy (`0x8948a8e5…7447a`) | 1 | committee root, threshold 2, size 3 |
+| `decide`: 3 LLM verdicts (delivery deadline, wrong item shipped, SLA uptime) | 3 | YES, NO, YES; validators agreed |
+| `record`: deterministic verdicts v-01 to v-14 | 14 | stored; hash chain seq 0 to 16 |
+| `attach` with 3 co-signatures (3 LLM verdicts, v-05 to v-08) / 2 co-signatures (v-01 to v-04, v-09 to v-11) | 7 / 7 | all verified in GenVM and stored |
+| `anchor` (hash of a 3-co-signature bundle, no verification) | 3 | stored |
+| **Negative cases** | 5 | **all rejected**, each by the intended check |
+
+| Negative case | On chain (leader error) | Offline checker |
+|---|---|---|
+| 1 co-signature, threshold 2 | `rejected: below threshold` | 1 valid co-signature, threshold 2 |
+| One bit flipped inside a co-signer's LM-OTS chain values | `rejected: invalid LMS signature` | signer 1: LMS signature invalid |
+| Valid signatures, but over a different verdict's body | `rejected: invalid LMS signature` | both signatures invalid for this body |
+| A valid LMS key outside the committee claiming slot 2 | `rejected: key not in committee` | signer 2: key not in committee |
+| Signer 0's counter rolled back: a valid signature from a one-time key already used for v-01 | `rejected: LMS leaf already used for v-01` | LMS leaf reused: q = 3 signed two bodies |
+
+The last case shows why the on-chain record matters even though authenticity does not depend on the chain. A reused one-time key produces a signature that verifies on its own: the contract's leaf map, or the offline cross-bundle check, is what catches it. That transaction deliberately burned leaf 3 of a throw-away key; its second signature sits in the rejected transaction's calldata.
+
+**Offline.** 17 of 17 bundles pass; the hash chain ends at the contract's `head()` (`e73dbde0…7d50d`); the `(index, q)` pairs the contract stored equal those inside the signatures. Checking all 17 takes 90 ms in CPython. `verify.py` repeats this with its own LMS code and confirms that the contract file is byte-identical to the deployed source.
+
+### Cost
+
+| | Bytes | Fee charged (studionet) | Leader time, median |
+|---|---:|---:|---:|
+| `record` (verdict, no signature) | 125 calldata | 78,628 Gwei | 223 ms |
+| `attach`, 2 co-signatures, verified in GenVM | 4,109 calldata (2,043-byte bundle) | 78,628 Gwei | 240 ms |
+| `attach`, 3 co-signatures, verified in GenVM | 6,151 calldata (3,064-byte bundle) | 78,628 Gwei | 255 ms |
+| `anchor` (bundle hash only) | 89 calldata | 78,628 Gwei | 215 ms |
+| `decide` (LLM verdict) | 202 calldata | 78,652 Gwei (median) | 3,542 ms |
+
+- **On studionet the co-signature was free.** Every non-LLM transaction was charged exactly 78,628 Gwei. Studionet's fee follows the proposal receipt (`receiptGasPrice × 314,512` gas for a 1,032-byte receipt), and neither calldata size nor GenVM compute entered it. The storage bucket was 0 in all 40. This matches what [fee-estimate-accuracy](../fee-estimate-accuracy/) found. It is a property of studionet's current fee policy (which lists a `calldata_gas_per_byte` of 16 that did not show in these charges), not a promise about mainnet or Bradbury.
+- **Verification time is within noise of the leader's overhead.** Verifying 3 LMS signatures in CPython takes about 9 ms; on studionet the median leader time of a 3-signature `attach` was 32 ms above a `record`, with 200 to 470 ms of spread across identical calls. I did not isolate GenVM's per-signature compute; the pq-verify-cost study measures that directly.
+- One LLM verdict (v-llm-3) was charged 235,968 Gwei, 3 times the others, because consensus rotated the leader twice (`rotations: 2` in its settlement record).
+
+**Sizes and speed against other schemes** ([`data/bench.csv`](data/bench.csv); CPython on this sandbox, single thread; sizes exact, times indicative):
+
+| Scheme | Public key | Signature | Sign | Verify | Signatures per key |
+|---|---:|---:|---:|---:|---:|
+| ECDSA secp256k1 (today) | 64 (recovered, not sent) | 65 | 2.1 ms | 6.5 ms | unlimited |
+| **LMS SHA-256/192, H10, W8 (this prototype)** | **48** | **900** | 2.6 ms | 3.1 ms | **1,024** (stateful) |
+| LMS SHA-256/192, H10, W4 | 48 | 1,500 | 0.2 ms | 0.2 ms | 1,024 |
+| LMS SHA-256, H10, W8 | 56 | 1,452 | 2.5 ms | 2.5 ms | 1,024 |
+| ML-DSA-44 (dilithium-py, pure Python) | 1,312 | 2,420 | 31 ms | 8.2 ms | unlimited |
+| ML-DSA-87 (CNSA 2.0's level) | 2,592 | 4,627 | 57 ms | 15 ms | unlimited |
+| SLH-DSA-SHA2-128s (slh-dsa 0.2.5) | 32 | 7,856 | 1,962 ms | 1.5 ms | unlimited |
+| SLH-DSA-SHA2-128f | 32 | 17,088 | 79 ms | 4.1 ms | unlimited |
+
+With W8, the co-signature is smaller than any stateless post-quantum option and cheap to verify. The price is state: 1,024 receipts per key, and a counter that must never go backwards.
+
+## 3. Roadmap: GenLayer post-quantum migration mapped to standards and deadlines
+
+**What each source says** (fetched in this session; paraphrased):
+
+| Source | What it sets |
+|---|---|
+| NIST FIPS 203, 204, 205, all published **August 13, 2024** | ML-KEM (key establishment; ML-KEM-512/768/1024), ML-DSA (signatures), SLH-DSA (stateless hash-based signatures, from SPHINCS+) |
+| NIST SP 800-208, **October 2020** | LMS, HSS, XMSS and XMSS^MT. Key generation and signing must happen in hardware modules that do not export secret keys (FIPS 140 Level 3 or higher, section 8.1). A module must update the stored index before it releases a signature. Reusing a one-time key makes forgery feasible. Intended for long-lived uses such as firmware that cannot easily change scheme later. |
+| NSA, "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ", **April 2024** edition | Algorithms: ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, and LMS (SHA-256/192 recommended) and XMSS for software and firmware signing. Timeline by category, "support and prefer by" / "exclusively use by": software and firmware signing 2025 / 2030; web browsers, servers and cloud services 2025 / 2033; traditional networking equipment 2026 / 2030; operating systems 2027 / 2033; niche equipment 2030 / 2033; custom and legacy applications updated or replaced by 2033. Goal: national security systems quantum-resistant by **2035**. |
+| Executive Order 14412, signed **June 22, 2026** (Federal Register 2026-12909) | For agency high value assets and high impact systems: post-quantum key establishment by **December 31, 2030**, post-quantum digital signatures by **December 31, 2031**. CISA, with NIST, to publish minimum elements for a cryptographic bill of materials within 270 days. A proposed rule requiring covered contractors to comply with NIST FIPS, including the PQC algorithms, by December 31, 2030. |
+| OMB M-26-15, **June 24, 2026** | Agency plans were due October 22, 2026. Phases: 1 (2026-2027) strategy and inventory; 2 (2027-2028) pilots; 3 (2028-2030) prioritised migration, including key establishment; 4 (2031) signature migration; 5 (2035) full migration. Inventory should feed a central **CBOM**; crypto-agility is required in phases 3 and 4; TLS 1.3 by January 2, 2030; hybrid schemes optional. |
+| NIST IR 8547 (final), **October 27, 2026** | Transition to PQC standards; supports EO 14412 and M-26-15. I could reach the landing page but not the PDF, so I quote **no** deprecation dates from it. ethereum.org reports that NIST expects to deprecate ECDSA by 2030 and disallow it by 2035; that is ethereum.org's summary, not a date I verified at NIST. |
+
+**Industry context** (each from the named source): Ethereum plans leanXMSS hash-based signatures for validators, signature agility for accounts through EIP-8141, and core post-quantum infrastructure "approximately 2029" (ethereum.org, updated October 23, 2026). NEAR merged NEP PR #645 on July 21, 2026, adding ML-DSA-65 transaction signatures at protocol version 85. Algorand's state proofs use Falcon signatures (Algorand specs). Solana's Anza and Firedancer client teams chose Falcon and opened implementation PRs (Solana, April 27, 2026); that post does not say Falcon is live on a testnet, so I do not claim it.
+
+**A phased plan for GenLayer.** This is a proposal from the audit, not a design. Owners and feasibility are the team's to judge. Row IDs refer to section 1.
+
+| Phase (aligned with M-26-15) | GenLayer actions | Standard | Benchmark date it lines up with |
+|---|---|---|---|
+| **0. Inventory (now to 2027)** | Publish and maintain a CBOM (this one is a start: [`data/cbom.cdx.json`](data/cbom.cdx.json)); name a PQ migration owner; decide where keys and signature sizes will live (the size table in [quantum-exposure](../quantum-exposure/) and section 2 here) | CycloneDX 1.6 CBOM; CISA CBOM minimum elements when published | M-26-15 phase 1; EO 14412 CISA CBOM guidance within 270 days |
+| **1. Quick wins (2027)** | B6: build GenVM's HTTP stack with a provider that offers X25519MLKEM768, and check which LLM providers negotiate it. B9/B10: add an LMS or XMSS co-signature to `SHA256SUMS` and sign the protocol manifest. A7/B1: offer an AES-256 keystore. | FIPS 203 (hybrid ML-KEM); SP 800-208; CNSA 2.0 lists AES-256 | CNSA 2.0 software/firmware signing "prefer by 2025"; EO key establishment 2030 |
+| **2. Pilots (2027-2028)** | A5/A6: a PQ key slot next to the operator's ECDSA key, with a v2 proof of possession, tried on a young testnet first. C4: offer PQ co-signed verdict receipts as an opt-in library for contracts whose records must last (this prototype, audited and with keys in hardware). B2: trial vote authentication against a registered PQ key inside the consensus contract. | FIPS 204 / 205; SP 800-208 | M-26-15 phase 2 |
+| **3. Prioritised migration (2028-2030)** | Make post-quantum key exchange the default on every node connection (B6, B8). Make PQ signatures mandatory for releases (B9). Move owner and operator authorisation onto the PQ slot through account abstraction, as Arbitrum and Ethereum (C1, C3) make it possible. | FIPS 203; crypto-agility | EO 14412: key establishment by **Dec 31, 2030**; CNSA 2.0: software signing exclusively by **2030** |
+| **4. Signatures (2031)** | Retire ECDSA authorisation paths that a PQ path has replaced (a key that still works is still exposed). Votes, proofs of possession and upgrade authority all PQ. Replace the ECVRF (B4) with whatever post-quantum VRF research has produced, or with a hash-based commit-reveal fallback. | FIPS 204 / 205 | EO 14412: signatures by **Dec 31, 2031**; M-26-15 phase 4 |
+| **5. Completion (2033-2035)** | Remaining dependencies (C1 to C3) follow Arbitrum and Ethereum. | | CNSA 2.0: 2033 for web and cloud, 2035 overall; M-26-15 phase 5 (2035) |
+
+**What the prototype does and does not change.** It protects one class of data, verdict records, against future signature forgery, now, without waiting for any phase above. It does not make transactions, votes, stake or settlement quantum-safe, and it does not stop anyone forging a *new* verdict through a broken ECDSA key; it lets a future reader tell which records the committee attested when they were made.
+
+## Limits
+
+- **Not an approved deployment.** SP 800-208 requires LMS key generation and signing inside a FIPS 140 Level 3 hardware module. Here the three keys are software keys on one machine, held by one person. That is enough to measure the mechanism, but it is not a k-of-n trust model.
+- **Trust anchor.** An offline verifier must obtain the committee root from a source it trusts (this README, the manifest, a copy kept elsewhere). The on-chain copy is only as strong as the chain's own signatures.
+- **Statefulness.** LMS is safe only if no index is reused. The contract and the checker detect reuse after the fact; they cannot prevent a signer from leaking a second signature elsewhere. HSS (more levels) or SLH-DSA would remove the 1,024-signature ceiling or the state.
+- **Fees are studionet's.** The flat fee reflects studionet's current policy. On a network that charges calldata or compute, a 3-signature `attach` carries about 6 KB of calldata, and verifying it takes up to about 6,640 SHA-256 calls per signature with W8 (about half that on average), so roughly 10,000 to 20,000 for three, and `anchor` would be the cheap alternative.
+- **GenVM compute** was not isolated (leader time is noisy); see the pq-verify-cost study.
+- **Audit scope.** Public code at the pinned revisions and public docs only; the node source is not public. B6 is read from GenVM's lockfile, not observed on a running node. Row A6 is read from the 0.19.2 ABI; I could not reach chain 4221's RPC from this sandbox to confirm which validator wallets implement it. The algorithm behind the docs' Sigstore signing (B9) is not stated there, and I did not establish it. The DAC's BLS scheme (C2) is from Arbitrum's documentation, not from GenLayer's deployed configuration.
+- **Not constant-time, not audited.** `qdv/lms.py` is research code. Verification has no secret inputs, and verification is what the offline guarantee rests on.
+- **Comparison libraries** (dilithium-py, slh-dsa) are third-party; I checked slh-dsa against ACVP vectors and ML-DSA only by round trip.
+- **Hash security.** SHA-256/192 gives a smaller margin than SHA-256; CNSA 2.0 recommends it for LMS, and the code also supports the M32 and SHAKE sets.
+
+## Reproduce
+
+```bash
+./run_all.sh            # offline, about 10 s: inventory + CBOM, bundles + summary, MANIFEST, verify.py, pytest
+./run_all.sh --bench    # also re-run the benchmarks (pip install dilithium-py slh-dsa into PYTHONPATH first)
+./run_all.sh --live     # resume or re-run the studionet transactions (genlayer-py 0.19.x at /tmp/glv)
+```
+
+The studionet runner is resumable: each job's transaction hash is logged before the runner waits for it, and a job with a logged hash is never sent again. Co-signature blobs are saved before sending, so a resumed run never spends a second one-time key on the same job. Throttle: one request every 2.5 s, User-Agent `glkit-qdv/1.0`. Keys live in `~/.config/glkit/keys.json` (roles `qdv-sender`, `qdv-lms-0..2`, `qdv-lms-outsider`) and are written only under an exclusive lock on `keys.json.lock`. The scripts never print them. Test vectors came from `cisco/hash-sigs@77688282` (RFC 8554 Appendix F as C arrays; rfc-editor.org was not reachable from the sandbox) and `usnistgov/ACVP-Server@c719d09b`; provenance and hashes are in [`data/vectors/`](data/vectors/).
+
+## Verified vs not verified
+
+| Claim | Status |
+|---|---|
+| LMS code matches RFC 8554 App. F (2 HSS cases) and NIST ACVP LMS keyGen / sigGen / sigVer | **Verified** (tests; `verify.py` with a separate verifier) |
+| 14 co-signed verdicts verified in GenVM; 5 broken co-signatures rejected for the intended reason | **Verified** (raw transactions in `data/txs/`, rechecked by `verify.py`) |
+| 17 bundles check offline without ECDSA or network; chain head equals the contract's | **Verified** |
+| Contract file equals the deployed source | **Verified** (SHA-256) |
+| CBOM is valid CycloneDX 1.6 | **Verified** (official JSON schema; a test confirms that the validator rejects a broken CBOM) |
+| Flat 78,628 Gwei fee, storage fee 0 | **Verified** for these 40 studionet transactions only |
+| Inventory rows marked `code` / `abi` | Verified in source at the pinned revisions |
+| Inventory rows marked `doc` | As documented; not observed on a running node |
+| B4's ECVRF curve; A6 deployed on chain 4221; Sigstore algorithm (B9); TLS on a live node (B6) | **Not verified** (inference, or not reachable from here) |
+| Standards and government dates in section 3 | Verified at the sources named, this session; NIST IR 8547's dates **not** verified (PDF not reachable) |
+| Any statement about when a quantum computer will exist | **None made** |
+
+## Sources opened in this session
+
+- NIST: FIPS 203, 204, 205 landing pages (csrc.nist.gov/pubs/fips/20x/final); SP 800-208 landing page and PDF (nvlpubs.nist.gov); NIST IR 8547 initial public draft and final landing pages.
+- NSA: "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ", April 2024 edition (media.defense.gov, CSI_CNSA_2.0_FAQ_.PDF).
+- Executive Order 14412, Federal Register document 2026-12909 (federalregister.gov).
+- OMB M-26-15, "Execution of the Migration to Post-Quantum Cryptography" (whitehouse.gov PDF).
+- IANA, Leighton-Micali Hash-Based Signatures registry (typecodes; RFC 8554 and RFC 9858).
+- CycloneDX: bom-1.6.schema.json from CycloneDX/specification@268705713f70.
+- GenLayer docs: transaction encoding, serialization and signing; validators and validator roles; protocol randomness; rollup integration; validator setup guide (docs.genlayer.com).
+- Arbitrum docs: AnyTrust protocol (docs.arbitrum.io).
+- docs.rs: rustls 0.23.38 `crypto::ring::kx_group` and `crypto::aws_lc_rs::kx_group`.
+- ethereum.org: roadmap, quantum resistance. NEAR: github.com/near/neps pull 645. Algorand: specs.algorand.co state proofs. Solana: solana.com/news/quantum-readiness.
