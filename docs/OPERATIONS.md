@@ -83,7 +83,7 @@ Check the release notes for config changes before you copy the old `config.yaml`
 | Conduit RPC key | `bash /root/setkey.sh`, then restart |
 | LLM key | `bash /root/setllm.sh`, then restart |
 | Node keystore password | `bash /root/setnodepass.sh`, re-import the operator, then restart |
-| Operator key (suspected compromise) | Create a new operator account, assign it from the **owner** wallet through the staking contract's operator-transfer flow, import the new keystore on the node, restart. The old operator holds no stake, so the immediate risk is signing, not funds. |
+| Operator key (suspected compromise) | Create a new operator account, assign it from the **owner** wallet through the staking contract's operator-transfer flow, import the new keystore on the node, restart. The old operator holds no stake, so the immediate risk is signing, not funds. The wizard in [`tools/glv-rotate`](../tools/glv-rotate/README.md) does this in order, with a dry run, confirmations and rollback. |
 
 Rules that keep you safe:
 
