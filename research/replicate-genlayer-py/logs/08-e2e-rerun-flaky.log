@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.6.0 -- /tmp/rl/genlayer-py/.venv/bin/python
+rootdir: /tmp/rl/genlayer-py
+configfile: pytest.ini
+plugins: platformdirs-4.14.9
+collecting ... collected 15 items / 10 deselected / 5 selected
+
+tests/e2e/tests/test_storage.py::test_storage_interaction[chain_config1] [studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+PASSED
+tests/e2e/tests/test_user_storage.py::test_user_storage[chain_config1] [studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+PASSED
+tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1] [studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+FAILED
+tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1] [studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+FAILED
+tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1] [studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+FAILED
+
+=================================== FAILURES ===================================
+/tmp/rl/genlayer-py/genlayer_py/provider/provider.py:66: genlayer_py.exceptions.GenLayerError: eth_getTransactionByHash failed (code=-32029): Rate limit exceeded: 300 requests per minute
+/tmp/rl/genlayer-py/genlayer_py/contracts/actions.py:1335: genlayer_py.exceptions.GenLayerError: Transaction failed: eth_getTransactionCount failed (code=-32029): Rate limit exceeded: 300 requests per minute
+/tmp/rl/genlayer-py/genlayer_py/provider/provider.py:66: genlayer_py.exceptions.GenLayerError: eth_getTransactionByHash failed (code=-32029): Rate limit exceeded: 300 requests per minute
+============================== slowest durations ===============================
+196.58s call     tests/e2e/tests/test_user_storage.py::test_user_storage[chain_config1]
+86.91s call     tests/e2e/tests/test_storage.py::test_storage_interaction[chain_config1]
+43.97s call     tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1]
+2.97s call     tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1]
+1.58s call     tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1]
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1]
+FAILED tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1]
+FAILED tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1]
+============ 3 failed, 2 passed, 10 deselected in 332.05s (0:05:32) ============
+exit=1 wall=333.505718877s

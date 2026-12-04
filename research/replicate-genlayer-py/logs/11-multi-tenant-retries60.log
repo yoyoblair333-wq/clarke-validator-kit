@@ -1,0 +1,261 @@
+[studio_compat] default receipt polling retries = 60
+[studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+F
+=================================== FAILURES ===================================
+___________________ test_multi_tenant_storage[chain_config1] ___________________
+tests/e2e/tests/test_multi_tenant_storage.py:195: in test_multi_tenant_storage
+    update_storage_a_receipt = client_a.wait_for_transaction_receipt(
+../scripts/studio_compat.py:81: in wait_for_transaction_receipt
+    r = _orig_wait(self, *args, **kwargs)
+genlayer_py/client/genlayer_client.py:387: in wait_for_transaction_receipt
+    return wait_for_transaction_receipt(
+genlayer_py/transactions/actions.py:239: in wait_for_transaction_receipt
+    return wait_for_finalization(
+genlayer_py/transactions/actions.py:214: in wait_for_finalization
+    return _wait_for_transaction(
+genlayer_py/transactions/actions.py:176: in _wait_for_transaction
+    raise GenLayerError(
+E   genlayer_py.exceptions.GenLayerError: Transaction 0x51bb19930969c5739918c448a3fa8f12879d67eff0281a3e622d83c5a0f1f3ea did not reach 'finalized' after 60 attempts (polling every 3000ms for a total of 180.0s). Last observed lifecycle state: 'processing'. This may indicate the transaction is still processing, or the network is experiencing delays. Consider increasing 'retries' or 'interval' parameters.
+E   Transaction object simplified: {
+E     "hash": "0x51bb19930969c5739918c448a3fa8f12879d67eff0281a3e622d83c5a0f1f3ea",
+E     "from_address": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574",
+E     "to_address": "0x7593BFe1fe249758764a4f72A980a2910e2dFE80",
+E     "data": {
+E       "calldata": {
+E         "readable": "{\"\":\"update_storage\",\"args\":[\"user_a_storage\"]}"
+E       },
+E       "fee_value": "100000000000010352",
+E       "salt_nonce": 0,
+E       "user_value": 0,
+E       "valid_until": 1796361184,
+E       "fee_accounting": {
+E         "sender": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574",
+E         "source": "submission",
+E         "status": "active",
+E         "top_ups": [
+E           {
+E             "amount": "100000000000010352",
+E             "sender": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574",
+E             "messageFees": 0,
+E             "primaryAmount": "100000000000010352",
+E             "feesDistribution": {
+E               "rotations": [
+E                 3
+E               ],
+E               "appealRounds": 0,
+E               "totalMessageFees": 0,
+E               "executionConsumed": 0,
+E               "receiptFeeMaxGasPrice": 300000000,
+E               "storageFeeMaxGasPrice": 300000000,
+E               "maxPriceGenPerTimeUnit": 2,
+E               "executionBudgetPerRound": "25000000000000000",
+E               "leaderTimeunitsAllocation": 100,
+E               "validatorTimeunitsAllocation": 200
+E             }
+E           }
+E         ],
+E         "version": 2,
+E         "user_value": 0,
+E         "contributions": [
+E           {
+E             "amount": "100000000000010352",
+E             "message": 0,
+E             "overlay": 1552,
+E             "primary": "100000000000008800",
+E             "depositor": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574"
+E           }
+E         ],
+E         "locked_prices": {
+E           "genPerTimeUnit": 1,
+E           "receiptGasPrice": 250000000,
+E           "storageUnitPrice": 250000000
+E         },
+E         "paid_fee_value": "100000000000010352",
+E         "total_refunded": 0,
+E         "policy_snapshot": {
+E           "intrinsic_gas": 21000,
+E           "extra_exec_gas": 210000,
+E           "gen_per_time_unit": 1,
+E           "receipt_gas_price": 250000000,
+E           "storage_unit_price": 250000000,
+E           "bootloader_overhead": 60000,
+E           "max_messages_per_tx": 0,
+E           "gas_per_changed_slot": 1000,
+E           "max_commit_timeunits": 600,
+E           "max_eq_outputs_bytes": 0,
+E           "min_commit_timeunits": 30,
+E           "calldata_gas_per_byte": 16,
+E           "max_propose_timeunits": 600,
+E           "min_propose_timeunits": 30,
+E           "receipt_wrapper_bytes": 1024,
+E           "time_unit_overlay_bps": 1500,
+E           "max_allocated_messages": 20,
+E           "min_external_gas_limit": 0,
+E           "fixed_message_reveal_gas": 100000,
+E           "fixed_propose_receipt_gas": 210000,
+E           "max_allocation_tree_depth": 5,
+E           "default_external_gas_limit": 500000,
+E           "max_submitted_messages_bytes": 0,
+E           "enforce_v06_submission_config": 1
+E         },
+E         "fees_distribution": {
+E           "rotations": [
+E             3
+E           ],
+E           "appealRounds": 0,
+E           "totalMessageFees": 0,
+E           "executionConsumed": 0,
+E           "receiptFeeMaxGasPrice": 300000000,
+E           "storageFeeMaxGasPrice": 300000000,
+E           "maxPriceGenPerTimeUnit": 2,
+E           "executionBudgetPerRound": "25000000000000000",
+E           "leaderTimeunitsAllocation": 100,
+E           "validatorTimeunitsAllocation": 200
+E         },
+E         "primary_fee_spent": 0,
+E         "appeal_bonds_total": 0,
+E         "message_fee_budget": 0,
+E         "primary_fee_budget": "100000000000010352",
+E         "required_fee_value": "100000000000010352",
+E         "funding_overlay_bps": 1500,
+E         "appeal_funding_total": 0,
+E         "message_fee_consumed": 0,
+E         "message_fee_refunded": 0,
+E         "primary_fee_refunded": 0,
+E         "primary_fee_required": "100000000000010352",
+E         "selection_pool_count": 20,
+E         "execution_budget_total": "100000000000000000",
+E         "execution_fee_consumed": 0,
+E         "untracked_contributions": 0,
+E         "activation_prices_locked": true,
+E         "selection_pool_addresses": [
+E           "0x5e880d85a70de78ddef86236d57c42e73f560615",
+E           "0xbe58b43df1d991e054f743cc5571dd7029f3b888",
+E           "0x6dc61b906f74f44612c5545b0b79486133b3556d",
+E           "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa",
+E           "0xee46b9dc4c860149b1d140840284e5374854e746",
+E           "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+E           "0x813890bc5bedeb4f5437570962379f04738f18cb",
+E           "0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f",
+E           "0x88e148da14d45c5a5dd2db25e776ebcbce0df539",
+E           "0x725ab89db6a9dd886ba71bc5e63a01070c325be3",
+E           "0xe358f855c96d8e7243836cf986eb037175b9467e",
+E           "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+E           "0x240d2d7c8df220110c26cfffc532479319cca0dc",
+E           "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+E           "0x1b490819e040562a5fb40cd64b1c70d4419c38d1",
+E           "0x5744305308d62592b7de585e1999c4ea51e03c29",
+E           "0x534af64ffb6796bc69abf4c26c50788f1ffafe56",
+E           "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+E           "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+E           "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0"
+E         ],
+E         "time_unit_overlay_budget": 1552,
+E         "appeal_bonds_payout_total": 0,
+E         "message_allocation_policy": "open",
+E         "genvm_message_fee_consumed": 0,
+E         "appeal_bond_sender_refunded": 0,
+E         "external_message_fee_settled": 0,
+E         "external_message_fee_reserved": 0,
+E         "appeal_charge_surplus_refunded": 0,
+E         "external_message_fee_remainder": 0,
+E         "message_allocations_restricted": false,
+E         "external_message_fee_reimbursed": 0
+E       },
+E       "fees_distribution": {
+E         "rotations": [
+E           3
+E         ],
+E         "appealRounds": 0,
+E         "totalMessageFees": 0,
+E         "executionConsumed": 0,
+E         "receiptFeeMaxGasPrice": 300000000,
+E         "storageFeeMaxGasPrice": 300000000,
+E         "maxPriceGenPerTimeUnit": 2,
+E         "executionBudgetPerRound": "25000000000000000",
+E         "leaderTimeunitsAllocation": 100,
+E         "validatorTimeunitsAllocation": 200
+E       },
+E       "message_allocations_count": 0
+E     },
+E     "value": 0,
+E     "type": 2,
+E     "txExecutionResult": 0,
+E     "txExecutionResultName": "NOT_VOTED",
+E     "fees": {
+E       "deposit": "100000000000010352",
+E       "userValue": "0",
+E       "distribution": {
+E         "leaderTimeunitsAllocation": "100",
+E         "validatorTimeunitsAllocation": "200",
+E         "appealRounds": "0",
+E         "executionBudgetPerRound": "25000000000000000",
+E         "totalMessageFees": "0",
+E         "rotations": [
+E           "3"
+E         ],
+E         "maxPriceGenPerTimeUnit": "2",
+E         "storageFeeMaxGasPrice": "300000000",
+E         "receiptFeeMaxGasPrice": "300000000"
+E       },
+E       "locked": {
+E         "genPerTimeUnit": "1",
+E         "storageUnitPrice": "250000000",
+E         "receiptGasPrice": "250000000"
+E       },
+E       "consumed": {
+E         "executionConsumed": "0",
+E         "storageFeeUsed": "0",
+E         "messageFeesConsumed": "0",
+E         "messageFeesBudgetTotal": "0",
+E         "leaderTimeunitsUsed": "0",
+E         "validatorTimeunitsUsed": "0"
+E       }
+E     },
+E     "result": 5,
+E     "consensus_data": null,
+E     "gaslimit": 0,
+E     "nonce": 0,
+E     "created_at": "2026-12-04T04:13:05.580822+00:00",
+E     "leader_only": false,
+E     "execution_mode": "NORMAL",
+E     "origin_address": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574",
+E     "triggered_on": null,
+E     "appeal_validators_timeout": false,
+E     "sim_config": {
+E       "signed_rollup_transaction": "0xf903d080808307a12094b7278a61aa25c888815afc32ad3cc52ff24fe57588016345785d8a2870b9036435a251fb0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000b10fcc11dab14d493e10684e05cd7e01844415740000000000000000000000007593bfe1fe249758764a4f72a980a2910e2dfe8000000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000006b124be000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000002c00000000000000000000000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000058d15e1762800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000011e1a300000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000029e8a61600747570646174655f73746f7261676504617267730d74757365725f615f73746f7261676580000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008301e481a0668391188036129c5d0371d622095af5fca8167d23d63a5ea94cb6d4740622c39f588464fde38394e1529589277170423de87fdf4b679ad3cc2e9fa237f9b607"
+E     },
+E     "value_credited": false,
+E     "sender": "0xB10Fcc11Dab14D493E10684e05Cd7e0184441574",
+E     "recipient": "0x7593BFe1fe249758764a4f72A980a2910e2dFE80",
+E     "tx_id": "0x51bb19930969c5739918c448a3fa8f12879d67eff0281a3e622d83c5a0f1f3ea",
+E     "activator": "",
+E     "last_leader": "",
+E     "result_name": "NO_MAJORITY",
+E     "num_of_rounds": "0",
+E     "last_round": {
+E       "round": "0",
+E       "leader_index": "0",
+E       "votes_committed": "0",
+E       "votes_revealed": "0",
+E       "appeal_bond": "0",
+E       "rotations_left": "3",
+E       "result": 5
+E     },
+E     "lifecycle": {
+E       "state": "processing",
+E       "phase": "pending"
+E     }
+E   }
+=========================== short test summary info ============================
+FAILED tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1]
+1 failed, 2 deselected in 432.55s (0:07:12)

@@ -1,0 +1,1405 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.6.0 -- /tmp/rl/genlayer-py/.venv/bin/python
+rootdir: /tmp/rl/genlayer-py
+configfile: pytest.ini
+plugins: platformdirs-4.14.9
+collecting ... collected 35 items / 24 deselected / 11 selected
+
+tests/e2e/tests/test_football_prediction_market.py::test_football_prediction_market[chain_config1] FAILED [  9%]
+tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1] FAILED [ 18%]
+tests/e2e/tests/test_llm_erc20.py::test_llm_erc20_interaction[chain_config1] FAILED [ 27%]
+tests/e2e/tests/test_log_indexer.py::test_log_indexer[chain_config1] FAILED [ 36%]
+tests/e2e/tests/test_multi_file_contract.py::test_multi_file_contract[chain_config1] FAILED [ 45%]
+tests/e2e/tests/test_multi_read_erc20.py::test_multi_read_erc20[chain_config1] FAILED [ 54%]
+tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1] FAILED [ 63%]
+tests/e2e/tests/test_read_erc20.py::test_read_erc20[chain_config1] FAILED [ 72%]
+tests/e2e/tests/test_storage.py::test_storage_interaction[chain_config1] FAILED [ 81%]
+tests/e2e/tests/test_user_storage.py::test_user_storage[chain_config1] FAILED [ 90%]
+tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1] FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_football_prediction_market[chain_config1] ________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_football_prediction_market(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        with open(f"{CONTRACTS_DIR}/football_prediction_market.py") as f:
+            code = f.read()
+    
+        # Deploy Contract
+>       deploy_tx_hash = client.deploy_contract(
+            code=code, account=account, args=["2024-06-26", "Georgia", "Portugal"]
+        )
+
+tests/e2e/tests/test_football_prediction_market.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eed1134a0>
+encoded_data = '0x27241a99000000000000000000000000af67606a8e05bca4a6a2f24cc95656e2d19821970000000000000000000000000000000000000000000...202020207d0aa30e04617267731d54323032342d30362d32363c47656f7267696144506f72747567616c8000000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eeaf9aff0>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x627f0f5a516ba5f69e4dabf89335b5509ac73e2c7fcae2b4442895606202f74d to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+____________ test_intelligent_oracle_factory_pattern[chain_config1] ____________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...alidators=5, default_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address']}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_intelligent_oracle_factory_pattern(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        # Load contract codes
+        with open(f"{CONTRACTS_DIR}/intelligent_oracle.py") as f:
+            intelligent_oracle_code = f.read()
+    
+        with open(f"{CONTRACTS_DIR}/intelligent_oracle_factory.py") as f:
+            registry_code = f.read()
+    
+        # Deploy the Registry contract with the IntelligentOracle code
+>       registry_deploy_tx_hash = client.deploy_contract(
+            code=registry_code, account=account, args=[intelligent_oracle_code]
+        )
+
+tests/e2e/tests/test_intelligent_oracle_factory.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eea922c00>
+encoded_data = '0x27241a99000000000000000000000000e9e6ef1cee4bfab4d1bc380847f28f732015bce60000000000000000000000000000000000000000000...6a736f6e5f737472290a0a2020202072657475726e206a736f6e2e6c6f616473286a736f6e5f737472290a80000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea920fb0>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0xc09e8408f5b353af1e26c43c3ef806ffe76873a5ce7dbc46821b199fed29cb24 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+__________________ test_llm_erc20_interaction[chain_config1] ___________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs_1": {"account_private_key": account_private_key_1},
+                    "account_kwargs_2": {"account_private_key": account_private_key_2},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_llm_erc20_interaction(chain_config):
+        # Create accounts based on chain requirements
+        if "account_kwargs_1" in chain_config:
+            # For testnet - use specific private keys
+            from_account_a = create_account(**chain_config["account_kwargs_1"])
+            from_account_b = create_account(**chain_config["account_kwargs_2"])
+        else:
+            # For localnet/studionet - generate random accounts
+            from_account_a = create_account()
+            from_account_b = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=from_account_a)
+    
+        with open(f"{CONTRACTS_DIR}/llm_erc20.py") as f:
+            code = f.read()
+    
+        TOKEN_TOTAL_SUPPLY = 1000
+        TRANSFER_AMOUNT = 100
+    
+        print("from_account_a", from_account_a.address)
+        print("from_account_b", from_account_b.address)
+    
+        # Deploy Contract
+>       deploy_tx_hash = client.deploy_contract(
+            code=code, account=from_account_a, args=[TOKEN_TOTAL_SUPPLY]
+        )
+
+tests/e2e/tests/test_llm_erc20.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eebbeeea0>
+encoded_data = '0x27241a990000000000000000000000008ddb4c4b59e094efdb67fc2d7fbf66db78cf209a0000000000000000000000000000000000000000000...656c662e62616c616e6365732e67657428416464726573732861646472657373292c2030290a890e04617267730dc13e8000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea922690>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x812058c2c68bbc6960be9f4f7117b6ba1429b0284b8f21a2728474bd59d47abb to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+----------------------------- Captured stdout call -----------------------------
+from_account_a 0x8ddB4c4b59e094eFDb67fC2d7FBF66DB78cF209a
+from_account_b 0xB4aa910da24AF6c30E10d76d1F153e746FA1A01C
+_______________________ test_log_indexer[chain_config1] ________________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ions=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'contract_file': 'log_indexer.py', ...}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                    "contract_file": "log_indexer.py",
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                    "contract_file": "log_indexer.py",
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                    "contract_file": "log_indexer_testnet.py",
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_log_indexer(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        with open(f"{CONTRACTS_DIR}/{chain_config['contract_file']}") as f:
+            code = f.read()
+    
+        # Deploy Contract
+>       deploy_tx_hash = client.deploy_contract(code=code, account=account, args=[])
+
+tests/e2e/tests/test_log_indexer.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eea934410>
+encoded_data = '0x27241a990000000000000000000000003a2e9b7c7d15faa8a2bc6b478d7428cd19cac4d60000000000000000000000000000000000000000000...76616c75652e6c6f675f6964203d3d2069643a0a20202020202020202020202020202020656c2e72656d6f766528290a0680000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea9345c0>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x46481b1672e990542d14af92b975d210149bab131220fc05becfc544a299bbe6 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+___________________ test_multi_file_contract[chain_config1] ____________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_multi_file_contract(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        # Load multi-file contract code
+        contract_dir_path = Path(CONTRACTS_DIR) / "multi_file_contract"
+        if not contract_dir_path.exists():
+            raise FileNotFoundError(
+                f"Multi-file contract directory not found at: {contract_dir_path}"
+            )
+    
+        contract_code = compute_multi_file_contract_code(contract_dir_path)
+    
+        # Deploy Contract
+>       deploy_tx_hash = client.deploy_contract(
+            code=contract_code, account=account, args=[]
+        )
+
+tests/e2e/tests/test_multi_file_contract.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eeb461a60>
+encoded_data = '0x27241a9900000000000000000000000008fe8579fe8b77c72542caee13170a198f60d3680000000000000000000000000000000000000000000...72756e6e65722e6a736f6e504b05060000000003000300ba000000d003000000000680000000000000000000000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eeaac9970>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x63f9ef3499ca51151ea96c7efd214ec8b82b614085d1f2d94b78bb4b3524602d to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+_____________________ test_multi_read_erc20[chain_config1] _____________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs_1": {"account_private_key": account_private_key_1},
+                    "account_kwargs_2": {"account_private_key": account_private_key_2},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_multi_read_erc20(chain_config):
+        """
+        This test verifies the functionality of a multi-read ERC20 contract. It deploys two separate ERC20 token contracts
+        (referred to as 'doge' and 'shiba') and a multi-read ERC20 contract. The test aims to:
+    
+        1. Deploy two different ERC20 token contracts with a total supply of 1000 tokens each.
+        2. Deploy a multi-read ERC20 contract that can interact with multiple ERC20 tokens.
+        3. Test the ability of the multi-read contract to update and retrieve token balances for multiple ERC20 tokens
+           and multiple accounts simultaneously.
+        4. Ensure the multi-read contract correctly maintains and reports balances for different account-token combinations.
+    
+        This test demonstrates the integration contract to contract reads
+        """
+        # Create accounts based on chain requirements
+        if "account_kwargs_1" in chain_config:
+            # For testnet - use specific private keys
+            from_account_doge = create_account(**chain_config["account_kwargs_1"])
+            from_account_shiba = create_account(**chain_config["account_kwargs_2"])
+        else:
+            # For localnet/studionet - generate random accounts
+            from_account_doge = create_account()
+            from_account_shiba = create_account()
+    
+        client_doge = create_client(chain=chain_config["chain"], account=from_account_doge)
+        client_shiba = create_client(
+            chain=chain_config["chain"], account=from_account_shiba
+        )
+    
+        TOKEN_TOTAL_SUPPLY = 1000
+    
+        # Load contract codes
+        with open(f"{CONTRACTS_DIR}/llm_erc20.py") as f:
+            llm_erc20_code = f.read()
+    
+        with open(f"{CONTRACTS_DIR}/multi_read_erc20.py") as f:
+            multi_read_erc20_code = f.read()
+    
+        # Deploy first LLM ERC20 Contract (doge)
+>       doge_deploy_tx_hash = client_doge.deploy_contract(
+            code=llm_erc20_code, account=from_account_doge, args=[TOKEN_TOTAL_SUPPLY]
+        )
+
+tests/e2e/tests/test_multi_read_erc20.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eeb638770>
+encoded_data = '0x27241a99000000000000000000000000afb5ca482e3d0eba5d362962014871b0a446a0230000000000000000000000000000000000000000000...656c662e62616c616e6365732e67657428416464726573732861646472657373292c2030290a890e04617267730dc13e8000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eeaa9a000>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0xe63ac45c73c08244f874650ad5959a0e76b2d67ea6b332d2949f40bba028c306 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+___________________ test_multi_tenant_storage[chain_config1] ___________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs_deployer": {
+                        "account_private_key": account_private_key_3
+                    },
+                    "account_kwargs_1": {"account_private_key": account_private_key_1},
+                    "account_kwargs_2": {"account_private_key": account_private_key_2},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_multi_tenant_storage(chain_config):
+        """
+        This test verifies the functionality of a multi-tenant storage contract. It deploys two separate storage contracts
+        and a multi-tenant storage contract that manages them. The test aims to:
+    
+        1. Deploy two different storage contracts with initial storage values.
+        2. Deploy a multi-tenant storage contract that can interact with multiple storage contracts.
+        3. Test the ability of the multi-tenant contract to update and retrieve storage values for multiple users
+           across different storage contracts.
+        4. Ensure the multi-tenant contract correctly assigns users to storage contracts and manages their data.
+    
+        This test demonstrates contract-to-contract interactions and multi-tenant data management.
+        """
+        # Create accounts based on chain requirements
+        if "account_kwargs_deployer" in chain_config:
+            # For testnet - use specific private keys
+            deployer_account = create_account(**chain_config["account_kwargs_deployer"])
+            user_account_a = create_account(**chain_config["account_kwargs_1"])
+            user_account_b = create_account(**chain_config["account_kwargs_2"])
+        else:
+            # For localnet/studionet - generate random accounts
+            deployer_account = create_account()
+            user_account_a = create_account()
+            user_account_b = create_account()
+    
+        deployer_client = create_client(
+            chain=chain_config["chain"], account=deployer_account
+        )
+        client_a = create_client(chain=chain_config["chain"], account=user_account_a)
+        client_b = create_client(chain=chain_config["chain"], account=user_account_b)
+    
+        # Load contract codes
+        with open(f"{CONTRACTS_DIR}/storage.py") as f:
+            storage_code = f.read()
+    
+        with open(f"{CONTRACTS_DIR}/multi_tenant_storage.py") as f:
+            multi_tenant_storage_code = f.read()
+    
+        # Deploy first Storage Contract
+>       first_storage_deploy_tx_hash = deployer_client.deploy_contract(
+            code=storage_code, account=deployer_account, args=["initial_storage_a"]
+        )
+
+tests/e2e/tests/test_multi_tenant_storage.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eeaaed1f0>
+encoded_data = '0x27241a990000000000000000000000005a1f192f7331df05188974d340f3be114a5219b50000000000000000000000000000000000000000000...65203d206e65775f73746f726167650a9a0e04617267730d8c01696e697469616c5f73746f726167655f6180000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eeaaeeb10>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0xb0068b16eb260a803451ad8e9c35603e76efe00a868dafd5d3331ef516f20495 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+________________________ test_read_erc20[chain_config1] ________________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_read_erc20(chain_config):
+        """
+        Tests that recursive contract calls work by:
+        1. creating an LLM ERC20 contract
+        2. creating a read_erc20 contract that reads the LLM ERC20 contract
+        3. creating a read_erc20 contract that reads the previous read_erc20 contract
+        Repeats step 3 a few times.
+    
+        It's like a linked list, but with contracts.
+        """
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        TOKEN_TOTAL_SUPPLY = 1000
+    
+        # Load contract codes
+        with open(f"{CONTRACTS_DIR}/llm_erc20.py") as f:
+            llm_erc20_code = f.read()
+    
+        with open(f"{CONTRACTS_DIR}/read_erc20.py") as f:
+            read_erc20_code = f.read()
+    
+        # Deploy LLM ERC20 Contract
+>       llm_erc20_deploy_tx_hash = client.deploy_contract(
+            code=llm_erc20_code, account=account, args=[TOKEN_TOTAL_SUPPLY]
+        )
+
+tests/e2e/tests/test_read_erc20.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eea923380>
+encoded_data = '0x27241a990000000000000000000000003c35ef01511d2a5e16dd5963b85bd7eecad98f250000000000000000000000000000000000000000000...656c662e62616c616e6365732e67657428416464726573732861646472657373292c2030290a890e04617267730dc13e8000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea9219a0>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x64cbae6f9b143f3f3d88c5cd7bcaeb63d0d9d603671369556dee3da4fb66f369 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+___________________ test_storage_interaction[chain_config1] ____________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_storage_interaction(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        with open(f"{CONTRACTS_DIR}/storage.py") as f:
+            code = f.read()
+    
+        initial_storage = "initial storage"
+>       deploy_tx_hash = client.deploy_contract(
+            code=code, account=account, args=[initial_storage]
+        )
+
+tests/e2e/tests/test_storage.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eeacc7fe0>
+encoded_data = '0x27241a99000000000000000000000000d64e1f1ed1e0d4d386c78b176a528e6cb9a4db430000000000000000000000000000000000000000000...65203d206e65775f73746f726167650a970e04617267730d7c696e697469616c2073746f7261676580000000000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eeaac9550>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0xa5befdc2f1600c769f187f285896e1f4e7f4bbd3ef64f92f66a92fd420084751 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+_______________________ test_user_storage[chain_config1] _______________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs_1": {"account_private_key": account_private_key_1},
+                    "account_kwargs_2": {"account_private_key": account_private_key_2},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_user_storage(chain_config):
+        # Create accounts based on chain requirements
+        if "account_kwargs_1" in chain_config:
+            # For testnet - use specific private keys
+            from_account_a = create_account(**chain_config["account_kwargs_1"])
+            from_account_b = create_account(**chain_config["account_kwargs_2"])
+        else:
+            # For localnet/studionet - generate random accounts
+            from_account_a = create_account()
+            from_account_b = create_account()
+    
+        client_a = create_client(chain=chain_config["chain"], account=from_account_a)
+        client_b = create_client(chain=chain_config["chain"], account=from_account_b)
+    
+        with open(f"{CONTRACTS_DIR}/user_storage.py") as f:
+            code = f.read()
+    
+        # Deploy Contract
+>       deploy_tx_hash = client_a.deploy_contract(
+            code=code, account=from_account_a, args=[]
+        )
+
+tests/e2e/tests/test_user_storage.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eea9f57c0>
+encoded_data = '0x27241a9900000000000000000000000077a9ea66bcdff8d136b110de247991971b85b61b0000000000000000000000000000000000000000000...6f726167655b676c2e6d6573736167652e73656e6465725f616464726573735d203d206e65775f73746f726167650a068000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea9f7290>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x941bffdf47cf4effc91a102471a2a11a1ddc4a7c822a5cb970b3509d8a387af1 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+______________________ test_wizard_of_coin[chain_config1] ______________________
+
+chain_config = {'account_kwargs': {}, 'chain': GenLayerChain(id=61999, name='Genlayer Studio Network', rpc_urls={'default': {'http': ...ult_consensus_max_rotations=3, is_studio=True), 'contract_address_path': ['data', 'contract_address'], 'retries': None}
+
+    @pytest.mark.parametrize(
+        "chain_config",
+        [
+            pytest.param(
+                {
+                    "chain": localnet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.localnet,
+            ),
+            pytest.param(
+                {
+                    "chain": studionet,
+                    "account_kwargs": {},
+                    "contract_address_path": ["data", "contract_address"],
+                    "retries": None,
+                },
+                marks=pytest.mark.studionet,
+            ),
+            pytest.param(
+                {
+                    "chain": testnet_bradbury,
+                    "account_kwargs": {"account_private_key": account_private_key_1},
+                    "contract_address_path": ["tx_data_decoded", "contract_address"],
+                    "retries": 40,
+                },
+                marks=pytest.mark.testnet,
+            ),
+        ],
+    )
+    def test_wizard_of_coin(chain_config):
+        # Create account based on chain requirements
+        if chain_config["account_kwargs"]:
+            account = create_account(**chain_config["account_kwargs"])
+        else:
+            account = create_account()
+    
+        client = create_client(chain=chain_config["chain"], account=account)
+    
+        with open(f"{CONTRACTS_DIR}/wizard_of_coin.py") as f:
+            code = f.read()
+    
+        # Deploy Contract
+>       deploy_tx_hash = client.deploy_contract(code=code, account=account, args=[True])
+
+tests/e2e/tests/test_wizard_of_coin.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+genlayer_py/client/genlayer_client.py:243: in deploy_contract
+    return deploy_contract(
+genlayer_py/contracts/actions.py:231: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f7eeaa6e390>
+encoded_data = '0x27241a99000000000000000000000000cc3db1aecc5972edc7d53e438d1165682e72fecf0000000000000000000000000000000000000000000...75726e2073656c662e686176655f636f696e0a880e04617267730d1080000000000000000000000000000000000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f7eea935670>
+value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: LocalAccount | None = None,
+        value: int = 0,
+        sim_config: SimConfig | None = None,
+    ) -> HexStr:
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f'Consensus main contract address not found in chain config for "{self.chain.name}".',
+            )
+    
+        try:
+            transaction = _prepare_transaction(
+                self=self,
+                sender=sender_account.address,
+                recipient=self.chain.consensus_main_contract["address"],
+                data=encoded_data,
+                value=value,
+            )
+            signed_transaction = sender_account.sign_transaction(transaction)
+            serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+            params: list[Any] = [serialized_transaction]
+            if sim_config is not None:
+                params.append(sim_config)
+            tx_hash = rpc_result(
+                self.provider.make_request(method="eth_sendRawTransaction", params=params)
+            )
+        except Exception as exc:
+            raise GenLayerError(f"Transaction failed: {_format_rpc_error(exc)}") from exc
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        # web3 returns an AttributeDict but types the receipt as a TypedDict
+        if tx_receipt.status != 1:  # pyright: ignore[reportAttributeAccessIssue]
+            reason = _receipt_revert_reason(self, tx_hash)
+            suffix = f" {reason}" if reason else ""
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted.{suffix}"
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x47bca936c2467612b0dd11e26f16dfe79d8ae5e02d73015c9b9201d290f13d33 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeesDistributionMissing
+
+genlayer_py/contracts/actions.py:1342: GenLayerError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/websockets/legacy/__init__.py:6
+  /tmp/rl/genlayer-py/.venv/lib/python3.12/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ===============================
+2.94s call     tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1]
+2.71s call     tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1]
+2.47s call     tests/e2e/tests/test_log_indexer.py::test_log_indexer[chain_config1]
+2.39s call     tests/e2e/tests/test_user_storage.py::test_user_storage[chain_config1]
+2.38s call     tests/e2e/tests/test_multi_read_erc20.py::test_multi_read_erc20[chain_config1]
+2.27s call     tests/e2e/tests/test_football_prediction_market.py::test_football_prediction_market[chain_config1]
+2.25s call     tests/e2e/tests/test_llm_erc20.py::test_llm_erc20_interaction[chain_config1]
+2.08s call     tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1]
+2.05s call     tests/e2e/tests/test_storage.py::test_storage_interaction[chain_config1]
+1.96s call     tests/e2e/tests/test_read_erc20.py::test_read_erc20[chain_config1]
+1.90s call     tests/e2e/tests/test_multi_file_contract.py::test_multi_file_contract[chain_config1]
+
+(22 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/e2e/tests/test_football_prediction_market.py::test_football_prediction_market[chain_config1]
+FAILED tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1]
+FAILED tests/e2e/tests/test_llm_erc20.py::test_llm_erc20_interaction[chain_config1]
+FAILED tests/e2e/tests/test_log_indexer.py::test_log_indexer[chain_config1]
+FAILED tests/e2e/tests/test_multi_file_contract.py::test_multi_file_contract[chain_config1]
+FAILED tests/e2e/tests/test_multi_read_erc20.py::test_multi_read_erc20[chain_config1]
+FAILED tests/e2e/tests/test_multi_tenant_storage.py::test_multi_tenant_storage[chain_config1]
+FAILED tests/e2e/tests/test_read_erc20.py::test_read_erc20[chain_config1] - g...
+FAILED tests/e2e/tests/test_storage.py::test_storage_interaction[chain_config1]
+FAILED tests/e2e/tests/test_user_storage.py::test_user_storage[chain_config1]
+FAILED tests/e2e/tests/test_wizard_of_coin.py::test_wizard_of_coin[chain_config1]
+================ 11 failed, 24 deselected, 1 warning in 26.09s =================
+exit=1 wall=26.337646028s
