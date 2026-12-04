@@ -1,0 +1,38 @@
+# Blackbox exporter modules for a GenLayer validator.
+# Each module is one question asked from outside the node process.
+modules:
+  # "Does the ops server answer?"  GET /health must return 2xx.
+  genlayer_health:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      preferred_ip_protocol: ip4
+
+  # "Does the RPC answer, and is it on chain 4221 (0x107d)?"
+  # Change 0x107d if you use this pack on another chain.
+  genlayer_rpc_chainid:
+    prober: http
+    timeout: 5s
+    http:
+      method: POST
+      preferred_ip_protocol: ip4
+      headers:
+        Content-Type: application/json
+      body: '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'
+      fail_if_body_not_matches_regexp:
+        - '"result"\s*:\s*"0x107d"'
+
+  # "Is the node within 99 blocks of the chain tip?"
+  # gen_syncing returns {"blocksBehind": N}. The probe passes for N = 0..99.
+  genlayer_rpc_sync:
+    prober: http
+    timeout: 5s
+    http:
+      method: POST
+      preferred_ip_protocol: ip4
+      headers:
+        Content-Type: application/json
+      body: '{"jsonrpc":"2.0","method":"gen_syncing","params":[],"id":1}'
+      fail_if_body_not_matches_regexp:
+        - '"blocksBehind"\s*:\s*[0-9]{1,2}\s*[,}]'

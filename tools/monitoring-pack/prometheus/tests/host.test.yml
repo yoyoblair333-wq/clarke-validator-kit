@@ -1,0 +1,1529 @@
+# promtool unit tests. Run: promtool test rules prometheus/tests/*.test.yml
+# Each group feeds made-up samples to the rules and checks which alerts fire.
+rule_files:
+- ../rules/host.rules.yml
+evaluation_interval: 1m
+tests:
+- name: 'healthy host: nothing fires'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: count(ALERTS{alertstate="firing"})
+    eval_time: 3h
+    exp_samples: []
+- name: GenLayerMetricsEndpointDown
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x5 0x30
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerMetricsEndpointDown",alertstate="firing"}
+    eval_time: 7m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerMetricsEndpointDown",alertstate="firing"}
+    eval_time: 10m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerMetricsEndpointDown",alertstate="firing",severity="critical",job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+      value: 1
+- name: GenLayerHealthProbeFailing
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x5 0x30
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerHealthProbeFailing",alertstate="firing"}
+    eval_time: 7m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerHealthProbeFailing",alertstate="firing"}
+    eval_time: 10m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerHealthProbeFailing",alertstate="firing",severity="critical",job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+      value: 1
+- name: GenLayerRPCProbeFailing
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x5 0x30
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerRPCProbeFailing",alertstate="firing"}
+    eval_time: 7m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerRPCProbeFailing",alertstate="firing"}
+    eval_time: 10m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerRPCProbeFailing",alertstate="firing",severity="critical",job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+      value: 1
+- name: GenLayerNodeFarBehind
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x5 0x30
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeFarBehind",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerNodeFarBehind",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerNodeFarBehind",alertstate="firing",severity="critical",job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+      value: 1
+- name: GenLayerChainRPCUnreachable
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x5 0x30
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerChainRPCUnreachable",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerChainRPCUnreachable",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerChainRPCUnreachable",alertstate="firing",severity="warning",job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+      value: 1
+- name: GenLayerRPCSlow
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x5 3.5x30
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerRPCSlow",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerRPCSlow",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerRPCSlow",alertstate="firing",severity="warning",job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+      value: 1
+- name: MonitoringTargetDown
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x5 0x30
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="MonitoringTargetDown",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="MonitoringTargetDown",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="MonitoringTargetDown",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostDiskSpaceLow
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x5 25000000000x60
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostDiskSpaceLow",alertstate="firing"}
+    eval_time: 15m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostDiskSpaceLow",alertstate="firing"}
+    eval_time: 22m
+    exp_samples:
+    - labels: ALERTS{alertname="HostDiskSpaceLow",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+      value: 1
+- name: HostDiskSpaceCritical
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x5 10000000000x60
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostDiskSpaceCritical",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostDiskSpaceCritical",alertstate="firing"}
+    eval_time: 12m
+    exp_samples:
+    - labels: ALERTS{alertname="HostDiskSpaceCritical",alertstate="firing",severity="critical",job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+      value: 1
+- name: HostDiskWillFillIn24h
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000-100000000x600
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostDiskWillFillIn24h",alertstate="firing"}
+    eval_time: 30m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostDiskWillFillIn24h",alertstate="firing"}
+    eval_time: 90m
+    exp_samples:
+    - labels: ALERTS{alertname="HostDiskWillFillIn24h",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+      value: 1
+- name: HostMemoryLow
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x5 900000000x60
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostMemoryLow",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostMemoryLow",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="HostMemoryLow",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostSwapHeavy
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x5 4000000000x60
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostSwapHeavy",alertstate="firing"}
+    eval_time: 15m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostSwapHeavy",alertstate="firing"}
+    eval_time: 22m
+    exp_samples:
+    - labels: ALERTS{alertname="HostSwapHeavy",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostCPUOverloaded
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x5 14x60
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostCPUOverloaded",alertstate="firing"}
+    eval_time: 15m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostCPUOverloaded",alertstate="firing"}
+    eval_time: 22m
+    exp_samples:
+    - labels: ALERTS{alertname="HostCPUOverloaded",alertstate="firing",severity="warning",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostClockNotSynchronised
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x5 0x60
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostClockNotSynchronised",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostClockNotSynchronised",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="HostClockNotSynchronised",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostClockDrift
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x5 -1.2x60
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostClockDrift",alertstate="firing"}
+    eval_time: 10m
+    exp_samples: []
+  - expr: ALERTS{alertname="HostClockDrift",alertstate="firing"}
+    eval_time: 17m
+    exp_samples:
+    - labels: ALERTS{alertname="HostClockDrift",alertstate="firing",severity="warning",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: HostRebooted
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostRebooted",alertstate="firing"}
+    eval_time: 5m
+    exp_samples:
+    - labels: ALERTS{alertname="HostRebooted",alertstate="firing",severity="info",job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+      value: 1
+- name: WebdriverContainerMissing
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="WebdriverContainerMissing",alertstate="firing"}
+    eval_time: 4m
+    exp_samples: []
+  - expr: ALERTS{alertname="WebdriverContainerMissing",alertstate="firing"}
+    eval_time: 8m
+    exp_samples:
+    - labels: ALERTS{alertname="WebdriverContainerMissing",alertstate="firing",severity="critical",name="genlayer-node-webdriver"}
+      value: 1
+- name: WebdriverContainerRestartingOften
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x5 400x5 700x5 1000x60
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="WebdriverContainerRestartingOften",alertstate="firing"}
+    eval_time: 8m
+    exp_samples: []
+  - expr: ALERTS{alertname="WebdriverContainerRestartingOften",alertstate="firing"}
+    eval_time: 20m
+    exp_samples:
+    - labels: ALERTS{alertname="WebdriverContainerRestartingOften",alertstate="firing",severity="warning",job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+      value: 1
+- name: 'no swap configured: HostSwapHeavy stays quiet'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="HostSwapHeavy",alertstate="firing"}
+    eval_time: 1h
+    exp_samples: []
+- name: 'cAdvisor down: WebdriverContainerMissing stays quiet'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: '0x200'
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="WebdriverContainerMissing",alertstate="firing"}
+    eval_time: 1h
+    exp_samples: []
+  - expr: ALERTS{alertname="MonitoringTargetDown",alertstate="firing"}
+    eval_time: 1h
+    exp_samples:
+    - labels: ALERTS{alertname="MonitoringTargetDown",alertstate="firing",severity="warning",job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+      value: 1
+- name: 'RPC down: only the RPC alert fires, not the sync one'
+  interval: 1m
+  input_series:
+  - series: up{job="genlayer-node",instance="127.0.0.1:9153",host="validator-1"}
+    values: 1x200
+  - series: up{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: up{job="cadvisor",instance="127.0.0.1:8081",host="validator-1"}
+    values: 1x200
+  - series: up{job="blackbox",instance="127.0.0.1:9115",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-health",instance="http://127.0.0.1:9153/health",host="validator-1"}
+    values: 1x200
+  - series: probe_success{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: '0x200'
+  - series: probe_success{job="genlayer-sync",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: '0x200'
+  - series: probe_success{job="genlayer-chain-rpc",instance="https://rpc.testnet-chain.genlayer.com/",host="validator-1"}
+    values: 1x200
+  - series: probe_duration_seconds{job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+    values: 0.004x200
+  - series: node_filesystem_avail_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 100000000000x200
+  - series: node_filesystem_size_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mountpoint="/",device="/dev/sda1",fstype="ext4"}
+    values: 160000000000x200
+  - series: node_memory_MemAvailable_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 9000000000x200
+  - series: node_memory_MemTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapFree_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 16000000000x200
+  - series: node_memory_SwapTotal_bytes{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 17000000000x200
+  - series: node_load15{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.6x200
+  - series: node_timex_sync_status{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 1x200
+  - series: node_timex_offset_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: 0.0004x200
+  - series: node_boot_time_seconds{job="node-exporter",instance="127.0.0.1:9100",host="validator-1"}
+    values: '0x200'
+  - series: container_last_seen{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 0+60x200
+  - series: container_start_time_seconds{job="cadvisor",instance="127.0.0.1:8081",host="validator-1",name="genlayer-node-webdriver"}
+    values: 100x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="0"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="1"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="2"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="3"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="4"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="5"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="6"}
+    values: 0+50x200
+  - series: node_cpu_seconds_total{job="node-exporter",instance="127.0.0.1:9100",host="validator-1",mode="idle",cpu="7"}
+    values: 0+50x200
+  promql_expr_test:
+  - expr: ALERTS{alertname="GenLayerNodeFarBehind",alertstate="firing"}
+    eval_time: 1h
+    exp_samples: []
+  - expr: ALERTS{alertname="GenLayerRPCProbeFailing",alertstate="firing"}
+    eval_time: 1h
+    exp_samples:
+    - labels: ALERTS{alertname="GenLayerRPCProbeFailing",alertstate="firing",severity="critical",job="genlayer-rpc",instance="http://127.0.0.1:9151",host="validator-1"}
+      value: 1

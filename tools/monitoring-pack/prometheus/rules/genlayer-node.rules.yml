@@ -1,0 +1,120 @@
+# Alerts built on the node's own metrics (job "genlayer-node", port 9153).
+#
+# Where the names come from: every metric below is used by the GenLayer
+# Foundation's own dashboards and alerts in github.com/genlayer-foundation/monitoring
+# (read at commit 3f8ec09, 26 Nov 2026). They have NOT yet been read off a live
+# /metrics page by the author of this pack. Run scripts/check_metric_names.py on
+# your node to see which ones your node version exports. The first alert below
+# fires if the pack and the node disagree. Runbook: ../../RUNBOOK.md
+groups:
+  - name: genlayer-node-sync
+    rules:
+      - alert: GenLayerNodeMetricsMissing
+        expr: up{job="genlayer-node"} == 1 unless on(instance) genlayer_node_blocks_behind
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node on {{ $labels.host }} is scraped but exports no sync metric"
+          description: "The scrape works, yet genlayer_node_blocks_behind is missing. The alerts in this file cannot fire on this node version."
+          runbook: "RUNBOOK.md#genlayernodemetricsmissing"
+
+      - alert: GenLayerNodeNotSynced
+        expr: genlayer_node_synced == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node on {{ $labels.host }} reports it is not synced"
+          description: "genlayer_node_synced has been 0 for 10 minutes."
+          runbook: "RUNBOOK.md#genlayernodenotsynced"
+
+      - alert: GenLayerNodeBlocksBehind
+        expr: genlayer_node_blocks_behind >= 5
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node on {{ $labels.host }} is {{ $value }} blocks behind"
+          description: "The node has been 5 or more blocks behind the chain tip for 10 minutes."
+          runbook: "RUNBOOK.md#genlayernodeblocksbehind"
+
+      - alert: GenLayerNodeBlocksBehindCritical
+        expr: genlayer_node_blocks_behind >= 100
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node on {{ $labels.host }} is {{ $value }} blocks behind"
+          description: "The node has been 100 or more blocks behind the chain tip for 5 minutes."
+          runbook: "RUNBOOK.md#genlayernodeblocksbehindcritical"
+
+      - alert: GenLayerNodeHealthDegraded
+        expr: genlayer_node_health_state >= 1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node on {{ $labels.host }} reports health state {{ $value }}"
+          description: "0 is Synced, 1 Degraded, 2 CatchingUp, 3 HopelesslyBehind. The state has been above 0 for 10 minutes."
+          runbook: "RUNBOOK.md#genlayernodehealthdegraded"
+
+      - alert: GenLayerNodeHopelesslyBehind
+        expr: genlayer_node_health_state == 3
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Node on {{ $labels.host }} reports HopelesslyBehind"
+          description: "The node says it cannot catch up by itself."
+          runbook: "RUNBOOK.md#genlayernodehopelesslybehind"
+
+  - name: genlayer-node-work
+    rules:
+      - alert: GenVMPermitsExhausted
+        expr: genlayer_node_genvm_permits_current == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "GenVM has no free execution permits on {{ $labels.host }}"
+          description: "All GenVM execution slots have been busy for 2 minutes. New transactions wait."
+          runbook: "RUNBOOK.md#genvmpermitsexhausted"
+
+      - alert: GenLayerNodeRestartingOften
+        expr: resets(genlayer_node_uptime_seconds{component="node"}[1h]) >= 3
+        labels: {severity: warning}
+        annotations:
+          summary: "Node on {{ $labels.host }} restarted {{ $value }} times in an hour"
+          description: "The node's uptime counter went back to zero 3 or more times in the last hour."
+          runbook: "RUNBOOK.md#genlayernoderestartingoften"
+
+      - alert: GenLayerConsensusSubmitFailing
+        expr: sum by (host, instance) (increase(genlayer_node_consensus_submit_total{outcome!="success"}[30m])) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Consensus submissions are failing on {{ $labels.host }}"
+          description: "About {{ $value | humanize }} submissions to the consensus contract did not succeed in the last 30 minutes."
+          runbook: "RUNBOOK.md#genlayerconsensussubmitfailing"
+
+      - alert: GenLayerOperatorConditionUnhealthy
+        expr: max by (host, instance, condition, state) (genlayer_node_operator_condition_state{state!~"healthy|unknown"}) == 1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Node condition {{ $labels.condition }} is {{ $labels.state }} on {{ $labels.host }}"
+          description: "The node's own self-check has reported this condition as {{ $labels.state }} for 10 minutes."
+          runbook: "RUNBOOK.md#genlayeroperatorconditionunhealthy"
+
+  - name: genlayer-node-chain-link
+    rules:
+      - alert: GenLayerRollupWebsocketFlapping
+        expr: sum by (host, instance) (increase(genlayer_rollup_ws_disconnections_total[15m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "Chain WebSocket keeps dropping on {{ $labels.host }}"
+          description: "About {{ $value | humanize }} disconnects from the chain RPC WebSocket in 15 minutes."
+          runbook: "RUNBOOK.md#genlayerrollupwebsocketflapping"
+
+      - alert: GenLayerRollupRPCErrors
+        expr: sum by (host, instance) (rate(genlayer_rollup_rpc_errors_total[10m])) > 0.1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Chain RPC calls are failing on {{ $labels.host }}"
+          description: "{{ $value | humanize }} chain RPC errors per second over 10 minutes."
+          runbook: "RUNBOOK.md#genlayerrolluprpcerrors"
