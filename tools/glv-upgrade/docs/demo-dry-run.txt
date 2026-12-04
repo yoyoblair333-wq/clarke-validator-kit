@@ -1,0 +1,91 @@
+$ sudo glv-upgrade upgrade v0.6.2 --dry-run --tarball /root/genlayer-node-linux-amd64-v0.6.2.tar.gz
+glv-upgrade 0.1.0 - v0.6.1 -> v0.6.2 (DRY RUN: nothing will be changed)
+
+Pre-flight (read-only)
+  [PASS] Running as root: yes
+  [PASS] Install layout: current -> /opt/genlayer/v0.6.1
+  [PASS] Target version: v0.6.1 -> v0.6.2
+  [PASS] systemd unit: runs the node from /opt/genlayer/current
+  [PASS] Not a failover standby: no failover marker
+  [PASS] Data folder: /opt/genlayer/v0.6.1/data (datadir ./data/node), will be moved (rename, instant)
+  [PASS] Node keystore: 1 file(s) in /opt/genlayer/v0.6.1/data/node/keystore (names and sizes only)
+  [PASS] Release tarball: /root/genlayer-node-linux-amd64-v0.6.2.tar.gz is already here; it will be verified
+  [PASS] Checksum: genlayer-node-linux-amd64-v0.6.2.tar.gz matches genlayer-node_v0.6.2_SHA256SUMS (sha256 db777a253c9e...)
+  [INFO] Signature: no .sigstore.json bundle beside genlayer-node_v0.6.2_SHA256SUMS; checksum only
+  [PASS] Free disk: 200.0 GB free, need about 6.4 GB
+  [PASS] Dead-man rollback: systemd-run is available
+  [PASS] Env key names: RPC key and node password set; LLM key names: OPENROUTERKEY (values never read)
+  [PASS] LLM config (old release): uses OPENROUTERKEY (openrouter); it is the release config (the incident fix was applied)
+  [PASS] Health before upgrade: node running; no failing glv-doctor node checks
+  [WARN] LLM config (new release): as shipped it reads ANTHROPICKEY, GEMINIKEY, HEURISTKEY, OPENAIKEY, XAIKEY, but node.env sets none of them - the incident. The release config would use OPENROUTERKEY (openrouter); the run applies it with --llm-fix release (or asks).
+         Fix: Pass --llm-fix release (recommended) so the run fixes it before the switch.
+  [PASS] Tarball contents: 16 entries, safe paths, GenVM v0.6.0-rc20, LLM release config present
+
+Plan (24 steps). This is the exact list the live run executes.
+
+  [verify]
+   1. Check the tarball's SHA-256 against genlayer-node_v0.6.2_SHA256SUMS (and its cosign signature if possible), then list its members and refuse absolute paths, '..', devices and links that leave the release
+
+  [stage]
+   2. Create the release folder next to the old one
+       = /opt/genlayer/v0.6.2
+   3. Extract the tarball (same flags as the kit's install.sh)
+       $ tar -xzf /root/genlayer-node-linux-amd64-v0.6.2.tar.gz -C /opt/genlayer/v0.6.2 --strip-components=1
+   4. Check the extracted tree: bin/genlayernode and exactly one GenVM tree
+   5. Mark the folder as ours (a later run resumes it instead of refusing it)
+       = /opt/genlayer/v0.6.2/.glv-upgrade-staged
+
+  [config]
+   6. Keep the release's own config.yaml for reference
+       = configs/node/config.yaml -> configs/node/config.yaml.release-example
+   7. Carry over your config.yaml and protocol-manifest.json from v0.6.1
+       = /opt/genlayer/v0.6.1/configs/node/{config.yaml,protocol-manifest.json} -> /opt/genlayer/v0.6.2/configs/node/
+   8. Point genvm.root_dir at the packaged GenVM (same rule as the node's install.sh)
+       = root_dir: ./opt/genvm/current if that link exists, else ./opt/genvm/v0.6.0-rc20
+   9. List settings the new release's example config has and yours does not
+
+  [genvm]
+  10. Run GenVM's host setup from the REAL release folder (as the node's install.sh)
+       $ (cd /opt/genlayer/v0.6.2 && /usr/bin/python3 /opt/genlayer/v0.6.2/opt/genvm/v0.6.0-rc20/bin/setup.py --precompile false)
+  11. Precompile GenVM now, while the old node still runs, so the first start does not spend minutes precompiling
+       $ (cd /opt/genlayer/v0.6.2 && /opt/genlayer/v0.6.2/bin/genlayernode doctor precompile --genvm-root /opt/genlayer/v0.6.2/opt/genvm/v0.6.0-rc20)
+  12. Record that GenVM setup finished
+
+  [llm]
+  13. Incident check: does the new release's active LLM config read a key that node.env sets? (names only) If not: ask which fix to apply
+       = /opt/genlayer/v0.6.2/opt/genvm/v0.6.0-rc20/config/genvm-module-llm.yaml
+
+  [backup]
+  14. Back up config.yaml, protocol manifest, both LLM configs (unless one holds a literal key), the unit file, keystore METADATA and env key NAMES, each with its SHA-256
+       = /var/lib/glv-upgrade/backups/20261204T184247Z
+
+  [window]
+  15. Wait for a quiet moment (up to 15 min): no GenVM executions or consensus submissions in 5 s, not within 5 min after an epoch starts or 15 min before the next can begin
+
+  [confirm]
+  16. Ask you to type the version to start the switch
+
+  [switch]
+  17. Arm the dead-man timer: if this process dies, systemd rolls back in 180 s
+       $ systemd-run --unit glv-upgrade-deadman-20261204T184247Z --on-active=180s --timer-property=AccuracySec=1s /usr/bin/python3 /root/clarke-validator-kit/tools/glv-upgrade/glv_upgrade.py rollback --if-unfinished 20261204T184247Z --install-dir /opt/genlayer --state-dir /var/lib/glv-upgrade --unit-file /etc/systemd/system/genlayer-node.service
+  18. Stop the node (downtime starts)
+       $ systemctl stop genlayer-node
+  19. Move the data folder (holds the node keystore) to the new release
+       = /opt/genlayer/v0.6.1/data -> /opt/genlayer/v0.6.2/data
+  20. Swap the symlink in one atomic rename
+       = /opt/genlayer/current -> /opt/genlayer/v0.6.2
+  21. Record the version
+       = /opt/genlayer/VERSION = v0.6.2
+  22. Start the node
+       $ systemctl start genlayer-node
+
+  [verify]
+  23. Verify for up to 60 s: service active, /health 200, version v0.6.2 reported, glv-doctor node checks show no new failure, keystore files present, no LLM key errors in the journal. On failure: automatic rollback
+
+  [done]
+  24. Disarm the dead-man timer
+       $ systemctl stop glv-upgrade-deadman-20261204T184247Z.timer
+
+Rollback after a live run:  sudo glv-upgrade rollback
+DRY RUN: nothing was changed, nothing was downloaded, no service was touched.
+(exit 0)

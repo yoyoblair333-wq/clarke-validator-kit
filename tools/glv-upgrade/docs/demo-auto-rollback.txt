@@ -1,0 +1,104 @@
+$ sudo glv-upgrade upgrade v0.6.2 --tarball /root/genlayer-node-linux-amd64-v0.6.2.tar.gz --yes --no-window --llm-fix release --max-downtime 60
+glv-upgrade 0.1.0 - v0.6.1 -> v0.6.2 (live run)
+
+Pre-flight (read-only)
+  [PASS] Running as root: yes
+  [PASS] Install layout: current -> /opt/genlayer/v0.6.1
+  [PASS] Target version: v0.6.1 -> v0.6.2
+  [PASS] systemd unit: runs the node from /opt/genlayer/current
+  [PASS] Not a failover standby: no failover marker
+  [PASS] Data folder: /opt/genlayer/v0.6.1/data (datadir ./data/node), will be moved (rename, instant)
+  [PASS] Node keystore: 1 file(s) in /opt/genlayer/v0.6.1/data/node/keystore (names and sizes only)
+  [PASS] Release tarball: /root/genlayer-node-linux-amd64-v0.6.2.tar.gz is already here; it will be verified
+  [PASS] Checksum: genlayer-node-linux-amd64-v0.6.2.tar.gz matches genlayer-node_v0.6.2_SHA256SUMS (sha256 db777a253c9e...)
+  [INFO] Signature: no .sigstore.json bundle beside genlayer-node_v0.6.2_SHA256SUMS; checksum only
+  [PASS] Free disk: 200.0 GB free, need about 6.4 GB
+  [PASS] Dead-man rollback: systemd-run is available
+  [PASS] Env key names: RPC key and node password set; LLM key names: OPENROUTERKEY (values never read)
+  [PASS] LLM config (old release): uses OPENROUTERKEY (openrouter); it is the release config (the incident fix was applied)
+  [PASS] Health before upgrade: node running; no failing glv-doctor node checks
+  [WARN] LLM config (new release): as shipped it reads ANTHROPICKEY, GEMINIKEY, HEURISTKEY, OPENAIKEY, XAIKEY, but node.env sets none of them - the incident. The release config would use OPENROUTERKEY (openrouter); the run applies it with --llm-fix release (or asks).
+         Fix: Pass --llm-fix release (recommended) so the run fixes it before the switch.
+  [PASS] Tarball contents: 16 entries, safe paths, GenVM v0.6.0-rc20, LLM release config present
+
+Run 20261204T184247Z. Log: /var/lib/glv-upgrade/runs/20261204T184247Z/log.txt
+
+[1/23] Check the tarball's SHA-256 against genlayer-node_v0.6.2_SHA256SUMS (and its cosign signature if possible), then list its members and refuse absolute paths, '..', devices and links that leave the release
+  [PASS] Checksum: genlayer-node-linux-amd64-v0.6.2.tar.gz matches genlayer-node_v0.6.2_SHA256SUMS (sha256 db777a253c9e...)
+  [INFO] Signature: no .sigstore.json bundle beside genlayer-node_v0.6.2_SHA256SUMS; checksum only
+  [WARN] LLM config (new release): as shipped it reads ANTHROPICKEY, GEMINIKEY, HEURISTKEY, OPENAIKEY, XAIKEY, but node.env sets none of them - the incident. The release config would use OPENROUTERKEY (openrouter); the run applies it with --llm-fix release (or asks).
+         Fix: Pass --llm-fix release (recommended) so the run fixes it before the switch.
+  [PASS] Tarball contents: 16 entries, safe paths, GenVM v0.6.0-rc20, LLM release config present
+
+[2/23] Create the release folder next to the old one
+
+[3/23] Extract the tarball (same flags as the kit's install.sh)
+  $ tar -xzf /root/genlayer-node-linux-amd64-v0.6.2.tar.gz -C /opt/genlayer/v0.6.2 --strip-components=1
+
+[4/23] Check the extracted tree: bin/genlayernode and exactly one GenVM tree
+  GenVM tree: opt/genvm/v0.6.0-rc20
+
+[5/23] Mark the folder as ours (a later run resumes it instead of refusing it)
+
+[6/23] Keep the release's own config.yaml for reference
+
+[7/23] Carry over your config.yaml and protocol-manifest.json from v0.6.1
+
+[8/23] Point genvm.root_dir at the packaged GenVM (same rule as the node's install.sh)
+  genvm.root_dir: ./opt/genvm/current
+
+[9/23] List settings the new release's example config has and yours does not
+  The release example config has 1 setting(s) yours does not (defaults apply; read the release notes):
+    + node.newfeature.enabled
+
+[10/23] Run GenVM's host setup from the REAL release folder (as the node's install.sh)
+  $ /usr/bin/python3 /opt/genlayer/v0.6.2/opt/genvm/v0.6.0-rc20/bin/setup.py --precompile false
+
+[11/23] Precompile GenVM now, while the old node still runs, so the first start does not spend minutes precompiling
+  $ /opt/genlayer/v0.6.2/bin/genlayernode doctor precompile --genvm-root /opt/genlayer/v0.6.2/opt/genvm/v0.6.0-rc20
+
+[12/23] Record that GenVM setup finished
+
+[13/23] Incident check: does the new release's active LLM config read a key that node.env sets? (names only) If not: copy genvm-modules-llm-release.yaml over genvm-module-llm.yaml
+  active config reads: ANTHROPICKEY (anthropic), GEMINIKEY (google), HEURISTKEY (heurist), OPENAIKEY (dev), XAIKEY (xai)
+  node.env sets (names only): OPENROUTERKEY
+  PROBLEM: reads ANTHROPICKEY, GEMINIKEY, HEURISTKEY, OPENAIKEY, XAIKEY, but node.env sets none of them. GenVM would switch every LLM backend off and the validator would vote Timeout on every LLM transaction - the incident this tool was built after.
+  The old release ran the release config too, so the same fix keeps things as they were.
+  FIXED in the staged release (release): uses OPENROUTERKEY (openrouter). Backup of the shipped file: genvm-module-llm.yaml.orig-backup
+
+[14/23] Back up config.yaml, protocol manifest, both LLM configs (unless one holds a literal key), the unit file, keystore METADATA and env key NAMES, each with its SHA-256
+  5 file(s) backed up and hash-checked, 1 keystore file(s) inventoried: /var/lib/glv-upgrade/backups/20261204T184247Z
+
+[15/23] Maintenance window check skipped (--no-window)
+
+[16/23] Arm the dead-man timer: if this process dies, systemd rolls back in 180 s
+  $ systemd-run --unit glv-upgrade-deadman-20261204T184247Z --on-active=180s --timer-property=AccuracySec=1s /usr/bin/python3 /root/clarke-validator-kit/tools/glv-upgrade/glv_upgrade.py rollback --if-unfinished 20261204T184247Z --install-dir /opt/genlayer --state-dir /var/lib/glv-upgrade --unit-file /etc/systemd/system/genlayer-node.service
+
+[17/23] Stop the node (downtime starts)
+  $ systemctl stop genlayer-node
+  node is inactive
+
+[18/23] Move the data folder (holds the node keystore) to the new release
+
+[19/23] Swap the symlink in one atomic rename
+
+[20/23] Record the version
+
+[21/23] Start the node
+  $ systemctl start genlayer-node
+
+[22/23] Verify for up to 60 s: service active, /health 200, version v0.6.2 reported, glv-doctor node checks show no new failure, keystore files present, no LLM key errors in the journal
+  keystore: all 1 file(s) present in /opt/genlayer/v0.6.2/data/node/keystore (names and sizes compared)
+
+STOPPED: verification failed: not healthy within 60 s (Health endpoint: /health returned HTTP 503)
+Rolling back to v0.6.1 ...
+  $ systemctl stop genlayer-node
+  node is inactive
+  moved the data folder back: /opt/genlayer/v0.6.1/data
+  symlink: current -> /opt/genlayer/v0.6.1
+  $ systemctl start genlayer-node
+  keystore: all 1 file(s) present in /opt/genlayer/v0.6.1/data/node/keystore (names and sizes compared)
+  healthy after 0 s: /health 200, version v0.6.1, no new glv-doctor failures
+
+ROLLED BACK to v0.6.1. The new release stays in /opt/genlayer/v0.6.2 for diagnosis (reason: verification failed: not healthy within 60 s (Health endpoint: /health returned HTTP 503)).
+(exit 2)

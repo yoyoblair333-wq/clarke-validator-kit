@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Test stand-in for journalctl. `-n 1 -o short-unix` gives one fresh line. With --since it
+prints what the simulated node would log: GenVM's LLM warnings when the ACTIVE LLM config of
+the running release reads no key variable that node.env sets (the incident)."""
+import os
+import re
+import sys
+import time
+st = os.environ["FAKE_STATE"]
+open(os.path.join(st, "calls.log"), "a").write("journalctl %s\n" % " ".join(sys.argv[1:]))
+if "--since" not in sys.argv:
+    print("%d.100000 host genlayernode[1]: alive" % int(time.time()))
+    sys.exit(0)
+cur = os.environ["FAKE_CURRENT"]
+ns = os.path.join(st, "node.state")
+if not os.path.exists(ns) or open(ns).read().strip() != "active":
+    sys.exit(0)
+conf = open(os.path.join(cur, "configs/node/config.yaml")).read()
+m = re.search(r"root_dir:\s*(\S+)", conf)
+cfg = os.path.join(cur, (m.group(1) if m else "./opt/genvm/current"), "config/genvm-module-llm.yaml")
+names = set(os.environ.get("FAKE_ENV_NAMES", "").split(","))
+try:
+    text = open(cfg).read()
+except OSError:
+    text = ""
+reads = set(re.findall(r"\$\{ENV\[([A-Z_]+)\]\}", text))
+print("%d.1 host genlayernode[1]: INF starting genvm manager" % int(time.time()))
+if not (reads & names):
+    print("%d.2 host genlayernode[1]: WRN could not detect key for backend backend=dev" % int(time.time()))
+    print("%d.3 host genlayernode[1]: ERR module llm failed error=\"no valid backend detected\"" % int(time.time()))
+extra = os.path.join(st, "journal.txt")
+if os.path.exists(extra):
+    sys.stdout.write(open(extra).read())
