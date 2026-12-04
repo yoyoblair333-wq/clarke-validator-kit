@@ -1,0 +1,13 @@
+source_id: S10
+provider: GenLayer GenVM source
+url: https://raw.githubusercontent.com/genlayerlabs/genvm/main/modules/install/config/genvm-module-llm.yaml
+fetched: 2026-12-04 (UTC), WebFetch
+---
+dev: host https://openrouter.ai/api; models: openrouter/auto   (the release build deletes this backend: see research/ai-monoculture, support/scripts/patch-llm-config.py)
+openai: enabled: false; host https://api.openai.com; models: gpt-4o
+heurist: host https://llm-gateway.heurist.xyz; models: meta-llama/llama-3.3-70b-instruct
+anthropic: enabled: true; host https://api.anthropic.com; models: claude-haiku-4-5-20251001
+xai: host https://api.x.ai; models: grok-3
+google: host https://generativelanguage.googleapis.com; models: gemini-2.5-flash
+atoma: enabled: false; host https://api.atoma.network; models: meta-llama/Llama-3.3-70B-Instruct
+Same models as the v0.3.0-rc7 release artifact pinned in research/ai-monoculture/data/genvm_rc7_llm_backends.json (xai priority -5).

@@ -1,0 +1,46 @@
+# GenVM's default LLM module config, models only, as shipped in v0.3.0-rc7 and on main (2026-12-04).
+# Rebuilt from research/ai-monoculture/data/genvm_rc7_llm_backends.json and data/sources/S10. Keys are
+# environment-variable references, never values. Use it to try: python3 sunset.py examples/genvm-module-llm.default.yaml
+lua_script_path: ${exeDir}/../config/genvm-llm-default.lua
+backends:
+  openai:
+    enabled: false
+    host: https://api.openai.com
+    provider: openai-compatible
+    key: ${ENV[OPENAIKEY]}
+    meta: {priority: -1}
+    models:
+      gpt-4o: {supports_json: true, supports_image: true}
+  heurist:
+    host: https://llm-gateway.heurist.xyz
+    provider: openai-compatible
+    key: ${ENV[HEURISTKEY]}
+    models:
+      meta-llama/llama-3.3-70b-instruct: {supports_json: true}
+  anthropic:
+    enabled: true
+    host: https://api.anthropic.com
+    provider: anthropic
+    key: ${ENV[ANTHROPICKEY]}
+    models:
+      claude-haiku-4-5-20251001: {supports_json: false, supports_image: true}
+  xai:
+    host: https://api.x.ai
+    provider: openai-compatible
+    key: ${ENV[XAIKEY]}
+    meta: {priority: -5}
+    models:
+      grok-3: {supports_json: true}
+  google:
+    host: https://generativelanguage.googleapis.com
+    provider: google
+    key: ${ENV[GEMINIKEY]}
+    models:
+      gemini-2.5-flash: {supports_json: true, supports_image: true}
+  atoma:
+    enabled: false
+    host: https://api.atoma.network
+    provider: openai-compatible
+    key: ${ENV[ATOMAKEY]}
+    models:
+      meta-llama/Llama-3.3-70B-Instruct: {supports_json: true}
