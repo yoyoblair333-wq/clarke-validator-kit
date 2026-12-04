@@ -1,0 +1,520 @@
+--- targets/terms_watch.py	2026-12-03 18:29:07.960872979 -0800
++++ patched/terms_watch.py	2026-12-03 18:31:23.151799624 -0800
+@@ -46,7 +46,7 @@
+ from datetime import datetime, timedelta, timezone
+ 
+ 
+-SCHEMA_ID = "termswatch.v1"
++SCHEMA_ID = "termswatch.v1"   # study copy: adversarial fixes F1-F7 applied (see proposed-fixes.diff)
+ 
+ CLAUSES = ("ARBITRATION", "CLASS_WAIVER", "AUTO_RENEWAL", "DATA_SALE", "AI_TRAINING",
+            "UNILATERAL_CHANGE", "LIABILITY_CAP", "TERMINATION_AT_WILL")
+@@ -66,6 +66,21 @@
+     "TERMINATION_AT_WILL": ("terminat", "suspend", "at any time", "for any reason"),
+ }
+ 
++# F1: deterministic "strong" phrasings of each clause, matched by CODE on the whole page.
++# A model may not call a clause ABSENT while the page carries one of these: the label
++# becomes UNCLEAR (a human looks). They also seed the excerpt so the model sees them.
++STRONG = {
++    "ARBITRATION": r"\b(?:binding|mandatory|final)\s+(?:individual\s+)?arbitration\b|\bagrees?\s+to\s+arbitrate\b|\bresolved\s+(?:exclusively\s+)?(?:by|through)\s+(?:final\s+and\s+)?(?:binding\s+)?arbitration\b",
++    "CLASS_WAIVER": r"\bclass[\s-]+action\s+waiver\b|\bwaives?\s+(?:any|your|all|the)?\s*rights?\s+to\s+(?:participate\s+in\s+|bring\s+|join\s+)?(?:a\s+|any\s+)?class\b|\bnot\s+(?:participate|bring|join)\w*\s+[^.]{0,60}\bclass[\s-]+(?:action|arbitration)\b",
++    "AUTO_RENEWAL": r"\b(?:automatically|auto-?)\s*renew",
++    "DATA_SALE": r"\bsell\s+(?:your\s+)?personal\s+(?:data|information)\b|\bsale\s+of\s+(?:your\s+)?personal\s+(?:data|information)\b",
++    "AI_TRAINING": r"\btrain(?:ing)?\b[^.]{0,80}\b(?:artificial\s+intelligence|machine[\s-]learning|ai)\s+models?\b",
++    "UNILATERAL_CHANGE": r"\bwe\s+may\s+(?:modify|change|update|amend|revise)\s+these\s+terms\b",
++    "LIABILITY_CAP": r"\b(?:will|shall)\s+not\s+be\s+liable\b|\blimitation\s+of\s+liability\b|\baggregate\s+liability\b",
++    "TERMINATION_AT_WILL": r"\b(?:suspend|terminate)\b[^.]{0,60}\b(?:at\s+any\s+time|for\s+any\s+reason)\b",
++}
++_STRONG_RE = {c: re.compile(p, re.I) for c, p in STRONG.items()}
++
+ MAX_URL_CHARS = 300
+ MAX_NAME_CHARS = 80
+ CHECK_GAP_HOURS = 6
+@@ -78,7 +93,8 @@
+ MAX_LIST = 50
+ 
+ ERR = "[EXPECTED]"
+-UA = {"User-Agent": "Mozilla/5.0 TermsWatch (GenLayer Intelligent Contract)"}
++# F7: a generic browser UA. An identifying UA lets a site serve validators a cleaner page.
++UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+ 
+ _HOST_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
+ 
+@@ -113,7 +129,10 @@
+ 
+ def clean_text(raw) -> str:
+     s = unicodedata.normalize("NFKC", str(raw or ""))
+-    s = "".join(ch if (ch.isprintable() or ch in "\n\t") else " " for ch in s)
++    # F1b: zero-width / format characters (category Cf) are removed, not turned into spaces,
++    # so "arbi\u200btration" reads as "arbitration" for cues, the STRONG check and quotes.
++    s = "".join("" if unicodedata.category(ch) == "Cf" else (ch if (ch.isprintable() or ch in "\n\t") else " ")
++                for ch in s)
+     return re.sub(r"\s+", " ", s).strip()
+ 
+ 
+@@ -122,7 +141,9 @@
+     s = clean_text(raw).casefold()
+     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+     s = s.replace("–", "-").replace("—", "-")
+-    return re.sub(r"[^0-9a-z%$&'\-]+", " ", s).strip()
++    # F6: a sentence boundary stays a token, so a quote cannot splice "binding. Arbitration".
++    s = re.sub(r"[.!?;]+(?=\s|$)", " | ", s)
++    return re.sub(r"[^0-9a-z%$&'|\-]+", " ", s).strip()
+ 
+ 
+ def sha256_hex(s: str) -> str:
+@@ -162,8 +183,45 @@
+         "&ndash;": "-", "&mdash;": "-", "&rsquo;": "'", "&lsquo;": "'", "&ldquo;": '"', "&rdquo;": '"'}
+ 
+ 
+-def html_text(html: str) -> str:
+-    t = _DROP_RE.sub(" ", html)
++_COMMENT_RE = re.compile(r"<!--.*?(?:-->|$)", re.S)
++_HIDDEN_OPEN_RE = re.compile(
++    r"<([a-z][a-z0-9]*)\b(?=[^>]*(?:style\s*=\s*[\"'][^\"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)"
++    r"|\shidden(?:[\s=>/])|aria-hidden\s*=\s*[\"']?true))[^>]*>", re.I)
++
++
++def drop_hidden(html: str) -> str:
++    """F2: remove elements hidden with inline display:none / visibility:hidden / hidden /
++    aria-hidden=true, counting nested tags of the same name. Stylesheet classes, off-screen
++    positioning and tiny fonts are NOT detected (see README limits); F1 does not rely on this."""
++    out, i = [], 0
++    while True:
++        m = _HIDDEN_OPEN_RE.search(html, i)
++        if not m:
++            out.append(html[i:])
++            return "".join(out)
++        out.append(html[i:m.start()])
++        name = m.group(1).lower()
++        if m.group(0).rstrip().endswith("/>") or name in ("br", "img", "input", "meta", "link", "hr"):
++            i = m.end()
++            continue
++        tok = re.compile(r"<(/?)" + name + r"\b[^>]*>", re.I)
++        depth, j = 1, m.end()
++        while depth:
++            t = tok.search(html, j)
++            if not t:
++                j = len(html)
++                break
++            depth += -1 if t.group(1) else 1
++            j = t.end()
++        out.append(" ")
++        i = j
++
++
++def html_text(html: str, visible_only: bool = False) -> str:
++    t = _COMMENT_RE.sub(" ", html)               # F3: comments go first, whatever they contain
++    t = _DROP_RE.sub(" ", t)
++    if visible_only:
++        t = drop_hidden(t)
+     t = re.sub(r"<(br|p|li|h[1-6]|div|tr)\b[^>]*>", "\n", t, flags=re.I)
+     t = _TAG_RE.sub(" ", t)
+     for k, v in _ENT.items():
+@@ -174,10 +232,18 @@
+ 
+ def excerpt(text: str, budget: int = CONTEXT_BUDGET) -> str:
+     """Deterministic, cue-driven excerpt: windows around keyword hits for every
+-    clause, merged in page order, so a 60-page policy is read where it matters."""
++    clause, merged in page order, so a 60-page policy is read where it matters.
++    F1c: windows around STRONG phrasings are reserved first, so a page cannot push a
++    real clause out of the excerpt by repeating cue words (decoys) earlier on."""
+     if len(text) <= budget:
+         return text
+     low = " " + text.casefold() + " "
++    strong = []
++    for c in CLAUSES:
++        for k, m in enumerate(_STRONG_RE[c].finditer(text)):
++            if k >= 2:
++                break
++            strong.append((max(0, m.start() - WINDOW // 3), min(len(text), m.end() + WINDOW // 2)))
+     spans = []
+     per_clause = max(1, budget // (len(CLAUSES) * WINDOW))
+     for c in CLAUSES:
+@@ -191,26 +257,32 @@
+                 spans.append((max(0, i - WINDOW // 3), min(len(text), i + 2 * WINDOW // 3)))
+                 found += 1
+                 start = i + len(cue)
+-    if not spans:
++    if not spans and not strong:
+         return text[:budget]
+-    spans.sort()
+-    merged = [list(spans[0])]
+-    for a, b in spans[1:]:
+-        if a <= merged[-1][1]:
+-            merged[-1][1] = max(merged[-1][1], b)
+-        else:
+-            merged.append([a, b])
+-    out, used = [], 0
+-    for a, b in merged:
+-        piece = text[a:b]
+-        if used + len(piece) > budget:
+-            piece = piece[: max(0, budget - used)]
+-        if piece:
+-            out.append(piece)
+-            used += len(piece)
++
++    def merge(sp):
++        sp = sorted(sp)
++        out = []
++        for a, b in sp:
++            if out and a <= out[-1][1]:
++                out[-1][1] = max(out[-1][1], b)
++            else:
++                out.append([a, b])
++        return out
++
++    chosen, used = [], 0
++    for a, b in merge(strong):                      # reserved first
++        b = min(b, a + max(0, budget - used))
++        if b > a:
++            chosen.append((a, b))
++            used += b - a
++    for a, b in merge(spans):                       # then cue windows in page order
+         if used >= budget:
+             break
+-    return " [...] ".join(out)
++        b = min(b, a + (budget - used))
++        chosen.append((a, b))
++        used += b - a
++    return " [...] ".join(text[a:b] for a, b in merge(chosen))
+ 
+ 
+ def build_prompt(url: str, page: str, fence: str) -> str:
+@@ -276,6 +348,11 @@
+     return len(q) >= MIN_QUOTE and q in page_sq
+ 
+ 
++def strong_hits(page_text: str) -> list:
++    """F1: clauses whose STRONG phrasing occurs on the page (pure code)."""
++    return [c for c in CLAUSES if _STRONG_RE[c].search(page_text)]
++
++
+ def canonicalize(reply: dict, page_text: str) -> tuple:
+     """(record, detail). The record is what validators must agree on EXACTLY:
+     {status, clauses: {CLAUSE: PRESENT|ABSENT|UNCLEAR}}. A PRESENT label survives
+@@ -283,7 +360,8 @@
+     if reply["status"] != "READ":
+         return {"status": "UNREADABLE", "clauses": {}}, {"why": "model: not a readable policy page"}
+     sq = squash(page_text)
+-    rec, quotes, dropped = {}, {}, []
++    strong = strong_hits(page_text)
++    rec, quotes, dropped, vetoed = {}, {}, [], []
+     for c in CLAUSES:
+         lab, q = reply["clauses"][c]["label"], reply["clauses"][c]["quote"]
+         if lab == "PRESENT":
+@@ -292,11 +370,16 @@
+             else:
+                 rec[c] = "UNCLEAR"
+                 dropped.append(c)
++        elif lab == "ABSENT" and c in strong:
++            rec[c] = "UNCLEAR"                # F1: code saw the clause; the model may not deny it
++            vetoed.append(c)
+         else:
+             rec[c] = lab                      # ABSENT or UNCLEAR
+     det = {"quotes": quotes}
+     if dropped:
+         det["unverified_quotes"] = dropped
++    if vetoed:
++        det["absent_vetoed"] = vetoed
+     return {"status": "READ", "clauses": rec}, det
+ 
+ 
+@@ -323,37 +406,40 @@
+     return ""
+ 
+ 
+-def fetch_page(url: str) -> str:
+-    """Page text, or "" when unreadable. Non-deterministic."""
++def fetch_page(url: str) -> tuple:
++    """(full text, visible text), or ("", "") when unreadable. Non-deterministic.
++    F4: every accepted body goes through html_text, so a page served as text/plain cannot
++    smuggle <script> content or comments to the model. F2: the model gets visible text only."""
+     try:
+         r = gl.nondet.web.get(url, headers=UA)
+     except Exception:
+-        return ""
++        return "", ""
+     if not (200 <= int(r.status) < 300):
+-        return ""
++        return "", ""
+     body = r.body or b""
+     if len(body) > MAX_FETCH_BYTES:
+-        return ""
++        return "", ""
+     ctype = _header(r.headers, "content-type").lower()
+     if not (ctype == "" or "html" in ctype or "text/plain" in ctype):
+-        return ""
+-    raw = html_text(body.decode("utf-8", "replace")) if ("html" in ctype or ctype == "") \
+-        else clean_text(body.decode("utf-8", "replace"))
++        return "", ""
++    src = body.decode("utf-8", "replace")
++    raw = html_text(src)
+     if len(raw) >= MIN_RAW_TEXT:
+-        return raw
++        return raw, html_text(src, visible_only=True)
+     try:
+-        return clean_text(gl.nondet.web.render(url, mode="text"))
++        t = clean_text(gl.nondet.web.render(url, mode="text"))
++        return t, t
+     except Exception:
+-        return ""
++        return "", ""
+ 
+ 
+ def read_terms(url: str, fence: str) -> tuple:
+     """(canonical record, detail). Non-deterministic: fetch + model + code."""
+-    text = fetch_page(url)
++    text, visible = fetch_page(url)
+     if text == "":
+         return {"status": "UNREADABLE", "clauses": {}}, {"why": "fetch"}
+     try:
+-        reply = parse_reply(gl.nondet.exec_prompt(build_prompt(url, excerpt(text), fence)))
++        reply = parse_reply(gl.nondet.exec_prompt(build_prompt(url, excerpt(visible), fence)))
+     except Exception:
+         return {"status": "UNREADABLE", "clauses": {}}, {"why": "bad model reply"}
+     rec, det = canonicalize(reply, text)
+@@ -485,6 +571,21 @@
+             return "UNKNOWN"
+         return json.loads(w.current_json)[c]
+ 
++    @gl.public.view
++    def clause_if_fresh(self, watch_id: int, name: str, max_age_h: int) -> str:
++        """F5: like clause(), but UNKNOWN unless the LATEST check was READ and is no older
++        than max_age_h. clause() keeps returning the last READ map after UNREADABLE checks,
++        so a site that starts failing on purpose looks unchanged to clause()."""
++        c = str(name).strip().upper()
++        if c not in CLAUSES:
++            _fail("unknown clause; one of " + ", ".join(CLAUSES))
++        w = self._watch(watch_id)
++        if not w.current_json or w.last_status != "READ" or not w.last_check:
++            return "UNKNOWN"
++        if self._now() - tx_time(w.last_check) > timedelta(hours=int(max_age_h)):
++            return "UNKNOWN"
++        return json.loads(w.current_json)[c]
++
+     @gl.public.view
+     def clauses(self, watch_id: int) -> dict:
+         w = self._watch(watch_id)
+--- targets/terms_gate.py	2026-12-03 18:29:07.960903976 -0800
++++ patched/terms_gate.py	2026-12-03 18:31:33.637482907 -0800
+@@ -66,6 +66,8 @@
+     reviewed_at: str        # tx time of the last review
+     reading_at: str         # TermsWatch last_check the last review used
+     reasons_json: str       # JSON list of clauses behind the current status
++    expected_host: str      # F8: host the vendor's terms must live on ("" = not pinned)
++    terms_url: str          # F8: TermsWatch URL seen at the first review; later reviews must match
+ 
+ 
+ def _fail(msg: str):
+@@ -137,7 +139,8 @@
+     def _dict(self, v: Vendor) -> dict:
+         return {"id": int(v.id), "name": v.name, "watch_id": int(v.watch_id), "added_by": v.added_by.as_hex,
+                 "status": v.status, "approved_version": int(v.approved_version), "reviewed_at": v.reviewed_at,
+-                "reading_at": v.reading_at, "reasons": json.loads(v.reasons_json)}
++                "reading_at": v.reading_at, "reasons": json.loads(v.reasons_json),
++                "expected_host": v.expected_host, "terms_url": v.terms_url}
+ 
+     def _tw(self):
+         return gl.get_contract_at(self.terms_watch)
+@@ -173,7 +176,15 @@
+     # -- writes ----------------------------------------------------------
+ 
+     @gl.public.write
+-    def add_vendor(self, name: str, watch_id: int) -> int:
++    def add_vendor(self, name: str, watch_id: int, expected_host: str = "") -> int:
++        """F8: owner only. Anyone could otherwise list "Acme Hosting" against an unrelated,
++        clean TermsWatch page and get it approved. expected_host pins the vendor to the
++        host its terms must be served from; review() checks it against TermsWatch's URL."""
++        if gl.message.sender_address != self.owner:
++            _fail("only the gate owner can add vendors")
++        h = str(expected_host or "").strip().lower().rstrip(".")
++        if len(h) > 253 or any(ch in h for ch in "/:@?# "):
++            _fail("expected_host must be a bare host name like legal.acme.com")
+         if not isinstance(name, str) or not (1 <= len(name.strip()) <= MAX_NAME):
+             _fail(f"name must be 1..{MAX_NAME} characters")
+         if isinstance(watch_id, bool) or not isinstance(watch_id, int) or watch_id < 1:
+@@ -181,7 +192,8 @@
+         vid = int(self.next_id)
+         self.vendors[u256(vid)] = Vendor(id=u256(vid), name=name.strip(), watch_id=u256(watch_id),
+                                          added_by=gl.message.sender_address, status="pending",
+-                                         approved_version=u256(0), reviewed_at="", reading_at="", reasons_json="[]")
++                                         approved_version=u256(0), reviewed_at="", reading_at="", reasons_json="[]",
++                                         expected_host=h, terms_url="")
+         self.next_id = u256(vid + 1)
+         return vid
+ 
+@@ -198,6 +210,18 @@
+         if not isinstance(w, dict) or int(w.get("versions", 0)) < 1:
+             _fail("TermsWatch has not read this page yet; call request_check first")
+         now = _now()
++        url = str(w.get("url", ""))
++        host = url.split("://", 1)[-1].split("/", 1)[0].lower() if url else ""
++        mismatch = (v.expected_host and host != v.expected_host) or (v.terms_url and url != v.terms_url)
++        if mismatch:
++            # F8: the watch is not the vendor's own terms page: never approve on it.
++            v.status = "needs_human"
++            v.reasons_json = json.dumps(["URL_MISMATCH"])
++            v.reviewed_at = _iso(now)
++            v.reading_at = str(w.get("last_check", ""))
++            return self._dict(v)
++        if url and not v.terms_url:
++            v.terms_url = url
+         bad = self._bad_reading(w, now)
+         if bad:
+             # Fail closed: a reading we cannot rely on clears any approval instead of
+--- targets/domain_proof.py	2026-12-03 18:29:07.960921312 -0800
++++ patched/domain_proof.py	2026-12-03 18:31:54.914114255 -0800
+@@ -63,6 +63,8 @@
+ PROOF_DAYS = 90                 # a verification is valid for 90 days
+ MAX_FILE_BYTES = 8_192          # a proof file is a few lines; anything bigger is refused
+ MAX_VERIFIED_PER_DOMAIN = 16    # cap on VERIFIED addresses only; unverified claims take no slot
++GRACE_HOURS = 24                # F11: a VERIFIED proof survives transient fetch failures this long
++MAX_CONFIRM_HOURS = 48          # F10: confirm_hours must leave room inside the 72 h challenge window
+ UA = {"User-Agent": "Mozilla/5.0 (compatible; GenLayer-DomainProof/1; +https://genlayer.com)"}
+ 
+ # Outcome codes: the ONLY thing validators compare.
+@@ -71,9 +73,11 @@
+ WRONG_TYPE = "FILE_NOT_TEXT"          # served as HTML/JSON/etc. (e.g. a catch-all 200 page)
+ TOO_BIG = "FILE_TOO_BIG"
+ LINE_MISSING = "LINE_MISSING"         # file is there, the exact challenge line is not
+-OUTCOMES = (OK, NOT_FOUND, WRONG_TYPE, TOO_BIG, LINE_MISSING)
++FETCH_FAILED = "FETCH_FAILED"         # F11: 5xx / 429 / 403 / transport error: maybe transient
++OUTCOMES = (OK, NOT_FOUND, WRONG_TYPE, TOO_BIG, LINE_MISSING, FETCH_FAILED)
+ 
+ STATUS_PENDING, STATUS_VERIFIED, STATUS_REVOKED, STATUS_FAILED = "PENDING", "VERIFIED", "REVOKED", "FAILED"
++STATUS_CONFIRMING = "CONFIRMING"      # F10: seen once; must be seen again >= confirm_hours later
+ 
+ _LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+ _TLD_RE = re.compile(r"^[a-z][a-z0-9-]{1,62}$")
+@@ -94,6 +98,8 @@
+     last_checked_at: str
+     last_outcome: str          # one of OUTCOMES, or "" before any check
+     checks: u32
++    first_ok_at: str           # F10: first OK of the current challenge ("" if none)
++    failing_since: str         # F11: first transient failure of a VERIFIED proof ("" if none)
+ 
+ 
+ def _fail(msg: str):
+@@ -170,6 +176,8 @@
+         code = int(status)
+     except Exception:
+         return NOT_FOUND
++    if code in (403, 408, 425, 429) or code >= 500:
++        return FETCH_FAILED                 # F11: could be an outage or a bot wall, not proof of absence
+     if not 200 <= code < 300:
+         return NOT_FOUND
+     data = body or b""
+@@ -179,6 +187,7 @@
+     if ctype not in ("", "text/plain", "application/octet-stream"):
+         return WRONG_TYPE
+     text = data.decode("utf-8", "replace") if isinstance(data, (bytes, bytearray)) else str(data)
++    text = text.lstrip("\ufeff")            # F9: a UTF-8 byte-order mark (Windows Notepad) is not content
+     if text.lstrip().lower().startswith(("<!doctype", "<html")):
+         return WRONG_TYPE
+     for line in text.splitlines():
+@@ -192,7 +201,7 @@
+     try:
+         r = gl.nondet.web.get("https://" + domain + PROOF_PATH, headers=UA)
+     except Exception:
+-        return NOT_FOUND
++        return FETCH_FAILED
+     return classify(r.status, r.headers, r.body, expected_line)
+ 
+ 
+@@ -200,9 +209,14 @@
+     proofs: TreeMap[str, Proof]              # "<domain>|<address hex lower>" -> proof
+     domain_addresses: TreeMap[str, str]      # domain -> comma-separated hex list of VERIFIED addresses only
+     challenges_issued: u256
++    confirm_hours: u32                       # F10: 0 = verify on first OK (original behaviour)
+ 
+-    def __init__(self):
++    def __init__(self, confirm_hours: int = 0):
++        if isinstance(confirm_hours, bool) or not isinstance(confirm_hours, int) or \
++                not 0 <= confirm_hours <= MAX_CONFIRM_HOURS:
++            _fail(f"confirm_hours must be 0..{MAX_CONFIRM_HOURS}")
+         self.challenges_issued = u256(0)
++        self.confirm_hours = u32(confirm_hours)
+ 
+     # ------------------------------------------------------------- helpers
+ 
+@@ -252,6 +266,8 @@
+             "last_checked_at": p.last_checked_at,
+             "last_outcome": p.last_outcome,
+             "checks": int(p.checks),
++            "first_ok_at": p.first_ok_at,
++            "failing_since": p.failing_since,
+         }
+ 
+     def _check(self, p: Proof) -> str:
+@@ -290,11 +306,14 @@
+             p.challenged_at = iso(now)
+             p.verified_at = ""
+             p.valid_until = ""
++            p.first_ok_at = ""
++            p.failing_since = ""
+             self._drop(d, me.as_hex)             # a re-challenge gives up any verified slot
+         else:
+             self.proofs[key] = Proof(domain=d, address=me, nonce=nonce, status=STATUS_PENDING,
+                                      challenged_at=iso(now), verified_at="", valid_until="",
+-                                     last_checked_at="", last_outcome="", checks=u32(0))
++                                     last_checked_at="", last_outcome="", checks=u32(0),
++                                     first_ok_at="", failing_since="")
+         return self._to_dict(self.proofs[key], now)
+ 
+     @gl.public.write
+@@ -309,7 +328,7 @@
+         now = self._now()
+         if p.status == STATUS_VERIFIED and p.valid_until != "" and now <= parse_iso(p.valid_until):
+             _fail("already verified; use recheck() to refresh or revoke() to withdraw")
+-        if p.status != STATUS_PENDING:
++        if p.status not in (STATUS_PENDING, STATUS_CONFIRMING):
+             _fail("request a new challenge first")
+         if now > parse_iso(p.challenged_at) + timedelta(hours=CHALLENGE_HOURS):
+             p.status = STATUS_FAILED
+@@ -325,12 +344,23 @@
+         p.checks = u32(int(p.checks) + 1)
+         p.last_checked_at = iso(now)
+         p.last_outcome = outcome
+-        if outcome == OK:
++        need = int(self.confirm_hours)
++        if outcome == OK and need > 0 and (p.first_ok_at == "" or
++                                           now < parse_iso(p.first_ok_at) + timedelta(hours=need)):
++            # F10: first sighting (or too soon after it): the line must still be there later.
++            if p.first_ok_at == "":
++                p.first_ok_at = iso(now)
++            p.status = STATUS_CONFIRMING
++        elif outcome == OK:
+             p.status = STATUS_VERIFIED
+             p.verified_at = iso(now)
+             p.valid_until = iso(now + timedelta(days=PROOF_DAYS))
++            p.failing_since = ""
+             if mine not in live:
+                 live.append(mine)
++        elif p.status == STATUS_CONFIRMING:
++            p.status = STATUS_PENDING            # F10: the line vanished between sightings: start over
++            p.first_ok_at = ""
+         self._set_addresses(d, live)
+         return self._to_dict(p, now)
+ 
+@@ -353,6 +383,13 @@
+         if outcome == OK:
+             p.verified_at = iso(now)
+             p.valid_until = iso(now + timedelta(days=PROOF_DAYS))
++            p.failing_since = ""
++        elif outcome == FETCH_FAILED and (p.failing_since == "" or
++                                          now < parse_iso(p.failing_since) + timedelta(hours=GRACE_HOURS)):
++            # F11: one failed fetch (outage, rate limit, bot wall) does not revoke; a failure
++            # that persists for GRACE_HOURS, or any definitive outcome, does.
++            if p.failing_since == "":
++                p.failing_since = iso(now)
+         else:
+             p.status = STATUS_REVOKED
+             p.valid_until = ""
+@@ -405,4 +442,5 @@
+         return {"proof_path": PROOF_PATH, "proof_tag": PROOF_TAG, "challenge_hours": CHALLENGE_HOURS,
+                 "proof_days": PROOF_DAYS, "max_file_bytes": MAX_FILE_BYTES,
+                 "max_verified_per_domain": MAX_VERIFIED_PER_DOMAIN, "outcomes": list(OUTCOMES),
++                "confirm_hours": int(self.confirm_hours), "grace_hours": GRACE_HOURS,
+                 "challenges_issued": int(self.challenges_issued)}
