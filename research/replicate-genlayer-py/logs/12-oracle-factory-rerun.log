@@ -1,0 +1,32 @@
+[studio_compat] runner pinned + API migrated
+[studio_compat] deploy fees injected, feeValue = 100000000000010352
+[studio_compat] leader SUCCESS
+[studio_compat] write fees injected, feeValue = 100000000000010352
+F
+[rpc_counter] 83 SDK RPC requests in 7.0 min = 12/min
+[rpc_counter]   eth_getTransactionByHash: 70
+[rpc_counter]   sim_getConsensusContract: 3
+[rpc_counter]   sim_getFeeConfig: 2
+[rpc_counter]   eth_getTransactionCount: 2
+[rpc_counter]   eth_estimateGas: 2
+[rpc_counter]   eth_sendRawTransaction: 2
+[rpc_counter]   eth_getTransactionReceipt: 2
+
+=================================== FAILURES ===================================
+____________ test_intelligent_oracle_factory_pattern[chain_config1] ____________
+tests/e2e/tests/test_intelligent_oracle_factory.py:160: in test_intelligent_oracle_factory_pattern
+    create_receipt = client.wait_for_transaction_receipt(**create_wait_kwargs)
+../scripts/studio_compat.py:81: in wait_for_transaction_receipt
+    r = _orig_wait(self, *args, **kwargs)
+genlayer_py/client/genlayer_client.py:387: in wait_for_transaction_receipt
+    return wait_for_transaction_receipt(
+genlayer_py/transactions/actions.py:239: in wait_for_transaction_receipt
+    return wait_for_finalization(
+genlayer_py/transactions/actions.py:214: in wait_for_finalization
+    return _wait_for_transaction(
+genlayer_py/transactions/actions.py:166: in _wait_for_transaction
+    raise GenLayerError(
+E   genlayer_py.exceptions.GenLayerError: Transaction 0xd8570b5fc7902a4e6382f33df2d4292335f842258603644fdc938abdbd4d75ae was canceled before finalization
+=========================== short test summary info ============================
+FAILED tests/e2e/tests/test_intelligent_oracle_factory.py::test_intelligent_oracle_factory_pattern[chain_config1]
+1 failed, 2 deselected in 421.08s (0:07:01)
