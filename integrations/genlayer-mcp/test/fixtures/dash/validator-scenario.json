@@ -1,0 +1,40 @@
+{
+  "_about": "Hand-built scenario for test/validator.test.mjs. Raw logs are encoded from the genlayer-js 2.2.0 ABIs in the test; 'expected' values were worked out by hand from the events listed here (docs/VALIDATOR_PROFILES.md, Verify).",
+  "validator": "0xaaaa00000000000000000000000000000000aaaa",
+  "operator": "0x0b0b00000000000000000000000000000000b0b0",
+  "others": ["0x1111000000000000000000000000000000001111", "0x2222000000000000000000000000000000002222", "0x3333000000000000000000000000000000003333", "0x4444000000000000000000000000000000004444"],
+  "delegators": ["0xd1d1000000000000000000000000000000001d1d", "0xd2d2000000000000000000000000000000002d2d"],
+  "owners": ["0x0aa1000000000000000000000000000000000aa1", "0x0aa2000000000000000000000000000000000aa2"],
+  "contracts": ["0xc0c1000000000000000000000000000000000c01", "0xc0c2000000000000000000000000000000000c02"],
+  "epochs": { "1": 701000, "2": 702000, "3": 703000 },
+  "staking": [
+    ["ValidatorJoin", 700100, { "amount": 50000 }],
+    ["DelegatorJoin", 701100, { "delegator": 0, "amount": 10000 }],
+    ["DelegatorJoin", 701200, { "delegator": 1, "amount": 5000 }],
+    ["ValidatorDeposit", 701500, { "amount": 1000 }],
+    ["ValidatorPrime", 702010, { "epoch": 2, "validatorRewards": 100, "delegatorRewards": 20, "feeRewards": 3, "feePenalties": 1 }],
+    ["DelegatorExit", 702500, { "delegator": 1, "amount": 2000 }],
+    ["ValidatorExit", 702600, { "amount": 500 }],
+    ["ValidatorPrime", 703010, { "epoch": 3, "validatorRewards": 110, "delegatorRewards": 25, "feeRewards": 0, "feePenalties": 0 }],
+    ["ValidatorSlash", 703100, { "validatorSlashing": 50, "delegatorSlashing": 10, "epoch": 3 }],
+    ["ValidatorQuarantined", 703150, { "quarantinedAt": 3 }],
+    ["ValidatorBannedIdleness", 703200, { "bannedAt": 3, "bannedUntil": 5 }],
+    ["ValidatorBanRemoved", 703300, {}],
+    ["ValidatorQuarantineRemoved", 703400, {}],
+    ["ValidatorClaim", 703500, { "amount": 500 }]
+  ],
+  "strikes": [[703050, 3, 2, "validator"], [703060, 3, 1, "other0"]],
+  "ownership": [[700050, null, 0], [702700, 0, 1]],
+  "expected": {
+    "self": 50660, "delegated": 13035,
+    "votes": 4, "agree": 2, "disagree": 1, "timeout": 1,
+    "leaderSlots": 2, "leaderTimeouts": 1,
+    "rounds": 5, "replaced": 1,
+    "agreementRound": { "n": 4, "agree": 2 },
+    "agreementFinal": { "n": 3, "agree": 2 },
+    "rewardsValidator": 210, "rewardsDelegator": 45, "primedEpochs": 2,
+    "strikes": 1, "bans": 1, "slashes": 1, "quarantined": 1,
+    "ownerChanges": 1, "delegatorsEver": 2,
+    "epoch2": { "votes": 2, "disagree": 1, "timeout": 1, "leaderSlots": 1, "leaderTimeouts": 1, "rounds": 2, "validatorRewards": 100 }
+  }
+}

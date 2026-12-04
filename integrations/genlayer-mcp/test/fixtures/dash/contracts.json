@@ -1,0 +1,46 @@
+{
+ "_note": "Hand-written test fixtures for test/contracts.test.mjs. The sources are small examples in the style of the GenLayer docs, not copies of deployed contracts; the schema follows the ContractSchema type in genlayer-js 2.2.0.",
+ "sources": {
+  "storage": "# v0.1.0\n# { \"Depends\": \"py-genlayer:test\" }\nfrom genlayer import *\n\n\nclass Storage(gl.Contract):\n    storage: str\n\n    def __init__(self, initial_storage: str):\n        self.storage = initial_storage\n\n    @gl.public.view\n    def get_storage(self) -> str:\n        return self.storage\n\n    @gl.public.write\n    def update_storage(self, new_storage: str) -> None:\n        self.storage = new_storage\n",
+  "oracle": "# v0.1.0\n# { \"Depends\": \"py-genlayer:test\" }\nfrom genlayer import *\nimport json\n\n\nclass PriceJudge(gl.Contract):\n    verdicts: TreeMap[str, str]\n    fee_pool: u256\n\n    def __init__(self):\n        pass\n\n    def _fetch(self, url: str) -> str:\n        return gl.nondet.web.render(url, mode=\"text\")\n\n    @gl.public.write\n    def judge_claim(\n        self,\n        claim_id: str,\n        evidence_url: str,\n        extra: dict[str, int] = {},\n    ) -> None:\n        def leader() -> str:\n            page = self._fetch(evidence_url)\n            return gl.nondet.exec_prompt(f\"Is this claim true? {page}\")\n        self.verdicts[claim_id] = gl.eq_principle.prompt_comparative(leader, \"same verdict\")\n\n    @gl.public.write.payable\n    def tip(self) -> None:\n        self.fee_pool += gl.message.value\n\n    @gl.public.view\n    def get_verdict(self, claim_id: str) -> str:\n        return self.verdicts.get(claim_id, \"Give Coin? no\")\n"
+ },
+ "schema": {
+  "ctor": {
+   "params": [
+    [
+     "initial_storage",
+     "string"
+    ]
+   ],
+   "kwparams": {}
+  },
+  "methods": {
+   "update_storage": {
+    "params": [
+     [
+      "new_storage",
+      "string"
+     ]
+    ],
+    "kwparams": {},
+    "ret": "null",
+    "readonly": false
+   },
+   "get_storage": {
+    "params": [],
+    "kwparams": {},
+    "ret": "string",
+    "readonly": true
+   },
+   "tip": {
+    "params": [],
+    "kwparams": {
+     "note": "string"
+    },
+    "ret": "null",
+    "readonly": false,
+    "payable": true
+   }
+  }
+ }
+}
