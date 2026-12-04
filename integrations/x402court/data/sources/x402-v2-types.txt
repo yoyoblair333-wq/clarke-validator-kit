@@ -1,0 +1,205 @@
+**5. Types**
+
+This section defines the core data structures used in the x402 protocol. These are completely independent of both transport mechanism and payment scheme. All transports and schemes use these exact data structures, differing only in how they represent them (transport layer) and what validation/settlement logic they apply (scheme layer).
+
+**5.1 PaymentRequired Schema**
+
+**5.1.1 JSON Payload**
+
+When a resource server requires payment, it responds with a payment required signal containing the `PaymentRequired` object. The transport defines where this object is carried. For HTTP, the canonical wire location is the base64-encoded `PAYMENT-REQUIRED` response header, see [HTTP Payment Required Signaling](./transports-v2/http.md#payment-required-signaling).
+
+Example `PaymentRequired` object:
+
+```json
+{
+  "x402Version": 2,
+  "error": "PAYMENT-SIGNATURE header is required",
+  "resource": {
+    "url": "https://api.example.com/premium-data",
+    "description": "Access to premium market data",
+    "mimeType": "application/json",
+    "serviceName": "Example Market Data",
+    "tags": ["market-data", "finance"],
+    "iconUrl": "https://api.example.com/icon.png"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:84532",
+      "amount": "10000",
+      "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "payTo": "0x209693Bc6afc0C5328bA36FaF03C514EF312287C",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "name": "USDC",
+        "version": "2"
+      }
+    }
+  ],
+  "extensions": {}
+}
+```
+
+**5.1.2 Field Descriptions**
+
+The `PaymentRequired` schema contains the following fields:
+
+| Field Name    | Type     | Required | Description                                                            |
+| ------------- | -------- | -------- | ---------------------------------------------------------------------- |
+| `x402Version` | `number` | Required | Protocol version identifier (must be 2)                                |
+| `error`       | `string` | Optional | Human-readable error message explaining why payment is required        |
+| `resource`    | `object` | Required | ResourceInfo object describing the protected resource                  |
+| `accepts`     | `array`  | Required | Array of payment requirement objects defining acceptable payment methods |
+| `extensions`  | `object` | Optional | Protocol extensions data                                               |
+
+Each `PaymentRequirements` object in the `accepts` array contains:
+
+| Field Name          | Type     | Required | Description                                                                                                               |
+| ------------------- | -------- | -------- |---------------------------------------------------------------------------------------------------------------------------|
+| `scheme`            | `string` | Required | Payment scheme identifier (e.g., "exact")                                                                                 |
+| `network`           | `string` | Required | Blockchain network identifier in CAIP-2 format (e.g., "eip155:84532")                                                     |
+| `amount`            | `string` | Required | Required payment amount in atomic token units                                                                             |
+| `asset`             | `string` | Required | Token contract address or ISO 4217 currency code for fiat     |
+| `payTo`             | `string` | Required | Recipient wallet address or role constant (e.g., "merchant")                                                              |
+| `maxTimeoutSeconds` | `number` | Required | Maximum time allowed for payment completion                                                                               |
+| `extra`             | `object` | Optional | Additional information. Reserved protocol keys: `assetTransferMethod`, `paymentFlow` (section 6.1); other keys are scheme-specific |
+
+The `ResourceInfo` object contains:
+
+| Field Name      | Type            | Required | Description                                                                                                          |
+| --------------- | --------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `url`           | `string`        | Required | URL of the protected resource                                                                                        |
+| `description`   | `string`        | Optional | Human-readable description of the resource                                                                           |
+| `mimeType`      | `string`        | Optional | MIME type of the expected response                                                                                   |
+| `serviceName`   | `string`        | Optional | Human-readable name of the service hosting the resource. Printable ASCII, max 32 characters.                         |
+| `tags`          | `array[string]` | Optional | Topical tags for the service, used for discovery filtering. Max 5 entries; each printable ASCII, max 32 characters.  |
+| `iconUrl`       | `string`        | Optional | Absolute `https`/`http` URL to an icon representing the service. Max 2048 characters.                               |
+
+The `Extensions` object is a key-value map where each key is an extension identifier and each value follows a standardized structure:
+
+| Field Name | Type     | Required | Description                                              |
+| ---------- | -------- | -------- | -------------------------------------------------------- |
+| `info`     | `object` | Required | Extension-specific data provided by the server           |
+| `schema`   | `object` | Required | JSON Schema defining the expected structure of `info`    |
+
+Extensions enable modular optional functionality beyond core payment mechanics. Servers advertise supported extensions in `PaymentRequired`, and clients echo them in `PaymentPayload`. The client must include at least the info received; it may append additional info but cannot delete or overwrite existing info.
+
+**5.2 PaymentPayload Schema**
+
+**5.2.1 JSON Structure**
+
+The client includes payment authorization as JSON in the payment payload field:
+
+```json
+{
+  "x402Version": 2,
+  "resource": {
+    "url": "https://api.example.com/premium-data",
+    "description": "Access to premium market data",
+    "mimeType": "application/json"
+  },
+  "accepted": {
+    "scheme": "exact",
+    "network": "eip155:84532",
+    "amount": "10000",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "payTo": "0x209693Bc6afc0C5328bA36FaF03C514EF312287C",
+    "maxTimeoutSeconds": 60,
+    "extra": {
+      "name": "USDC",
+      "version": "2"
+    }
+  },
+  "payload": {
+    "signature": "0x2d6a7588d6acca505cbf0d9a4a227e0c52c6c34008c8e8986a1283259764173608a2ce6496642e377d6da8dbbf5836e9bd15092f9ecab05ded3d6293af148b571c",
+    "authorization": {
+      "from": "0x857b06519E91e3A54538791bDbb0E22373e36b66",
+      "to": "0x209693Bc6afc0C5328bA36FaF03C514EF312287C",
+      "value": "10000",
+      "validAfter": "1740672089",
+      "validBefore": "1740672154",
+      "nonce": "0xf3746613c2d920b5fdabc0856f2aeb2d4f88ee6037b8cc5d04a71a4462f13480"
+    }
+  },
+  "extensions": {}
+}
+```
+
+**5.2.2 Field Descriptions**
+
+The `PaymentPayload` schema contains the following fields:
+
+| Field Name    | Type     | Required | Description                                                         |
+| ------------- | -------- | -------- | ------------------------------------------------------------------- |
+| `x402Version` | `number` | Required | Protocol version identifier                                         |
+| `resource`    | `object` | Optional | ResourceInfo object describing the resource being accessed          |
+| `accepted`    | `object` | Required | PaymentRequirements object indicating the payment method chosen     |
+| `payload`     | `object` | Required | Scheme-specific payment data                                        |
+| `extensions`  | `object` | Optional | Protocol extensions data                                            |
+
+The `accepted` field contains a `PaymentRequirements` object (see section 5.1.2).
+
+The `payload` field contains scheme-specific data. For example, with exact EVM scheme, this includes:
+
+| Field Name      | Type     | Required | Description                         |
+| --------------- | -------- | -------- | ----------------------------------- |
+| `signature`     | `string` | Required | EIP-712 signature for authorization |
+| `authorization` | `object` | Required | EIP-3009 authorization parameters   |
+
+The `Authorization` object contains the following fields:
+
+| Field Name    | Type     | Required | Description                                     |
+| ------------- | -------- | -------- | ----------------------------------------------- |
+| `from`        | `string` | Required | Payer's wallet address                          |
+| `to`          | `string` | Required | Recipient's wallet address                      |
+| `value`       | `string` | Required | Payment amount in atomic units                  |
+| `validAfter`  | `string` | Required | Unix timestamp when authorization becomes valid |
+| `validBefore` | `string` | Required | Unix timestamp when authorization expires       |
+| `nonce`       | `string` | Required | 32-byte random nonce to prevent replay attacks  |
+
+**5.3 SettlementResponse Schema**
+
+**5.3.1 JSON Structure**
+
+After payment settlement, the server includes transaction details in the payment response field as JSON:
+
+```json
+{
+  "success": true,
+  "transaction": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+  "network": "eip155:84532",
+  "payer": "0x857b06519E91e3A54538791bDbb0E22373e36b66"
+}
+```
+
+**5.3.2 Field Descriptions**
+
+The `SettleResponse` schema contains the following fields:
+
+| Field Name    | Type      | Required | Description                                                           |
+| ------------- | --------- | -------- | --------------------------------------------------------------------- |
+| `success`     | `boolean` | Required | Indicates whether the payment settlement was successful               |
+| `errorReason` | `string`  | Optional | Error reason if settlement failed (omitted if successful)             |
+| `payer`       | `string`  | Optional | Address of the payer's wallet                                         |
+| `transaction` | `string`  | Required | Blockchain transaction hash (empty string if no transaction was broadcast; MUST be non-empty when `errorReason` is `settlement_pending` — see [§9 Error Handling](#9-error-handling)) |
+| `network`     | `string`  | Required | Blockchain network identifier in CAIP-2 format                        |
+| `amount`      | `string`  | Optional | The actual amount settled in atomic units (omitted if not applicable) |
+| `extensions`  | `object`  | Optional | Protocol extensions data                                              |
+
+**5.4 VerifyResponse Schema**
+
+
+**5.4.2 Field Descriptions**
+
+The `VerifyResponse` schema contains the following fields:
+
+| Field Name      | Type      | Required | Description                                             |
+| --------------- | --------- | -------- | ------------------------------------------------------- |
+| `isValid`       | `boolean` | Required | Indicates whether the payment authorization is valid    |
+| `invalidReason` | `string`  | Optional | Reason for invalidity (omitted if valid)                |
+| `payer`         | `string`  | Optional | Address of the payer's wallet                           |
+| `extensions`    | `object`  | Optional | Protocol extensions data                                |
+| `extra`         | `object`  | Optional | Scheme-specific additional data                         |
+
+Facilitators MAY expose extension outcomes separately from `extensions` as `extensionResponses` (populated from the transport sidechannel; never serialized to buyers). See section 7.2.1.
+

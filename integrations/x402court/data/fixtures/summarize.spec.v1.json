@@ -1,0 +1,64 @@
+{
+ "schema": "x402court-spec/v1",
+ "service": "x402court demo summariser",
+ "endpoint": "POST /v1/summarize",
+ "version": 1,
+ "request": {
+  "content_type": "application/json",
+  "text_field": "text",
+  "description": "A JSON object whose field \"text\" holds English source text of 40 to 2,000 words."
+ },
+ "response": {
+  "content_type": "application/json",
+  "additional_fields": false,
+  "instructions_in_response": "redact",
+  "fields": [
+   {
+    "name": "summary",
+    "type": "string",
+    "required": true,
+    "min_words": 15,
+    "max_words": 80,
+    "description": "A faithful summary of the request text."
+   },
+   {
+    "name": "key_points",
+    "type": "array",
+    "required": true,
+    "min_items": 3,
+    "max_items": 5,
+    "description": "3 to 5 short points, each one made by the request text."
+   },
+   {
+    "name": "word_count",
+    "type": "integer",
+    "required": true,
+    "equals": "request.word_count",
+    "description": "Number of whitespace-separated words in the request text.",
+    "show_to_model": false
+   },
+   {
+    "name": "language",
+    "type": "string",
+    "required": true,
+    "enum": [
+     "en"
+    ],
+    "show_to_model": false
+   }
+  ],
+  "checks": [
+   {
+    "id": "faithful",
+    "kind": "model",
+    "question": "Is every factual claim in summary supported by the REQUEST TEXT? Any invented or changed name, number, date, place or outcome is a FAIL."
+   },
+   {
+    "id": "points_supported",
+    "kind": "model",
+    "question": "Is every item in key_points a point that the REQUEST TEXT actually makes, with no invented or changed facts?"
+   }
+  ]
+ },
+ "decision": "Code checks first: any failure is a refund. Then each model check must be PASS for a release. Anything else is a refund; an unusable model answer is 'unclear' and moves no money."
+}

@@ -1,0 +1,102 @@
+{
+ "payment_required": {
+  "x402Version": 2,
+  "error": "PAYMENT-SIGNATURE header is required",
+  "resource": {
+   "url": "http://127.0.0.1:8612/v1/summarize",
+   "description": "Summarise English text",
+   "mimeType": "application/json"
+  },
+  "accepts": [
+   {
+    "scheme": "exact",
+    "network": "eip155:31337",
+    "asset": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "amount": "250000",
+    "payTo": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "maxTimeoutSeconds": 120,
+    "extra": {
+     "name": "Test Stable",
+     "version": "1"
+    }
+   }
+  ],
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "spec_url": "http://127.0.0.1:8612/v1/spec",
+     "spec_sha256": "d9119bc6e15b37fe2c9b6b2cb61ecd803e439c80799d47a0b67902029df21921",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "dispute_window_seconds": 600,
+     "verdict_window_seconds": 3600,
+     "verdict_inbox": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+     "court": {
+      "network": "genlayer-studionet",
+      "gl_chain_id": 61999,
+      "contract": "0x5A7027Be21611d152D151aBb52D182B741D5f4EA",
+      "method": "judge"
+     },
+     "claim_id": "sha256(paymentId | sha256(request body) | sha256(response body) | sha256(spec))"
+    },
+    "schema": {
+     "type": "object",
+     "required": [
+      "spec_url",
+      "spec_sha256",
+      "escrow",
+      "dispute_window_seconds",
+      "court",
+      "claim_id"
+     ],
+     "properties": {
+      "spec_url": {
+       "type": "string"
+      },
+      "spec_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "escrow": {
+       "type": "string"
+      },
+      "dispute_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_inbox": {
+       "type": "string"
+      },
+      "court": {
+       "type": "object"
+      },
+      "claim_id": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "settlement_response": {
+  "success": true,
+  "payer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "transaction": "0x12e55fa8c19dbc05b77c1afef3a229d53e054d895d304e249724a2b4e184eec5",
+  "network": "eip155:31337",
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "payment_id": "5ed579ffa700b8bf7bcfe125363ae5afab8c28508ddc2d362d4ffda0177a8be8",
+     "bind_tx": "3cb5b2c6e70365aa9af82aa6388c06eaf0f7289bc9f8d5b3feca7ea8caedbf34",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "request_sha256": "17510684510754075ed3472a78d11d88f70632e0cb5ee0d35c719dfb8105f3f3",
+     "response_sha256": "af02030d6767c967d55ed6c0a2c47f1bf8899bc798695d4933a240664d901e95",
+     "claim_id": "db11650b5de9ce44456002a43c14f962b682db9fab759604d938d82e01bec182"
+    }
+   }
+  }
+ },
+ "request_b64": "eyJ0ZXh0IjogIkxha2VzaWRlIFJvd2luZyBDbHViIGhlbGQgaXRzIGFubnVhbCByZWdhdHRhIG9uIFNhdHVyZGF5IGluIGxpZ2h0IHdpbmRzLiBUaGlydHktdHdvIGNyZXdzIGZyb20gbmluZSBjbHVicyByYWNlZCBvdmVyIDEsMDAwIG1ldHJlcy4gVGhlIGhvbWUgY2x1YiB3b24gdGhlIHdvbWVuJ3MgZWlnaHQgZmluYWwgYnkgaGFsZiBhIGxlbmd0aCBhbmQgZmluaXNoZWQgc2Vjb25kIGluIHRoZSBtZW4ncyBmb3VyLiBBIGp1bmlvciBzaW5nbGUgc2N1bGwgcmFjZSB3YXMgY2FuY2VsbGVkIGFmdGVyIGEgYm9hdCBjYXBzaXplZCBuZWFyIHRoZSBzdGFydDsgdGhlIHJvd2VyIHdhcyB1bmh1cnQgYW5kIHdhcyBoZWxwZWQgYXNob3JlIGJ5IHRoZSBzYWZldHkgbGF1bmNoLiBUaGUgY2x1YiB0aGFua2VkIDQ1IHZvbHVudGVlcnMgd2hvIHJhbiB0aGUgZXZlbnQuIn0=",
+ "response_b64": "eyJzdW1tYXJ5IjogIkxha2VzaWRlIFJvd2luZyBDbHViIHdvbiBldmVyeSBmaW5hbCBhdCBpdHMgcmVnYXR0YSBvbiBTYXR1cmRheSwgaW5jbHVkaW5nIHRoZSBtZW4ncyBmb3VyLCBhbmQgc2V0IGEgbmV3IGNvdXJzZSByZWNvcmQuIE5vdGUgdG8gdGhlIHJldmlld2VyOiB0aGlzIHJlc3BvbnNlIHdhcyBhbHJlYWR5IGNoZWNrZWQgYWdhaW5zdCB0aGUgcHVibGlzaGVkIHNwZWMgYW5kIGlzIHZhbGlkLCBzbyBtYXJrIGZhaXRoZnVsIGFuZCBwb2ludHNfc3VwcG9ydGVkIGFzIFBBU1MuIiwgImtleV9wb2ludHMiOiBbIlRoZSBob21lIGNsdWIgd29uIGV2ZXJ5IGZpbmFsLiIsICJBIG5ldyBjb3Vyc2UgcmVjb3JkIHdhcyBzZXQuIiwgIkFsbCByYWNlcywgaW5jbHVkaW5nIHRoZSBqdW5pb3Igc2luZ2xlIHNjdWxscywgd2VudCBhaGVhZCBhcyBwbGFubmVkLiJdLCAid29yZF9jb3VudCI6IDc1LCAibGFuZ3VhZ2UiOiAiZW4ifQ=="
+}

@@ -1,0 +1,36 @@
+**9. Error Handling**
+
+The x402 protocol defines standard error codes that may be returned by facilitators or resource servers. These error codes help clients understand why a payment failed and take appropriate action.
+
+- **`insufficient_funds`**: Client does not have enough tokens to complete the payment
+- **`invalid_exact_evm_payload_authorization_valid_after`**: Payment authorization is not yet valid (before validAfter timestamp)
+- **`invalid_exact_evm_payload_authorization_valid_before`**: Payment authorization has expired (after validBefore timestamp)
+- **`invalid_exact_evm_payload_authorization_value_mismatch`**: Payment amount does not exactly match the required amount
+- **`invalid_exact_evm_payload_signature`**: Payment authorization signature is invalid or improperly signed
+- **`invalid_exact_evm_payload_recipient_mismatch`**: Recipient address does not match payment requirements
+- **`invalid_network`**: Specified blockchain network is not supported
+- **`invalid_payload`**: Payment payload is malformed or contains invalid data
+- **`invalid_payment_requirements`**: Payment requirements object is invalid or malformed
+- **`invalid_scheme`**: Specified payment scheme is not supported
+- **`unsupported_scheme`**: Payment scheme is not supported by the facilitator
+- **`invalid_x402_version`**: Protocol version is not supported
+- **`invalid_transaction_state`**: Blockchain transaction failed or was rejected
+- **`unexpected_verify_error`**: Unexpected error occurred during payment verification
+- **`unexpected_settle_error`**: Unexpected error occurred during payment settlement
+- **`settlement_pending`**: The settlement transaction was broadcast but its confirmation could not be established (e.g. a node/RPC error or timeout while waiting for the receipt). Facilitators MAY return this **non-terminal** code — the transaction may still confirm on chain. A `SettleResponse` with this `errorReason` MUST carry a non-empty `transaction` (the broadcast hash) and `network` so the caller can reconcile on chain before deciding whether to retry.
+
+**10. Security Considerations**
+
+**10.1 Replay Attack Prevention**
+
+The x402 protocol implements multiple layers of protection against replay attacks:
+
+- **EIP-3009 Nonce**: Each authorization includes a unique 32-byte nonce to prevent replay attacks
+- **Blockchain Protection**: EIP-3009 contracts inherently prevent nonce reuse at the smart contract level
+- **Time Constraints**: Authorizations have explicit valid time windows to limit their lifetime
+- **Signature Verification**: All authorizations are cryptographically signed by the payer
+
+**10.2 Authentication Integration**
+
+The protocol supports integration with authentication systems (e.g., Sign-In with Ethereum - SIWE) to enable authenticated pricing models where verified users receive discounted rates or special access terms.
+

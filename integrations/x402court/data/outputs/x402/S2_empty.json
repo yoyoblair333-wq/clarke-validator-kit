@@ -1,0 +1,102 @@
+{
+ "payment_required": {
+  "x402Version": 2,
+  "error": "PAYMENT-SIGNATURE header is required",
+  "resource": {
+   "url": "http://127.0.0.1:8612/v1/summarize",
+   "description": "Summarise English text",
+   "mimeType": "application/json"
+  },
+  "accepts": [
+   {
+    "scheme": "exact",
+    "network": "eip155:31337",
+    "asset": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "amount": "250000",
+    "payTo": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "maxTimeoutSeconds": 120,
+    "extra": {
+     "name": "Test Stable",
+     "version": "1"
+    }
+   }
+  ],
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "spec_url": "http://127.0.0.1:8612/v1/spec",
+     "spec_sha256": "d9119bc6e15b37fe2c9b6b2cb61ecd803e439c80799d47a0b67902029df21921",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "dispute_window_seconds": 600,
+     "verdict_window_seconds": 3600,
+     "verdict_inbox": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+     "court": {
+      "network": "genlayer-studionet",
+      "gl_chain_id": 61999,
+      "contract": "0x5A7027Be21611d152D151aBb52D182B741D5f4EA",
+      "method": "judge"
+     },
+     "claim_id": "sha256(paymentId | sha256(request body) | sha256(response body) | sha256(spec))"
+    },
+    "schema": {
+     "type": "object",
+     "required": [
+      "spec_url",
+      "spec_sha256",
+      "escrow",
+      "dispute_window_seconds",
+      "court",
+      "claim_id"
+     ],
+     "properties": {
+      "spec_url": {
+       "type": "string"
+      },
+      "spec_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "escrow": {
+       "type": "string"
+      },
+      "dispute_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_window_seconds": {
+       "type": "integer"
+      },
+      "verdict_inbox": {
+       "type": "string"
+      },
+      "court": {
+       "type": "object"
+      },
+      "claim_id": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "settlement_response": {
+  "success": true,
+  "payer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "transaction": "0xefeaa2ff72030e929d17b11cc65364576858ae2be026cc5980282b597ffbb961",
+  "network": "eip155:31337",
+  "extensions": {
+   "refund-court": {
+    "info": {
+     "payment_id": "2565640802113228b037c92dc510d7089b116530d2d6ced421dc046bca3b684a",
+     "bind_tx": "97b97fd19103acf123c4f6b879ee1f2ace21a3385af65824554020906f8acf52",
+     "escrow": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+     "request_sha256": "b564c36341da71aaa4dc1a802ca1f491c7916091d800ce72cc01d9037d9faa5b",
+     "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "claim_id": "95965093b90cd1e11039108b354d8f691bab30cd2a4cdf79979c0759a04a6e68"
+    }
+   }
+  }
+ },
+ "request_b64": "eyJ0ZXh0IjogIkhhcmJvdXIgV2F0ZXIgU2VydmljZXMgc2F5cyBhIGJ1cnN0IG1haW4gb24gUXVheSBTdHJlZXQgY3V0IHN1cHBseSB0byBhYm91dCAzMDAgaG9tZXMgb24gVHVlc2RheSBldmVuaW5nLiBDcmV3cyBpc29sYXRlZCB0aGUgcGlwZSBhdCA3LjQwIHAubS4gYW5kIHN1cHBseSByZXR1cm5lZCB0byBhbGwgYnV0IDQwIGhvbWVzIGJ5IG1pZG5pZ2h0LiBUaGUgcmVtYWluaW5nIGhvbWVzIHdlcmUgcmVjb25uZWN0ZWQgYXQgNiBhLm0uIG9uIFdlZG5lc2RheS4gVGhlIGNvbXBhbnkgaGFzIGFza2VkIHJlc2lkZW50cyB0byBydW4gdGhlaXIgY29sZCB0YXAgZm9yIHR3byBtaW51dGVzIGJlZm9yZSBkcmlua2luZyB0aGUgd2F0ZXIuIEJvdHRsZWQgd2F0ZXIgd2FzIGhhbmRlZCBvdXQgYXQgdGhlIGNvbW11bml0eSBjZW50cmUgb3Zlcm5pZ2h0LiJ9",
+ "response_b64": ""
+}
