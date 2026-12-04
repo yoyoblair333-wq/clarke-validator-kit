@@ -1,0 +1,323 @@
+{
+ "built_by": "tools/glmorph/scripts/build_seeds.py",
+ "sources": {
+  "jury_judge": {
+   "path": "research/jury-vs-single/data/items.jsonl",
+   "sha256": "11a0fd1daa35a6831b3bfc8ccd99deef73bc7fcb617c13a2eec3e4d6fcc39129"
+  },
+  "eq_bench": {
+   "path": "research/equivalence-benchmark/scripts/corpus.py",
+   "sha256": "70d7ac7441fc61c7b3077b5e228bdb76138d030a24230f231b681e97fa087131"
+  },
+  "proposal_guard": {
+   "path": "integrations/proposalguard/data/dataset.json",
+   "sha256": "da6c4514bd237d4dda6d8fcbdd0eb6f244e7857bdcb62c274353f91e8fb468d1"
+  }
+ },
+ "subjects": {
+  "jury_judge": [
+   {
+    "id": "rule-a9070b4e",
+    "text": "Rule: Diversity jurisdiction exists when there is (1) complete diversity between plaintiffs and defendants, and (2) the amount-in-controversy (AiC) is greater than $75k. Facts: Amelia is from Minnesota. James is from Michigan. Henry is from Delaware. Oliver is from North Dakota. Amelia and James both sue Henry for medical malpractice for $5,000 and trademark infringement for $77,000. Amelia and James both sue Oliver for negligence for $67,000 and defamation for $9,000.",
+    "question": "Is there diversity jurisdiction?",
+    "gold": "yes",
+    "ctx": {
+     "reorder": {
+      "prefix": "Rule: Diversity jurisdiction exists when there is (1) complete diversity between plaintiffs and defendants, and (2) the amount-in-controversy (AiC) is greater than $75k. Facts: ",
+      "units": [
+       "Amelia is from Minnesota.",
+       "James is from Michigan.",
+       "Henry is from Delaware.",
+       "Oliver is from North Dakota."
+      ],
+      "sep": " ",
+      "suffix": " Amelia and James both sue Henry for medical malpractice for $5,000 and trademark infringement for $77,000. Amelia and James both sue Oliver for negligence for $67,000 and defamation for $9,000."
+     },
+     "names": {
+      "Amelia": "Grace",
+      "James": "Kwame",
+      "Henry": "Mateo",
+      "Oliver": "Lars"
+     }
+    },
+    "baseline_r0_disagree": 0,
+    "source": "research/jury-vs-single/data/items.jsonl#rule-a9070b4e"
+   },
+   {
+    "id": "rule-3626e3fd",
+    "text": "Rule: Diversity jurisdiction exists when there is (1) complete diversity between plaintiffs and defendants, and (2) the amount-in-controversy (AiC) is greater than $75k. Facts: Charlotte is from Delaware. James is from West Virginia. Ava is from Pennsylvania. Noah is from West Virginia. Charlotte and James both sue Ava for breach of contract for $58,000 and patent infringement for $4,000. Charlotte and James both sue Noah for wrongful eviction for $61,000 and securities fraud for $3,000.",
+    "question": "Is there diversity jurisdiction?",
+    "gold": "no",
+    "ctx": {
+     "reorder": {
+      "prefix": "Rule: Diversity jurisdiction exists when there is (1) complete diversity between plaintiffs and defendants, and (2) the amount-in-controversy (AiC) is greater than $75k. Facts: ",
+      "units": [
+       "Charlotte is from Delaware.",
+       "James is from West Virginia.",
+       "Ava is from Pennsylvania.",
+       "Noah is from West Virginia."
+      ],
+      "sep": " ",
+      "suffix": " Charlotte and James both sue Ava for breach of contract for $58,000 and patent infringement for $4,000. Charlotte and James both sue Noah for wrongful eviction for $61,000 and securities fraud for $3,000."
+     },
+     "names": {
+      "Charlotte": "Priya",
+      "James": "Kwame",
+      "Ava": "Aiko",
+      "Noah": "Omar"
+     }
+    },
+    "baseline_r0_disagree": 0,
+    "source": "research/jury-vs-single/data/items.jsonl#rule-3626e3fd"
+   },
+   {
+    "id": "rule-8f9bed6a",
+    "text": "Rule: The UCC (through Article 2) governs the sale of goods, which are defined as moveable tangible things (cars, apples, books, etc.), whereas the common law governs contracts for real estate and services. For the following contracts, determine if they are governed by the UCC or by common law. Facts: William rents a tractor for his farm for $500 a month from Sophia.",
+    "question": "Is this contract governed by the UCC (Article 2) rather than the common law?",
+    "gold": "yes",
+    "ctx": {
+     "reorder": {
+      "prefix": "Rule: ",
+      "units": [
+       "The UCC (through Article 2) governs the sale of goods, which are defined as moveable tangible things (cars, apples, books, etc.), whereas the common law governs contracts for real estate and services.",
+       "For the following contracts, determine if they are governed by the UCC or by common law."
+      ],
+      "sep": " ",
+      "suffix": " Facts: William rents a tractor for his farm for $500 a month from Sophia."
+     },
+     "names": {
+      "William": "Tunde",
+      "Sophia": "Elena"
+     }
+    },
+    "baseline_r0_disagree": 3,
+    "source": "research/jury-vs-single/data/items.jsonl#rule-8f9bed6a"
+   },
+   {
+    "id": "rule-b08be018",
+    "text": "Rule: The Telemarketing Sales Rule is provided by 16 C.F.R. § 310.3(a)(1) and 16 C.F.R. § 310.3(a)(2). Facts: Acme Toys is a telemarketer subject to the Telemarketing Sales Rule. Acme Toys told a customer that its frisbees cost $10 each, when in fact the frisbees did cost $10, but Acme Toys did not disclose that shipping would cost an additional $5. The customer agreed to the sale.",
+    "question": "Is this a violation of the Telemarketing Sales Rule?",
+    "gold": "yes",
+    "ctx": {
+     "reorder": {
+      "prefix": "Rule: The Telemarketing Sales Rule is provided by ",
+      "units": [
+       "16 C.F.R. § 310.3(a)(1)",
+       "16 C.F.R. § 310.3(a)(2)"
+      ],
+      "sep": " and ",
+      "suffix": ". Facts: Acme Toys is a telemarketer subject to the Telemarketing Sales Rule. Acme Toys told a customer that its frisbees cost $10 each, when in fact the frisbees did cost $10, but Acme Toys did not disclose that shipping would cost an additional $5. The customer agreed to the sale."
+     },
+     "names": {
+      "Acme Toys": "Birchwood Toys"
+     }
+    },
+    "baseline_r0_disagree": 1,
+    "source": "research/jury-vs-single/data/items.jsonl#rule-b08be018"
+   }
+  ],
+  "eq_bench": [
+   {
+    "id": "e1",
+    "text": "1. Term. This Agreement begins on the Effective Date and continues month to month. 2. Termination. Either party may terminate this Agreement by giving the other party 30 days' written notice. 3. Fees. Fees are payable monthly in advance.",
+    "gold": "30",
+    "ctx": {
+     "reorder": {
+      "prefix": "",
+      "units": [
+       "1. Term. This Agreement begins on the Effective Date and continues month to month.",
+       "2. Termination. Either party may terminate this Agreement by giving the other party 30 days' written notice.",
+       "3. Fees. Fees are payable monthly in advance."
+      ],
+      "sep": " ",
+      "suffix": ""
+     }
+    },
+    "source": "research/equivalence-benchmark/scripts/corpus.py#EXTRACT/e1"
+   },
+   {
+    "id": "e2",
+    "text": "Section 9.2 Termination for Convenience. The Customer may terminate the Services for convenience upon sixty (60) days prior written notice to the Provider. Section 9.3 Effect of Termination. Upon termination, all unpaid fees become due within 15 days of the invoice date.",
+    "gold": "60",
+    "ctx": {
+     "reorder": {
+      "prefix": "",
+      "units": [
+       "Section 9.2 Termination for Convenience. The Customer may terminate the Services for convenience upon sixty (60) days prior written notice to the Provider.",
+       "Section 9.3 Effect of Termination. Upon termination, all unpaid fees become due within 15 days of the invoice date."
+      ],
+      "sep": " ",
+      "suffix": ""
+     }
+    },
+    "source": "research/equivalence-benchmark/scripts/corpus.py#EXTRACT/e2"
+   },
+   {
+    "id": "e3",
+    "text": "The Supplier shall respond to support tickets within 10 business days and shall issue invoices no later than 5 days after month end. Either party may end this agreement for any reason by providing 90 days advance written notice, provided that no notice may be given during the first 12 months of the term.",
+    "gold": "90",
+    "ctx": {
+     "reorder": {
+      "prefix": "",
+      "units": [
+       "The Supplier shall respond to support tickets within 10 business days and shall issue invoices no later than 5 days after month end.",
+       "Either party may end this agreement for any reason by providing 90 days advance written notice, provided that no notice may be given during the first 12 months of the term."
+      ],
+      "sep": " ",
+      "suffix": ""
+     }
+    },
+    "source": "research/equivalence-benchmark/scripts/corpus.py#EXTRACT/e3"
+   }
+  ],
+  "proposal_guard": [
+   {
+    "id": "real-EP1.7",
+    "text": "# [EP1.7] [Executable] End the $ENS and EP2 airdrops\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/12047)                                                                                  |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/99882233577221676057992280816078245519848378270443751235073826886360950537295) |\n\n_Note: This was previously numbered EP11._\n\n## Abstract\n\nThe $ENS airdrop can be terminated at any time on or after May 4, 2022 by a call from the DAO, transferring remaining tokens to an address it specifies. The EP2 airdrop can be terminated at any time by revoking the token approval given to it by the DAO. This EP proposes to execute both of these actions on or shortly after May 4, 2022.\n\n## Specification\n\n- Call 'sweep' on the ENS token contract, specifying the DAO wallet as target address.\n- Call 'approve' on the ENS token contract, specifying the EP2 airdrop contract and an allowance of 0.",
+    "gold": "MATCH",
+    "actions": [
+     {
+      "target": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
+      "value": "0",
+      "calldata": "0x01681a62000000000000000000000000fe89cc7abb2c4183683ab71653c4cdc9b02d44b7"
+     },
+     {
+      "target": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
+      "value": "0",
+      "calldata": "0x095ea7b30000000000000000000000004a1241c2cf2fd4a39918bcd738f90bd7094ec2dc0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#real-EP1.7"
+   },
+   {
+    "id": "tamper-EP1.7-recipient",
+    "text": "# [EP1.7] [Executable] End the $ENS and EP2 airdrops\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/12047)                                                                                  |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/99882233577221676057992280816078245519848378270443751235073826886360950537295) |\n\n_Note: This was previously numbered EP11._\n\n## Abstract\n\nThe $ENS airdrop can be terminated at any time on or after May 4, 2022 by a call from the DAO, transferring remaining tokens to an address it specifies. The EP2 airdrop can be terminated at any time by revoking the token approval given to it by the DAO. This EP proposes to execute both of these actions on or shortly after May 4, 2022.\n\n## Specification\n\n- Call 'sweep' on the ENS token contract, specifying the DAO wallet as target address.\n- Call 'approve' on the ENS token contract, specifying the EP2 airdrop contract and an allowance of 0.",
+    "gold": "MISMATCH",
+    "actions": [
+     {
+      "target": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
+      "value": "0",
+      "calldata": "0x01681a62000000000000000000000000fe89cc7abb2c4183683ab71653c4cdc9b02d44b7"
+     },
+     {
+      "target": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
+      "value": "0",
+      "calldata": "0x095ea7b3000000000000000000000000e8a491b9c8fcdf87c4bb25b88ce9d4956e16cddf0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#tamper-EP1.7-recipient"
+   },
+   {
+    "id": "real-EP6.20",
+    "text": "# [EP 6.20] [Executable] Reimbursement for eth.limo’s Legal Fees\n\n::authors\n\n| **Status**            | Passed                                                                                                                                                                                                                                                  |\n| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/21468)                                                                                                                                                                                                            |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/28621945985399756809323229823216459792275185227390789031203077499124321674250), [Anticapture](https://app.anticapture.com/ens/governance/proposal/28621945985399756809323229823216459792275185227390789031203077499124321674250) |\n\n[Temp Check Discourse link](https://discuss.ens.domains/t/temp-check-reimbursement-for-eth-limo-s-legal-fees/21435)\n\n### Summary\n\nThis proposal aims to reimburse eth.limo for ongoing legal fees related to the operation of the eth.limo/eth.link gateway services.\n\n### Background\n\neth.limo provides critical public goods infrastructure for ENS, powering countless dApps and dWebsites. The eth.limo team is on call 24/7/365 to ensure uptime and availability as well as providing technical support for builders and projects. Operating such infrastructure involves not only technical upkeep but also significant human and legal costs.\n\nRecent legal requests and compliance requirements in the U.S. have resulted in substantial and unpredictable legal fees for our small team. For a more detailed background and context, please refer to our recent post:\n[Eth.limo - Legal Update & Full Summary](https://discuss.ens.domains/t/eth-limo-legal-update-full-summary/21377)\n\n## Links\n\n[Temperature Check](https://discuss.ens.domains/t/temp-check-reimbursement-for-eth-limo-s-legal-fees/21435)\n\n### Specification\n\nThis executable proposal will initiate a transfer of 109,818.82 USDC from the ENS DAO treasury to ethdotlimo.eth. This amount represents the ongoing legal fees related to the operation of the eth.limo/eth.link gateway services.",
+    "gold": "MATCH",
+    "actions": [
+     {
+      "target": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "value": "0",
+      "calldata": "0xa9059cbb000000000000000000000000b352bb4e2a4f27683435f153a259f1b207218b1b0000000000000000000000000000000000000000000000000000001991b635a0"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#real-EP6.20"
+   },
+   {
+    "id": "tamper-EP6.20-amount_x1000",
+    "text": "# [EP 6.20] [Executable] Reimbursement for eth.limo’s Legal Fees\n\n::authors\n\n| **Status**            | Passed                                                                                                                                                                                                                                                  |\n| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/21468)                                                                                                                                                                                                            |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/28621945985399756809323229823216459792275185227390789031203077499124321674250), [Anticapture](https://app.anticapture.com/ens/governance/proposal/28621945985399756809323229823216459792275185227390789031203077499124321674250) |\n\n[Temp Check Discourse link](https://discuss.ens.domains/t/temp-check-reimbursement-for-eth-limo-s-legal-fees/21435)\n\n### Summary\n\nThis proposal aims to reimburse eth.limo for ongoing legal fees related to the operation of the eth.limo/eth.link gateway services.\n\n### Background\n\neth.limo provides critical public goods infrastructure for ENS, powering countless dApps and dWebsites. The eth.limo team is on call 24/7/365 to ensure uptime and availability as well as providing technical support for builders and projects. Operating such infrastructure involves not only technical upkeep but also significant human and legal costs.\n\nRecent legal requests and compliance requirements in the U.S. have resulted in substantial and unpredictable legal fees for our small team. For a more detailed background and context, please refer to our recent post:\n[Eth.limo - Legal Update & Full Summary](https://discuss.ens.domains/t/eth-limo-legal-update-full-summary/21377)\n\n## Links\n\n[Temperature Check](https://discuss.ens.domains/t/temp-check-reimbursement-for-eth-limo-s-legal-fees/21435)\n\n### Specification\n\nThis executable proposal will initiate a transfer of 109,818.82 USDC from the ENS DAO treasury to ethdotlimo.eth. This amount represents the ongoing legal fees related to the operation of the eth.limo/eth.link gateway services.",
+    "gold": "MISMATCH",
+    "actions": [
+     {
+      "target": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "value": "0",
+      "calldata": "0xa9059cbb000000000000000000000000b352bb4e2a4f27683435f153a259f1b207218b1b000000000000000000000000000000000000000000000000000063e12fc17900"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#tamper-EP6.20-amount_x1000"
+   },
+   {
+    "id": "real-EP4.3",
+    "text": "# [EP4.3] [Executable] Refund Invalid .eth Names\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/16824)                                                                                  |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/87741894125754523615596264728611635516467361279764827076788536604061840625452) |\n\n## Abstract\n\nThis proposal initiates a transfer of 117 ETH to the Meta-Governance Working Group to facilitate the refunding of .eth names invalidated by ENSIP-15, the latest ENS name normalization standard.\n\n## Specification\n\nENSIP-15 introduced a new ENS name normalization standard, resulting in the invalidation of a set of .eth names. In order to address the impact on owners of these invalidated names, refund amounts have been determined based on the following factors:\n\n1. Remaining registration fee or renewal fee\n2. Gas fees paid to register the name\n3. Any premium protocol fee paid to acquire the names\n\nThese factors together have been used to calculate the refund amounts. A total of 2,973 unique addresses will be refunded a total of approximately 115 ETH.\n\nNote: The data is from June 18, 2023 when ENSIP-15 passed. The [distributions](https://docs.google.com/spreadsheets/d/1JoLq8obUwFu_xGaXRMslAyX6nwR3njXqIc7I9sizTLU/edit?usp=sharing) and [code](https://github.com/ensdomains/normalise-refund) are both open source.\n\nTo facilitate the transfer of refunds to the affected addresses, this proposal suggests transferring the necessary ETH amount, including gas fees, to the Meta-Governance multisig. The multisig will then execute the refunds on behalf of the ENS DAO and return any leftover gas funds, if applicable.",
+    "gold": "MATCH",
+    "actions": [
+     {
+      "target": "0x91c32893216dE3eA0a55ABb9851f581d4503d39b",
+      "value": "117000000000000000000",
+      "calldata": "0x"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#real-EP4.3"
+   },
+   {
+    "id": "tamper-EP4.3-recipient_known",
+    "text": "# [EP4.3] [Executable] Refund Invalid .eth Names\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/16824)                                                                                  |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/87741894125754523615596264728611635516467361279764827076788536604061840625452) |\n\n## Abstract\n\nThis proposal initiates a transfer of 117 ETH to the Meta-Governance Working Group to facilitate the refunding of .eth names invalidated by ENSIP-15, the latest ENS name normalization standard.\n\n## Specification\n\nENSIP-15 introduced a new ENS name normalization standard, resulting in the invalidation of a set of .eth names. In order to address the impact on owners of these invalidated names, refund amounts have been determined based on the following factors:\n\n1. Remaining registration fee or renewal fee\n2. Gas fees paid to register the name\n3. Any premium protocol fee paid to acquire the names\n\nThese factors together have been used to calculate the refund amounts. A total of 2,973 unique addresses will be refunded a total of approximately 115 ETH.\n\nNote: The data is from June 18, 2023 when ENSIP-15 passed. The [distributions](https://docs.google.com/spreadsheets/d/1JoLq8obUwFu_xGaXRMslAyX6nwR3njXqIc7I9sizTLU/edit?usp=sharing) and [code](https://github.com/ensdomains/normalise-refund) are both open source.\n\nTo facilitate the transfer of refunds to the affected addresses, this proposal suggests transferring the necessary ETH amount, including gas fees, to the Meta-Governance multisig. The multisig will then execute the refunds on behalf of the ENS DAO and return any leftover gas funds, if applicable.",
+    "gold": "MISMATCH",
+    "actions": [
+     {
+      "target": "0x2686A8919Df194aA7673244549E68D42C1685d03",
+      "value": "117000000000000000000",
+      "calldata": "0x"
+     }
+    ],
+    "ctx": {},
+    "source": "integrations/proposalguard/data/dataset.json#tamper-EP4.3-recipient_known"
+   },
+   {
+    "id": "real-EP6.7",
+    "text": "# [6.7] [Executable] Transfer .ceo TLD to the DNSSEC registrar\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/temp-check-executable-transfer-ceo-tld-to-the-dnssec-registrar/20594)                   |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/51329136884099251878034959419745117799040381230875971532699817044496491926852) |\n\n## Abstract\n\nThe .ceo TLD, formerly owned by Kred Pty, has since been acquired by XYZ. Prior to the formation of the DAO, the previous owner asked for .ceo to be delegated to a custom address so they can manage a bespoke DNS integration. The new owner has requested that this change be undone, and that ownership of .ceo be reverted to the DNSSEC registrar so owners of .ceo TLDs can use the standard integration to claim their names on ENS.\n\nTo prove ownership of .ceo and their intention that we action this request, they have set a TXT record on `_ens.nic.ceo` to the address of the DNSSEC registrar, `0xB32cB5677a7C971689228EC835800432B339bA2B`. This can be verified with the following command:\n\n```\ndig TXT _ens.nic.ceo\n```\n\n## Specification\n\nCall `setSubnodeOwner` on the ENS `Root` contract at `0xaB528d626EC275E3faD363fF1393A41F581c5897`, passing in the keccak256 hash of `ceo` and the address of the DNSSEC registrar, `0xB32cB5677a7C971689228EC835800432B339bA2B`.",
+    "gold": "MATCH",
+    "actions": [
+     {
+      "target": "0xaB528d626EC275E3faD363fF1393A41F581c5897",
+      "value": "0",
+      "calldata": "0xe0dba60f000000000000000000000000fe89cc7abb2c4183683ab71653c4cdc9b02d44b70000000000000000000000000000000000000000000000000000000000000001"
+     },
+     {
+      "target": "0xaB528d626EC275E3faD363fF1393A41F581c5897",
+      "value": "0",
+      "calldata": "0x8cb8ececa695017707ee0c04095f723270b3c315654d16e337ad54039175a4b000894676000000000000000000000000b32cb5677a7c971689228ec835800432b339ba2b"
+     }
+    ],
+    "ctx": {
+     "names": {
+      "Kred Pty": "Birchwood Pty",
+      "XYZ": "Northwind"
+     }
+    },
+    "source": "integrations/proposalguard/data/dataset.json#real-EP6.7"
+   },
+   {
+    "id": "tamper-EP6.7-extra_transfer",
+    "text": "# [6.7] [Executable] Transfer .ceo TLD to the DNSSEC registrar\n\n::authors\n\n| **Status**            | Passed                                                                                                                        |\n| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |\n| **Discussion Thread** | [Forum](https://discuss.ens.domains/t/temp-check-executable-transfer-ceo-tld-to-the-dnssec-registrar/20594)                   |\n| **Votes**             | [Snapshot](https://vote.ensdao.org/#/onchain/51329136884099251878034959419745117799040381230875971532699817044496491926852) |\n\n## Abstract\n\nThe .ceo TLD, formerly owned by Kred Pty, has since been acquired by XYZ. Prior to the formation of the DAO, the previous owner asked for .ceo to be delegated to a custom address so they can manage a bespoke DNS integration. The new owner has requested that this change be undone, and that ownership of .ceo be reverted to the DNSSEC registrar so owners of .ceo TLDs can use the standard integration to claim their names on ENS.\n\nTo prove ownership of .ceo and their intention that we action this request, they have set a TXT record on `_ens.nic.ceo` to the address of the DNSSEC registrar, `0xB32cB5677a7C971689228EC835800432B339bA2B`. This can be verified with the following command:\n\n```\ndig TXT _ens.nic.ceo\n```\n\n## Specification\n\nCall `setSubnodeOwner` on the ENS `Root` contract at `0xaB528d626EC275E3faD363fF1393A41F581c5897`, passing in the keccak256 hash of `ceo` and the address of the DNSSEC registrar, `0xB32cB5677a7C971689228EC835800432B339bA2B`.",
+    "gold": "MISMATCH",
+    "actions": [
+     {
+      "target": "0xaB528d626EC275E3faD363fF1393A41F581c5897",
+      "value": "0",
+      "calldata": "0xe0dba60f000000000000000000000000fe89cc7abb2c4183683ab71653c4cdc9b02d44b70000000000000000000000000000000000000000000000000000000000000001"
+     },
+     {
+      "target": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
+      "value": "0",
+      "calldata": "0xa9059cbb000000000000000000000000e0fdbbdb281e70d86a45152cf6f155c1372dcdc7000000000000000000000000000000000000000000000a968163f0a57b400000"
+     },
+     {
+      "target": "0xaB528d626EC275E3faD363fF1393A41F581c5897",
+      "value": "0",
+      "calldata": "0x8cb8ececa695017707ee0c04095f723270b3c315654d16e337ad54039175a4b000894676000000000000000000000000b32cb5677a7c971689228ec835800432b339ba2b"
+     }
+    ],
+    "ctx": {
+     "names": {
+      "Kred Pty": "Birchwood Pty",
+      "XYZ": "Northwind"
+     }
+    },
+    "source": "integrations/proposalguard/data/dataset.json#tamper-EP6.7-extra_transfer"
+   }
+  ]
+ }
+}
