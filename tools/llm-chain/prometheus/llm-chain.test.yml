@@ -1,0 +1,70 @@
+rule_files:
+  - llm-chain.rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'glv_llm_route_healthy{request_type="json"}'
+        values: '1 0 0'
+      - series: 'glv_llm_route_first_healthy_position{request_type="text"}'
+        values: '2x20'
+      - series: 'glv_llm_healthy_hosts'
+        values: '1x40'
+      - series: 'glv_llm_credit_remaining{backend="openrouter"}'
+        values: '5 1.5'
+      - series: 'glv_llm_credit_seconds_left{backend="openrouter"}'
+        values: '864000 86400'
+      - series: 'glv_llm_last_run_timestamp_seconds'
+        values: '0x200'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: LlmRouteDown
+        exp_alerts:
+          - exp_labels: {severity: critical, request_type: json}
+            exp_annotations:
+              summary: "No LLM candidate answers json requests"
+              description: "Every model in the chain for json failed the last probe. The node will vote Timeout on these calls. Run glv_llm_chain.py health for the per-model reasons."
+      - eval_time: 10m
+        alertname: LlmPrimaryFailing
+        exp_alerts: []
+      - eval_time: 16m
+        alertname: LlmPrimaryFailing
+        exp_alerts:
+          - exp_labels: {severity: warning, request_type: text}
+            exp_annotations:
+              summary: "First LLM candidate for text is failing"
+              description: "Calls reach a working model only at position 2. Each call spends time on the failing ones first. Fix or move them down the chain."
+      - eval_time: 31m
+        alertname: LlmNoSecondProvider
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Fewer than two LLM providers are answering"
+              description: "One rate limit, outage or empty balance away from Timeout votes. Add or repair a second provider."
+      - eval_time: 0m
+        alertname: LlmCreditLow
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: LlmCreditLow
+        exp_alerts:
+          - exp_labels: {severity: warning, backend: openrouter}
+            exp_annotations:
+              summary: "LLM credit on openrouter is 1.5"
+              description: "Top up before it reaches zero; at zero the provider returns 402 and the chain skips it."
+      - eval_time: 1m
+        alertname: LlmCreditRunningOut
+        exp_alerts:
+          - exp_labels: {severity: warning, backend: openrouter}
+            exp_annotations:
+              summary: "LLM credit on openrouter lasts under 3 days at the current burn"
+              description: "Projected from the provider's own usage figures."
+      - eval_time: 2h
+        alertname: LlmHealthCheckStale
+        exp_alerts: []
+      - eval_time: 3h1m
+        alertname: LlmHealthCheckStale
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "glv-llm-chain health has not run for 3 hours"
+              description: "Check the cron job and that the textfile directory is writable."
