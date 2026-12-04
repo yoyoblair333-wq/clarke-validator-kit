@@ -1,0 +1,773 @@
+{
+ "deployment": "Bradbury",
+ "note": "Every figure is Bradbury only. Derived from ../stake-economics/data (stake per validator per epoch, reward pool per epoch, slashes), ../fee-split/data and ../three-deployments/data. No chain access.",
+ "inputs": {
+  "validators_in_stake_file": 48,
+  "validators_registered_per_three_deployments_snapshot": 49,
+  "epochs": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "validator_epochs_with_stake": 376,
+  "validator_epochs_with_reward": 281,
+  "epoch_min_duration_s": 86400,
+  "delegated_gen": 0
+ },
+ "assumptions": {
+  "labs_deposit_gen": 100000,
+  "small_change_threshold_gen": 1500,
+  "epochs_per_month": 30.44,
+  "cost_scenarios_usd_month": [
+   50,
+   150,
+   500
+  ],
+  "bootstrap_resamples": 10000,
+  "seed": 20261203
+ },
+ "reconciliation": {
+  "max_abs_difference_share": 1.2e-05,
+  "by_epoch": {
+   "3": {
+    "pool_from_events": 571830,
+    "sum_derived": 571830,
+    "difference": 0
+   },
+   "4": {
+    "pool_from_events": 571823,
+    "sum_derived": 571823,
+    "difference": 0
+   },
+   "5": {
+    "pool_from_events": 878692,
+    "sum_derived": 878690,
+    "difference": -2
+   },
+   "6": {
+    "pool_from_events": 883116,
+    "sum_derived": 883122,
+    "difference": 6
+   },
+   "7": {
+    "pool_from_events": 884616,
+    "sum_derived": 884605,
+    "difference": -11
+   },
+   "8": {
+    "pool_from_events": 898497,
+    "sum_derived": 898497,
+    "difference": 0
+   },
+   "9": {
+    "pool_from_events": 883446,
+    "sum_derived": 883450,
+    "difference": 4
+   },
+   "10": {
+    "pool_from_events": 883369,
+    "sum_derived": 883365,
+    "difference": -4
+   }
+  },
+  "total_pool_from_events": 6455389,
+  "total_derived": 6455382,
+  "small_changes_not_counted": 2,
+  "small_changes_not_counted_total_gen": 1011,
+  "unexplained_decreases": 0,
+  "deposit_check": {
+   "deposit_events_total_gen_from_stake_economics": 2976513,
+   "implied_labs_named_100000_each_gen": 1100000,
+   "implied_first_recorded_stake_of_other_validators_gen": 1833002,
+   "implied_small_changes_read_as_deposits_gen": 1011,
+   "exited_gen_from_stake_economics_validator_not_in_file": 42500,
+   "implied_total_gen": 2976513,
+   "difference_gen": 0
+  }
+ },
+ "inequality_by_epoch": {
+  "3": {
+   "pool_gen": 571830,
+   "validators_with_stake": 44,
+   "validators_with_reward": 7,
+   "gini_earners": 0.0,
+   "gini_all_registered": 0.8409,
+   "top_decile_n": 1,
+   "top_decile_share": 0.1429,
+   "top_decile_equal_split_share": 0.1429,
+   "top10_share": null,
+   "hhi": 0.1429,
+   "equal_split_hhi": 0.1429,
+   "nakamoto_gt_half": 4,
+   "labs_named_earners": 7,
+   "labs_named_share": 1.0,
+   "min_reward": 81690,
+   "median_reward": 81690,
+   "max_reward": 81690,
+   "max_over_min": 1.0,
+   "gini_stake_all_registered": 0.2996,
+   "gini_if_linear_in_lagged_stake": null,
+   "gini_if_sqrt_lagged_stake_only": null
+  },
+  "4": {
+   "pool_gen": 571823,
+   "validators_with_stake": 46,
+   "validators_with_reward": 7,
+   "gini_earners": 0.0,
+   "gini_all_registered": 0.8478,
+   "top_decile_n": 1,
+   "top_decile_share": 0.1429,
+   "top_decile_equal_split_share": 0.1429,
+   "top10_share": null,
+   "hhi": 0.1429,
+   "equal_split_hhi": 0.1429,
+   "nakamoto_gt_half": 4,
+   "labs_named_earners": 7,
+   "labs_named_share": 1.0,
+   "min_reward": 81689,
+   "median_reward": 81689,
+   "max_reward": 81689,
+   "max_over_min": 1.0,
+   "gini_stake_all_registered": 0.375,
+   "gini_if_linear_in_lagged_stake": null,
+   "gini_if_sqrt_lagged_stake_only": null
+  },
+  "5": {
+   "pool_gen": 878690,
+   "validators_with_stake": 47,
+   "validators_with_reward": 37,
+   "gini_earners": 0.1195,
+   "gini_all_registered": 0.3069,
+   "top_decile_n": 4,
+   "top_decile_share": 0.1609,
+   "top_decile_equal_split_share": 0.1081,
+   "top10_share": 0.374,
+   "hhi": 0.0288,
+   "equal_split_hhi": 0.027,
+   "nakamoto_gt_half": 16,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.4049,
+   "min_reward": 19049,
+   "median_reward": 20425,
+   "max_reward": 35364,
+   "max_over_min": 1.8565,
+   "gini_stake_all_registered": 0.3504,
+   "gini_if_linear_in_lagged_stake": 0.3041,
+   "gini_if_sqrt_lagged_stake_only": 0.1438
+  },
+  "6": {
+   "pool_gen": 883122,
+   "validators_with_stake": 47,
+   "validators_with_reward": 45,
+   "gini_earners": 0.1445,
+   "gini_all_registered": 0.1809,
+   "top_decile_n": 5,
+   "top_decile_share": 0.1908,
+   "top_decile_equal_split_share": 0.1111,
+   "top10_share": 0.3415,
+   "hhi": 0.0245,
+   "equal_split_hhi": 0.0222,
+   "nakamoto_gt_half": 18,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.3663,
+   "min_reward": 15419,
+   "median_reward": 16528,
+   "max_reward": 33716,
+   "max_over_min": 2.1867,
+   "gini_stake_all_registered": 0.3244,
+   "gini_if_linear_in_lagged_stake": 0.3759,
+   "gini_if_sqrt_lagged_stake_only": 0.1733
+  },
+  "7": {
+   "pool_gen": 884605,
+   "validators_with_stake": 48,
+   "validators_with_reward": 46,
+   "gini_earners": 0.1362,
+   "gini_all_registered": 0.1722,
+   "top_decile_n": 5,
+   "top_decile_share": 0.1794,
+   "top_decile_equal_split_share": 0.1087,
+   "top10_share": 0.3249,
+   "hhi": 0.0236,
+   "equal_split_hhi": 0.0217,
+   "nakamoto_gt_half": 19,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.3494,
+   "min_reward": 13900,
+   "median_reward": 17059.0,
+   "max_reward": 31759,
+   "max_over_min": 2.2848,
+   "gini_stake_all_registered": 0.3081,
+   "gini_if_linear_in_lagged_stake": 0.348,
+   "gini_if_sqrt_lagged_stake_only": 0.1632
+  },
+  "8": {
+   "pool_gen": 898497,
+   "validators_with_stake": 48,
+   "validators_with_reward": 46,
+   "gini_earners": 0.1243,
+   "gini_all_registered": 0.1608,
+   "top_decile_n": 5,
+   "top_decile_share": 0.1731,
+   "top_decile_equal_split_share": 0.1087,
+   "top10_share": 0.3153,
+   "hhi": 0.0233,
+   "equal_split_hhi": 0.0217,
+   "nakamoto_gt_half": 20,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.3396,
+   "min_reward": 14066,
+   "median_reward": 17511.0,
+   "max_reward": 31132,
+   "max_over_min": 2.2133,
+   "gini_stake_all_registered": 0.2906,
+   "gini_if_linear_in_lagged_stake": 0.3192,
+   "gini_if_sqrt_lagged_stake_only": 0.1492
+  },
+  "9": {
+   "pool_gen": 883450,
+   "validators_with_stake": 48,
+   "validators_with_reward": 46,
+   "gini_earners": 0.118,
+   "gini_all_registered": 0.1547,
+   "top_decile_n": 5,
+   "top_decile_share": 0.1687,
+   "top_decile_equal_split_share": 0.1087,
+   "top10_share": 0.3087,
+   "hhi": 0.0231,
+   "equal_split_hhi": 0.0217,
+   "nakamoto_gt_half": 20,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.3329,
+   "min_reward": 12340,
+   "median_reward": 17423.0,
+   "max_reward": 29826,
+   "max_over_min": 2.417,
+   "gini_stake_all_registered": 0.2765,
+   "gini_if_linear_in_lagged_stake": 0.3002,
+   "gini_if_sqrt_lagged_stake_only": 0.1414
+  },
+  "10": {
+   "pool_gen": 883365,
+   "validators_with_stake": 48,
+   "validators_with_reward": 47,
+   "gini_earners": 0.1157,
+   "gini_all_registered": 0.1342,
+   "top_decile_n": 5,
+   "top_decile_share": 0.1627,
+   "top_decile_equal_split_share": 0.1064,
+   "top10_share": 0.2989,
+   "hhi": 0.0225,
+   "equal_split_hhi": 0.0213,
+   "nakamoto_gt_half": 20,
+   "labs_named_earners": 11,
+   "labs_named_share": 0.3227,
+   "min_reward": 11477,
+   "median_reward": 17335,
+   "max_reward": 28760,
+   "max_over_min": 2.5059,
+   "gini_stake_all_registered": 0.2632,
+   "gini_if_linear_in_lagged_stake": 0.2898,
+   "gini_if_sqrt_lagged_stake_only": 0.1388
+  }
+ },
+ "formula_check": {
+  "5": {
+   "validators": 37,
+   "flat_gen": 4001.8,
+   "flat_share_of_pool": 0.1685,
+   "median_rel_error": 0.00039,
+   "max_rel_error": 0.003
+  },
+  "6": {
+   "validators": 45,
+   "flat_gen": 3255.9,
+   "flat_share_of_pool": 0.1659,
+   "median_rel_error": 2e-05,
+   "max_rel_error": 6e-05
+  },
+  "7": {
+   "validators": 46,
+   "flat_gen": 3186.2,
+   "flat_share_of_pool": 0.1657,
+   "median_rel_error": 1e-05,
+   "max_rel_error": 6e-05
+  },
+  "8": {
+   "validators": 46,
+   "flat_gen": 3254.7,
+   "flat_share_of_pool": 0.1666,
+   "median_rel_error": 2e-05,
+   "max_rel_error": 7e-05
+  },
+  "9": {
+   "validators": 46,
+   "flat_gen": 3183.5,
+   "flat_share_of_pool": 0.1658,
+   "median_rel_error": 9e-05,
+   "max_rel_error": 0.00319
+  },
+  "10": {
+   "validators": 47,
+   "flat_gen": 3120.1,
+   "flat_share_of_pool": 0.166,
+   "median_rel_error": 1e-05,
+   "max_rel_error": 4e-05
+  }
+ },
+ "latest_epoch": {
+  "epoch": 10,
+  "earners": 47,
+  "pool_gen": 883365,
+  "min": {
+   "validator": "Nodes.Guru",
+   "reward_gen": 11477
+  },
+  "median_reward_gen": 17335,
+  "max": {
+   "validator": "GenLayer Labs 1",
+   "reward_gen": 28760
+  },
+  "p10_reward_gen": 15122,
+  "p90_reward_gen": 28719,
+  "gini": 0.1157,
+  "top_decile_n": 5,
+  "top_decile_share": 0.1627,
+  "top_decile_equal_split_share": 0.1064,
+  "labs_named_share": 0.3227,
+  "labs_named_share_of_earners": 0.234,
+  "labs_named_share_of_stake": 0.4381,
+  "validators_registered_without_reward": [
+   "(no moniker)"
+  ]
+ },
+ "cumulative_epochs_3_to_10": {
+  "total_gen": 6455382,
+  "recipients": 48,
+  "gini": 0.3029,
+  "top_decile_n": 5,
+  "top_decile_share": 0.274,
+  "top_decile_equal_split_share": 0.1042,
+  "top_7_share": 0.3836,
+  "labs_named_share": 0.4673,
+  "labs_named_validators": 11,
+  "epochs_3_and_4_total_gen": 1143653,
+  "epochs_3_and_4_share_of_total": 0.1772,
+  "epochs_3_and_4_recipients": 7,
+  "max_gen": 353936,
+  "median_gen": 106281.0,
+  "min_gen": 11477,
+  "max_over_median": 3.3302,
+  "cohorts": {
+   "3": {
+    "validators": 7,
+    "labs_named": 7,
+    "share_of_all_rewards": 0.3836,
+    "share_of_validators": 0.1458,
+    "median_cumulative_gen": 353611
+   },
+   "5": {
+    "validators": 30,
+    "labs_named": 4,
+    "share_of_all_rewards": 0.5064,
+    "share_of_validators": 0.625,
+    "median_cumulative_gen": 106281
+   },
+   "6": {
+    "validators": 8,
+    "labs_named": 0,
+    "share_of_all_rewards": 0.0956,
+    "share_of_validators": 0.1667,
+    "median_cumulative_gen": 74896
+   },
+   "7": {
+    "validators": 1,
+    "labs_named": 0,
+    "share_of_all_rewards": 0.009,
+    "share_of_validators": 0.0208,
+    "median_cumulative_gen": 57948
+   },
+   "9": {
+    "validators": 1,
+    "labs_named": 0,
+    "share_of_all_rewards": 0.0037,
+    "share_of_validators": 0.0208,
+    "median_cumulative_gen": 23916
+   },
+   "10": {
+    "validators": 1,
+    "labs_named": 0,
+    "share_of_all_rewards": 0.0018,
+    "share_of_validators": 0.0208,
+    "median_cumulative_gen": 11477
+   }
+  }
+ },
+ "waiting": {
+  "validators_whose_first_stake_is_after_epoch_3": 4,
+  "epochs_from_first_stake_to_first_reward": {
+   "2": 4
+  },
+  "epochs_from_first_seats_to_first_reward_excluding_epoch_3_earners": {
+   "1": 40,
+   "6": 1
+  },
+  "validator_epochs_with_stake_and_no_reward_epochs_5_to_10": 19,
+  "of_which_before_first_reward": 17,
+  "of_which_after_first_reward": [
+   [
+    "(no moniker)",
+    9
+   ],
+   [
+    "(no moniker)",
+    10
+   ]
+  ],
+  "validator_epochs_with_stake_epochs_5_to_10": 286
+ },
+ "minimum_stake_case": {
+  "validator": "Nodes.Guru",
+  "stake_by_epoch": {
+   "3": 42001,
+   "4": 42001,
+   "5": 42001,
+   "6": 40996,
+   "7": 40996,
+   "8": 42004,
+   "9": 42004,
+   "10": 53481
+  },
+  "validator_minimum_gen": 42000,
+  "epochs_below_minimum": [
+   6,
+   7
+  ],
+  "slash_gen": 1008.024,
+  "cumulative_reward_gen": 11477,
+  "peers_with_42000_at_epoch_3": {
+   "GenLayer Foundation": 100408,
+   "RubyNodes": 100408
+  },
+  "stake_that_stays_at_minimum_after_three_strikes_gen": 43033,
+  "shortfall_against_peers_gen": 88931,
+  "shortfall_over_slash": 88.2,
+  "reward_epochs_following_a_banned_epoch": [
+   5,
+   6
+  ],
+  "peer_reward_in_reward_epochs_following_a_banned_epoch_gen": 34468,
+  "unrewarded_epochs_after_the_ban": [
+   7,
+   8,
+   9
+  ],
+  "peer_reward_in_unrewarded_epochs_after_the_ban_gen": 49345,
+  "peer_reward_minus_own_in_epochs_it_earned_gen": 5118,
+  "after_ban_part_over_slash": 49.0,
+  "seats_by_epoch": {
+   "3": 0,
+   "4": 3,
+   "5": 0,
+   "6": 1,
+   "7": 0,
+   "8": 0,
+   "9": 46,
+   "10": 6
+  },
+  "banned_validators_that_stayed_above_minimum_first_reward_epoch": {
+   "GenLayer Labs 4": 5,
+   "GenLayer Labs 7": 5,
+   "GenLayer Labs 8": 5,
+   "GenLayer Labs 10": 5
+  }
+ },
+ "yield": {
+  "5|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 181690,
+   "median_reward": 35278,
+   "min": 0.1942,
+   "median": 0.1946,
+   "max": 0.2713,
+   "median_on_stake_one_epoch_back": 0.1344
+  },
+  "5|outside": {
+   "validators": 26,
+   "median_stake_two_epochs_back": 50000,
+   "median_reward": 20425,
+   "min": 0.4085,
+   "median": 0.4085,
+   "max": 0.4535,
+   "median_on_stake_one_epoch_back": 0.4085
+  },
+  "5|all": {
+   "validators": 37,
+   "median_stake_two_epochs_back": 50000,
+   "median_reward": 20425,
+   "min": 0.1942,
+   "median": 0.4085,
+   "max": 0.4535,
+   "median_on_stake_one_epoch_back": 0.4085
+  },
+  "6|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 262389,
+   "median_reward": 33659,
+   "min": 0.128,
+   "median": 0.1283,
+   "max": 0.2215,
+   "median_on_stake_one_epoch_back": 0.1131
+  },
+  "6|outside": {
+   "validators": 34,
+   "median_stake_two_epochs_back": 50000,
+   "median_reward": 16528,
+   "min": 0.2311,
+   "median": 0.3306,
+   "max": 0.3671,
+   "median_on_stake_one_epoch_back": 0.2347
+  },
+  "6|all": {
+   "validators": 45,
+   "median_stake_two_epochs_back": 50000,
+   "median_reward": 16528,
+   "min": 0.128,
+   "median": 0.3306,
+   "max": 0.3671,
+   "median_on_stake_one_epoch_back": 0.2347
+  },
+  "7|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 297667,
+   "median_reward": 31708,
+   "min": 0.1063,
+   "median": 0.1065,
+   "max": 0.1725,
+   "median_on_stake_one_epoch_back": 0.0957
+  },
+  "7|outside": {
+   "validators": 35,
+   "median_stake_two_epochs_back": 70425,
+   "median_reward": 17059,
+   "min": 0.207,
+   "median": 0.2422,
+   "max": 0.331,
+   "median_on_stake_one_epoch_back": 0.1962
+  },
+  "7|all": {
+   "validators": 46,
+   "median_stake_two_epochs_back": 70425,
+   "median_reward": 17059,
+   "min": 0.1063,
+   "median": 0.2422,
+   "max": 0.331,
+   "median_on_stake_one_epoch_back": 0.1962
+  },
+  "8|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 331326,
+   "median_reward": 31084,
+   "min": 0.0936,
+   "median": 0.0938,
+   "max": 0.1476,
+   "median_on_stake_one_epoch_back": 0.0856
+  },
+  "8|outside": {
+   "validators": 35,
+   "median_stake_two_epochs_back": 86953,
+   "median_reward": 17511,
+   "min": 0.1724,
+   "median": 0.2014,
+   "max": 0.2813,
+   "median_on_stake_one_epoch_back": 0.1684
+  },
+  "8|all": {
+   "validators": 46,
+   "median_stake_two_epochs_back": 86953,
+   "median_reward": 17511,
+   "min": 0.0936,
+   "median": 0.2014,
+   "max": 0.2813,
+   "median_on_stake_one_epoch_back": 0.1684
+  },
+  "9|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 363034,
+   "median_reward": 29784,
+   "min": 0.0819,
+   "median": 0.082,
+   "max": 0.1259,
+   "median_on_stake_one_epoch_back": 0.0756
+  },
+  "9|outside": {
+   "validators": 35,
+   "median_stake_two_epochs_back": 104012,
+   "median_reward": 17423,
+   "min": 0.1454,
+   "median": 0.1675,
+   "max": 0.287,
+   "median_on_stake_one_epoch_back": 0.1434
+  },
+  "9|all": {
+   "validators": 46,
+   "median_stake_two_epochs_back": 104012,
+   "median_reward": 17423,
+   "min": 0.0819,
+   "median": 0.1675,
+   "max": 0.287,
+   "median_on_stake_one_epoch_back": 0.1434
+  },
+  "10|Labs-named": {
+   "validators": 11,
+   "median_stake_two_epochs_back": 394118,
+   "median_reward": 28719,
+   "min": 0.0727,
+   "median": 0.0729,
+   "max": 0.1094,
+   "median_on_stake_one_epoch_back": 0.0677
+  },
+  "10|outside": {
+   "validators": 36,
+   "median_stake_two_epochs_back": 121107,
+   "median_reward": 17310,
+   "min": 0.1252,
+   "median": 0.1429,
+   "max": 0.2732,
+   "median_on_stake_one_epoch_back": 0.125
+  },
+  "10|all": {
+   "validators": 47,
+   "median_stake_two_epochs_back": 121523,
+   "median_reward": 17335,
+   "min": 0.0727,
+   "median": 0.1426,
+   "max": 0.2732,
+   "median_on_stake_one_epoch_back": 0.1248
+  }
+ },
+ "breakeven": {
+  "smallest reward|50": {
+   "validator": "Nodes.Guru",
+   "reward_gen_per_epoch": 11477,
+   "share_of_pool": 0.01299,
+   "break_even_usd_per_gen": 0.000143,
+   "gen_per_usd_at_break_even": 6987,
+   "validator_pool_usd_per_year_at_break_even": 46181
+  },
+  "smallest reward|150": {
+   "validator": "Nodes.Guru",
+   "reward_gen_per_epoch": 11477,
+   "share_of_pool": 0.01299,
+   "break_even_usd_per_gen": 0.000429,
+   "gen_per_usd_at_break_even": 2329,
+   "validator_pool_usd_per_year_at_break_even": 138543
+  },
+  "smallest reward|500": {
+   "validator": "Nodes.Guru",
+   "reward_gen_per_epoch": 11477,
+   "share_of_pool": 0.01299,
+   "break_even_usd_per_gen": 0.00143,
+   "gen_per_usd_at_break_even": 699,
+   "validator_pool_usd_per_year_at_break_even": 461810
+  },
+  "median reward|50": {
+   "validator": "Validatrium",
+   "reward_gen_per_epoch": 17335,
+   "share_of_pool": 0.01962,
+   "break_even_usd_per_gen": 9.48e-05,
+   "gen_per_usd_at_break_even": 10554,
+   "validator_pool_usd_per_year_at_break_even": 30575
+  },
+  "median reward|150": {
+   "validator": "Validatrium",
+   "reward_gen_per_epoch": 17335,
+   "share_of_pool": 0.01962,
+   "break_even_usd_per_gen": 0.000284,
+   "gen_per_usd_at_break_even": 3518,
+   "validator_pool_usd_per_year_at_break_even": 91725
+  },
+  "median reward|500": {
+   "validator": "Validatrium",
+   "reward_gen_per_epoch": 17335,
+   "share_of_pool": 0.01962,
+   "break_even_usd_per_gen": 0.000948,
+   "gen_per_usd_at_break_even": 1055,
+   "validator_pool_usd_per_year_at_break_even": 305751
+  },
+  "largest reward|50": {
+   "validator": "GenLayer Labs 1",
+   "reward_gen_per_epoch": 28760,
+   "share_of_pool": 0.03256,
+   "break_even_usd_per_gen": 5.71e-05,
+   "gen_per_usd_at_break_even": 17509,
+   "validator_pool_usd_per_year_at_break_even": 18429
+  },
+  "largest reward|150": {
+   "validator": "GenLayer Labs 1",
+   "reward_gen_per_epoch": 28760,
+   "share_of_pool": 0.03256,
+   "break_even_usd_per_gen": 0.000171,
+   "gen_per_usd_at_break_even": 5836,
+   "validator_pool_usd_per_year_at_break_even": 55287
+  },
+  "largest reward|500": {
+   "validator": "GenLayer Labs 1",
+   "reward_gen_per_epoch": 28760,
+   "share_of_pool": 0.03256,
+   "break_even_usd_per_gen": 0.000571,
+   "gen_per_usd_at_break_even": 1751,
+   "validator_pool_usd_per_year_at_break_even": 184290
+  }
+ },
+ "breakeven_median_validators_equivalent": 51.0,
+ "workload": {
+  "outside_seats_per_epoch_epochs_5_to_9": {
+   "validator_epochs": 165,
+   "median": 54,
+   "p10": 44,
+   "p90": 65
+  },
+  "labs_named_seats_per_epoch_epochs_5_to_9": {
+   "validator_epochs": 55,
+   "median": 97
+  },
+  "median_outside_seats_per_month": 1644,
+  "assumed_cost_usd_per_seat": {
+   "50": 0.03,
+   "150": 0.091,
+   "500": 0.304
+  }
+ },
+ "gini_bootstrap": {
+  "reward credited at epoch 10": [
+   0.1157,
+   0.0769,
+   0.1427
+  ],
+  "cumulative reward, epochs 3-10": [
+   0.3029,
+   0.2028,
+   0.3614
+  ],
+  "stake at epoch 10": [
+   0.2632,
+   0.1836,
+   0.3089
+  ]
+ },
+ "fees": {
+  "all_fee_buckets_settled_gen": 0.0861,
+  "settled_transactions": 4986,
+  "validator_fee_units": 7272680,
+  "inflation_rewards_gen_epochs_3_to_10": 6455389,
+  "fees_over_inflation_rewards_upper_bound": 1.33e-08,
+  "seat_gini_epoch_9_proxy_for_fee_income": 0.1563,
+  "seat_gini_epoch_9_validators": 47
+ }
+}
