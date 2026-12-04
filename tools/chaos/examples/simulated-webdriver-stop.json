@@ -1,0 +1,920 @@
+{
+ "tool": "glv-chaos",
+ "version": "0.1.0",
+ "run_id": "20270115T080000Z-webdriver-stop",
+ "mode": "live",
+ "experiment": {
+  "name": "webdriver-stop",
+  "title": "The webdriver container is stopped",
+  "file": "webdriver-stop.yaml",
+  "sha256": "236d6eb8656f021696ad68d8829bcb417c19f24ccafdfaaadb95c7cb6fc258a2",
+  "fault": "webdriver-stop",
+  "fault_title": "Webdriver container stopped",
+  "params": {
+   "container": "genlayer-node-webdriver"
+  },
+  "duration_s": 0,
+  "one_shot": true,
+  "hard_limit_s": 720,
+  "expect": {
+   "recover_within_s": 420,
+   "detect_within_s": 360,
+   "max_failed_submissions": 0
+  },
+  "risk": "low"
+ },
+ "started_at": "2027-01-15T08:00:10Z",
+ "guards": [
+  {
+   "id": "named",
+   "status": "pass",
+   "detail": "experiment named explicitly: webdriver-stop",
+   "overridable": false,
+   "overridden": false
+  },
+  {
+   "id": "consent",
+   "status": "pass",
+   "detail": "--i-understand given",
+   "overridable": false,
+   "overridden": false
+  },
+  {
+   "id": "epoch",
+   "status": "pass",
+   "detail": "epoch 3; next epoch no earlier than in 19h 00m",
+   "overridable": false,
+   "overridden": false
+  },
+  {
+   "id": "activity",
+   "status": "pass",
+   "detail": "no GenVM work in flight and no submissions in 10 s",
+   "overridable": false,
+   "overridden": false
+  },
+  {
+   "id": "baseline",
+   "status": "pass",
+   "detail": "steady state holds (2 probe(s))",
+   "overridable": false,
+   "overridden": false
+  }
+ ],
+ "epoch": {
+  "epoch": 3,
+  "start": 1799982000,
+  "end": 0,
+  "min_duration_s": 86400,
+  "next_epoch_earliest": 1800068400,
+  "selectable": true,
+  "selectable_count": 3
+ },
+ "plan": {
+  "inject": [
+   "docker stop -t 10 genlayer-node-webdriver"
+  ],
+  "rollback": [
+   "docker start genlayer-node-webdriver",
+   "(compose_up_if_missing) recreate the webdriver from the kit's compose file if it is gone"
+  ]
+ },
+ "deadman": {
+  "unit": "glv-chaos-deadman-20270115T080000Z-webdriver-stop",
+  "fires_after_s": 780,
+  "script": "/var/lib/glv-chaos/20270115T080000Z-webdriver-stop/rollback.sh",
+  "armed": true
+ },
+ "rollback": {
+  "ran": true,
+  "steps": [
+   {
+    "step": "start the webdriver container if it is stopped",
+    "ok": true,
+    "detail": "rc=0"
+   },
+   {
+    "step": "recreate the webdriver from the kit's compose file if it is gone",
+    "ok": true,
+    "detail": "container exists"
+   }
+  ],
+  "clean": true,
+  "detail": "webdriver running"
+ },
+ "result": {
+  "verdict": "FAIL",
+  "checks": [
+   {
+    "id": "self-heal",
+    "ok": false,
+    "detail": "steady state 430.0 s after the fault, restored by rollback (limit 420 s, by self-healing)"
+   },
+   {
+    "id": "detect",
+    "ok": true,
+    "detail": "first kit detection after 310.0 s (limit 360 s) by prometheus_alert:WebdriverContainerMissing"
+   },
+   {
+    "id": "submissions",
+    "ok": true,
+    "detail": "failed consensus submissions: 0"
+   }
+  ],
+  "time_to_detect_s": 310.0,
+  "detected_by": {
+   "prometheus_alert:WebdriverContainerMissing": 310.0
+  },
+  "harness_saw_fault_at_s": 0.0,
+  "time_to_recover_s": 10.0,
+  "recovered_by": "rollback",
+  "outage_s": 430.0,
+  "rollback_at_s": 420.0,
+  "node_down_s": 0.0,
+  "max_blocks_behind": null,
+  "consensus_submissions": {
+   "total": 0,
+   "failed": 0,
+   "method": "delta of genlayer_node_consensus_submit_total by outcome"
+  },
+  "strike_risk": {
+   "level": "low",
+   "reasons": [
+    "no failed submissions, no downtime, never far behind"
+   ]
+  },
+  "aborted": null
+ },
+ "ended_at": "2027-01-15T08:07:50Z",
+ "timeline": [
+  {
+   "t_s": 0.0,
+   "at": "2027-01-15T08:00:10Z",
+   "event": "deadman-armed",
+   "detail": "systemd fires the rollback script after 780 s"
+  },
+  {
+   "t_s": 0.0,
+   "at": "2027-01-15T08:00:10Z",
+   "event": "inject",
+   "detail": "ok: stop the webdriver container"
+  },
+  {
+   "t_s": 0.0,
+   "at": "2027-01-15T08:00:10Z",
+   "event": "fault-visible",
+   "detail": "webdriver=exited"
+  },
+  {
+   "t_s": 310.0,
+   "at": "2027-01-15T08:05:20Z",
+   "event": "detected",
+   "detail": "prometheus_alert:WebdriverContainerMissing"
+  },
+  {
+   "t_s": 420.0,
+   "at": "2027-01-15T08:07:10Z",
+   "event": "rollback",
+   "detail": "no self-healing within 420 s: repairing"
+  },
+  {
+   "t_s": 420.0,
+   "at": "2027-01-15T08:07:10Z",
+   "event": "rollback-step",
+   "detail": "ok: start the webdriver container if it is stopped"
+  },
+  {
+   "t_s": 420.0,
+   "at": "2027-01-15T08:07:10Z",
+   "event": "rollback-step",
+   "detail": "ok: recreate the webdriver from the kit's compose file if it is gone"
+  },
+  {
+   "t_s": 460.0,
+   "at": "2027-01-15T08:07:50Z",
+   "event": "recovered",
+   "detail": "steady state held for 30 s (by rollback)"
+  },
+  {
+   "t_s": 460.0,
+   "at": "2027-01-15T08:07:50Z",
+   "event": "deadman-disarmed",
+   "detail": "rc=0"
+  },
+  {
+   "t_s": 460.0,
+   "at": "2027-01-15T08:07:50Z",
+   "event": "verify",
+   "detail": "clean: webdriver running"
+  }
+ ],
+ "samples": [
+  {
+   "t_s": 0.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 10.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 20.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 30.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 40.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 50.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 60.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 70.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 80.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 90.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 100.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 110.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 120.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 130.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 140.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 150.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 160.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 170.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 180.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 190.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 200.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 210.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 220.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 230.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 240.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 250.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 260.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 270.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 280.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 290.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 300.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 310.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 320.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 330.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 340.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 350.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 360.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 370.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 380.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 390.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 400.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 410.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 420.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "exited",
+     "ok": false,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 430.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "healthy",
+     "ok": true,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 440.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "healthy",
+     "ok": true,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 450.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "healthy",
+     "ok": true,
+     "detail": ""
+    }
+   }
+  },
+  {
+   "t_s": 460.0,
+   "probes": {
+    "node_active": {
+     "value": "active",
+     "ok": true,
+     "detail": ""
+    },
+    "webdriver": {
+     "value": "healthy",
+     "ok": true,
+     "detail": ""
+    }
+   }
+  }
+ ],
+ "exit_code": 1,
+ "_note": "SIMULATED: produced by tests/fakehost.py, not by a live validator."
+}

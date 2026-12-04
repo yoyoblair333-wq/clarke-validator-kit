@@ -1,0 +1,8 @@
+#!/bin/bash
+# shellcheck source=/dev/null
+. "$(dirname "$0")/_log"
+case "$*" in
+  "-o -4 addr show docker0") echo "4: docker0    inet 127.0.0.1/8 scope host docker0" ;;
+  "-o route get "*) echo "$4 dev lo src 127.0.0.1 uid 0" ;;
+esac
+exit 0

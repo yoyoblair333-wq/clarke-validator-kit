@@ -1,0 +1,29 @@
+name: clock-skew
+title: The system clock jumps 45 seconds ahead
+description: >
+  Pauses NTP and moves the system clock 45 s forward for 5 minutes. Rollback sets the clock
+  from a reference taken against the boot-time clock (CLOCK_BOOTTIME, which a clock change does
+  not move), then turns NTP back on if it was on. Needs --allow-clock-skew as well as
+  --i-understand.
+risk: high
+fault:
+  type: clock-skew
+  duration_s: 300
+  params: {skew_s: 45}
+steady_state:
+  - {probe: node_active}
+  - {probe: clock_offset_s, max: 5}
+  - {probe: blocks_behind, max: 5}
+during: [node_active]
+detectors:
+  - {doctor: host.clock}
+  - {prometheus_alert: HostClockNotSynchronised}
+expect:
+  recover_within_s: 60
+  max_failed_submissions: 0
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 600}
+abort_if: {node_down_s: 30, blocks_behind: 100}
+learn: >
+  Whether the node keeps validating with a skewed clock and whether anything in your
+  monitoring notices. The GenLayer docs state no clock requirement; this measures it.

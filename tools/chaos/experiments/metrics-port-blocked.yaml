@@ -1,0 +1,30 @@
+name: metrics-port-blocked
+title: Monitoring containers lose the metrics port (the ufw incident)
+description: >
+  Drops traffic from Docker's private range (172.16.0.0/12) to the node's metrics port, which
+  is what the kit's SSH-only ufw did to the Alloy container: logs kept arriving, metrics
+  silently stopped. The rule sits at the top of INPUT, so it reproduces the symptom even after
+  the ufw fix is in place. The node itself is not affected.
+risk: low
+fault:
+  type: metrics-block
+  duration_s: 600
+  params: {source: 172.16.0.0/12}
+steady_state:
+  - {probe: node_active}
+  - {probe: metrics_local}
+  - {probe: metrics_via_bridge}
+during: [node_active, metrics_local]
+detectors:
+  - {prometheus_alert: GenLayerMetricsEndpointDown}
+  - {prometheus_alert: MonitoringTargetDown}
+expect:
+  recover_within_s: 120
+  detect_within_s: 420
+observe: {interval_s: 10, stable_for_s: 30}
+limits: {hard_limit_s: 900}
+abort_if: {node_down_s: 30}
+learn: >
+  Whether anything tells you when metrics stop. glv-doctor reads ufw rules, not raw iptables,
+  so it is expected NOT to see this; a Prometheus on host networking is not affected either.
+  If no detector fires, that is the finding.

@@ -1,0 +1,16 @@
+#!/bin/bash
+# A rule list in a file: "-I CHAIN 1 rule..." prepends, "-D CHAIN rule..." removes one exact match, "-S CHAIN" lists.
+# shellcheck source=/dev/null
+. "$(dirname "$0")/_log"
+f="$GLV_CHAOS_MOCK/$(basename "$0").rules"; touch "$f"
+op="$1"; chain="$2"
+case "$op" in
+  -I) shift 3; line="$chain $*"; { echo "$line"; cat "$f"; } > "$f.new"; mv "$f.new" "$f" ;;
+  -D) shift 2; line="$chain $*"
+      n=$(grep -nxF -- "$line" "$f" | head -n1 | cut -d: -f1)
+      [ -n "$n" ] || { echo "Bad rule (does a matching rule exist in that chain?)." >&2; exit 1; }
+      sed -i "${n}d" "$f" ;;
+  -S) echo "-P $chain ACCEPT"; grep "^$chain " "$f" | sed 's/^/-A /' ;;
+  *) exit 2 ;;
+esac
+exit 0

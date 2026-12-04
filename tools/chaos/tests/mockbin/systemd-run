@@ -1,0 +1,11 @@
+#!/bin/bash
+# shellcheck source=/dev/null
+. "$(dirname "$0")/_log"
+# Record the dead-man command so a test can play "the timer fired".
+timer=0; for a in "$@"; do [[ "$a" == --on-active=* ]] && timer=1; [ "$a" = -- ] && break; done
+if [ "$timer" = 1 ]; then
+  seen=0; cmd=()
+  for a in "$@"; do [ "$seen" = 1 ] && cmd+=("$a"); [ "$a" = -- ] && seen=1; done
+  printf '%s\n' "${cmd[@]}" > "$GLV_CHAOS_MOCK/deadman.cmd"
+fi
+echo "Running timer as unit: x"
