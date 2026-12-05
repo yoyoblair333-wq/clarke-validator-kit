@@ -26,7 +26,11 @@ def main():
     with vm.activate():
         sender = create_address("docs-sender")
         vm.sender = sender
-        shex = sender.as_hex if hasattr(sender, "as_hex") else str(sender)
+        if isinstance(sender, (bytes, bytearray)):  # create_address() returns 20 raw bytes (amendment 1)
+            from eth_utils import to_checksum_address
+            shex = to_checksum_address("0x" + bytes(sender).hex())
+        else:
+            shex = sender.as_hex if hasattr(sender, "as_hex") else str(sender)
         out["sender"] = shex
 
         def sub(a):

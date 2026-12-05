@@ -76,6 +76,8 @@ def judge(expect, obs, sender=None):
     if "is_none" in expect:
         return v is None
     if "len" in expect:
+        if isinstance(v, dict) and set(v) == {"$hex"}:  # bytes: count bytes, not dict keys (amendment 1)
+            return len(v["$hex"]) // 2 == expect["len"]
         return isinstance(v, (list, dict, str)) and len(v) == expect["len"]
     if "dict_eq_sender" in expect:
         return v == {sender: expect["dict_eq_sender"]}
