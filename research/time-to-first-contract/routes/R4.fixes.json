@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "G1",
+  "blocker": "B1",
+  "apply_at": "S08",
+  "op": "insert_before",
+  "why": "same as R2 B4: tests/integration/test_football_bets.py:7 imports `default_account`, which genlayer-test 0.29.2 (kept by `pip install genlayer-test[sim]`, which only adds the extras) does not export, so nothing is collected",
+  "step": {
+   "id": "G1",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0
+   },
+   "cmd": "sed -i 's/^from gltest import get_contract_factory, default_account$/from gltest import get_contract_factory, get_default_account\\ndefault_account = get_default_account()/' tests/integration/test_football_bets.py && sed -n 7,8p tests/integration/test_football_bets.py"
+  }
+ }
+]

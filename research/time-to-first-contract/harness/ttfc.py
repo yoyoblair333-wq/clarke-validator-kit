@@ -111,6 +111,7 @@ def run_pty(cmd, cwd, env, timeout, password, log):
                          start_new_session=True, close_fds=True)
     os.close(slave)
     buf, answered_at, prompts = b"", 0, []
+    seen_pw = None
     t0 = time.monotonic()
     last_out = time.monotonic()
     while True:
@@ -143,6 +144,19 @@ def run_pty(cmd, cwd, env, timeout, password, log):
             except OSError:
                 pass
             break
+        # a password prompt can sit under a spinner that never stops redrawing (amendment 3): answer it
+        # once it has been on screen for 1.5 s, even if the output never goes quiet
+        since = clean(buf[answered_at:].decode("utf-8", "replace"))
+        mpw = re.search(r"\? [^\n]*password[^\n]*:", since, re.I)
+        if mpw and seen_pw is None:
+            seen_pw = time.monotonic()
+        if mpw and seen_pw is not None and time.monotonic() - seen_pw > 1.5 and time.monotonic() - last_out <= 0.6:
+            os.write(master, (password + "\r").encode())
+            prompts.append({"t": round(time.monotonic() - t0, 2), "prompt": mpw.group(0).strip()[:160], "answered": "password", "under_spinner": True})
+            answered_at = len(buf)
+            seen_pw = None
+            last_out = time.monotonic()
+            continue
         # prompt detection on output that arrived after the last answer and has gone quiet
         if time.monotonic() - last_out > 0.6:
             tail = clean(buf[answered_at:].decode("utf-8", "replace"))
@@ -154,6 +168,7 @@ def run_pty(cmd, cwd, env, timeout, password, log):
             elif pending and re.search(r"\((y/n|Y/n|y/N)\)", last):
                 ans, kind = "y\r", "yes"
             if ans:
+                seen_pw = None
                 os.write(master, ans.encode())
                 prompts.append({"t": round(time.monotonic() - t0, 2), "prompt": last.strip()[:160], "answered": kind})
                 answered_at = len(buf)
@@ -209,6 +224,7 @@ def main():
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--mode", default="A", choices=["A", "B", "NC"])
     ap.add_argument("--stop-after-stage")
+    ap.add_argument("--stop-before")
     a = ap.parse_args()
 
     route = json.load(open(os.path.join(ROOT, a.route)))
@@ -238,6 +254,9 @@ def main():
     for step in steps:
         if step["id"] in state["done"]:
             continue
+        if a.stop_before and step["id"] == a.stop_before:
+            status = f"STOPPED before {a.stop_before}"
+            break
         if a.mode != "A" and step.get("a_run_only"):
             continue  # studionet integration-test steps are run once per route (A run) to stay in budget
         if state["elapsed"] > timebox:
