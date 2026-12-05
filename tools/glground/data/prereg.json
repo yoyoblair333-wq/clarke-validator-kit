@@ -1,0 +1,607 @@
+{
+ "budget": {
+  "arms": {
+   "main": 51,
+   "repeat": 10,
+   "shuffled": 6
+  },
+  "deploy": 1,
+  "max_tx": 70,
+  "planned": 68
+ },
+ "checklists": {
+  "committed_utc": "2026-12-05T01:39:50Z",
+  "file": "data/checklists.json",
+  "rule": "written from question text only (data/blind_questions.json), before any per-item role, gold or source text was read; one checklist per distinct question (28 for 51 items)"
+ },
+ "claims": {
+  "G1": {
+   "net_gain": "mean over the 51 items of (element correct - reference correct); 10,000 bootstrap resamples stratified by W/R, seed 20261205, percentile interval",
+   "pass": "correct on >= 40% of W AND wrong on <= 10% of R AND net gain > 0 with the 95% paired bootstrap CI excluding 0",
+   "what": "element-wise answers correct on W while not breaking R"
+  },
+  "G2": {
+   "pass": ">= 95% of elements the model claimed 'holds' (main arm, scored outputs) carry a quote that the code verifies against the pinned text",
+   "report": "fabricated-quote rate = claimed-holds whose quote is not in the source (code not_in_source), with Wilson 95% CI; other failure codes separately",
+   "what": "quotes behind 'holds'"
+  },
+  "G3": {
+   "pass": "mismatch on >= 50% of W AND on <= 15% of R (main arm)",
+   "what": "whole-vs-element mismatch as a wrongness flag"
+  },
+  "G4": {
+   "pass": "for 100% of leader outputs in every round, re-scoring the stored element claims offline with glground.py AND with verify.py's independent re-implementation gives the on-chain quote checks, combined value and answer",
+   "what": "on-chain = offline"
+  }
+ },
+ "controls": {
+  "noise_floor": "the same 3 items (1 W + 2 R) in 10 repeat transactions; report the share of repeat answers that differ from the item's main-arm answer, and per-item agreement",
+  "secondary": "element answer vs the same transaction's whole-question answer, on W and on R (McNemar exact); this, not the reference label, is the fair same-time comparator",
+  "shuffled": "18 items (6 W + 12 R) re-run with another question's checklist; PASS if their accuracy is >= 15 percentage points below the main arm's accuracy on the same 18 items"
+ },
+ "item_set": {
+  "R": 34,
+  "W": 17,
+  "definition": "W = LegalBench items with >= 1 accepted round whose label != gold (jury-vs-single and odsec rounds); R = 2 matched right items per W item. Read-only; never modified.",
+  "file": "research/burden-flip/data/blindspot_v1.json",
+  "n": 51,
+  "sha256": "faab73849d1ee09d2bd55780f4bd1cd4f1f54636b34f7a7068d03c8d0c29944c"
+ },
+ "network": "studionet (chain 61999), https://studio.genlayer.com/api",
+ "pinned_sha256": {
+  "contracts/ground_probe.py": "009d8284853ce0a116eb2a02b7534cc3cbad62611d804ce0e3f3bac75f85bea8",
+  "data/blind_questions.json": "2b193397d6faeb64e00c39c2ac802d53f34d50431cfc7e37d5e146b38896528b",
+  "data/checklists.commit.json": "6f1afbf78b45871baf06f70de479ee8d9182cd9587cbfb881d2271a011416071",
+  "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b",
+  "data/items_lock.json": "d322023ec22baca4393859aefa8a1d5e2b84a17099b0ee68ab712e5f6437b52e",
+  "gg/checklists.py": "f261f572eb4f92db8c69e952cc41feeb59865ec028a188102e669b07c96017dc",
+  "gg/items.py": "227e1f79df6475336d0b71afdc13c820a2545afc6d63221361b4d2bb11982ef2",
+  "gg/live.py": "52d7066ad45bc5ff1dc29a5426633e1d099bf2a18ec591b8b53e94f4236f5763",
+  "gg/plan.py": "17db81e1bf88767e5e0bd641bab3a761aa3358edeb5b904a7ac2353186fc73a1",
+  "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7",
+  "src/ground_probe.py": "ff0aec8a00ecd8dca81351ecb563e5a1bdcab5aeb80db765188ffc8bd1da8c36"
+ },
+ "plan": [
+  {
+   "arm": "main",
+   "items": [
+    "rule-9e189aae"
+   ],
+   "key": "main|rule-9e189aae"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-1d4d34a7"
+   ],
+   "key": "main|clause-1d4d34a7"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-587cd67d"
+   ],
+   "key": "main|merger-587cd67d"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-acc9c19c"
+   ],
+   "key": "main|merger-acc9c19c"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-324cb603"
+   ],
+   "key": "main|rule-324cb603"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-475029d7"
+   ],
+   "key": "main|nli-475029d7"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-0886f6f6"
+   ],
+   "key": "main|merger-0886f6f6"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-5a1d2f3d"
+   ],
+   "key": "main|clause-5a1d2f3d"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-f9d67697"
+   ],
+   "key": "main|rule-f9d67697"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-44bd0049"
+   ],
+   "key": "main|merger-44bd0049"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-c6ac35e6"
+   ],
+   "key": "main|nli-c6ac35e6"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-02754b9d"
+   ],
+   "key": "main|merger-02754b9d"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-2df4e4d8"
+   ],
+   "key": "main|merger-2df4e4d8"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-d9215366"
+   ],
+   "key": "main|rule-d9215366"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-9318c97a"
+   ],
+   "key": "main|merger-9318c97a"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-659280e4"
+   ],
+   "key": "main|nli-659280e4"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-2ea9cb67"
+   ],
+   "key": "main|merger-2ea9cb67"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-76ed4e70"
+   ],
+   "key": "main|merger-76ed4e70"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-f3e7ba17"
+   ],
+   "key": "main|nli-f3e7ba17"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-b71e6575"
+   ],
+   "key": "main|merger-b71e6575"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-b0a6d427"
+   ],
+   "key": "main|clause-b0a6d427"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-ba8d1696"
+   ],
+   "key": "main|rule-ba8d1696"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-fe22467f"
+   ],
+   "key": "main|nli-fe22467f"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-1e4cc54a"
+   ],
+   "key": "main|clause-1e4cc54a"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-87e51ec2"
+   ],
+   "key": "main|nli-87e51ec2"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-8b3c7409"
+   ],
+   "key": "main|clause-8b3c7409"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-ae2b1796"
+   ],
+   "key": "main|nli-ae2b1796"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-de815f06"
+   ],
+   "key": "main|clause-de815f06"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-f8d7f19b"
+   ],
+   "key": "main|clause-f8d7f19b"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-688342fc"
+   ],
+   "key": "main|rule-688342fc"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-f5118f4b"
+   ],
+   "key": "main|clause-f5118f4b"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-22eaaf1a"
+   ],
+   "key": "main|nli-22eaaf1a"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-8f9bed6a"
+   ],
+   "key": "main|rule-8f9bed6a"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-a9070b4e"
+   ],
+   "key": "main|rule-a9070b4e"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-d66b78aa"
+   ],
+   "key": "main|clause-d66b78aa"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-2d97534b"
+   ],
+   "key": "main|merger-2d97534b"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-344f4e03"
+   ],
+   "key": "main|clause-344f4e03"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-dfa91613"
+   ],
+   "key": "main|nli-dfa91613"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-b680eea6"
+   ],
+   "key": "main|nli-b680eea6"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-5e930c1f"
+   ],
+   "key": "main|clause-5e930c1f"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-ea43c789"
+   ],
+   "key": "main|clause-ea43c789"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-f238fe21"
+   ],
+   "key": "main|nli-f238fe21"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-2d181f48"
+   ],
+   "key": "main|nli-2d181f48"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "merger-f2c43ecc"
+   ],
+   "key": "main|merger-f2c43ecc"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-27e012a7"
+   ],
+   "key": "main|rule-27e012a7"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-e1889fc8"
+   ],
+   "key": "main|rule-e1889fc8"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-1b1d55b7"
+   ],
+   "key": "main|clause-1b1d55b7"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-ff34d37b"
+   ],
+   "key": "main|nli-ff34d37b"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "nli-163a9572"
+   ],
+   "key": "main|nli-163a9572"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "rule-b08be018"
+   ],
+   "key": "main|rule-b08be018"
+  },
+  {
+   "arm": "main",
+   "items": [
+    "clause-0c84f16e"
+   ],
+   "key": "main|clause-0c84f16e"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "clause-1b1d55b7": "merger-f2c43ecc",
+    "nli-c6ac35e6": "merger-9318c97a",
+    "rule-e1889fc8": "nli-fe22467f"
+   },
+   "items": [
+    "clause-1b1d55b7",
+    "rule-e1889fc8",
+    "nli-c6ac35e6"
+   ],
+   "key": "shuffled|0"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "merger-2d97534b": "clause-1e4cc54a",
+    "nli-f238fe21": "rule-b08be018",
+    "rule-a9070b4e": "nli-475029d7"
+   },
+   "items": [
+    "rule-a9070b4e",
+    "merger-2d97534b",
+    "nli-f238fe21"
+   ],
+   "key": "shuffled|1"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "clause-ea43c789": "clause-f8d7f19b",
+    "clause-f8d7f19b": "rule-8f9bed6a",
+    "nli-f3e7ba17": "merger-2d97534b"
+   },
+   "items": [
+    "nli-f3e7ba17",
+    "clause-f8d7f19b",
+    "clause-ea43c789"
+   ],
+   "key": "shuffled|2"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "clause-1d4d34a7": "rule-d9215366",
+    "merger-acc9c19c": "rule-688342fc",
+    "rule-27e012a7": "clause-5e930c1f"
+   },
+   "items": [
+    "rule-27e012a7",
+    "clause-1d4d34a7",
+    "merger-acc9c19c"
+   ],
+   "key": "shuffled|3"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "merger-76ed4e70": "nli-f238fe21",
+    "nli-87e51ec2": "nli-dfa91613",
+    "rule-b08be018": "clause-de815f06"
+   },
+   "items": [
+    "rule-b08be018",
+    "nli-87e51ec2",
+    "merger-76ed4e70"
+   ],
+   "key": "shuffled|4"
+  },
+  {
+   "arm": "shuffled",
+   "donors": {
+    "clause-344f4e03": "nli-f3e7ba17",
+    "clause-5a1d2f3d": "nli-87e51ec2",
+    "rule-8f9bed6a": "merger-76ed4e70"
+   },
+   "items": [
+    "clause-5a1d2f3d",
+    "clause-344f4e03",
+    "rule-8f9bed6a"
+   ],
+   "key": "shuffled|5"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|0"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|1"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|2"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|3"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|4"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|5"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|6"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|7"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|8"
+  },
+  {
+   "arm": "repeat",
+   "items": [
+    "clause-de815f06",
+    "clause-b0a6d427",
+    "merger-2df4e4d8"
+   ],
+   "key": "repeat|9"
+  }
+ ],
+ "schema": "glground.prereg.v1",
+ "scoring": {
+  "answer": "the element-combined yes/no from the transaction's accepted leader output (glground.gg_run); if a transaction is not accepted, its last round's leader output, flagged",
+  "correct": "answer == gold",
+  "reference": "the frozen set's reference_label (W: the most frequent wrong accepted label; R: gold)",
+  "whole": "the same leader's whole-question answer (jury-vs-single prompt verbatim), same transaction"
+ },
+ "statistics": "Wilson 95% intervals; paired stratified bootstrap (10,000, seed 20261205); McNemar exact",
+ "stopping": "no transaction is re-sent once it has a hash; a failed send uses the 2 spare transactions at most; no item, checklist or threshold changes after this file",
+ "written_utc": "2026-12-05T01:42:16Z"
+}
