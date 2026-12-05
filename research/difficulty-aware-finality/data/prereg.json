@@ -1,0 +1,45 @@
+{
+ "study": "difficulty-aware-finality",
+ "written_utc": "2026-12-05T00:45:00Z",
+ "written_before": "any score, threshold, split result, bootstrap or on-chain call in this study was computed. Read beforehand: the READMEs and summary.json of the cited kit studies, and the per-source base rates of proposal_correct and the abstain flag in peer-prediction-scoring data/items.csv (jvs 18/97 wrong, jbr 1/97, pmr 48/83, mlc 0/62). No threshold below was tuned on these.",
+ "author": "3books / ForeignRiches Capital, Clarke validator operator",
+ "question": "Can a contract decide BEFORE finality which verdicts are safe to finalize fast, so that among the verdicts it finalizes the error rate is at most a pre-set alpha, with a distribution-free guarantee, while routing the rest to UNKNOWN / longer window / escalation?",
+ "data": {
+  "units": "consensus rounds with a gold label and a leader proposal: peer-prediction-scoring items.csv + reports.csv (339 rounds: jury-vs-single jvs, judge-bias-replication jbr, prediction-market-resolution pmr, multilingual-consensus mlc) plus every replicate-od-security 'judge' round in which a leader returned yes/no (odsec). Inputs are byte copies, SHA-256 in data/inputs/SOURCES.json.",
+  "population": "rounds whose proposal the majority accepted: a > d, where a = 1 (leader) + validators voting agree and d = validators voting disagree. Only these verdicts can become final; rounds the majority rejects rotate the leader under every rule compared here.",
+  "verdict_error": "1 if the leader's proposal is wrong against gold (pps proposal_correct = 0; odsec: leader answer != gold).",
+  "family": "paraphrase / re-run family: jvs and odsec: LegalBench item id; jbr: case (all manipulations and orders, same correct party); mlc: case (all languages and modes); pmr: question id. Used for re-run agreement, grouped splits and cluster bootstrap.",
+  "timestamps": "tx creation time: receipts-atlas created_ts for pps rounds, mlc sent_at, odsec receipt created_at."
+ },
+ "signals_all_gold_free_and_available_before_finality": {
+  "a, d": "agree (incl. leader) and disagree seat counts of the round",
+  "k, j": "re-run agreement: k = number of other transactions in the same family and the same data half, j = how many of their leader proposals differ from this round's proposal (normalised label). Stands for the contract running k independent leader re-executions or paraphrases.",
+  "abstain": "1 if the proposal is not a substantive answer (UNKNOWN / INVALID), from pps abstain flag; odsec 0",
+  "appeal": "1 if round index > 0 (the transaction already had a rejected or appealed round)"
+ },
+ "scores": {
+  "M1_primary_fixed": "integer, ppm, no fitting: v = d*10^6 // (a+d); r = j*10^6 // k if k > 0 else 150000; score = min(10^6, 2v + r + 300000*abstain + 200000*appeal)",
+  "B1_vote_only": "score = min(10^6, 2v)  (the vote split alone)",
+  "B0_unanimity_rule": "finalize iff d = 0 (no calibration; today's informal 'unanimous = safe' rule)",
+  "B2_finalize_all": "finalize every accepted round (Optimistic Democracy without appeal)",
+  "M2_learned_secondary": "ridge logistic regression (L2 = 1, standardized features) on a fit fold = train-half families with SHA-256(family) mod 5 in {0,1}; features v, r, missing-r indicator, abstain, appeal, source-task prior error and leader-address prior error (both shrunk to the pooled rate with 5 pseudo-rounds, from the fit fold only). Calibrated on the remaining train-half families. Grid = fit-fold quantiles 30%,35%,...,100% of its score.",
+  "M1_mondrian_secondary": "M1 calibrated separately per source contract; a source with no calibration rounds is never finalized fast (ABSTAIN)."
+ },
+ "calibration_rule": "Learn-then-Test fixed-sequence testing. Grid for M1/B1: lambda = 0, 50000, ..., 1000000 in ascending order. For each lambda: m = calibration rounds with score <= lambda, k = wrong among them, p = P(Binomial(m, alpha) <= k) computed exactly in integers. Walk the grid in order; stop at the first lambda with p > delta; the chosen threshold is the last lambda that passed (none passed -> ABSTAIN on everything). Decision for a new round: FINALIZE iff score <= threshold, else ABSTAIN (UNKNOWN / longer window / escalate). Guarantee (exchangeable calibration and test): with probability >= 1 - delta over the calibration set, P(verdict wrong | finalized) <= alpha. delta = 0.10. alpha = 0.05 primary, 0.10 secondary.",
+ "splits": {
+  "S_time": "rounds sorted by creation time; calibration = earliest 50%, test = rest (primary)",
+  "S_study": "calibration = jbr + pmr + mlc; test = jvs + odsec (deliberate task shift)",
+  "S_random": "500 random 50/50 splits grouped by family (seeded SHA-256), all rounds"
+ },
+ "hypotheses": [
+  {"id": "H1", "what": "guarantee + useful coverage, held out in time", "test": "S_time, M1, alpha 0.05", "pass": "error among finalized test rounds <= 0.05 AND coverage (finalized / accepted test rounds) >= 0.25"},
+  {"id": "H1b", "what": "validity under exchangeability", "test": "S_random, M1, alpha 0.05 and 0.10", "pass": "mean finalized test error over splits <= alpha (both alphas); the share of splits whose test error exceeds alpha is reported (it includes test-sample noise, so it is not expected to be <= delta)"},
+  {"id": "H2", "what": "beats the vote split alone at the same target", "test": "S_time, alpha 0.05: coverage(M1) - coverage(B1), both LTT-calibrated; 95% CI by family-cluster bootstrap of the test half (thresholds fixed), 2,000 resamples", "pass": "difference > 0 with CI excluding 0 AND M1 error <= alpha. Also reported: the unanimity rule B0 and finalize-all B2 (error and coverage)."},
+  {"id": "H3", "what": "guarantee under task shift", "test": "S_study, M1, alpha 0.05", "pass": "error among finalized test rounds <= 0.05. author_prior: I expect this to FAIL because calibration contracts (jbr, mlc near 0% error) do not represent legal-reading difficulty; the M1-Mondrian variant is reported as the remedy (it should abstain rather than break)."},
+  {"id": "H4", "what": "on chain = offline", "test": "GenVM contract recomputes thresholds from SHA-256-pinned calibration sets and scores + decisions for held-out rounds from integer features on studionet", "pass": "100% identical thresholds, scores and decisions"},
+  {"id": "C1", "what": "shuffled-score null gives no gain", "test": "S_time, alpha 0.05: M1 scores randomly permuted within calibration and within test (200 seeded shuffles)", "pass": "mean null coverage minus B1 coverage <= 0.02, and the null's mean finalized error (over shuffles that finalize anything) <= alpha + 0.02"},
+  {"id": "C2", "what": "calibration / difficulty tracking", "test": "S_time test half: M1 error rate by score tertile; M2 Brier score vs the base-rate predictor", "pass": "M1 tertile error rates non-decreasing AND M2 Brier skill > 0 (descriptive, reported either way)"}
+ ],
+ "budget": {"studionet_transactions_cap": 80, "planned": "<= 30", "rate": "<= 25 requests/min (>= 2.6 s spacing), custom User-Agent, resumable", "key_role": "difffinal"},
+ "reporting": "every hypothesis reported with its pre-set threshold and verdict, failures included; thresholds and weights are not changed after results"
+}
