@@ -1,0 +1,558 @@
+{
+ "item": 63,
+ "title": "Deep appeal paths, forced on studionet",
+ "network": {
+  "name": "studionet",
+  "chain_id": 61999,
+  "rpc": "https://studio.genlayer.com/api"
+ },
+ "simulator": {
+  "repo": "genlayerlabs/genlayer-fee-distribution-simulator",
+  "commit": "101c31e",
+  "f_b01_vector_sha256": "d9f3a988a0c59951fa4680ab331e27ff421e0196a7a6178d412226f75e73ba7e",
+  "attribution_py_sha256": "fc1f2d97e5bef00907dae1b3a70d1d9d56dd56a1735b0a038bb3493a4ae858a6"
+ },
+ "studio": {
+  "repo": "genlayerlabs/genlayer-studio",
+  "tag": "v0.123.6",
+  "commit": "41c7366"
+ },
+ "to_sim": {
+  "path": "research/gas-simulator-scenarios/scripts/to_sim.py",
+  "sha256": "5d4312590deb9fde2f253481fec9f6c367ee0c716a83e91c2d7e88b496cef733",
+  "git_blob_note": "loaded by path, never copied or edited"
+ },
+ "contracts": [
+  "lab_fast",
+  "lab_jury",
+  "lab_timeouts"
+ ],
+ "contract_source": "contracts/fee_lab_deep.py",
+ "key_roles": [
+  "deep-appeal-sender",
+  "deep-appeal-funder-a",
+  "deep-appeal-funder-b"
+ ],
+ "budget": {
+  "target_signed_transactions": 60,
+  "hard_cap_signed_transactions": 70,
+  "counted": "every signed transaction: deploys, contract writes and appeals; faucet calls are logged separately"
+ },
+ "scenarios": [
+  {
+   "name": "S06r",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "agree",
+   "args": [],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0
+    ],
+    "appeal_rounds": 1
+   },
+   "steps": [
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Failed"
+     ]
+    ]
+   },
+   "description": "negative control: re-run of S06 (validator appeal, outcome kept)",
+   "max_tries": 3
+  },
+  {
+   "name": "S07r",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "flag",
+   "args": [
+    "$S07r"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0
+    ],
+    "appeal_rounds": 1
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "S07r",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "set",
+     "switch": "S07r",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Successful",
+      "Accepted"
+     ]
+    ]
+   },
+   "description": "negative control: re-run of S07 (validator appeal, outcome flipped)",
+   "max_tries": 3
+  },
+  {
+   "name": "D2",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "agree",
+   "args": [],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0,
+     0
+    ],
+    "appeal_rounds": 2
+   },
+   "steps": [
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    },
+    {
+     "op": "await_decision",
+     "decision_id": 2
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 2,
+     "value": 20000,
+     "use_quote": true
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Failed",
+      "Validator Appeal Failed"
+     ]
+    ]
+   },
+   "description": "D2: chained validator appeals, the first fails and the second, on the same result, fails",
+   "max_tries": 3
+  },
+  {
+   "name": "D1",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "flag",
+   "args": [
+    "$D1"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0,
+     0
+    ],
+    "appeal_rounds": 2
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "D1",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    },
+    {
+     "op": "await_decision",
+     "decision_id": 2
+    },
+    {
+     "op": "set",
+     "switch": "D1",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 2,
+     "value": 20000,
+     "use_quote": true
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Failed",
+      "Validator Appeal Successful",
+      "Accepted"
+     ]
+    ]
+   },
+   "description": "D1: chained validator appeals, the first fails and the second, on the same result, succeeds",
+   "max_tries": 3
+  },
+  {
+   "name": "D5",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "flag",
+   "args": [
+    "$D5"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0
+    ],
+    "appeal_rounds": 1
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "D5",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-funder-a",
+     "decision_id": 1,
+     "value": 20000
+    },
+    {
+     "op": "await_decision",
+     "decision_id": 2
+    },
+    {
+     "op": "set",
+     "switch": "D5",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-funder-b",
+     "decision_id": 2,
+     "value": 200000000000000000,
+     "use_quote": true
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Failed",
+      "Validator Appeal Successful",
+      "Accepted"
+     ]
+    ],
+    "distinct_appealers": 2
+   },
+   "description": "D5: the D1 chain with the first appeal funded by funder A (inside the sender's one funded appeal round) and the second by funder B (beyond it)",
+   "max_tries": 3
+  },
+  {
+   "name": "P1",
+   "group": "fast",
+   "contract": "lab_fast",
+   "method": "flag",
+   "args": [
+    "$P1"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0,
+     0
+    ],
+    "appeal_rounds": 2
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "P1",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "ACCEPTED"
+     ]
+    },
+    {
+     "op": "set",
+     "switch": "P1",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    },
+    {
+     "op": "await_rounds",
+     "n": 3
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 2,
+     "value": 20000,
+     "refusal_is_result": true
+    }
+   ],
+   "qualify": {
+    "attempts_any_of": [
+     [
+      "Accepted",
+      "Validator Appeal Successful",
+      "Accepted"
+     ]
+    ],
+    "expect_refusal": true
+   },
+   "description": "P1: the spec's literal D1 order (a successful validator appeal, then a second appeal on the recomputed result); both stacks forbid it, so the expected result is a refusal",
+   "max_tries": 1
+  },
+  {
+   "name": "D3",
+   "group": "slow",
+   "contract": "lab_jury",
+   "method": "jury",
+   "args": [
+    "$D3a",
+    "$D3b"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     0,
+     0,
+     0
+    ],
+    "appeal_rounds": 2
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "D3a",
+     "parity": 0
+    },
+    {
+     "op": "set",
+     "switch": "D3b",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "UNDETERMINED"
+     ]
+    },
+    {
+     "op": "set",
+     "switch": "D3a",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-funder-a",
+     "decision_id": 1,
+     "value": 20000
+    },
+    {
+     "op": "await_decision",
+     "decision_id": 2
+    },
+    {
+     "op": "set",
+     "switch": "D3b",
+     "parity": 1
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-funder-b",
+     "decision_id": 2,
+     "value": 20000,
+     "use_quote": true
+    }
+   ],
+   "qualify": {
+    "contains_in_order": [
+     [
+      "Undetermined"
+     ],
+     [
+      "Leader Appeal Successful"
+     ],
+     [
+      "Validator Timeout Appeal Successful",
+      "Validators Timeout Appeal Failed"
+     ]
+    ]
+   },
+   "description": "D3: Undetermined, a leader appeal whose replay ends in a validators timeout, then a validator jury appeal on that timeout",
+   "max_tries": 3
+  },
+  {
+   "name": "D4",
+   "group": "slow",
+   "contract": "lab_timeouts",
+   "method": "stall_if",
+   "args": [
+    "$D4"
+   ],
+   "fees": {
+    "leader": 100,
+    "validator": 200,
+    "rotations": [
+     1,
+     1
+    ],
+    "appeal_rounds": 1
+   },
+   "steps": [
+    {
+     "op": "set",
+     "switch": "D4",
+     "parity": 0
+    },
+    {
+     "op": "send"
+    },
+    {
+     "op": "await",
+     "statuses": [
+      "LEADER_TIMEOUT"
+     ]
+    },
+    {
+     "op": "set",
+     "switch": "D4",
+     "parity": 1
+    },
+    {
+     "op": "sleep",
+     "seconds": 8
+    },
+    {
+     "op": "check_leader_timeout_committee"
+    },
+    {
+     "op": "appeal",
+     "role": "deep-appeal-sender",
+     "decision_id": 1,
+     "value": 20000
+    }
+   ],
+   "qualify": {
+    "contains_in_order": [
+     [
+      "Leader Timeout"
+     ],
+     [
+      "Leader Timeout Appeal Successful"
+     ]
+    ]
+   },
+   "description": "D4: a leader timeout, then a leader-timeout appeal sent later (8 s after the decision, once the surviving committee is stored) with one funded rotation per round",
+   "max_tries": 3
+  }
+ ],
+ "D6": {
+  "status": "dropped before any transaction",
+  "reason": "Studio v0.123.6 exposes no funded recomputation; see PREREG.md"
+ },
+ "contract_sha256": "5b12f088133ffd1e7512c4ea6b35e6c20968e45af929ef222396cff473f0e905"
+}
