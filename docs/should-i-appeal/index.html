@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Should I appeal? A GenLayer appeal calculator (Part 4)</title>
+<style>
+:root{--ink:#1d2330;--mut:#5b6474;--line:#d9dee7;--bg:#f7f8fa;--card:#fff;--acc:#2f5bd3;--ok:#1e7a46;--no:#b3261e;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--ink:#e7eaf0;--mut:#a3abb9;--line:#343b48;--bg:#14171c;--card:#1c2027;--acc:#8fb0ff;--ok:#6fd39a;--no:#ff8a80;--warn:#ffcc66}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 4px}
+p.lede{color:var(--mut);margin:0 0 18px;max-width:760px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mut)}
+input[type=number],select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:20px}
+.kpi small{color:var(--mut)}
+.verdict{font-size:18px;font-weight:600;padding:10px 12px;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
+.yes{color:var(--ok)}.no{color:var(--no)}.warn{color:var(--warn)}
+.cite{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.meter{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--line),var(--line));margin:14px 0 4px}
+.meter .q{position:absolute;top:-4px;width:4px;height:22px;background:var(--acc);border-radius:2px}
+.meter .t{position:absolute;top:-6px;width:2px;height:26px;background:var(--no)}
+.meter .t2{position:absolute;top:-6px;width:2px;height:26px;background:var(--warn)}
+.legend{font-size:12px;color:var(--mut)}
+button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+details{margin-top:6px}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Should I appeal?</h1>
+<p class="lede">A plain-language calculator for GenLayer appellants, built on the closed-form results of <em>Multi-Agent Appeal Games in Aggregate Disambiguation Systems</em> (Part 4 of GenLayerLabs Research's series, August 2026). It runs entirely in this page: nothing is loaded or sent anywhere. Every number names the theorem and page it comes from. It is a model, not advice: read the limits at the bottom.</p>
+
+<section id="s-appeal">
+<h2>1. Is this appeal worth it to me?</h2>
+<p class="cite">Payoff: Part 4 eq. (1) p.11. Break-even belief: Prop D.5 eq. (4) p.15; Cor C.3 p.13. Cash check: Prop D.5 p.15.</p>
+<div class="grid">
+ <div><label for="q">How sure are you the appeal will be judged successful? <span id="qv"></span></label><input id="q" type="range" min="0" max="1" step="0.01" value="0.7"></div>
+ <div><label for="B">Bond at this appeal (GEN)</label><input id="B" type="number" value="100" min="0" step="any"></div>
+ <div><label for="ret">What a successful appeal pays back</label>
+  <select id="ret"><option value="0.5">1.5× the bond (Part 4 §F.2 p.19)</option><option value="1.5" selected>2.5× the bond (docs @264e880)</option><option value="custom">custom net reward ζ</option></select></div>
+ <div><label for="zeta">Net reward ζ (profit per unit of bond)</label><input id="zeta" type="number" value="1.5" min="0" step="any"></div>
+ <div><label for="f">Induced-work funding paid with the bond (GEN)</label><input id="f" type="number" value="0" min="0" step="any"></div>
+ <div><label for="m0">Other costs: gas, time, monitoring (GEN)</label><input id="m0" type="number" value="0" min="0" step="any"></div>
+ <div><label for="lam">Cost of locking the bond (fraction of bond)</label><input id="lam" type="number" value="0" min="0" step="any"></div>
+ <div><label for="x">Value to you of a re-check, whatever the result (GEN)</label><input id="x" type="number" value="0" step="any"></div>
+ <div><label for="V">Value to you only if the verdict flips (GEN)</label><input id="V" type="number" value="0" min="0" step="any"></div>
+ <div><label for="K">Cash you can lock up now (GEN)</label><input id="K" type="number" value="500" min="0" step="any"></div>
+</div>
+<div class="meter" id="meter" aria-hidden="true"><div class="t" id="mt"></div><div class="t2" id="mt2"></div><div class="q" id="mq"></div></div>
+<div class="legend">Blue: your belief. Red: break-even at the selected return. Amber: break-even at the other reading.</div>
+<div class="out">
+ <div class="kpi"><small>Break-even belief</small><b id="o-qstar"></b><small id="o-band"></small></div>
+ <div class="kpi"><small>Expected value of appealing</small><b id="o-U"></b><small>GEN, risk-neutral</small></div>
+ <div class="kpi"><small>Cash needed now</small><b id="o-need"></b><small id="o-aff"></small></div>
+ <div class="kpi"><small>Break-even at the other reading</small><b id="o-other"></b><small id="o-otherl"></small></div>
+</div>
+<div class="verdict" id="o-verdict"></div>
+</section>
+
+<section id="s-ladder">
+<h2>2. Can I afford the next rungs?</h2>
+<p class="cite">Validator-appeal juries and bonds B = n′W: table p.15 and Fig. 2 p.6. The last bond locks about 109.9× the first (p.15). The 2/3-style threshold does not change with the rung, but the cash needed does (§F.2 p.19).</p>
+<div class="grid">
+ <div><label for="W">Per-validator fee unit W (GEN)</label><input id="W" type="number" value="2" min="0" step="any"></div>
+ <div><label for="Kl">Cash you can lock up (GEN)</label><input id="Kl" type="number" value="1000" min="0" step="any"></div>
+ <div><label for="fl">Funding paid with each bond (GEN)</label><input id="fl" type="number" value="0" min="0" step="any"></div>
+</div>
+<table id="t-ladder"><thead><tr><th>Rung</th><th>Appeal jury n′</th><th>Bond n′W</th><th>Within your cash?</th></tr></thead><tbody></tbody></table>
+<p class="cite" id="o-rung"></p>
+</section>
+
+<section id="s-entry">
+<h2>3. Will someone else appeal (or will we all)?</h2>
+<p class="cite">First-valid-transaction entry game, Theorem D.2 p.14 (Definition D.1 p.14). Uniform ordering is the paper's reduced form, not a sequencer fact (p.14).</p>
+<div class="grid">
+ <div><label for="N">Likely appellants N (including you)</label><input id="N" type="number" value="10" min="2" step="1"></div>
+ <div><label for="v">Value each gets if anyone appeals (v)</label><input id="v" type="number" value="1" min="0" step="any"></div>
+ <div><label for="s">Extra expected prize for the first valid appeal (s)</label><input id="s" type="number" value="0.3" min="0" step="any"></div>
+ <div><label for="g">Cost every submitter pays, first or not (g)</label><input id="g" type="number" value="0.4" min="0" step="any"></div>
+</div>
+<button id="fill">Fill s and v from section 1</button> <span class="cite">s = max(0, U − x), v = max(0, x): a modelling shortcut, see the guide.</span>
+<div class="out">
+ <div class="kpi"><small>Regime</small><b id="o-reg"></b><small id="o-regl"></small></div>
+ <div class="kpi"><small>Each submits with probability</small><b id="o-p"></b></div>
+ <div class="kpi"><small>Nobody appeals</small><b id="o-none"></b></div>
+ <div class="kpi"><small>At least one other person appeals</small><b id="o-oth"></b></div>
+ <div class="kpi"><small>If you submit, you are first</small><b id="o-win"></b></div>
+ <div class="kpi"><small>Expected wasted (redundant) submissions</small><b id="o-red"></b></div>
+</div>
+</section>
+
+<section id="s-avail">
+<h2>4. How likely is it that anyone can post this bond?</h2>
+<p class="cite">A_N(B) = 1 − P(K &lt; B)^N, Prop D.5 eq. (5) p.15, under the paper's illustrative lognormal capital (median 100W, σ = 1; S1.2 p.21). An upper bound on appeal probability from capital alone; it is not a capital audit.</p>
+<div class="grid">
+ <div><label for="Ba">Bond B</label><input id="Ba" type="number" value="200" min="0" step="any"></div>
+ <div><label for="Na">Potential appellants N</label><input id="Na" type="number" value="5" min="1" step="1"></div>
+ <div><label for="med">Median liquid capital</label><input id="med" type="number" value="100" min="0" step="any"></div>
+ <div><label for="sig">Log-scale spread σ</label><input id="sig" type="number" value="1" min="0" step="any"></div>
+</div>
+<div class="out"><div class="kpi"><small>At least one can post the bond</small><b id="o-A"></b></div><div class="kpi"><small>One given actor cannot</small><b id="o-below"></b></div></div>
+</section>
+
+<section id="s-cred">
+<h2>5. "Successful" is not the same as "corrected"</h2>
+<p class="cite">Corrective credibility χ = a·c and 1 − χ = (1 − a) + a(1 − c), Prop E.7 p.17 (Definition E.6 p.17). Protocol success compares outcome categories; it is not agreement with the population reference (eq. (1) note p.11; Remark B.2 p.12; §F.3 p.19).</p>
+<div class="grid">
+ <div><label for="a">Share of wrong verdicts that get an appeal (a)</label><input id="a" type="number" value="0.6" min="0" max="1" step="any"></div>
+ <div><label for="c">Share of those appeals that correct the error (c)</label><input id="c" type="number" value="0.75" min="0" max="1" step="any"></div>
+</div>
+<div class="out">
+ <div class="kpi"><small>Wrong verdicts eventually corrected (χ)</small><b id="o-chi"></b></div>
+ <div class="kpi"><small>Lost because nobody appealed</small><b id="o-f1"></b></div>
+ <div class="kpi"><small>Lost although someone appealed</small><b id="o-f2"></b></div>
+</div>
+</section>
+
+<section id="s-design">
+<h2>6. For protocol designers</h2>
+<p class="cite">Calibrated reward R = ((1 − q*)B + m)/q*, Theorem C.2 eq. (3) p.13; regret of a wrong threshold under uniform belief κ/2·(t − q*)², Prop C.4 p.13.</p>
+<div class="grid">
+ <div><label for="qt">Target threshold q*</label><input id="qt" type="number" value="0.4" min="0" max="1" step="any"></div>
+ <div><label for="Bd">Bond B</label><input id="Bd" type="number" value="100" min="0" step="any"></div>
+ <div><label for="md">Appellant cost m</label><input id="md" type="number" value="0" min="0" step="any"></div>
+ <div><label for="kap">Planner slope κ</label><input id="kap" type="number" value="2" min="0" step="any"></div>
+ <div><label for="tt">Threshold actually implemented t</label><input id="tt" type="number" value="0.6667" min="0" max="1" step="any"></div>
+</div>
+<div class="out">
+ <div class="kpi"><small>Net reward that implements q*</small><b id="o-R"></b><small id="o-Rz"></small></div>
+ <div class="kpi"><small>One-cell regret of using t instead of q*</small><b id="o-reg2"></b></div>
+</div>
+</section>
+
+<section>
+<h2>Limits</h2>
+<p>The theorems assume a risk-neutral appellant, a known belief, uniform transaction ordering among simultaneous appellants and independent capital. Clarke's live values for the fee unit W, the funding, the appeal window and the number of appeals a transaction allows are not built in; on studionet a transaction accepted at most two appeals. Part 4 reads the success return as 1.5× the bond; GenLayer's docs at commit 264e880 say 2.5×, and the retired third deployment paid 2.5×. The calculator shows both. See <code>LIMITATIONS.md</code> and <code>GUIDE.md</code> next to this file.</p>
+<p class="cite">Calculator v1.0.0 · test vectors pre-registered before the code · the same functions run in <code>calc.py</code> and are checked against this page by <code>verify.py</code>.</p>
+</section>
+</main>
+
+<script id="calc-core">
+/* CALC-CORE-BEGIN */
+var SIA = (function () {
+  "use strict";
+  var LADDER_RUNGS = 8, FIRST_NORMAL = 5, BISECTION_STEPS = 100;
+  var ZETA_PART4 = 0.5, ZETA_DOCS = 1.5;
+  function CalcError(code) { this.code = code; }
+  function num(d, k, def) {
+    var v = (d[k] === undefined || d[k] === null) ? def : d[k];
+    if (v === undefined || v === null) throw new CalcError("MISSING_" + k.toUpperCase());
+    v = Number(v);
+    if (!isFinite(v)) throw new CalcError("NOT_FINITE");
+    return v;
+  }
+  function nonneg(d, k, def) { var v = num(d, k, def === undefined ? 0 : def); if (v < 0) throw new CalcError("NEGATIVE_INPUT"); return v; }
+  function posB(d, k) { var v = num(d, k || "B"); if (!(v > 0)) throw new CalcError("B_NOT_POSITIVE"); return v; }
+  function prob(d, k, code) { var v = num(d, k); if (v < 0 || v > 1) throw new CalcError(code || "PROB_OUT_OF_RANGE"); return v; }
+  function intAtLeast(d, k, lo) { var v = num(d, k); if (v !== Math.floor(v) || v < lo) throw new CalcError("N_TOO_SMALL"); return v; }
+
+  function payoffTerms(d) {
+    var B = posB(d), zeta = nonneg(d, "zeta"), m0 = nonneg(d, "m0"), lam = nonneg(d, "lam"),
+        f = nonneg(d, "f"), V = nonneg(d, "V"), x = num(d, "x", 0);
+    return [B, zeta, m0, lam, x, f, V];
+  }
+  function band(qs) { return qs <= 0 ? "always" : (qs >= 1 ? "never" : "depends"); }
+  function threshold(d) {
+    var t = payoffTerms(d), B = t[0], zeta = t[1], m0 = t[2], lam = t[3], x = t[4], f = t[5], V = t[6];
+    var qs = (B * (1 + lam) + m0 + f - x) / (B * (1 + zeta) + V);
+    return { q_star: qs, band: band(qs) };
+  }
+  function expectedValue(d) {
+    var t = payoffTerms(d), B = t[0], zeta = t[1], m0 = t[2], lam = t[3], x = t[4], f = t[5], V = t[6];
+    var q = prob(d, "q", "Q_OUT_OF_RANGE");
+    var U = q * zeta * B - (1 - q) * B + x + q * V - m0 - lam * B - f;
+    return { U: U };
+  }
+  function decide(d) {
+    var t = threshold(d), u = expectedValue(d), B = posB(d), f = nonneg(d, "f"), K = nonneg(d, "K");
+    var need = B + f, affordable = K >= need, worthwhile = u.U > 0;
+    return { q_star: t.q_star, band: t.band, U: u.U, capital_needed: need, affordable: affordable,
+             worthwhile: worthwhile, appeal: affordable && worthwhile };
+  }
+  function calibratedReward(d) {
+    var q = num(d, "q_target");
+    if (!(q > 0 && q < 1)) throw new CalcError("Q_OUT_OF_RANGE");
+    var B = posB(d), m = nonneg(d, "m");
+    var R = ((1 - q) * B + m) / q;
+    return { R: R, zeta: R / B };
+  }
+  function misspecRegret(d) {
+    var kappa = num(d, "kappa");
+    if (!(kappa > 0)) throw new CalcError("NEGATIVE_INPUT");
+    var t = prob(d, "t", "Q_OUT_OF_RANGE"), q = prob(d, "q_star", "Q_OUT_OF_RANGE");
+    return { regret: kappa / 2 * Math.pow(t - q, 2) };
+  }
+  function ladder() {
+    var out = [], n = FIRST_NORMAL;
+    for (var i = 0; i < LADDER_RUNGS; i++) { out.push(n + 2); n = 2 * n + 1; }
+    var ratio = out[out.length - 1] / out[0];
+    return { ladder: out, ratio: ratio, ratio_1dp: Math.floor(ratio * 10 + 0.5) / 10, ratio_0dp: Math.floor(ratio + 0.5) };
+  }
+  function affordRung(d) {
+    var K = nonneg(d, "K"), W = num(d, "W");
+    if (!(W > 0)) throw new CalcError("B_NOT_POSITIVE");
+    var f = nonneg(d, "f"), best = 0, jury = 0, bond = 0, rungs = ladder().ladder;
+    for (var i = 0; i < rungs.length; i++) {
+      var b = rungs[i] * W;
+      if (b + f <= K) { best = i + 1; jury = rungs[i]; bond = b; }
+    }
+    return { max_rung: best, max_jury: jury, bond: bond };
+  }
+  function ratioFn(p, N) {
+    if (p === 0) return 1;
+    if (p === 1) return 1 / N;
+    return -Math.expm1(N * Math.log1p(-p)) / (N * p);
+  }
+  function advantage(p, N, v, s, g) { return v * Math.pow(1 - p, N - 1) - g + s * ratioFn(p, N); }
+  function entry(d) {
+    var N = intAtLeast(d, "N", 2), v = nonneg(d, "v"), s = nonneg(d, "s"), g = nonneg(d, "g");
+    if (!(v + s > 0)) throw new CalcError("V_PLUS_S_NOT_POSITIVE");
+    var p, regime;
+    if (g >= v + s) { p = 0; regime = "none"; }
+    else if (g <= s / N) { p = 1; regime = "full"; }
+    else {
+      var lo = 0, hi = 1;
+      for (var i = 0; i < BISECTION_STEPS; i++) {
+        var mid = (lo + hi) / 2;
+        if (advantage(mid, N, v, s, g) > 0) lo = mid; else hi = mid;
+      }
+      p = (lo + hi) / 2; regime = "interior";
+    }
+    var noAppeal, others, redundant;
+    if (p === 1) { noAppeal = 0; others = 1; redundant = N - 1; }
+    else {
+      var L = Math.log1p(-p);
+      noAppeal = Math.exp(N * L);
+      redundant = N * p + Math.expm1(N * L);
+      others = -Math.expm1((N - 1) * L);
+    }
+    return { regime: regime, p: p, no_appeal: noAppeal, redundant: redundant,
+             redundant_over_N: redundant / N, others_appeal: others, win_if_submit: ratioFn(p, N) };
+  }
+  function allpay(d) { var N = intAtLeast(d, "N", 2), s = nonneg(d, "s"); return { mean_bid: s / N, total: s }; }
+  function erfc(t) {
+    if (t < 0) return 2 - erfc(-t);
+    if (t < 3) {
+      var term = t, total = t, n = 0;
+      while (n < 200) {
+        n += 1;
+        term = term * 2 * t * t / (2 * n + 1);
+        total += term;
+        if (term < 1e-17 * total) break;
+      }
+      return 1 - 2 / Math.sqrt(Math.PI) * Math.exp(-t * t) * total;
+    }
+    var k = t, m = 80;
+    while (m >= 1) { k = t + (m / 2) / k; m -= 1; }
+    return Math.exp(-t * t) / (Math.sqrt(Math.PI) * k);
+  }
+  function normCdf(z) { return 0.5 * erfc(-z / Math.sqrt(2)); }
+  function availability(d) {
+    var B = posB(d), N = intAtLeast(d, "N", 1), median = num(d, "median", 100), sigma = num(d, "sigma", 1);
+    if (!(median > 0 && sigma > 0)) throw new CalcError("B_NOT_POSITIVE");
+    var below = normCdf(Math.log(B / median) / sigma);
+    return { A: 1 - Math.pow(below, N), below_one: below };
+  }
+  function credibility(d) {
+    var a = prob(d, "a"), c = prob(d, "c");
+    return { chi: a * c, fail_no_appeal: 1 - a, fail_not_corrected: a * (1 - c) };
+  }
+  function credibilityCounts(d) {
+    var E = num(d, "E"), A = num(d, "A"), C = num(d, "C");
+    var ok = E > 0 && A > 0 && C >= 0 && C <= A && A <= E && E === Math.floor(E) && A === Math.floor(A) && C === Math.floor(C);
+    if (!ok) throw new CalcError("COUNTS_INVALID");
+    return { a_hat: A / E, c_hat: C / A, chi_hat: C / E };
+  }
+  var FUNCTIONS = { threshold: threshold, expected_value: expectedValue, decide: decide,
+    calibrated_reward: calibratedReward, misspec_regret: misspecRegret, ladder: ladder,
+    afford_rung: affordRung, entry: entry, allpay: allpay, availability: availability,
+    credibility: credibility, credibility_counts: credibilityCounts };
+  function run(fn, inp) {
+    var d = {}; for (var k in (inp || {})) d[k] = inp[k];
+    try { return FUNCTIONS[fn](d); }
+    catch (e) { if (e instanceof CalcError) return { error: e.code }; throw e; }
+  }
+  return { run: run, ZETA_PART4: ZETA_PART4, ZETA_DOCS: ZETA_DOCS, VERSION: "1.0.0" };
+})();
+/* CALC-CORE-END */
+</script>
+<script>
+(function () {
+  if (typeof document === "undefined") return;
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return Number($(id).value); }
+  function pct(x) { return (100 * x).toFixed(1) + "%"; }
+  function g4(x) { return Number(x.toPrecision(4)).toString(); }
+  function set(id, t, cls) { var e = $(id); e.textContent = t; e.className = cls || ""; }
+  function appeal() {
+    var ret = $("ret").value;
+    if (ret !== "custom") $("zeta").value = ret;
+    $("zeta").disabled = ret !== "custom";
+    var zeta = val("zeta");
+    var inp = { q: val("q"), B: val("B"), zeta: zeta, f: val("f"), m0: val("m0"), lam: val("lam"), x: val("x"), V: val("V"), K: val("K") };
+    $("qv").textContent = "(" + pct(inp.q) + ")";
+    var r = SIA.run("decide", inp);
+    if (r.error) { set("o-verdict", "Check the inputs: " + r.error, "verdict no"); return null; }
+    set("o-qstar", r.band === "depends" ? pct(r.q_star) : (r.band === "always" ? "any belief" : "none"));
+    set("o-band", r.band === "always" ? "your private value alone covers the costs" : (r.band === "never" ? "costs exceed what success can pay" : "appeal only if you are surer than this"));
+    set("o-U", g4(r.U), r.U > 0 ? "yes" : "no");
+    set("o-need", g4(r.capital_needed));
+    set("o-aff", r.affordable ? "you have enough" : "you do not have enough", r.affordable ? "yes" : "no");
+    var otherZ = zeta === SIA.ZETA_PART4 ? SIA.ZETA_DOCS : SIA.ZETA_PART4;
+    var o = SIA.run("threshold", { B: inp.B, zeta: otherZ, f: inp.f, m0: inp.m0, lam: inp.lam, x: inp.x, V: inp.V });
+    set("o-other", o.error ? "-" : pct(Math.min(Math.max(o.q_star, 0), 1)));
+    set("o-otherl", "if success pays " + (1 + otherZ) + "× the bond");
+    var verdict = r.appeal ? "Under this model: appeal. Your expected gain is positive and you can post the charge."
+      : (!r.worthwhile ? "Under this model: do not appeal. Your belief is at or below break-even."
+      : "Worth it on paper, but you cannot post bond + funding right now.");
+    set("o-verdict", verdict, "verdict " + (r.appeal ? "yes" : (r.worthwhile ? "warn" : "no")));
+    function clamp(x) { return Math.min(Math.max(x, 0), 1); }
+    $("mq").style.left = "calc(" + (100 * inp.q) + "% - 2px)";
+    $("mt").style.left = (100 * clamp(r.q_star)) + "%";
+    $("mt2").style.left = (100 * clamp(o.error ? 0 : o.q_star)) + "%";
+    return { inp: inp, r: r };
+  }
+  function lad() {
+    var L = SIA.run("ladder", {}).ladder, W = val("W"), K = val("Kl"), f = val("fl");
+    var rr = SIA.run("afford_rung", { K: K, W: W, f: f });
+    var tb = $("t-ladder").tBodies[0]; tb.innerHTML = "";
+    for (var i = 0; i < L.length; i++) {
+      var tr = document.createElement("tr"), b = L[i] * W, ok = !rr.error && i + 1 <= rr.max_rung;
+      [String(i + 1), String(L[i]), g4(b), ok ? "yes" : "no"].forEach(function (t, j) {
+        var td = document.createElement("td"); td.textContent = t; if (j === 3) td.className = ok ? "yes" : "no"; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+    $("o-rung").textContent = rr.error ? ("Check the inputs: " + rr.error) :
+      (rr.max_rung ? "Your cash covers rungs 1 to " + rr.max_rung + " (jury " + rr.max_jury + ", bond " + g4(rr.bond) + "). Ratio last/first bond: " + SIA.run("ladder", {}).ratio_1dp + "×." : "Your cash does not cover even the first rung (7W + funding).");
+  }
+  function ent() {
+    var r = SIA.run("entry", { N: val("N"), v: val("v"), s: val("s"), g: val("g") });
+    if (r.error) { set("o-reg", r.error, "no"); return; }
+    var lbl = { none: "nobody submits (g ≥ v + s)", full: "everyone submits (g ≤ s/N)", interior: "mixed: both missed and duplicate appeals are possible" };
+    set("o-reg", r.regime); set("o-regl", lbl[r.regime]);
+    set("o-p", pct(r.p)); set("o-none", pct(r.no_appeal)); set("o-oth", pct(r.others_appeal));
+    set("o-win", pct(r.win_if_submit)); set("o-red", g4(r.redundant));
+  }
+  function av() {
+    var r = SIA.run("availability", { B: val("Ba"), N: val("Na"), median: val("med"), sigma: val("sig") });
+    if (r.error) { set("o-A", r.error, "no"); return; }
+    set("o-A", pct(r.A)); set("o-below", pct(r.below_one));
+  }
+  function cr() {
+    var r = SIA.run("credibility", { a: val("a"), c: val("c") });
+    if (r.error) { set("o-chi", r.error, "no"); return; }
+    set("o-chi", pct(r.chi)); set("o-f1", pct(r.fail_no_appeal)); set("o-f2", pct(r.fail_not_corrected));
+  }
+  function des() {
+    var r = SIA.run("calibrated_reward", { q_target: val("qt"), B: val("Bd"), m: val("md") });
+    set("o-R", r.error ? r.error : g4(r.R)); set("o-Rz", r.error ? "" : "= " + g4(r.zeta) + "× the bond; returned in total: " + g4(1 + r.zeta) + "×");
+    var m = SIA.run("misspec_regret", { kappa: val("kap"), t: val("tt"), q_star: val("qt") });
+    set("o-reg2", m.error ? m.error : g4(m.regret));
+  }
+  function all() { appeal(); lad(); ent(); av(); cr(); des(); }
+  $("fill").addEventListener("click", function () {
+    var a = appeal(); if (!a) return;
+    $("s").value = g4(Math.max(0, a.r.U - a.inp.x)); $("v").value = g4(Math.max(0, a.inp.x)); ent();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", all); });
+  all();
+})();
+</script>
+</body>
+</html>
