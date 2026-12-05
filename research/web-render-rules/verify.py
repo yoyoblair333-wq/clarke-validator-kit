@@ -117,7 +117,7 @@ def score(rules, runs, local=None):
     for rid, spec in sorted(rules["rules"].items()):
         rs = runs.get(rid)
         if not rs:
-            out[rid] = {"verdict": "NO_RECORD", "checks": []}
+            out[rid] = {"verdict": "DIFFERS", "checks": [{"passed": False, "note": "no record"}]}
             continue
         obs = rs[-1]
         lob = (local or {}).get(rid, [None])[-1]
@@ -180,6 +180,7 @@ def derive():
         "transactions": [{"name": st["name"], "tx": st.get("tx"), "status": st.get("status"),
                           "result": st.get("result"), "error": bool(st.get("error"))} for st in txs],
         "transaction_count": len(txs),
+        "final_status": {r["name"]: r["status"] for r in json.load(open(P("data", "studionet", "tx_status.json")))["rows"]},
     }
 
 

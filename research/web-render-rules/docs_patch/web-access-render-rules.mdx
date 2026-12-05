@@ -1,0 +1,20 @@
+### What `render` returns
+
+`gl.nondet.web.render` loads the page in a headless Chromium and hands your contract what that browser sees. A few rules decide what arrives:
+
+- **`mode='text'`** is the body's `innerText`. Each line is trimmed, runs of spaces, tabs and no-break spaces become one space, and blank lines collapse to one.
+- **`mode='html'`** is `document.body.innerHTML`: the body only. The `<title>`, `<meta>` tags and JSON-LD in `<head>` are not included. If you need them, fetch the page with `gl.nondet.web.get` instead.
+- **The page counts as loaded at `DOMContentLoaded`.** Content a script adds later is missing unless you pass `wait_after_loaded` (for example `"5s"`). The wait is capped at 60 seconds; longer values are cut to 60.
+- **The page load times out after 30 seconds.**
+- **The browser window is 960 × 540.** Responsive sites show their tablet layout, and screenshots are 960 × 540 PNGs.
+- **Only `http` and `https` URLs are allowed.** Other schemes raise `SCHEMA_FORBIDDEN` before any request is made.
+- **A failed load raises `gl.nondet.NondetException`** with the cause `WEBPAGE_LOAD_FAILED` when the page status is outside 200-299 and 304. The exception's context holds the `status` and a short `body`. Besides the page's own HTTP status, the renderer uses its own codes: `408` for the load timeout, `502` when DNS fails, `503` when the connection is refused, `495` for a certificate error, and `418` for any other navigation failure, such as a URL the browser downloads instead of showing.
+
+```python
+def read_page():
+    try:
+        return gl.nondet.web.render(url, mode="text", wait_after_loaded="5s")
+    except gl.nondet.NondetException as e:
+        # e.g. {'causes': ['WEBPAGE_LOAD_FAILED'], 'ctx': {'status': 404, 'body': '...', 'url': '...'}}
+        return "unavailable"
+```
