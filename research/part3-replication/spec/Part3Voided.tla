@@ -17,7 +17,9 @@ CONSTANTS N,            \* number of validators
           AppealSize,   \* jury size of a validator-appeal round
           MaxRound,     \* last round index
           HangMode,     \* "inline" | "sweep" | "race"     (M9)
-          RevealAppeal  \* TRUE: validator appeal allowed from Revealing (M7)
+          RevealAppeal, \* TRUE: validator appeal allowed from Revealing (M7)
+          Round0Fixed,  \* TRUE: symmetry reduction D2 (round-0 committee 1..NormalSize, leader 1)
+          Tribunals     \* FALSE: no deterministic-violation reveals (scope A2, deviation D4)
 
 V      == 1..N
 R      == 0..MaxRound
@@ -80,6 +82,7 @@ Cancel == /\ status = "Pending" /\ status' = "Canceled"
 \* M2, M3: round 0 committee with its leader
 StartRound0(l, C) ==
   /\ status = "Activated" /\ l \in C
+  /\ Round0Fixed => (C = 1..NormalSize /\ l = 1)
   /\ status' = "Proposing"
   /\ rtype' = [rtype EXCEPT ![0] = "normal"]
   /\ leader' = [leader EXCEPT ![0] = l]
@@ -120,7 +123,7 @@ LeaderReveal ==   \* M4
 Reveal(v, x) ==   \* M5, M6
   /\ status = "Revealing" /\ rtype[round] = "normal"
   /\ v \in commits[round] /\ votes[round][v] = "none"
-  /\ x \in {"agree", "disagree", "det"}
+  /\ x \in (IF Tribunals THEN {"agree", "disagree", "det"} ELSE {"agree", "disagree"})
   /\ votes' = [votes EXCEPT ![round][v] = x]
   /\ tribunal' = IF x = "det" THEN "open" ELSE tribunal
   /\ UNCHANGED <<status, prev, round, rtype, leader, cmt, commits, result,
