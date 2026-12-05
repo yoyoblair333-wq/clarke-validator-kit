@@ -1,0 +1,9 @@
+id,claim,pre_set_rule,observed,verdict
+C1,Affinity where the model sees the leader output (comparative),OR < 1 and Holm p < 0.05,"OR 1.11 [0.41, 3.02], Holm p 1.000",not met
+B1,Affinity where no model sees the leader output (blind),OR < 1 and Holm p < 0.05,"OR 0.26 [0.16, 0.43], Holm p 1.5e-08",met
+C2,Anchoring adds: OR_blind / OR_comparative,>= 1.5 and p < 0.05,"0.24 [0.08, 0.72], p 0.011",not met
+C2s,Secondary: OR_blind / OR_sighted,>= 1.5 and p < 0.05,"0.29 [0.11, 0.77], p 0.013",not met
+C3,Live top-up on gold items,gate: offline inconclusive AND power >= 0.8 within 100 tx,gate (a) False; gate (b) power 0.015,not run (gate)
+K1,"Leader-family shuffle within stratum (10,000)","null median in [0.9, 1.1]","blind null median 0.998; observed 0.264, perm p 0.0001",met
+K2,Controlled-leader placebo,95% CI includes 1,"OR 1.39 [0.40, 4.83]",met
+K3,Deterministic transactions,95% CI includes 1,"OR 1.07 [0.23, 5.09]",met
