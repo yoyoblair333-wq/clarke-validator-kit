@@ -44,7 +44,7 @@ def main(prereg, out_dir):
         url = URL[p["registry"]].format(p["name"])
         status, body = fetch(url)
         fn = f"{p['registry']}__{p['name']}.json.gz"
-        with gzip.open(os.path.join(out_dir, "raw", fn), "wb", mtime=0) as fh:
+        with gzip.GzipFile(os.path.join(out_dir, "raw", fn), "wb", mtime=0) as fh:
             fh.write(body)
         rec = {**p, "url": url, "http_status": status, "raw": "raw/" + fn,
                "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

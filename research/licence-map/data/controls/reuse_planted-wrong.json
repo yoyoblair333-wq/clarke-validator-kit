@@ -1,0 +1,69 @@
+{
+  "lint_version": "1.0",
+  "reuse_spec_version": "3.3",
+  "reuse_tool_version": "6.3.0",
+  "files": [
+    {
+      "path": "sub/bad_id.py",
+      "copyrights": [],
+      "spdx_expressions": [
+        {
+          "value": "NotARealLicence-9",
+          "is_valid": true,
+          "source": "sub/bad_id.py",
+          "source_type": "file-header"
+        }
+      ]
+    },
+    {
+      "path": "no_header.py",
+      "copyrights": [],
+      "spdx_expressions": []
+    },
+    {
+      "path": "sub/wrong_header.py",
+      "copyrights": [],
+      "spdx_expressions": [
+        {
+          "value": "MIT",
+          "is_valid": true,
+          "source": "sub/wrong_header.py",
+          "source_type": "file-header"
+        }
+      ]
+    }
+  ],
+  "non_compliant": {
+    "bad_licenses": [],
+    "deprecated_licenses": [],
+    "licenses_without_extension": [],
+    "missing_licenses": [
+      "MIT",
+      "NotARealLicence-9"
+    ],
+    "unused_licenses": [],
+    "read_errors": [],
+    "missing_copyright_info": [
+      "fixtures/planted-wrong/no_header.py",
+      "fixtures/planted-wrong/sub/bad_id.py",
+      "fixtures/planted-wrong/sub/wrong_header.py"
+    ],
+    "missing_licensing_info": [
+      "fixtures/planted-wrong/no_header.py"
+    ]
+  },
+  "summary": {
+    "used_licenses": [
+      "MIT",
+      "NotARealLicence-9"
+    ],
+    "files_total": 3,
+    "files_with_copyright_info": 0,
+    "files_with_licensing_info": 2,
+    "compliant": false
+  },
+  "recommendations": [
+    "Fix missing licenses: For at least one of the license identifiers provided by the 'SPDX-License-Identifier' tags, there is no corresponding license text file in the 'LICENSES' directory. For SPDX license identifiers, you can simply run 'reuse download --all' to get any missing ones. For custom licenses (starting with 'LicenseRef-'), you need to add these files yourself.",
+    "Fix missing copyright/licensing information: For one or more files, the tool cannot find copyright and/or licensing information. You typically do this by adding 'SPDX-FileCopyrightText' and 'SPDX-License-Identifier' tags to each file. The tutorial explains additional ways to do this: <https://reuse.software/tutorial/>"
+  ]
+}
