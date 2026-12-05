@@ -64,8 +64,8 @@ def confirm(h, limit_s=900, every_s=25):
         except Exception as e:  # not found, or a transient error
             s = {"hash": h, "status": None, "error": str(e)[:200]}
         if s.get("status") is None:
-            misses += 1  # a printed hash that is not a transaction (e.g. a code hash) is dropped after 3 looks
-        if s.get("status") in TERMINAL or misses >= 3 or time.monotonic() - t0 > limit_s:
+            misses += 1  # a printed hash that is not a transaction (e.g. a code hash) is dropped after one look (the tools print hashes only after the transaction is decided)
+        if s.get("status") in TERMINAL or misses >= 1 or time.monotonic() - t0 > limit_s:
             s["confirm_wait_s"] = round(time.monotonic() - t0, 1)
             return s
         time.sleep(every_s)

@@ -1,0 +1,715 @@
+### run=R2-A step=S13b attempt=1 kind=sh
+### cmd=gltest tests/integration/ -v -s --network studionet
+### cwd=work/genlayer-project-boilerplate source=ts:298
+### start=2026-12-05T14:10:46.566Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: https://studio.genlayer.com/api
+INFO:   Selected Network: studionet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: studionet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R2-A/work/genlayer-project-boilerplate/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R2-A/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: genlayer-test-0.29.2
+collected 14 items                                                                                                                                                                                     
+
+tests/integration/test_football_bets.py::test_football_bets_success_win FAILED
+tests/integration/test_football_bets.py::test_football_bets_draw_success FAILED
+tests/integration/test_football_bets.py::test_football_bets_unsuccess FAILED
+tests/integration/test_new_features.py::test_run_validator_exists PASSED
+tests/integration/test_new_features.py::test_run_validator_raises_without_captured PASSED
+tests/integration/test_new_features.py::test_run_validator_false_when_mocks_differ PASSED
+tests/integration/test_new_features.py::test_run_validator_true_when_mocks_agree PASSED
+tests/integration/test_new_features.py::test_run_validator_respects_leader_result_override PASSED
+tests/integration/test_new_features.py::test_run_validator_with_football_bets_skips_gracefully XFAIL (strict_eq validator uses spawn_sandbox which is unsupported in direct mode (wasi_mock))
+tests/integration/test_new_features.py::test_mock_web_intercepts_render_screenshot_call PASSED
+tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error FAILED
+tests/integration/test_new_features.py::test_exec_prompt_accepts_raw_image_bytes PASSED
+tests/integration/test_new_features.py::test_web_render_text_mode_works PASSED
+tests/integration/test_new_features.py::test_image_object_structure FAILED
+
+=============================================================================================== FAILURES ===============================================================================================
+____________________________________________________________________________________ test_football_bets_success_win ____________________________________________________________________________________
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+>           tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/genlayer_py/client/genlayer_client.py:215: in deploy_contract
+    return deploy_contract(
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:204: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f824ef3f770>
+encoded_data = '0x27241a99000000000000000000000000a049899311866ea5ebd90ffc668645b795a8b4240000000000000000000000000000000000000000000...6c662e706f696e74732e676574284164647265737328706c617965725f61646472657373292c2030290a0680000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f824ef65490>, value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: Optional[LocalAccount] = None,
+        value: int = 0,
+        sim_config: Optional[SimConfig] = None,
+    ):
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f"Consensus main contract address not found in chain config for \"{self.chain.name}\".",
+            )
+    
+        transaction = _prepare_transaction(
+            self=self,
+            sender=sender_account.address,
+            recipient=self.chain.consensus_main_contract["address"],
+            data=encoded_data,
+            value=value,
+        )
+        signed_transaction = sender_account.sign_transaction(transaction)
+        serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+        params = [serialized_transaction]
+        if sim_config is not None:
+            params.append(sim_config)
+        tx_hash = self.provider.make_request(
+            method="eth_sendRawTransaction", params=params
+        )["result"]
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        if tx_receipt.status != 1:
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted."
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0xe221af2cc0b8bf18fecb507fca34a3e53052f61a8816ff908defaf64caa30914 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:980: GenLayerError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.mark.integration
+    def test_football_bets_success_win():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:36: in load_fixture
+    return fixture()
+           ^^^^^^^^^
+tests/integration/test_football_bets.py:25: in deploy_contract
+    contract = factory.deploy()
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:126: in deploy
+    receipt = self.deploy_contract_tx(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+            tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+            tx_receipt = client.wait_for_transaction_receipt(
+                transaction_hash=tx_hash,
+                status=wait_transaction_status,
+                interval=actual_wait_interval,
+                retries=actual_wait_retries,
+            )
+            if wait_triggered_transactions:
+                triggered_transactions = tx_receipt.get("triggered_transactions", [])
+                for triggered_transaction in triggered_transactions:
+                    client.wait_for_transaction_receipt(
+                        transaction_hash=triggered_transaction,
+                        status=wait_triggered_transactions_status,
+                        interval=actual_wait_interval,
+                        retries=actual_wait_retries,
+                    )
+            return tx_receipt
+        except Exception as e:
+>           raise DeploymentError(
+                f"Failed to deploy contract {self.contract_name}: {str(e)}"
+            ) from e
+E           gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0xe221af2cc0b8bf18fecb507fca34a3e53052f61a8816ff908defaf64caa30914 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:211: DeploymentError
+___________________________________________________________________________________ test_football_bets_draw_success ____________________________________________________________________________________
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+>           tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/genlayer_py/client/genlayer_client.py:215: in deploy_contract
+    return deploy_contract(
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:204: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f824ef3f770>
+encoded_data = '0x27241a99000000000000000000000000a049899311866ea5ebd90ffc668645b795a8b4240000000000000000000000000000000000000000000...6c662e706f696e74732e676574284164647265737328706c617965725f61646472657373292c2030290a0680000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f824ef65490>, value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: Optional[LocalAccount] = None,
+        value: int = 0,
+        sim_config: Optional[SimConfig] = None,
+    ):
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f"Consensus main contract address not found in chain config for \"{self.chain.name}\".",
+            )
+    
+        transaction = _prepare_transaction(
+            self=self,
+            sender=sender_account.address,
+            recipient=self.chain.consensus_main_contract["address"],
+            data=encoded_data,
+            value=value,
+        )
+        signed_transaction = sender_account.sign_transaction(transaction)
+        serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+        params = [serialized_transaction]
+        if sim_config is not None:
+            params.append(sim_config)
+        tx_hash = self.provider.make_request(
+            method="eth_sendRawTransaction", params=params
+        )["result"]
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        if tx_receipt.status != 1:
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted."
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x93ef05bbf41b03693a991e8866e4a0a5eb28842028a163a8be2248c314eba847 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:980: GenLayerError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.mark.integration
+    def test_football_bets_draw_success():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:36: in load_fixture
+    return fixture()
+           ^^^^^^^^^
+tests/integration/test_football_bets.py:25: in deploy_contract
+    contract = factory.deploy()
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:126: in deploy
+    receipt = self.deploy_contract_tx(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+            tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+            tx_receipt = client.wait_for_transaction_receipt(
+                transaction_hash=tx_hash,
+                status=wait_transaction_status,
+                interval=actual_wait_interval,
+                retries=actual_wait_retries,
+            )
+            if wait_triggered_transactions:
+                triggered_transactions = tx_receipt.get("triggered_transactions", [])
+                for triggered_transaction in triggered_transactions:
+                    client.wait_for_transaction_receipt(
+                        transaction_hash=triggered_transaction,
+                        status=wait_triggered_transactions_status,
+                        interval=actual_wait_interval,
+                        retries=actual_wait_retries,
+                    )
+            return tx_receipt
+        except Exception as e:
+>           raise DeploymentError(
+                f"Failed to deploy contract {self.contract_name}: {str(e)}"
+            ) from e
+E           gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0x93ef05bbf41b03693a991e8866e4a0a5eb28842028a163a8be2248c314eba847 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:211: DeploymentError
+_____________________________________________________________________________________ test_football_bets_unsuccess _____________________________________________________________________________________
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+>           tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/genlayer_py/client/genlayer_client.py:215: in deploy_contract
+    return deploy_contract(
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:204: in deploy_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f824ef3f770>
+encoded_data = '0x27241a99000000000000000000000000a049899311866ea5ebd90ffc668645b795a8b4240000000000000000000000000000000000000000000...6c662e706f696e74732e676574284164647265737328706c617965725f61646472657373292c2030290a0680000000000000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f824ef65490>, value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: Optional[LocalAccount] = None,
+        value: int = 0,
+        sim_config: Optional[SimConfig] = None,
+    ):
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f"Consensus main contract address not found in chain config for \"{self.chain.name}\".",
+            )
+    
+        transaction = _prepare_transaction(
+            self=self,
+            sender=sender_account.address,
+            recipient=self.chain.consensus_main_contract["address"],
+            data=encoded_data,
+            value=value,
+        )
+        signed_transaction = sender_account.sign_transaction(transaction)
+        serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+        params = [serialized_transaction]
+        if sim_config is not None:
+            params.append(sim_config)
+        tx_hash = self.provider.make_request(
+            method="eth_sendRawTransaction", params=params
+        )["result"]
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        if tx_receipt.status != 1:
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted."
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x12f8c115a394ef2e10d2c961623d6a3dfb190a1f8eef258d3dec3523a1d54706 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:980: GenLayerError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.mark.integration
+    def test_football_bets_unsuccess():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:36: in load_fixture
+    return fixture()
+           ^^^^^^^^^
+tests/integration/test_football_bets.py:25: in deploy_contract
+    contract = factory.deploy()
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:126: in deploy
+    receipt = self.deploy_contract_tx(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ContractFactory(contract_name='FootballBets', contract_code='# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q...ef get_player_points(self, player_address: str) -> int:\n        return self.points.get(Address(player_address), 0)\n')
+args = None, account = None, consensus_max_rotations = None, wait_interval = None, wait_retries = None, wait_transaction_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>
+wait_triggered_transactions = False, wait_triggered_transactions_status = <TransactionStatus.ACCEPTED: 'ACCEPTED'>, transaction_context = None
+
+    def deploy_contract_tx(
+        self,
+        args: Optional[List[CalldataEncodable]] = None,
+        account: Optional[LocalAccount] = None,
+        consensus_max_rotations: Optional[int] = None,
+        wait_interval: Optional[int] = None,
+        wait_retries: Optional[int] = None,
+        wait_transaction_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        wait_triggered_transactions: bool = False,
+        wait_triggered_transactions_status: TransactionStatus = TransactionStatus.ACCEPTED,
+        transaction_context: Optional[TransactionContext] = None,
+    ) -> GenLayerTransaction:
+        """
+        Deploy the contract and return the transaction receipt.
+        """
+        general_config = get_general_config()
+        actual_wait_interval = (
+            wait_interval
+            if wait_interval is not None
+            else general_config.get_default_wait_interval()
+        )
+        actual_wait_retries = (
+            wait_retries
+            if wait_retries is not None
+            else general_config.get_default_wait_retries()
+        )
+        leader_only = (
+            general_config.get_leader_only()
+            if general_config.check_studio_based_rpc()
+            else False
+        )
+    
+        client = get_gl_client()
+        try:
+            sim_config = None
+            if transaction_context:
+                try:
+                    sim_config = SimConfig(**transaction_context)
+                except TypeError as e:
+                    raise ValueError(
+                        f"Invalid transaction_context keys: {sorted(transaction_context.keys())}"
+                    ) from e
+            tx_hash = client.deploy_contract(
+                code=self.contract_code,
+                args=args,
+                account=account,
+                consensus_max_rotations=consensus_max_rotations,
+                leader_only=leader_only,
+                sim_config=sim_config,
+            )
+            tx_receipt = client.wait_for_transaction_receipt(
+                transaction_hash=tx_hash,
+                status=wait_transaction_status,
+                interval=actual_wait_interval,
+                retries=actual_wait_retries,
+            )
+            if wait_triggered_transactions:
+                triggered_transactions = tx_receipt.get("triggered_transactions", [])
+                for triggered_transaction in triggered_transactions:
+                    client.wait_for_transaction_receipt(
+                        transaction_hash=triggered_transaction,
+                        status=wait_triggered_transactions_status,
+                        interval=actual_wait_interval,
+                        retries=actual_wait_retries,
+                    )
+            return tx_receipt
+        except Exception as e:
+>           raise DeploymentError(
+                f"Failed to deploy contract {self.contract_name}: {str(e)}"
+            ) from e
+E           gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0x12f8c115a394ef2e10d2c961623d6a3dfb190a1f8eef258d3dec3523a1d54706 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_factory.py:211: DeploymentError
+_______________________________________________________________________ test_web_render_screenshot_empty_bytes_causes_pil_error ________________________________________________________________________
+
+direct_vm = VMContext(_sender=b'\xdc\x18\xaa=\xb8\xbc\x91\xa6\xe3\x90\xa3^}\x08\x11$o\xf3\xab\x01', _origin=None, _contract_addres...m_mocks_hit=set(), _live_web_handler=None, _live_llm_handler=None, _gl_call_hook=None, _traces=[], _trace_enabled=True)
+direct_deploy = <function direct_deploy.<locals>._deploy at 0x7f824ebf3ce0>, visual_contract_path = '/tmp/ttfc/R2-A/tmp/pytest-of-root/pytest-1/test_web_render_screenshot_emp0/VisualContract.py'
+
+    def test_web_render_screenshot_empty_bytes_causes_pil_error(direct_vm, direct_deploy, visual_contract_path):
+        """
+        Document wasi_mock bug: mock_web screenshot handler always returns b"" as
+        image bytes regardless of what body was provided. SDK then calls
+        PIL.Image.open(BytesIO(b"")) which raises PIL.UnidentifiedImageError.
+        This is a bug/limitation in genlayer-test 0.25.0.
+        """
+        direct_vm.mock_web(r".*", {"status": 200, "body": "anything"})
+        direct_vm.mock_llm(r".*", "described")
+        contract = direct_deploy(visual_contract_path)
+    
+        with pytest.raises(Exception) as exc_info:
+            contract.describe_screenshot("https://example.com/page")
+    
+>       assert "cannot identify image file" in str(exc_info.value), (
+            f"Expected PIL UnidentifiedImageError, got: {exc_info.value}"
+        )
+E       AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+E       assert 'cannot identify image file' in "No module named 'PIL'"
+E        +  where "No module named 'PIL'" = str(ModuleNotFoundError("No module named 'PIL'"))
+E        +    where ModuleNotFoundError("No module named 'PIL'") = <ExceptionInfo ModuleNotFoundError("No module named 'PIL'") tblen=8>.value
+
+tests/integration/test_new_features.py:274: AssertionError
+_____________________________________________________________________________________ test_image_object_structure ______________________________________________________________________________________
+
+    def test_image_object_structure():
+        """
+        Confirm that gl.nondet.Image has .raw (bytes) and .pil (PIL.Image.Image) attributes.
+        This test loads the Image class directly from the cached SDK (no contract needed).
+        """
+        import io, sys, importlib.util
+        from pathlib import Path
+>       from PIL import Image as PILImage
+E       ModuleNotFoundError: No module named 'PIL'
+
+tests/integration/test_new_features.py:323: ModuleNotFoundError
+======================================================================================= short test summary info ========================================================================================
+FAILED tests/integration/test_football_bets.py::test_football_bets_success_win - gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0xe221af2cc0b8bf18fecb507fca34a3e53052f61a8816ff908defaf64caa30914 to consensus contract 0x...
+FAILED tests/integration/test_football_bets.py::test_football_bets_draw_success - gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0x93ef05bbf41b03693a991e8866e4a0a5eb28842028a163a8be2248c314eba847 to consensus contract 0x...
+FAILED tests/integration/test_football_bets.py::test_football_bets_unsuccess - gltest.exceptions.DeploymentError: Failed to deploy contract FootballBets: Transaction reverted: EVM tx 0x12f8c115a394ef2e10d2c961623d6a3dfb190a1f8eef258d3dec3523a1d54706 to consensus contract 0x...
+FAILED tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error - AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+FAILED tests/integration/test_new_features.py::test_image_object_structure - ModuleNotFoundError: No module named 'PIL'
+================================================================================ 5 failed, 8 passed, 1 xfailed in 5.74s ================================================================================
+### end=2026-12-05T14:10:54.226Z exit=1 dur_s=7.66

@@ -1,0 +1,117 @@
+### run=R3-A step=S07 attempt=1 kind=sh
+### cmd=pytest tests/direct/ -v
+### cwd=work/genlayer-project-boilerplate source=ts:143
+### start=2026-12-05T14:25:58.735Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R3-A/py/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R3-A/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: genlayer-test-0.29.2
+collected 44 items                                                                                                                                                                                     
+
+tests/direct/test_create_bet.py::test_create_bet PASSED                                                                                                                                          [  2%]
+tests/direct/test_create_bet.py::test_create_multiple_bets PASSED                                                                                                                                [  4%]
+tests/direct/test_create_bet.py::test_create_duplicate_bet_fails PASSED                                                                                                                          [  6%]
+tests/direct/test_create_bet.py::test_different_users_can_bet_same_match PASSED                                                                                                                  [  9%]
+tests/direct/test_create_bet.py::test_bet_id_is_lowercase PASSED                                                                                                                                 [ 11%]
+tests/direct/test_my_contract.py::test_create_and_read FAILED                                                                                                                                    [ 13%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_raw_dict_passthrough PASSED                                                                                                                [ 15%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_plain_json_string PASSED                                                                                                                   [ 18%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_backtick_fences PASSED                                                                                                           [ 20%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_plain_backtick_fences PASSED                                                                                                     [ 22%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_leading_trailing_whitespace PASSED                                                                                                         [ 25%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_preamble_text PASSED                                                                                                             [ 27%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_invalid_json_raises PASSED                                                                                                                 [ 29%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_stable_across_two_calls PASSED                                                                                                             [ 31%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_sort_keys_orders_alphabetically PASSED                                                                                                     [ 34%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_insertion_order_dict_same_output PASSED                                                                                                    [ 36%]
+tests/direct/test_patterns.py::TestGlVmReturn::test_isinstance_return_on_success PASSED                                                                                                          [ 38%]
+tests/direct/test_patterns.py::TestGlVmReturn::test_validator_distinguishes_return_from_error PASSED                                                                                             [ 40%]
+tests/direct/test_patterns.py::TestPartialFieldMatching::test_partial_match_ignores_analysis_field PASSED                                                                                        [ 43%]
+tests/direct/test_patterns.py::TestPartialFieldMatching::test_partial_match_team2_wins PASSED                                                                                                    [ 45%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_increment_from_zero PASSED                                                                                                               [ 47%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_increment_multiple_times PASSED                                                                                                          [ 50%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_u256_round_trip PASSED                                                                                                                   [ 52%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_u256_zero_initial PASSED                                                                                                                 [ 54%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_address_from_hex_str PASSED                                                                                                          [ 56%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_address_from_raw_bytes PASSED                                                                                                        [ 59%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_str_of_bytes_fails PASSED                                                                                                            [ 61%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_add_single_item PASSED                                                                                                          [ 63%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_add_multiple_items_same_key PASSED                                                                                              [ 65%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_different_keys_are_independent PASSED                                                                                           [ 68%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_empty_key_returns_empty_list PASSED                                                                                             [ 70%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_json_string_stored_and_retrieved PASSED                                                                                         [ 72%]
+tests/direct/test_patterns.py::TestContractStableJson::test_stable_json_same_output_twice PASSED                                                                                                 [ 75%]
+tests/direct/test_patterns.py::TestContractStableJson::test_stable_json_sorts_keys PASSED                                                                                                        [ 77%]
+tests/direct/test_resolve_bet.py::test_resolve_winning_bet PASSED                                                                                                                                [ 79%]
+tests/direct/test_resolve_bet.py::test_resolve_losing_bet_no_points PASSED                                                                                                                       [ 81%]
+tests/direct/test_resolve_bet.py::test_resolve_draw_bet PASSED                                                                                                                                   [ 84%]
+tests/direct/test_resolve_bet.py::test_resolve_already_resolved_fails PASSED                                                                                                                     [ 86%]
+tests/direct/test_resolve_bet.py::test_resolve_unfinished_game_fails PASSED                                                                                                                      [ 88%]
+tests/direct/test_resolve_bet.py::test_multiple_users_resolve_independently PASSED                                                                                                               [ 90%]
+tests/direct/test_views.py::test_empty_bets PASSED                                                                                                                                               [ 93%]
+tests/direct/test_views.py::test_empty_points PASSED                                                                                                                                             [ 95%]
+tests/direct/test_views.py::test_get_player_points_default_zero PASSED                                                                                                                           [ 97%]
+tests/direct/test_views.py::test_points_accumulate PASSED                                                                                                                                        [100%]
+
+=============================================================================================== FAILURES ===============================================================================================
+_________________________________________________________________________________________ test_create_and_read _________________________________________________________________________________________
+
+direct_vm = VMContext(_sender=b'+\xd8\x06\xc9\x7f\x0e\x00\xaf\x1a\x1f\xc32\x8f\xa7c\xa9&\x97#\xc8', _origin=None, _contract_addres...m_mocks_hit=set(), _live_web_handler=None, _live_llm_handler=None, _gl_call_hook=None, _traces=[], _trace_enabled=True)
+direct_deploy = <function direct_deploy.<locals>._deploy at 0x7f41100e8040>, direct_alice = b'+\xd8\x06\xc9\x7f\x0e\x00\xaf\x1a\x1f\xc32\x8f\xa7c\xa9&\x97#\xc8'
+
+    def test_create_and_read(direct_vm, direct_deploy, direct_alice):
+        contract = direct_deploy("contracts/my_contract.py")
+    
+        # Set the transaction sender
+        direct_vm.sender = direct_alice
+    
+        # Call write methods directly
+        contract.set_data("hello")
+    
+        # Call view methods
+>       result = contract.get_data(direct_alice)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/direct/test_my_contract.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../py/lib/python3.13/site-packages/gltest/direct/loader.py:432: in _wrapped
+    return attr(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+contracts/my_contract.py:12: in get_data
+    return self.data.get(addr, "")
+           ^^^^^^^^^^^^^^^^^^^^^^^
+../../home/.cache/gltest-direct/extracted/v0.2.16/py-lib-genlayer-std/11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v/genlayer/py/storage/tree_map.py:438: in get
+    return self._get_fn(k, lambda n: n.value, lambda: default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../home/.cache/gltest-direct/extracted/v0.2.16/py-lib-genlayer-std/11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v/genlayer/py/storage/tree_map.py:420: in _get_fn
+    if k < _Node.key:  # type: ignore
+       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Address("0x2bd806c97F0e00aF1a1fC3328fA763a9269723C8"), r = b'+\xd8\x06\xc9\x7f\x0e\x00\xaf\x1a\x1f\xc32\x8f\xa7c\xa9&\x97#\xc8'
+
+    def __gt__(self, r):
+>   	assert isinstance(r, Address)
+            ^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError
+
+../../home/.cache/gltest-direct/extracted/v0.2.16/py-lib-genlayer-std/11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v/genlayer/py/types.py:232: AssertionError
+======================================================================================= short test summary info ========================================================================================
+FAILED tests/direct/test_my_contract.py::test_create_and_read - AssertionError
+=============================================================================== 1 failed, 43 passed in 277.42s (0:04:37) ===============================================================================
+### end=2026-12-05T14:30:50.478Z exit=1 dur_s=291.74

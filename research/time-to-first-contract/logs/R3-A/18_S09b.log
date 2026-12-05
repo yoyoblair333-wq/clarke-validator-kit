@@ -1,0 +1,75 @@
+### run=R3-A step=S09b attempt=2 kind=sh
+### cmd=gltest tests/integration/test_my_contract.py -v -s --network studionet
+### cwd=work/genlayer-project-boilerplate source=fix
+### start=2026-12-05T14:34:49.730Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: https://studio.genlayer.com/api
+INFO:   Selected Network: studionet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: studionet
+INFO:   Available chains: localnet, studio_devnet, studionet, testnet_bradbury, testnet_clarke
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R3-A/py/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R3-A/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: genlayer-test-0.30.2
+collected 1 item                                                                                                                                                                                       
+
+tests/integration/test_my_contract.py::test_full_flow FAILED
+
+=============================================================================================== FAILURES ===============================================================================================
+____________________________________________________________________________________________ test_full_flow ____________________________________________________________________________________________
+
+    def test_full_flow():
+        factory = get_contract_factory("MyContract")
+        contract = factory.deploy(args=[], fees=get_gl_client().estimate_transaction_fees())
+    
+        # Write methods return transaction receipts
+        tx_receipt = contract.set_data(args=["hello"]).transact(fees=get_gl_client().estimate_transaction_fees())
+        assert tx_execution_succeeded(tx_receipt)
+    
+        # Read methods return values directly
+>       result = contract.get_data(args=[contract.address]).call()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_my_contract.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../py/lib/python3.13/site-packages/gltest/contracts/contract_functions.py:26: in call
+    return self.call_method(
+../../py/lib/python3.13/site-packages/gltest/contracts/contract.py:60: in call_method
+    return client.read_contract(
+../../py/lib/python3.13/site-packages/genlayer_py/client/genlayer_client.py:149: in read_contract
+    return read_contract(
+../../py/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:119: in read_contract
+    enc_result = self.provider.make_request(
+../../py/lib/python3.13/site-packages/genlayer_py/provider/provider.py:48: in make_request
+    self._raise_on_error(resp, method)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.provider.provider.GenLayerProvider object at 0x7fa7c3830590>
+resp = {'jsonrpc': '2.0', 'error': {'code': -32000, 'message': 'execution failed', 'data': {'receipt': {'vote': None, 'execut...0230783063454141383142613362344644664442353861613134323738663830343641364364373144436600', ...}}}, 'id': 1796481310754}
+ctx = 'gen_call'
+
+    def _raise_on_error(self, resp: dict, ctx: str) -> None:
+        if resp.get("error"):
+            err = resp.get("error", {})
+>           raise GenLayerError(
+                f"{ctx} failed (code={err.get('code', 'unknown')}): {err.get('message', 'unknown error')}"
+            )
+E           genlayer_py.exceptions.GenLayerError: gen_call failed (code=-32000): execution failed
+
+../../py/lib/python3.13/site-packages/genlayer_py/provider/provider.py:54: GenLayerError
+======================================================================================= short test summary info ========================================================================================
+FAILED tests/integration/test_my_contract.py::test_full_flow - genlayer_py.exceptions.GenLayerError: gen_call failed (code=-32000): execution failed
+========================================================================================== 1 failed in 16.50s ==========================================================================================
+### loadavg start=27.36 end=28.03 cpus=2
+### end=2026-12-05T14:35:13.866Z exit=1 dur_s=24.14

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "F1",
+  "blocker": "B1",
+  "apply_at": "S05",
+  "op": "insert_before",
+  "why": "the page's MyContract (tooling-setup.mdx:105-119) has no `# { \"Depends\": ... }` first line, which first-contract.mdx:12-14 says every contract must have; genvm-lint warns 'Missing contract dependency header' and validation fails with the misleading \"name 'gl' is not defined\". Add the header from first-contract.mdx:14",
+  "step": {
+   "id": "F1",
+   "kind": "sh",
+   "source": "fc:14",
+   "expect": {
+    "exit": 0,
+    "regex": "1jb45aa8"
+   },
+   "cmd": "sed -i '1i # { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }' contracts/my_contract.py && head -1 contracts/my_contract.py"
+  }
+ },
+ {
+  "id": "F2",
+  "blocker": "B2",
+  "apply_at": "S07",
+  "op": "insert_before",
+  "why": "the page's direct test calls get_data(direct_alice) (tooling-setup.mdx:161); direct_alice is raw bytes, not an Address, and direct mode passes it through unchanged, so TreeMap[Address, str].get fails with AssertionError in Address.__gt__. Wrap it in Address(...)",
+  "step": {
+   "id": "F2",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "get_data\\(Address\\(direct_alice\\)\\)"
+   },
+   "cmd": "sed -i 's/^    result = contract.get_data(direct_alice)$/    from genlayer import Address\\n    result = contract.get_data(Address(direct_alice))/' tests/direct/test_my_contract.py && grep -n 'get_data' tests/direct/test_my_contract.py"
+  }
+ },
+ {
+  "id": "F3",
+  "blocker": "B3",
+  "apply_at": "S09",
+  "op": "replace",
+  "why": "the page's command runs every test in tests/integration/, and the boilerplate's own tests/integration/test_football_bets.py:7 imports `default_account`, which genlayer-test 0.29.2 does not export, so collection stops before the reader's test runs. Run the reader's file only (the PREREG 7a contingency; fixing the import instead would also unblock it but would send the boilerplate's deploys)",
+  "step": {
+   "id": "S09b",
+   "kind": "sh",
+   "cmd": "gltest tests/integration/test_my_contract.py -v -s --network studionet",
+   "source": "fix",
+   "stage": "read",
+   "live": true,
+   "timeout_s": 1500,
+   "expect": {
+    "exit": 0,
+    "regex": "test_my_contract\\.py::test_full_flow PASSED"
+   }
+  }
+ },
+ {
+  "id": "F4",
+  "blocker": "B4",
+  "apply_at": "S09b",
+  "op": "insert_before",
+  "why": "Studionet charges fees and reverts a deploy sent without them (Transaction reverted ... consensus contract). genlayer-test 0.29.2, which the boilerplate pins (requirements.txt:2), has no fees parameter on deploy() or transact() at all; 0.30.2 has one. Upgrade, then pass an estimate in the test",
+  "step": {
+   "id": "F4",
+   "kind": "sh",
+   "source": "fix",
+   "timeout_s": 900,
+   "expect": {
+    "exit": 0,
+    "regex": "genlayer-test\\s+0\\.30"
+   },
+   "cmd": "pip install -U 'genlayer-test>=0.30.2' && pip list 2>/dev/null | grep -i genlayer"
+  }
+ },
+ {
+  "id": "F5",
+  "blocker": "B4",
+  "apply_at": "S09b",
+  "op": "insert_before",
+  "why": "pass fees explicitly (gltest does not estimate them itself): factory.deploy(..., fees=...) and .transact(fees=...)",
+  "step": {
+   "id": "F5",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "transact\\(fees="
+   },
+   "cmd": "sed -i -e 's/^from gltest import get_contract_factory$/from gltest import get_contract_factory\\nfrom gltest.clients import get_gl_client/' -e 's/factory.deploy(args=\\[\\])/factory.deploy(args=[], fees=get_gl_client().estimate_transaction_fees())/' -e 's/\\.transact()/.transact(fees=get_gl_client().estimate_transaction_fees())/' tests/integration/test_my_contract.py && cat tests/integration/test_my_contract.py"
+  }
+ },
+ {
+  "id": "F6",
+  "blocker": "B5",
+  "apply_at": "S09b",
+  "op": "insert_before",
+  "why": "the page's read is get_data(args=[contract.address]) (tooling-setup.mdx:229). contract.address is a hex string, so it is sent as a str and GenVM rejects it for an Address parameter (gen_call: execution failed); and it names the contract, while set_data stored the value under the sender. Read the sender's entry, typed as an address",
+  "step": {
+   "id": "F6",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "CalldataAddress\\(get_default_account\\(\\)\\.address\\)"
+   },
+   "cmd": "sed -i -e 's/^from gltest.clients import get_gl_client$/from gltest.clients import get_gl_client\\nfrom gltest import get_default_account\\nfrom genlayer_py.types import CalldataAddress/' -e 's/get_data(args=\\[contract.address\\])/get_data(args=[CalldataAddress(get_default_account().address)])/' tests/integration/test_my_contract.py && cat tests/integration/test_my_contract.py"
+  }
+ }
+]
