@@ -1,0 +1,27 @@
+diff --git a/github/open-worker.mjs b/github/open-worker.mjs
+index 0a04a65..240d13e 100644
+--- a/github/open-worker.mjs
++++ b/github/open-worker.mjs
+@@ -636,7 +636,13 @@ async function main(){
+   return verifierRun(problem,candidate);
+  }
+  try{
+-  const attestation=report.attestation||await serviceStep('isolated proof verification',freshClaim);
++  // A finished proof check is kept before the Studio reads below. A rate limit or outage in those
++  // reads then resumes from this signed result instead of running the isolated verifier again.
++  const attestation=report.attestation||report.verifiedAttestation||await serviceStep('isolated proof verification',freshClaim);
++  if(!report.attestation&&!report.verifiedAttestation&&!candidate.recoveryOnly){
++   report.verifiedAttestation=attestation;
++   await save();
++  }
+   let relatedContributions=[];
+   if(report.evidenceJSON===undefined&&!candidate.recoveryOnly){
+    const entries=(await getFile('index.json'))?.data?.entries||[];
+@@ -652,6 +658,7 @@ async function main(){
+   }
+   report.evidenceJSON=await openEvidenceJSON({attestation,problem,candidate,authorId:pr.user.id,cached:report.evidenceJSON,relatedContributions});
+   report.attestation=attestation;
++  delete report.verifiedAttestation;
+   evidenceValidated=true;
+   if(candidate.recoveryOnly){
+    if(candidate.abandonOnly){

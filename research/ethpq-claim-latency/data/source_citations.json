@@ -1,0 +1,353 @@
+[
+ {
+  "id": "R1a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/runtime.mjs",
+  "lines": [
+   25,
+   40
+  ],
+  "file_sha256": "de825d5fe82f30c80fbed13bb09764574827fbdc536be053395b721140bba2b7",
+  "excerpt": "export async function retry(fn,{wait=sleep}={}){\n for(let attempt=1;attempt<=5;attempt++){\n  try{return await fn();}\n  catch(error){\n   const limit=rpcRateLimit(error);\n   if(limit){\n    const {retryAfterSeconds,...data}=limit;\n    const guidance=retryAfterSeconds===undefined?'':` Retry after ${retryAfterSeconds} seconds.`;\n    if(retryAfterSeconds!==undefined)data.retry_after_seconds=retryAfterSeconds;\n    throw Object.assign(Error(`Studio RPC rate limit reached (${STUDIO_RATE_LIMIT_CODE}).${guidance}`),{code:STUDIO_RATE_LIMIT_CODE,data});\n   }\n   if(attempt===5)throw error;\n   await wait(1500*attempt);\n  }\n }\n}",
+  "excerpt_sha256": "565bec016414ae90597b4b04f44f874936450e34b127de5666f60f51e2748f06"
+ },
+ {
+  "id": "R1e",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/runtime.mjs",
+  "lines": [
+   100,
+   117
+  ],
+  "file_sha256": "de825d5fe82f30c80fbed13bb09764574827fbdc536be053395b721140bba2b7",
+  "excerpt": "export async function finalized(client,hash,expected){\n for(let n=0;n<240;n++){\n  const r=await retry(()=>client.getTransaction({hash}));\n  const status=studioTransactionStatus(r);\n  if(status==='FINALIZED'){\n   if(leaderReceipt(r)?.execution_result!=='SUCCESS'||r.leader_only!==false){\n    const failure=finalizedExecutionFailure(r,expected&&{...expected,hash});\n    throw failure??Error('Finalized execution failed: '+hash);\n   }\n   verifyFinalizedOutcome(r);\n   if(expected)verifyReceipt(r,{hash,...expected});return clean(r);\n  }\n  if(['UNDETERMINED','CANCELED','LEADER_TIMEOUT','VALIDATORS_TIMEOUT'].includes(status))throw Error('Transaction '+status+': '+hash);\n  await sleep(2500);\n }\n throw Error('Finality timeout: '+hash);\n}\nexport const read=async(client,address,method,args)=>normalize(await retry(()=>client.readContract({address,functionName:method,args,transactionHashVariant:'latest-final'})));",
+  "excerpt_sha256": "0e7393557d79c2a715f5016083b43012a7eab98096052b9823876102d0e267cd"
+ },
+ {
+  "id": "R1b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/research-recovery.mjs",
+  "lines": [
+   23,
+   35
+  ],
+  "file_sha256": "c30d14eff82a3bb82dca8ef6f427e88ea657e1feb7986f7280207712f9ae9bfa",
+  "excerpt": "export async function recoverResearchOperation(operation, {wait = delay, warn = console.warn} = {}) {\n const delays = [15000, 45000];\n for (let attempt = 0; ; attempt++) {\n  try { return await operation(); }\n  catch (error) {\n   if (attempt === delays.length || !temporaryResearchFailure(error)) throw error;\n   const seconds = rpcRateLimit(error)?.retryAfterSeconds;\n   const backoff = Math.max(delays[attempt], (seconds ?? 0) * 1000);\n   if (backoff > 90000) throw error; // The periodic sweep will pick this up later.\n   warn(`Temporary research service failure. Resuming from saved evidence in ${backoff / 1000}s.`);\n   await wait(backoff);\n  }\n }",
+  "excerpt_sha256": "d2d1acb547361e13981be51382de31bd06d34ce8f3877e869b86ccbe362f6873"
+ },
+ {
+  "id": "R1c",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   764,
+   764
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": " recoverResearchOperation(main).catch(error=>{console.error(safeError(error));process.exitCode=1;});",
+  "excerpt_sha256": "5bf3133ec86339a07d84c1f1b4b758691504a584a180d1f0547cf31c0f5812b6"
+ },
+ {
+  "id": "R1d",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/batch-studio-client.mjs",
+  "lines": [
+   24,
+   28
+  ],
+  "file_sha256": "ba15457c3aaa97f4114844d277b42a179204b17b52787b85e9d3bff4e42be398",
+  "excerpt": "function cooldown(error){\n const limit=rpcRateLimit(error),seconds=limit?.retryAfterSeconds;\n if(limit?.window==='hour'||!Number.isSafeInteger(seconds)||seconds<1||seconds>60)return null;\n return seconds*1000;\n}",
+  "excerpt_sha256": "348d76233a2a46dc6bb7be46e36d111e5c8062021d4aedd44e83717a5d3582c9"
+ },
+ {
+  "id": "R2a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   639,
+   654
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": "  const attestation=report.attestation||await serviceStep('isolated proof verification',freshClaim);\n  let relatedContributions=[];\n  if(report.evidenceJSON===undefined&&!candidate.recoveryOnly){\n   const entries=(await getFile('index.json'))?.data?.entries||[];\n   try{\n    relatedContributions=await prepareOpenPriorContext({attestation,candidate,authorId:pr.user.id,deployment:d,entries,\n     native:(method,args)=>serviceStep('Studio prior record read',()=>native(method,args)),\n     skipError:error=>!temporaryResearchFailure(error)});\n   }catch(error){\n    // Nothing was registered; close this claim so the tracker tells the author now.\n    if(error.code==='NOTE_ACCOUNT_LIMIT')invalidateUnregisteredOpenReport(report);\n    throw error;\n   }\n  }\n  report.evidenceJSON=await openEvidenceJSON({attestation,problem,candidate,authorId:pr.user.id,cached:report.evidenceJSON,relatedContributions});\n  report.attestation=attestation;",
+  "excerpt_sha256": "a1b019ae7669eab7bee5c2e309d3a3974cb5e6995bb3b91e53b3de6def5a5e53"
+ },
+ {
+  "id": "R2b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "src/note-cap.mjs",
+  "lines": [
+   57,
+   67
+  ],
+  "file_sha256": "82ddd145ff130f5fff88afa80e23ad8f410f6703185983e58542dbe279755be7",
+  "excerpt": "export async function loadCreditedRecords({ids,readRecord,skipError=()=>false}){\n const records=[];\n for(const id of ids){\n  let record;\n  try{record=await readRecord(id);}\n  catch(error){if(skipError(error))continue;throw error;}\n  const related=relatedRecordFromNative(id,record);\n  if(related)records.push(related);\n }\n return records;\n}",
+  "excerpt_sha256": "942ba78cf79832036ab90627b186dc4a1469f3cae95c06fa3bf24a6782ae8096"
+ },
+ {
+  "id": "R2c",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   217,
+   217
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": " if(!report.record && !report.transactions.register && temporaryResearchFailure(error)) return {status:'verifying'};",
+  "excerpt_sha256": "d3feaaafacb8fbc0944eb87f8e7fcc269ea73e6e1e62defe266ac35bffd0eede"
+ },
+ {
+  "id": "R2d",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   633,
+   637
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": " async function freshClaim(){\n  if(Object.hasOwn(report.transactions,'register')||report.evidenceJSON!==undefined)throw Error('Saved claim lost its verifier attestation');\n  if(await expireIfStale(pr)||pr.merged!==false||pr.base.sha!==claim.base)throw Error('PR changed; rebase and sign a new claim');\n  return verifierRun(problem,candidate);\n }",
+  "excerpt_sha256": "b42a780064baf2d7271eb7e158110f96942ca2716a1af204fc7d4fdeb565f2c7"
+ },
+ {
+  "id": "R3e",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/journaled-transaction.mjs",
+  "lines": [
+   29,
+   29
+  ],
+  "file_sha256": "5dda94e2333aebb9918e9bb03eda3e1f1e4ff4da7f9dcad8d57ab4137041d340",
+  "excerpt": "// The caller serializes independent processes and supplies a durable save callback.",
+  "excerpt_sha256": "e5304f20c325522b9df7bc9023415d48a806dc71ad27325723137ce3e705eb0d"
+ },
+ {
+  "id": "R1f",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/batch-studio-client.mjs",
+  "lines": [
+   49,
+   62
+  ],
+  "file_sha256": "ba15457c3aaa97f4114844d277b42a179204b17b52787b85e9d3bff4e42be398",
+  "excerpt": " async function read(operation){\n  const started=now();let lastError;\n  for(let attempt=1;attempt<=MAX_ATTEMPTS;attempt++){\n   try{return await paced(()=>{\n    if(lastError&&now()-started>MAX_RETRY_MS)throw lastError;\n    return operation();\n   });}\n   catch(error){\n    const delay=cooldown(error);\n    if(delay===null||attempt===MAX_ATTEMPTS||now()-started+delay>MAX_RETRY_MS)throw error;\n    lastError=error;nextStart=Math.max(nextStart,now()+delay);\n   }\n  }\n }",
+  "excerpt_sha256": "b3cb53bae8cf62395badcff2d761e8b277f5fc6c42113e784e708149baa1b210"
+ },
+ {
+  "id": "R3a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/journaled-transaction.mjs",
+  "lines": [
+   12,
+   12
+  ],
+  "file_sha256": "5dda94e2333aebb9918e9bb03eda3e1f1e4ff4da7f9dcad8d57ab4137041d340",
+  "excerpt": "export const UNBROADCAST_GRACE_MS = 120_000;",
+  "excerpt_sha256": "cdc23c9594a5df9f4bd4775beb36f7a64053ecbbc93f04a9047ef854d85f0c05"
+ },
+ {
+  "id": "R3b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/journaled-transaction.mjs",
+  "lines": [
+   117,
+   149
+  ],
+  "file_sha256": "5dda94e2333aebb9918e9bb03eda3e1f1e4ff4da7f9dcad8d57ab4137041d340",
+  "excerpt": "      if (entry) {\n        const recordedNonce = Number.isSafeInteger(entry.nonce) && entry.nonce >= 0 ? entry.nonce : null;\n        const recordedAt = Date.parse(entry.signedAt ?? staleIntentAt ?? '');\n        const ageConfirmed = Number.isFinite(recordedAt) && now() - recordedAt >= UNBROADCAST_GRACE_MS;\n        let droppedConfirmed = false;\n        if (!entry.transportFailure && !entry.ambiguousHistory &&\n            typeof client?.getTransactionCount === 'function' && (recordedNonce !== null || ageConfirmed)) {\n          const [latestRaw, pendingRaw] = await Promise.all([\n            client.getTransactionCount({ address: sender, blockTag: 'latest' }),\n            client.getTransactionCount({ address: sender, blockTag: 'pending' }),\n          ]);\n          const latestCount = validNonceCount(latestRaw);\n          const pendingCount = validNonceCount(pendingRaw);\n          const nonceConsumed = recordedNonce !== null && latestCount !== null && latestCount > recordedNonce;\n          const nonceSettled = latestCount !== null && latestCount === pendingCount &&\n            (recordedNonce === null || latestCount >= recordedNonce);\n          if (nonceSettled && (nonceConsumed || ageConfirmed)) {\n            const rechecked = await recoverReceipt(client, expected);\n            if (rechecked) {\n              remember({ hash: rechecked.hash, receipt: clean(rechecked.receipt) });\n              await save();\n              return entry;\n            }\n            droppedConfirmed = true;\n          }\n        }\n        if (!droppedConfirmed) {\n          throw Error(`Ambiguous broadcast for journal stage ${stage}. No matching call is visible yet.`);\n        }\n        delete transactions[stage];\n        entry = undefined;\n        await save();\n      }",
+  "excerpt_sha256": "86c1578869eae85ebc4d4a57a23595534f098daf1347757193853877ca0a9edf"
+ },
+ {
+  "id": "R3c",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "src/studio-client.mjs",
+  "lines": [
+   48,
+   62
+  ],
+  "file_sha256": "c9717b4671c3cf7b4422fe5615271c32be851af8e9560d41fdceb1d8349187c5",
+  "excerpt": "    client.writeContractWithIntent=(args,beforeSign)=>client.writeContract({\n      ...args,\n      account:{\n        ...signer,\n        async signTransaction(...params){\n          const rawNonce=params[0]?.nonce;\n          const nonce=typeof rawNonce==='bigint'?Number(rawNonce):typeof rawNonce==='number'?rawNonce:undefined;\n          await beforeSign({\n            signedAt:new Date().toISOString(),\n            ...(Number.isSafeInteger(nonce)&&nonce>=0?{nonce}:{}),\n          });\n          return signer.signTransaction(...params);\n        },\n      },\n    });",
+  "excerpt_sha256": "b9c9f8c01178019cfb69723df8953fbb6a5a81cc1e043abc5451f272615fa680"
+ },
+ {
+  "id": "R3d",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/research-recovery.mjs",
+  "lines": [
+   15,
+   16
+  ],
+  "file_sha256": "c30d14eff82a3bb82dca8ef6f427e88ea657e1feb7986f7280207712f9ae9bfa",
+  "excerpt": "  // An intent already exists; re-entering can only recover its exact receipt.\n  if (/^Ambiguous broadcast for journal stage [a-z0-9-]+\\. No matching call is visible yet\\.$/.test(error.message)) return true;",
+  "excerpt_sha256": "723abfe9a90a2c2cdf74008c409f5c8b91847bca9fd8967827394fa26a7ba7d6"
+ },
+ {
+  "id": "R4a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/claim-recovery.mjs",
+  "lines": [
+   19,
+   19
+  ],
+  "file_sha256": "9090b0326b7a5f503fbc4c9c80503fff699d7cf990e9df14aaa751160c056bf2",
+  "excerpt": "  return {status: report.record?.status ?? (registration ? 'registration-pending' : report.attestation ? 'verifying' : 'invalid')};",
+  "excerpt_sha256": "0026e7a512aa68e50ec2ac71f0ca94a3a7d61eeb5ff85ffdf6fca392e56cc074"
+ },
+ {
+  "id": "R4b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-select.mjs",
+  "lines": [
+   262,
+   266
+  ],
+  "file_sha256": "bae34427de71357e15fe5eec8057d1195baa15a26a5276954796b1d4d515419f",
+  "excerpt": "   // failures exactly; contract execution and disputed judgments stay fenced.\n   const interrupted=report.temporaryFailure ?? (Boolean(intake)&&awaitingFirstVerification(report) ||\n    /^(fetch failed|GitHub (408|429|500|502|503|504))$/.test(report.error));\n   // Older reports explicitly marked Studio history HTTP outages as permanent.\n   if(interrupted!==true&&!temporaryStudioHistoryFailure(report.error)&&event.workflow_run?.conclusion!=='timed_out')continue;",
+  "excerpt_sha256": "62d9f39b0e5e87f3369445ba1c2665f1666bbcf34f7e89e6d8bba33540d2dbcf"
+ },
+ {
+  "id": "R4c",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-select.mjs",
+  "lines": [
+   291,
+   303
+  ],
+  "file_sha256": "bae34427de71357e15fe5eec8057d1195baa15a26a5276954796b1d4d515419f",
+  "excerpt": " const resumable=entries.filter(e=>(e.needsResume===true||['submitted','provisional','challenged','approved','registration-pending'].includes(e.status))&&!terminalEntry(e)&&positiveId(e.commentId))\n  .sort((a,b)=>Date.parse(a.updatedAt)-Date.parse(b.updatedAt)||a.commentId-b.commentId).slice(0,100);\n async function firstResumable(entries){\n  for(const entry of entries){\n   const item=await byCommentId(entry.commentId,{requireSaved:true});\n   if(item&&item.id===entry.id)return item;\n  }\n  return null;\n }\n // A merged result can wait on another attribution case indefinitely. It\n // should not consume every sweep while new contributor requests are ready.\n const active=await firstResumable(resumable.filter(entry=>entry.status!=='credited'));\n if(active)return active;",
+  "excerpt_sha256": "e4b88c32333ea6cc83d340386d05b74d6b748d19a6e2b88933069bd3e4c34f9f"
+ },
+ {
+  "id": "R5a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/studio-history.mjs",
+  "lines": [
+   24,
+   44
+  ],
+  "file_sha256": "69ea02c38601b2e0c7f07616ba43e27b904462a68ad75fd92d6c0535845b3812",
+  "excerpt": "export async function readOperatorHistory({ address, sender }, readPage = fetchHistoryPage) {\n  if (!addressPattern.test(address) || !addressPattern.test(sender)) throw Error('Invalid Studio history addresses');\n  const contract = address.toLowerCase(), operator = sender.toLowerCase();\n  const seen = new Set(), rows = [];\n  let total, offset = 0, limit = 4, calldataBytes = 0;\n  do {\n    const page = offset / limit + 1;\n    let result;\n    try {\n      result = await readPage({ address, sender, page, limit });\n    } catch (error) {\n      // Resume at the same offset with single rows if four heavy receipts exceed the byte cap.\n      if (limit === 1 || error.code !== 'RESPONSE_BYTE_LIMIT') throw error;\n      limit = 1;\n      continue;\n    }\n    const meta = result?.pagination, items = result?.transactions;\n    if (!meta || meta.page !== page || meta.limit !== limit || !Number.isSafeInteger(meta.total) ||\n        meta.total < 0 || meta.total > 1000 || meta.totalPages !== Math.ceil(meta.total / limit) ||\n        (total !== undefined && meta.total !== total) || !Array.isArray(items) ||\n        items.length !== Math.min(limit, meta.total - offset)) throw Error('Incomplete or changing Studio history');",
+  "excerpt_sha256": "2d01cf9701d3dc21168cee3c3307a70482a39ffae4c47d4e852e533f08c6a9a9"
+ },
+ {
+  "id": "R5b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/journaled-transaction.mjs",
+  "lines": [
+   94,
+   98
+  ],
+  "file_sha256": "5dda94e2333aebb9918e9bb03eda3e1f1e4ff4da7f9dcad8d57ab4137041d340",
+  "excerpt": "    if (!entry?.hash) {\n      let recovered;\n      try {\n        recovered = await recoverReceipt(client, expected);\n      } catch (error) {",
+  "excerpt_sha256": "253d1eacc8210e3282a148620908de75316592f96b0760a68da04d198b7457ba"
+ },
+ {
+  "id": "R6a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   600,
+   604
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": " async function waitWindow(record){\n  const deadline=Number(record.deadline)*1000+1500;\n  if(!Number.isSafeInteger(deadline))throw Error('Invalid native deadline');\n  while(Date.now()<=deadline)await sleep(Math.min(5000,Math.max(500,deadline-Date.now())));\n }",
+  "excerpt_sha256": "8b97303522f12eadcc35173b5a15d2642c41185f4494f355b7493e30b63ed473"
+ },
+ {
+  "id": "R6b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-worker.mjs",
+  "lines": [
+   704,
+   707
+  ],
+  "file_sha256": "4a72f71838d467b1ab72089166a75ec46d4e1724d8a566864f7fa85cc9bd9b30",
+  "excerpt": "  if(record.status==='provisional'){\n   await tx(`adjudicate-r${record.round}`,executor,'adjudicate',[id,Number(record.round)],true);\n   await waitWindow(record);\n   record=await recordState();",
+  "excerpt_sha256": "002f4cf7a20df51c55b02fc390d5c940346bad9d42fa9a8e896bf7db6a6ef182"
+ },
+ {
+  "id": "R7a",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/claim-recovery.mjs",
+  "lines": [
+   22,
+   31
+  ],
+  "file_sha256": "9090b0326b7a5f503fbc4c9c80503fff699d7cf990e9df14aaa751160c056bf2",
+  "excerpt": "export async function expireStaleUnmergedClaim({\n  pr, claim, branchHead, registered, expirationStarted, confirmRegistration, readRecord, release,\n}) {\n  if (!expirationStarted) {\n    if (pr.merged === true) return false;\n    if (pr.merged !== false) throw Error('GitHub PR merge status is missing');\n    if (pr.state === 'open' && pr.head.sha === claim.head && pr.base.ref === claim.branch &&\n        await branchHead(claim.branch) === claim.base) return false;\n  }\n  if (!registered) return true;",
+  "excerpt_sha256": "ceb873461a3715f8f12ca90a356f186b8393a60707f1587ea6e63fdbccaf9051"
+ },
+ {
+  "id": "R7b",
+  "repo": "MuncleUscles/pnp.fun",
+  "commit": "d0711977159006d59dc622f1a256c79339d7f727",
+  "path": "github/open-select.mjs",
+  "lines": [
+   141,
+   142
+  ],
+  "file_sha256": "bae34427de71357e15fe5eec8057d1195baa15a26a5276954796b1d4d515419f",
+  "excerpt": " return pr.state==='open'&&pr.merged===false&&pr.base?.ref===deployment.branch&&\n  pr.head?.sha===candidate.claim.head&&pr.base.sha===candidate.claim.base&&canonicalHead===candidate.claim.base;",
+  "excerpt_sha256": "8ae41bfd6074782187a3a04e2e7b0eac5f2baf431f8689452610f73c94a6b65d"
+ },
+ {
+  "id": "W1",
+  "repo": "MuncleUscles/post-quantum-signatures",
+  "commit": "0e5ab49617c6b27beeea7f82263197c376919541",
+  "path": ".github/workflows/research.yml",
+  "lines": [
+   16,
+   34
+  ],
+  "file_sha256": "1977cda7f50d773cbb903b8740085a5f58934b7c66d001d98b215e5b1989ab09",
+  "excerpt": "  schedule:\n    - cron: '11,26,41,56 * * * *'\npermissions:\n  actions: read\n  contents: write\n  pull-requests: write\n  checks: write\njobs:\n  process:\n    if: >-\n      github.ref == 'refs/heads/main' &&\n      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||\n      (github.event.action == 'created' && github.event.issue.pull_request && (startsWith(github.event.comment.body, 'Open-Mathematics-Claim: ') || startsWith(github.event.comment.body, 'Open-Mathematics-Process: ') || startsWith(github.event.comment.body, 'Open-Mathematics-Retry: '))))\n    environment: protocol\n    concurrency:\n      group: research-executor\n      cancel-in-progress: false\n      queue: max\n    runs-on: ubuntu-24.04",
+  "excerpt_sha256": "14ea6a7a6611e00ca47b2eb5b09b83dd41f3fc03ba8d6bf5fd3581e4d80e1a20"
+ },
+ {
+  "id": "W2",
+  "repo": "MuncleUscles/post-quantum-signatures",
+  "commit": "0e5ab49617c6b27beeea7f82263197c376919541",
+  "path": ".github/workflows/recover-research.yml",
+  "lines": [
+   1,
+   32
+  ],
+  "file_sha256": "c0ebac99145fcfa099ce872fbd1ba4565fb702f777eb729ba0bd800c93b47a9f",
+  "excerpt": "name: Resume interrupted research\non:\n  workflow_run:\n    workflows: ['Open research adjudication']\n    branches: [main]\n    types: [completed]\n  push:\n    branches: [main]\n    paths:\n      - '.github/workflows/recover-research.yml'\n      - '.github/workflows/research.yml'\npermissions: {}\njobs:\n  wake:\n    if: >-\n      github.ref == 'refs/heads/main' &&\n      (github.event_name == 'push' ||\n       (github.event.workflow_run.head_repository.full_name == github.repository &&\n        (github.event.workflow_run.event != 'workflow_dispatch' || github.event.workflow_run.display_title != 'Automatic research recovery') &&\n        (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out')))\n    permissions:\n      actions: write\n    runs-on: ubuntu-24.04\n    timeout-minutes: 5\n    steps:\n      - name: Wake the protected main-branch worker\n        env:\n          GH_TOKEN: ${{ github.token }}\n          ORIGINATING_RUN: ${{ github.event.workflow_run.id }}\n        run: |\n          gh api --method POST \"repos/$GITHUB_REPOSITORY/actions/workflows/research.yml/dispatches\" \\\n            -f ref=main -f \"inputs[recover_run]=${ORIGINATING_RUN:-deployment}\"",
+  "excerpt_sha256": "80e92c61f9ea255afca7fb5c23dbf3bd6e42791d5d16bbd7716c649780986d88"
+ },
+ {
+  "id": "W3",
+  "repo": "MuncleUscles/post-quantum-signatures",
+  "commit": "0e5ab49617c6b27beeea7f82263197c376919541",
+  "path": ".github/workflows/preflight.yml",
+  "lines": [
+   17,
+   25
+  ],
+  "file_sha256": "2105b6b19b753882e8f01ee6e95811c71e66142a5c367b9d668ebe95fafd13dd",
+  "excerpt": "  preflight:\n    if: >-\n      github.ref == 'refs/heads/main' &&\n      (github.event_name == 'workflow_dispatch' ||\n      (github.event.action == 'created' && github.event.issue.pull_request && startsWith(github.event.comment.body, 'Open-Mathematics-Check')))\n    concurrency:\n      group: preflight-pr-${{ github.event.issue.number || inputs.pr_number }}\n      cancel-in-progress: true\n    runs-on: ubuntu-24.04",
+  "excerpt_sha256": "87d7800056aa0df8d8391567ae2453728ab6084f9c03a3ce26901e59e7b382f0"
+ }
+]

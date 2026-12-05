@@ -1,0 +1,15 @@
+# Amendments to the pre-registration
+
+All amendments were made on 5 December 2026 (UTC), after the first run of `scripts/analyze.py` and before any text in `RESULTS.md` or `README.md` was written. None changes a frozen metric, class rule or hypothesis threshold. Each one adds a view that the frozen rules could not give, and is marked **exploratory** wherever it is used.
+
+**A1. Sub-classes of OTHER.** The frozen classes put 328 snapshots (31 claims) in OTHER. As the pre-registration requires, they are listed verbatim in `data/results.json` (`M3_other_verbatim`). To make them readable I split OTHER, and only OTHER, into STORAGE_BUDGET (Studio refuses the write: "exceeded the daily snapshot storage budget"), STUDIO_SERVER (Studio JSON-RPC failures: "Cannot create a string longer than…", an HTML page instead of JSON, "terminated", "Missing or invalid parameters… execution failed"), RECEIPT_CHECK, MERGE_GATE and CONTRACT_LIMIT. The frozen counts are unchanged and are reported first.
+
+**A2. Episode end.** A report keeps its `error` field until the claim completes (`open-worker.mjs` deletes it only on success), so the frozen episode end ("next snapshot with a different class or no error") also counts time when a later run is already working. And for an episode that ends in a terminal snapshot (for example a verifier rejection), it runs on to the data cutoff. I add two views: `resume_gap` (time from the first error snapshot to the first snapshot written by a later run) and `stuck_s_open` (an episode ending in a terminal snapshot stops there). The frozen `stuck_s_prereg` is still reported.
+
+**A3. Operator history size.** Code reading after freezing showed that every new transaction stage begins with a full read of the operator's Studio history (R5 in `RESULTS.md`). I count the operator calls with a hash in each track's latest reports, to show how close each key is to the 1,000-row limit.
+
+**A4. Where the waiting goes.** M2 gives one wait share per group of claims. To say which failure the waiting follows, every gap between two run windows of a claim (and the gap after its last run, up to its terminal snapshot or the cutoff) is attributed to the class of the last snapshot before the gap. I also list every claim still open at the cutoff.
+
+**A5. Studio storage budget.** The STORAGE_BUDGET error text carries the bytes used, the daily budget and the cost of the refused write. I read those numbers and count how many worker writes each contract had made in the 24 hours before its first refusal.
+
+**A6. Model scenarios.** The pre-registered model draws failures from the measured per-run rates. Because the storage budget refused writes only on the last day of the data, I report two scenarios: *calibrated* (no storage budget, checked against the observed latencies) and *stress* (the daily budget at today's measured write cost applies from the start). I added a policy P5 (halve the snapshot bytes per write) to the stress scenario. P4 (hold the base) is not simulated: base moves caused 5 of 225 outcomes, too few to fit a model to. Its effect is reported as a count.
