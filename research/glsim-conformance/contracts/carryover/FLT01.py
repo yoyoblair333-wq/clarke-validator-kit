@@ -1,0 +1,21 @@
+# { "Depends": "py-genlayer:latest" }
+"""Direct Mode fidelity suite, case FLT01: return a float"""
+import genlayer as gl
+from genlayer import *
+
+
+class Case(gl.contract.Contract):
+    n: u256
+    log: str
+
+    def __init__(self):
+        self.n = u256(0)
+        self.log = ""
+
+    @gl.public.write
+    def run(self) -> float:
+        return 0.5
+
+    @gl.public.view
+    def dump(self) -> str:
+        return str(self.n) + "|" + self.log
