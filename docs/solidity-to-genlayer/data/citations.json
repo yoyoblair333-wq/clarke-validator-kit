@@ -1,0 +1,586 @@
+{
+ "citations": {
+  "docs/features/error-handling.mdx:18-21": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 18,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/error-handling.mdx",
+   "sha256": "22939bde0094f73f6915667abee62a97ba84a3a724ddc0d8713ca44e9812ca78",
+   "source": "docs",
+   "text": "Unhandled exceptions also become unrecoverable:\n\n```python\nraise Exception(\"Critical error\")  # Becomes exit(1)",
+   "to": 21
+  },
+  "docs/features/interacting-with-intelligent-contracts.mdx:67": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 67,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx",
+   "sha256": "9ee557dd7c3aa1363aa7ea787523a48b9d2da5e56804308a15e2b96586f8051f",
+   "source": "docs",
+   "text": "- **`view()`** is synchronous — it reads state from another contract and returns the result immediately. The target contract's state is read as of the current block.",
+   "to": 67
+  },
+  "docs/features/interacting-with-intelligent-contracts.mdx:68": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 68,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx",
+   "sha256": "df5ac75556f6fd3db8604ec43de16f93cfc7b91a52cc04d534b84d7db675aaf2",
+   "source": "docs",
+   "text": "- **`emit()`** is asynchronous — it queues a write call that executes *after* the current transaction completes. The call is not blocking.",
+   "to": 68
+  },
+  "docs/features/messages.mdx:51-52": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 51,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/messages.mdx",
+   "sha256": "31c06b8d724e1f00926a8a1c880ac2857c53811117490bf33986cc68915d8340",
+   "source": "docs",
+   "text": "- `gl.message.sender_address` = calling contract's address\n- `gl.message.origin_address` = original caller (preserved through the chain)",
+   "to": 52
+  },
+  "docs/features/random.mdx:7-13": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 7,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/random.mdx",
+   "sha256": "f3401c8552fab15462aaeb9b146e3796943093513fb1e11ae9b4439d4d2fabff",
+   "source": "docs",
+   "text": "Randomness in an Intelligent Contract should use seeded random values because getting random data in the deterministic part may be difficult. Delegating randomness to a non-deterministic block can cause the contract to either never agree on that block or to trust the leader.\n\n## Seed acquisition methods\n\n1. Use some field of `message`\n2. Use current time (transaction time)\n3. Use `stdin`, as shown below",
+   "to": 13
+  },
+  "docs/features/transaction-context.mdx:118": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 118,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/transaction-context.mdx",
+   "sha256": "7073c6a001627079058784a71324bdf3be13b099eb8d54c7077bd15d5425d453",
+   "source": "docs",
+   "text": "- **No block number, no block hash.** The transaction context does not carry block-level metadata. If your contract needs block height, fetch it via [Web Access](/developers/intelligent-contracts/features/web-access) against an RPC inside a non-deterministic block.",
+   "to": 118
+  },
+  "docs/features/transaction-context.mdx:16": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 16,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/transaction-context.mdx",
+   "sha256": "6fda6842fc5bf95c9cf02c8a27f042fbe40c50722c2a726b33e289e9422b6fe7",
+   "source": "docs",
+   "text": "| `sender_address` | `Address` | Immediate caller — EOA, EVM contract, or IC depending on how the call was initiated |",
+   "to": 16
+  },
+  "docs/features/upgradability.mdx:20-24": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 20,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/upgradability.mdx",
+   "sha256": "614637ee9402ac6c7fba5501cc0f08fbedc7de8f6a8ba72e38add79ed0a354c0",
+   "source": "docs",
+   "text": "1. At the start of a write transaction, GenVM reads the `upgraders` list\n2. If the sender **is** in the `upgraders` list, no slot restrictions apply — the sender can modify any slot, including `code`\n3. If the sender is **not** in the `upgraders` list, GenVM reads `locked_slots` and prevents writes to them\n\nDuring deployment (`__init__`), after the constructor completes, the runtime automatically calls `root.lock_default()`, which locks four critical slots: the root slot, the code slot, the locked_slots slot, and the upgraders slot.",
+   "to": 24
+  },
+  "docs/features/upgradability.mdx:24": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 24,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/upgradability.mdx",
+   "sha256": "86ce0992e5d4e2f5e2b5e936a3948ceea7e1d3b5703f0a437f216afb351d0aeb",
+   "source": "docs",
+   "text": "During deployment (`__init__`), after the constructor completes, the runtime automatically calls `root.lock_default()`, which locks four critical slots: the root slot, the code slot, the locked_slots slot, and the upgraders slot.",
+   "to": 24
+  },
+  "docs/features/upgradability.mdx:72": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 72,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/upgradability.mdx",
+   "sha256": "0f4a3fe0d2467afc794e92164b5dde5d68f9dc3f7aa01ac8d37acfc034664bbe",
+   "source": "docs",
+   "text": "The upgraded contract code must maintain the **same storage layout** for compatibility. Only the code changes — all storage data, the upgraders list, and locked slots persist across upgrades.",
+   "to": 72
+  },
+  "docs/features/value-transfers.mdx:55": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 55,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "sha256": "052813ce8d81b822e0ca4e081e4c360c5f77de083439c667b702714977497670",
+   "source": "docs",
+   "text": "When a message with value is emitted, the value is **immediately deducted** from the sending contract's balance and held in the message. It is only credited to the recipient when the message's child transaction is activated. The flow is:",
+   "to": 55
+  },
+  "docs/features/value-transfers.mdx:59": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 59,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "sha256": "adcb1773e8dacf115492890f0e11de051168812e490187532c7bba43c891c812",
+   "source": "docs",
+   "text": "If the child transaction fails, the value is not automatically returned to the sender.",
+   "to": 59
+  },
+  "docs/features/value-transfers.mdx:63-86": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 63,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "sha256": "a85a914ac00d4c02b528172a3a40b5e36fee631b9092edb4be6bf88759d93192",
+   "source": "docs",
+   "text": "## Sending Value to an EOA or EVM Contract\n\nSending to an address on the GenLayer Chain (EOA or EVM contract) is an [external message](/developers/intelligent-contracts/features/messages#external-messages-ic--chain-layer). It goes through the IC's [ghost contract](/developers/intelligent-contracts/features/messages#ghost-contracts) and always executes on finalization.\n\n```python\n@gl.evm.contract_interface\nclass _Recipient:\n    class View:\n        pass\n    class Write:\n        pass\n\nclass Faucet(gl.Contract):\n    @gl.public.write.payable\n    def send(self, recipient: str) -> None:\n        v = gl.message.value\n        if v == u256(0):\n            raise gl.vm.UserError(\"send some value\")\n        _Recipient(Address(recipient)).emit_transfer(value=v)\n```\n\n<Callout type=\"info\">\n  The syntax for sending to an EOA uses the EVM contract interface even though the recipient is not a contract. This is because EOAs live on the chain layer, making this an external message — the same mechanism used for calling EVM contracts. This will be simplified in a future version.\n</Callout>",
+   "to": 86
+  },
+  "docs/features/value-transfers.mdx:65": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 65,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "sha256": "b4a00062998c77110065eb7ef33700f8441c06a3be0fa06529191afaef2e4d01",
+   "source": "docs",
+   "text": "Sending to an address on the GenLayer Chain (EOA or EVM contract) is an [external message](/developers/intelligent-contracts/features/messages#external-messages-ic--chain-layer). It goes through the IC's [ghost contract](/developers/intelligent-contracts/features/messages#ghost-contracts) and always executes on finalization.",
+   "to": 65
+  },
+  "docs/storage.mdx:198-199": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 198,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/storage.mdx",
+   "sha256": "953565d3384a6fbb3c14fe3c2e3091ab3322f97df9f90877a0ada8eda77861fb",
+   "source": "docs",
+   "text": "# Copy to memory for use in non-deterministic blocks or other operations\nmemory_user = gl.storage.copy_to_memory(storage_user)",
+   "to": 199
+  },
+  "docs/types/address.mdx:121": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 121,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/types/address.mdx",
+   "sha256": "b3b79100fa19dc1888d8ee5d816d8f650a4b0fdaf083380e2483c129fadbbcd5",
+   "source": "docs",
+   "text": "        # Start with an empty map; balances default to zero for missing keys",
+   "to": 121
+  },
+  "docs/types/primitive.mdx:11": {
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "from": 11,
+   "path": "genlayer-docs/pages/developers/intelligent-contracts/types/primitive.mdx",
+   "sha256": "f834505eb44b48318034b7a164509f2483c795968f4321ecf2a47c63fda77b5c",
+   "source": "docs",
+   "text": "**Important**: Sized integer types (`u8`, `u256`, etc.) are `typing.NewType` aliases that behave like regular Python `int` outside of storage context. Range checking and overflow protection only occur when assigning values to storage fields.",
+   "to": 11
+  },
+  "gltest/direct/loader.py:425-433": {
+   "commit": "genlayer-test 0.29.2",
+   "from": 425,
+   "path": "gltest/direct/loader.py",
+   "sha256": "bc04fe256b703ddea5b2354182b612ba2e1be01230928692daa2bd9215dafa2a",
+   "source": "gltest",
+   "text": "        def _proxy_getattr(self: Any, name: str) -> Any:\n            inst = object.__getattribute__(self, '_instance')\n            attr = getattr(inst, name)\n            if not name.startswith('_') and callable(attr):\n                @functools.wraps(attr)\n                def _wrapped(*args: Any, **kwargs: Any) -> Any:\n                    args, kwargs = _calldata_roundtrip_args(args, kwargs)\n                    return attr(*args, **kwargs)\n                return _wrapped",
+   "to": 433
+  },
+  "gltest/direct/vm.py:240-243": {
+   "commit": "genlayer-test 0.29.2",
+   "from": 240,
+   "path": "gltest/direct/vm.py",
+   "sha256": "cfefb166cc1bd267a4488e3c18331e742d6be5ef1a65d7b94f5b34396e525825",
+   "source": "gltest",
+   "text": "    def warp(self, timestamp: str) -> None:\n        \"\"\"Set block timestamp (ISO format).\"\"\"\n        self._datetime = timestamp\n        self._refresh_gl_message()",
+   "to": 243
+  },
+  "gltest/direct/wasi_mock.py:194-195": {
+   "commit": "genlayer-test 0.29.2",
+   "from": 194,
+   "path": "gltest/direct/wasi_mock.py",
+   "sha256": "4a6a1401f0e1960e45759d1cb3998a1ca72ca5b5f785d3250a3938b4977a692d",
+   "source": "gltest",
+   "text": "    vm._trace(f\"Unknown gl_call request type: {list(request.keys())}\")\n    return None",
+   "to": 195
+  },
+  "std/_genlayer_runner.py:130-131": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 130,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "6eaa10b1ae6e919985f7c94f8ed856034fd2c3c80b1f67d7bccb0afe07cd2efc",
+   "source": "std",
+   "text": "\t\t\t\tif x.startswith('__'):\n\t\t\t\t\traise ValueError('calls to methods that start with __ is forbidden')",
+   "to": 131
+  },
+  "std/_genlayer_runner.py:134-138": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 134,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "13f789fa1684a13fe2611e655684219a2f43ccc1c199a763e82041478503b47d",
+   "source": "std",
+   "text": "\t\t\t\tmeth = getattr(ctx.contract_type, x, None)\n\t\t\t\tif meth is not None:\n\t\t\t\t\tif err := check_abstracts(ctx, meth):\n\t\t\t\t\t\traise ValueError(err)\n\t\t\t\t\treturn meth",
+   "to": 138
+  },
+  "std/_genlayer_runner.py:162-171": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 162,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "e048dbc9f232c0710ce5c24b24b62b5f8f2508edd378e8a29568b44842671094",
+   "source": "std",
+   "text": "\tif message_raw.get('is_init'):\n\t\troot_slot.lock_default()\n\n\tcd = typing.cast(CalldataSchema, cd_raw)\n\tctx = MethodResolverInfo(cd, message_raw, __known_contract__)\n\tmeth2call = resolve_method(ctx)\n\n\tcontract_instance = root_slot.get_contract_instance(__known_contract__)\n\t_give_result(\n\t\tlambda: meth2call(contract_instance, *cd.get('args', []), **cd.get('kwargs', {}))",
+   "to": 171
+  },
+  "std/_genlayer_runner.py:169-172": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 169,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "56879aefeba778e8ffa6dad5d5c59535fc3a7d982cb5f87c216bf76d7b454dec",
+   "source": "std",
+   "text": "\tcontract_instance = root_slot.get_contract_instance(__known_contract__)\n\t_give_result(\n\t\tlambda: meth2call(contract_instance, *cd.get('args', []), **cd.get('kwargs', {}))\n\t)",
+   "to": 172
+  },
+  "std/_genlayer_runner.py:63-67": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 63,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "901af35f51a188f35dbdcd71787577b84eccf694466f6c730f1134ccea0e3330",
+   "source": "std",
+   "text": "def _give_result(res_fn: typing.Callable[[], typing.Any]) -> typing.NoReturn:\n\ttry:\n\t\tres = res_fn()\n\texcept _vm.UserError as r:\n\t\tgl_call.rollback(r.message)",
+   "to": 67
+  },
+  "std/_genlayer_runner.py:87-89": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 87,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "a8dcc492ecdec6a9b5173877a6be1f9bba721043c4f102511915941c33df9919",
+   "source": "std",
+   "text": "\tdef check_abstracts(ctx: MethodResolverInfo, meth: typing.Callable) -> str | None:\n\t\tif not _get_schema._is_public(meth):\n\t\t\treturn f'call to private method `{meth}`'",
+   "to": 89
+  },
+  "std/_genlayer_runner.py:92-93": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 92,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "c2dff4da7645f3de0e483ab9be1c16d4f753e22acc0cb5854b7626daa85e3a83",
+   "source": "std",
+   "text": "\t\tif ctx.msg['value'] > 0 and not getattr(meth, _get_schema.PAYABLE_ATTR, False):\n\t\t\treturn f'called non-payable method `{meth} with non-zero value`'",
+   "to": 93
+  },
+  "std/_genlayer_runner.py:99-100": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 99,
+   "path": "genvm/runners/genlayer-py-std/src/_genlayer_runner.py",
+   "sha256": "65c9317944e13d2492db2de0841679064b96d9e77f2328aed667a0e4563cd39c",
+   "source": "std",
+   "text": "\t\t\tif _get_schema._is_public(meth):\n\t\t\t\traise TypeError(f'__init__ must be private')",
+   "to": 100
+  },
+  "std/genlayer/_internal/msg.py:14-62": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 14,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/_internal/msg.py",
+   "sha256": "8c85786178fa675acda488139dfc33b49a16b6f1bde0f95c4dfc09c1bb670562",
+   "source": "std",
+   "text": "class MessageRawType(typing.TypedDict):\n\tcontract_address: Address\n\t\"\"\"\n\tAddress of current Intelligent Contract\n\t\"\"\"\n\n\tsender_address: Address\n\t\"\"\"\n\tAddress of this call initiator\n\t\"\"\"\n\n\torigin_address: Address\n\t\"\"\"\n\tEntire transaction initiator\n\t\"\"\"\n\n\tstack: list[Address]\n\t\"\"\"\n\tStack of view method calls, excluding last (``contract_address``)\n\t\"\"\"\n\n\tvalue: u256\n\n\tdatetime: str\n\t\"\"\"\n\tTransaction datetime. For ``#get-schema`` it can be some predefined datetime\n\t\"\"\"\n\n\tis_init: bool\n\t\"\"\"\n\t``True`` *iff* it is a deployment\n\t\"\"\"\n\n\tchain_id: u256\n\t\"\"\"\n\tCurrent chain ID\n\t\"\"\"\n\n\tentry_kind: int\n\t\"\"\"\n\tOne of:\n\t\t- ``0`` for ``MAIN``\n\t\t- ``1`` for ``SANDBOX``\n\t\t- ``2`` for ``CONSENSUS_STAGE``\n\n\tSee :ref:`startup-process-reference` for more details.\n\t\"\"\"\n\tentry_data: bytes\n\tentry_stage_data: calldata.Encodable",
+   "to": 62
+  },
+  "std/genlayer/_internal/msg.py:30-33": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 30,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/_internal/msg.py",
+   "sha256": "4afae827943a1f0026c9d4f76b7600d4b0f0d1d413c06d715112223dc94d7340",
+   "source": "std",
+   "text": "\tstack: list[Address]\n\t\"\"\"\n\tStack of view method calls, excluding last (``contract_address``)\n\t\"\"\"",
+   "to": 33
+  },
+  "std/genlayer/_internal/msg.py:37-40": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 37,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/_internal/msg.py",
+   "sha256": "6444a81deeeca17e9e167ec65dd1e167ca8a56f968677901bb5f37c5972a8a59",
+   "source": "std",
+   "text": "\tdatetime: str\n\t\"\"\"\n\tTransaction datetime. For ``#get-schema`` it can be some predefined datetime\n\t\"\"\"",
+   "to": 40
+  },
+  "std/genlayer/gl/_internal/eth.py:55-62": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 55,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/_internal/eth.py",
+   "sha256": "888c4f57c4b2222d594ce7cf21288e1d7f81c90b174dbd940089ad05176eec68",
+   "source": "std",
+   "text": "evm_contract_interface = contract_generator(\n\t_generate_view,\n\t_generate_send,\n\tlambda p: u256(wasi.get_balance(p.address.as_bytes)),\n\tlambda p, d: gl_call.gl_call_generic(\n\t\t{'EthSend': {'address': p.address, 'calldata': b'', 'value': d.get('value', 0)}},\n\t\tlambda _x: None,\n\t).get(),",
+   "to": 62
+  },
+  "std/genlayer/gl/advanced.py:21-36": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 21,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/advanced.py",
+   "sha256": "0a209fbd71542be7897b2595348adf9423f2c017aa1b7255a0487f154210d352",
+   "source": "std",
+   "text": "def emit_raw_event(\n\ttopics: list[bytes],\n\tblob: calldata.Encodable,\n) -> None:\n\t\"\"\"\n\tEmits a raw event with the given name, indexed fields and blob of data.\n\t\"\"\"\n\tgl_call.gl_call_generic(\n\t\t{\n\t\t\t'EmitEvent': {\n\t\t\t\t'topics': topics,\n\t\t\t\t'blob': blob,\n\t\t\t}\n\t\t},\n\t\tlambda _x: None,\n\t).get()",
+   "to": 36
+  },
+  "std/genlayer/gl/annotations.py:41-44": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 41,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/annotations.py",
+   "sha256": "c30687a2569ee99ea9799587c94760488e33b7b782d7143a2cd3b23637d9c86e",
+   "source": "std",
+   "text": "\tdef __call__[T](self, f: T) -> T:\n\t\tsetattr(f, _get_schema.PUBLIC_ATTR, True)\n\t\tsetattr(f, _get_schema.READONLY_ATTR, False)\n\t\treturn f",
+   "to": 44
+  },
+  "std/genlayer/gl/annotations.py:5-9": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 5,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/annotations.py",
+   "sha256": "aacf8769f6f6ac63592af2b068471e69e696c562128fd30af604b6a1b3917b44",
+   "source": "std",
+   "text": "def private(f):\n\t\"\"\"\n\tDecorator that marks method as private. As all methods are private by default it does nothing.\n\t\"\"\"\n\treturn f",
+   "to": 9
+  },
+  "std/genlayer/gl/eq_principle.py:19-38": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 19,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/eq_principle.py",
+   "sha256": "c20ee9e222530d6a304d4b4cc4c0eaa26f2c090eb1b362f92d2977ed6a1dbd50",
+   "source": "std",
+   "text": "@_lazy_api\ndef strict_eq[T: calldata.Decoded](fn: typing.Callable[[], T]) -> Lazy[T]:\n\t\"\"\"\n\tComparative equivalence principle that checks for strict equality\n\n\tThis function checks that VM result is of the same type and has the same value inside.\n\tIt is the most performant equivalence principle, but it is also the most strict one.\n\n\t:param fn: function that provides result that will be validated\n\n\t.. warning::\n\t\tSee :py:func:`genlayer.gl.vm.run_nondet` for description of data transformations\n\t\"\"\"\n\n\tdef validator_fn(\n\t\tleaders_res: vm.Result,\n\t) -> bool:\n\t\tmy_res = vm.spawn_sandbox(fn)\n\t\treturn my_res == leaders_res\n",
+   "to": 38
+  },
+  "std/genlayer/gl/events.py:8-21": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 8,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/events.py",
+   "sha256": "9fe5bc2ab79a25dd49cedd28e39c54b697a574d10c5ace3ed3a95873b94efb0c",
+   "source": "std",
+   "text": "def _emit(self: Event) -> None:\n\tfrom genlayer.gl.advanced import emit_raw_event\n\n\ttopics = [Keccak256(self.signature.encode('utf-8')).digest()]\n\tfor i in self.indexed:\n\t\td = self._blob[i]\n\t\tas_cd = calldata.encode(d)\n\t\tif len(as_cd) > 32:\n\t\t\tas_cd = Keccak256(as_cd).digest()\n\t\telse:\n\t\t\tas_cd = as_cd + b'\\x00' * (32 - len(as_cd))\n\t\ttopics.append(as_cd)\n\n\temit_raw_event(topics, self._blob)",
+   "to": 21
+  },
+  "std/genlayer/gl/genvm_contracts.py:129": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 129,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/genvm_contracts.py",
+   "sha256": "d66115a2e11672a4ae3ddfa5a71c6298319c85abce883900d004ad92650450c3",
+   "source": "std",
+   "text": "\tdef emit(self, *, value: u256 = u256(0), on: ON = 'finalized') -> TSend:",
+   "to": 129
+  },
+  "std/genlayer/gl/genvm_contracts.py:85-106": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 85,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/genvm_contracts.py",
+   "sha256": "69857041db471ebc61479ea88f29e6af949c082a2e1f66733c2591ab5f871e40",
+   "source": "std",
+   "text": "class _ContractAtEmitMethod:\n\t__slots__ = ('_addr', '_name', '_value', '_on')\n\n\tdef __init__(self, name: str | None, addr: Address, value: u256, on: str):\n\t\tself._addr = addr\n\t\tself._name = name\n\t\tself._value = value\n\t\tself._on = on\n\n\tdef __call__(self, *args, **kwargs) -> None:\n\t\twasi.gl_call(\n\t\t\tcalldata.encode(\n\t\t\t\t{\n\t\t\t\t\t'PostMessage': {\n\t\t\t\t\t\t'address': self._addr,\n\t\t\t\t\t\t'calldata': _make_calldata_obj(self._name, args, kwargs),\n\t\t\t\t\t\t'value': self._value,\n\t\t\t\t\t\t'on': self._on,\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t)\n\t\t)",
+   "to": 106
+  },
+  "std/genlayer/gl/nondet/__init__.py:51-55": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 51,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/nondet/__init__.py",
+   "sha256": "6d01f178eb631a5590ceedf07c372590ff1b7fe1add80da1fe0d9c711cc6bfdd",
+   "source": "std",
+   "text": "def exec_prompt(\n\tprompt: str, *, images: collections.abc.Sequence[bytes | Image] | None = None\n) -> str: ...\n\n",
+   "to": 55
+  },
+  "std/genlayer/gl/vm.py:51-60": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 51,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/gl/vm.py",
+   "sha256": "c27b070e57bb00351afe765256b2c71c18977d64ec6bdcf41455f138eb55cf32",
+   "source": "std",
+   "text": "class UserError(Exception):\n\t\"\"\"\n\tRepresents an error that user contract rose during execution of their code in the VM.\n\t\"\"\"\n\n\tmessage: str\n\t\"\"\"\n\tUser-provided message. Be careful to use concise message, as by default they are checked for strict equality\n\tby the validator\n\t\"\"\"",
+   "to": 60
+  },
+  "std/genlayer/py/_internal/event.py:68-71": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 68,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/_internal/event.py",
+   "sha256": "6e04ee4f455bea9faafd0559327ef108a4fd88cefb8130721ef4feb50573cb63",
+   "source": "std",
+   "text": "\t\t\t\t\tcase inspect.Parameter.POSITIONAL_OR_KEYWORD:\n\t\t\t\t\t\traise TypeError('specify `/` after indexed fields')\n\t\t\t\t\tcase inspect.Parameter.VAR_KEYWORD:\n\t\t\t\t\t\tpass",
+   "to": 71
+  },
+  "std/genlayer/py/_internal/event.py:75": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 75,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/_internal/event.py",
+   "sha256": "e2919944545d7b7017a48c26af0c180b9f6e96d17fcbd1faf72c74af438569af",
+   "source": "std",
+   "text": "\t\tindexed_args = tuple(sorted(indexed_args_lst))",
+   "to": 75
+  },
+  "std/genlayer/py/_internal/event.py:83-86": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 83,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/_internal/event.py",
+   "sha256": "f902d355a2997ea23a28c7aa504c8e9371a21d274afa820c8866e16e881d0c6f",
+   "source": "std",
+   "text": "\t\t\tfor name, val in zip(indexed_args, args):\n\t\t\t\tif name in kwargs:\n\t\t\t\t\traise TypeError(f'indexed field `{name}` must not be present in blob')\n\t\t\t\tkwargs[name] = val",
+   "to": 86
+  },
+  "std/genlayer/py/_internal/event.py:90-93": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 90,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/_internal/event.py",
+   "sha256": "16d8b3cec8ead14c89b3f6274fed6366d794fae28b84fe2b4881556cef78dd3a",
+   "source": "std",
+   "text": "\t\tsignature = event_name\n\t\tsignature += '('\n\t\tsignature += ','.join(indexed_args)\n\t\tsignature += ')'",
+   "to": 93
+  },
+  "std/genlayer/py/get_schema.py:84-87": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 84,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/get_schema.py",
+   "sha256": "3437dc14087388354b8bd71aeae856314e5f8dcb15669f7bd53d48df056b4f07",
+   "source": "std",
+   "text": "\t\tif _is_dict(origin, permissive):\n\t\t\tassert len(args) == 2\n\t\t\tassert (\n\t\t\t\targs[0] is str",
+   "to": 87
+  },
+  "std/genlayer/py/keccak.py:411": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 411,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/keccak.py",
+   "sha256": "ee093e154327c53190ef4971cc697b7d51d8fb0d891c06c52936a2edaa3ce351",
+   "source": "std",
+   "text": "Keccak256 = KeccakHash.preset(1088, 512, 256)",
+   "to": 411
+  },
+  "std/genlayer/py/storage/_internal/desc_base_types.py:35-38": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 35,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/_internal/desc_base_types.py",
+   "sha256": "07c89485da4e4e873d77f555b49237e71bba32e9c529d61d03aaff544d9e2089",
+   "source": "std",
+   "text": "\tdef set(self, slot: Slot, off: int, val: int):\n\t\tslot.write(\n\t\t\toff, memoryview(val.to_bytes(self.size, byteorder='little', signed=self.signed))\n\t\t)",
+   "to": 38
+  },
+  "std/genlayer/py/storage/_internal/desc_record.py:33-38": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 33,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/_internal/desc_record.py",
+   "sha256": "e92a4a77bd5a4b27b2357b0b564f65f64e2a6f5abd6a704bd8f04b8170b2633c",
+   "source": "std",
+   "text": "\tdef get(self, slot: Slot, off: int) -> T:\n\t\tslf = self.cls.__new__(self.cls)\n\t\tslf._storage_slot = slot\n\t\tslf._off = off\n\t\tslf.__type_desc__ = self\n\t\treturn slf",
+   "to": 38
+  },
+  "std/genlayer/py/storage/_internal/desc_record.py:40-47": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 40,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/_internal/desc_record.py",
+   "sha256": "72e73e57551ab4f692672ab92d742e0af78a0f7e4366e038c1ef5daea082a495",
+   "source": "std",
+   "text": "\tdef set(self, slot: Slot, off: int, val: T) -> None:\n\t\tassert hasattr(\n\t\t\tval, '__type_desc__'\n\t\t), f'Is right the same storage type? `{reflect.repr_type(self.cls)}` <- `{reflect.repr_type(type(val))}`'\n\t\tassert (\n\t\t\tval.__type_desc__ == self\n\t\t), f'Is right the same storage type? `{reflect.repr_type(self.cls)}` <- `{reflect.repr_type(type(val))}`'\n\t\tactions_apply_copy(self.copy_actions, slot, off, val._storage_slot, val._off)",
+   "to": 47
+  },
+  "std/genlayer/py/storage/_internal/generate.py:218-221": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 218,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/_internal/generate.py",
+   "sha256": "df06056983a25ac9afef191c20ff7ba6fef5519635bbe89becfe0f56df93c21d",
+   "source": "std",
+   "text": "\tif cls is int:\n\t\traise TypeError(\n\t\t\t'use `bigint` or one of sized integers please, see https://docs.genlayer.com/developers/intelligent-contracts/storage'\n\t\t)",
+   "to": 221
+  },
+  "std/genlayer/py/storage/root.py:21-32": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 21,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/root.py",
+   "sha256": "9aee33c3297b6b84d82a63089d1e2b67911ac6a2115737c583a9a616f63ed01c",
+   "source": "std",
+   "text": "\tcontract_instance: Indirection[None]\n\n\tcode: Indirection[VLA[u8]]\n\t\"\"\"\n\tcontract code\n\t\"\"\"\n\tlocked_slots: Indirection[VLA[u256]]\n\t\"\"\"\n\tSlot ids that can not be modified after deployment. Use :py:func:`Slot.as_int` for conversion of Slot to :py:class:`int`\n\tBy default it will be populated by ``code``, ``frozen_slots``\n\t\"\"\"\n\tupgraders: Indirection[VLA[Address]]",
+   "to": 32
+  },
+  "std/genlayer/py/storage/tree_map.py:167-171": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 167,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/tree_map.py",
+   "sha256": "a8e93dc1f6c2dcdb10cd57f2a0ec837924355e4af06db9e51d8787c69635e162",
+   "source": "std",
+   "text": "\tdef __delitem__(self, k: K):\n\t\tseq, is_less = self._find_seq(k)\n\t\t# not found\n\t\tif seq[-1] == 0:\n\t\t\traise KeyError('key not found')",
+   "to": 171
+  },
+  "std/genlayer/py/storage/tree_map.py:322-327": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 322,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/tree_map.py",
+   "sha256": "eb6bb41a6fc90ae0f2c35e95050679e1801b764e5ec414f7197cf81dedea316b",
+   "source": "std",
+   "text": "\tdef get_or_insert_default(self, k: K) -> V:\n\t\treturn self._get_set(\n\t\t\tk,\n\t\t\tlambda _k: None,\n\t\t\tlambda: _NO_OBJ,  # type: ignore\n\t\t)",
+   "to": 327
+  },
+  "std/genlayer/py/storage/tree_map.py:434-438": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 434,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/tree_map.py",
+   "sha256": "f413a5208cf1d03ee468b3d06925b0844ca0746241d23c9fa2ab7a0b004bf8d3",
+   "source": "std",
+   "text": "\tdef get(self, k: K, /, default=None):\n\t\t\"\"\"\n\t\t:returns: Value associated with `k` or `default` if there is no such value\n\t\t\"\"\"\n\t\treturn self._get_fn(k, lambda n: n.value, lambda: default)",
+   "to": 438
+  },
+  "std/genlayer/py/storage/tree_map.py:440-444": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 440,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/tree_map.py",
+   "sha256": "9a9d4c528b8778c5230cda893ed53dcff14e2d0b020c8c05db5cc42625309ea4",
+   "source": "std",
+   "text": "\tdef __getitem__(self, k: K) -> V:\n\t\tdef not_found() -> V:\n\t\t\traise KeyError()\n\n\t\treturn self._get_fn(k, lambda x: x.value, not_found)",
+   "to": 444
+  },
+  "std/genlayer/py/storage/tree_map.py:478-479": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 478,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/tree_map.py",
+   "sha256": "f6a89bafd3b10a9a9ccee8feeb8b83275e45ab265a72da69a573dfcdbbdf019e",
+   "source": "std",
+   "text": "\tdef __iter__(self):\n\t\tyield from self._visit(lambda n: n.key)",
+   "to": 479
+  },
+  "std/genlayer/py/storage/vec.py:169-173": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 169,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/vec.py",
+   "sha256": "46924fd4dd2195455f0d08f995b5e411314546957e3de159e6c5e389b87b713e",
+   "source": "std",
+   "text": "\tdef pop(self) -> None:  # type: ignore\n\t\tle = len(self)\n\t\tif le == 0:\n\t\t\traise Exception(\"can't pop from empty array\")\n\t\t_u32_desc.set(self._storage_slot, self._off, le - 1)",
+   "to": 173
+  },
+  "std/genlayer/py/storage/vec.py:33-39": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 33,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/storage/vec.py",
+   "sha256": "dc6d97304b7ada0dd96b79b3334f1b9a1717419261235cac7f72b7f86c59155a",
+   "source": "std",
+   "text": "\tdef _map_index(self, idx: int) -> int:\n\t\tle = len(self)\n\t\tif idx < 0:\n\t\t\tidx += le\n\t\tif idx < 0 or idx >= le:\n\t\t\traise IndexError(f'index out of range {idx} not in 0..<{le}')\n\t\treturn idx",
+   "to": 39
+  },
+  "std/genlayer/py/types.py:222-225": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 222,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/types.py",
+   "sha256": "387ecfc9bc613f4ce9c474afec1cfbfb700045067f2d88cb1a12118a72d1f32e",
+   "source": "std",
+   "text": "\tdef __eq__(self, r):\n\t\tif not isinstance(r, Address):\n\t\t\treturn False\n\t\treturn self._as_bytes == r._as_bytes",
+   "to": 225
+  },
+  "std/genlayer/py/types.py:43": {
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "from": 43,
+   "path": "genvm/runners/genlayer-py-std/src/genlayer/py/types.py",
+   "sha256": "6a32bf8e35319bdc462f82b661767fb2076c4d36485d1ca726dd78e9289c3f7a",
+   "source": "std",
+   "text": "u256 = typing.NewType('u256', int)",
+   "to": 43
+  },
+  "studio/backend/node/genvm/base.py:631-636": {
+   "commit": "41c7366b4384e6d2f50133d51b3c242bf50282af",
+   "from": 631,
+   "path": "genlayer-studio/backend/node/genvm/base.py",
+   "sha256": "49471d3fd36f5e7e71b0a0adb94c67d308b44c716228ebb92459748af2bcf204",
+   "source": "studio",
+   "text": "        # Readonly (view) executions can still report storage changes on GenVM\n        # main — e.g. lazy data-structure initialization on first access\n        # (genlayer-embeddings VecDB._do_init inside a view knn). Those writes\n        # are ephemeral VM-side effects: discard them instead of tripping the\n        # storage_write readonly assertion.\n        if not getattr(state, \"readonly\", False):",
+   "to": 636
+  },
+  "studio/backend/node/genvm/base.py:641-695": {
+   "commit": "41c7366b4384e6d2f50133d51b3c242bf50282af",
+   "from": 641,
+   "path": "genlayer-studio/backend/node/genvm/base.py",
+   "sha256": "6ae806ddd018396649549348bc93544a2653ec7d28e0bd7bd1a0dac3fb3df06f",
+   "source": "studio",
+   "text": "        for emission in res.result_emissions:\n            match emission[\"type\"]:\n                case \"InternalMessage\":\n                    pending_transactions.append(\n                        PendingTransaction(\n                            emission[\"address\"].as_hex,\n                            gvm_calldata.encode(emission[\"calldata\"]),\n                            code=None,\n                            salt_nonce=0,\n                            value=emission[\"value\"],\n                            on=_emission_on(emission),\n                            fee_params=_emission_internal_fee_params(emission),\n                            declared_budget=_emission_declared_budget(emission),\n                            call_key=_emission_hex(emission, \"callKey\"),\n                            allocation_subtree=_emission_allocation_subtree(emission),\n                            use_balance=bool(\n                                _emission_value(emission, \"useBalance\") or False\n                            ),\n                        )\n                    )\n                case \"InternalDeployMessage\":\n                    pending_transactions.append(\n                        PendingTransaction(\n                            address=\"0x\",\n                            calldata=gvm_calldata.encode(emission[\"calldata\"]),\n                            code=emission[\"code\"],\n                            salt_nonce=emission[\"salt_nonce\"],\n                            value=emission[\"value\"],\n                            on=_emission_on(emission),\n                            fee_params=_emission_internal_fee_params(emission),\n                            declared_budget=_emission_declared_budget(emission),\n                            call_key=_emission_hex(emission, \"callKey\"),\n                            allocation_subtree=_emission_allocation_subtree(emission),\n                            use_balance=bool(\n                                _emission_value(emission, \"useBalance\") or False\n                            ),\n                        )\n                    )\n                case \"ExternalMessage\":\n                    pending_transactions.append(\n                        PendingTransaction(\n                            address=emission[\"address\"].as_hex,\n                            calldata=emission.get(\"calldata\", b\"\"),\n                            code=None,\n                            salt_nonce=0,\n                            value=emission[\"value\"],\n                            on=\"finalized\",\n                            is_eth_send=True,\n                            fee_params=_emission_external_fee_params(emission),\n                            declared_budget=_emission_declared_budget(emission),\n                            call_key=_emission_hex(emission, \"callKey\"),\n                            allocation_subtree=_emission_allocation_subtree(emission),\n                            gas_used=_emission_int(emission, \"gasUsed\"),\n                        )\n                    )",
+   "to": 695
+  },
+  "studio/backend/node/genvm/origin/base_host.py:224-236": {
+   "commit": "41c7366b4384e6d2f50133d51b3c242bf50282af",
+   "from": 224,
+   "path": "genlayer-studio/backend/node/genvm/origin/base_host.py",
+   "sha256": "ee4ccc85baa19735e38533c20112f3b32c14beba2ea0e3982fa6acdc95f6d453",
+   "source": "studio",
+   "text": "class EventInner(typing.TypedDict):\n    type: typing.Literal[\"Event\"]\n    topics: list[bytes]\n    blob: dict[str, gvm_calldata.Decoded]\n    storage_fee: int\n\n\ntype ResultEmission = typing.Union[\n    ExternalMessageInner,\n    InternalMessageInner,\n    InternalDeployMessageInner,\n    EventInner,\n]",
+   "to": 236
+  }
+ },
+ "commits": {
+  "docs": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+  "gltest": "genlayer-test 0.29.2",
+  "std": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+  "studio": "41c7366b4384e6d2f50133d51b3c242bf50282af"
+ }
+}

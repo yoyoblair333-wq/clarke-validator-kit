@@ -1,0 +1,437 @@
+{
+ "claims": {
+  "C01": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/storage.mdx",
+     "line": 104,
+     "text": "- Use sized integers (`u32`, `i64`) instead of `int`"
+    }
+   ],
+   "note": "says to use sized integers instead of int; nothing about getters",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "getter": 6,
+    "sized integer": 4,
+    "use `bigint`": 0
+   }
+  },
+  "C02": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/examples/user-storage.mdx",
+     "line": 74,
+     "text": "- **Accessing Non-existent Data**: If `get_account_storage()` is called with an address that hasn't stored any data yet, it will raise a `KeyError`."
+    }
+   ],
+   "note": "an example notes the KeyError; types/address.mdx:121 says the opposite in a comment",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    ".get(": 85,
+    "KeyError": 1,
+    "missing key": 1
+   }
+  },
+  "C03": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/types/collections.mdx",
+     "line": 107,
+     "text": "`TreeMap[K, V]` replaces Python's `dict[K, V]` and provides ordered map functionality with storage compatibility."
+    }
+   ],
+   "note": "TreeMap is called an ordered map; nothing on del of a missing key",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "TreeMap": 46,
+    "del ": 82,
+    "iterat": 7,
+    "sorted": 3
+   }
+  },
+  "C04": {
+   "evidence": [],
+   "note": "no nested TreeMap write and no get_or_insert_default in the docs",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "get_or_insert_default": 0,
+    "nested": 2
+   }
+  },
+  "C05": {
+   "evidence": [],
+   "note": "pop() is used once (types/collections.mdx:54); negative indexes and pop's return are not described",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "DynArray": 39,
+    "[-1]": 2,
+    "pop": 4
+   }
+  },
+  "C06": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/storage.mdx",
+     "line": 198,
+     "text": "# Copy to memory for use in non-deterministic blocks or other operations"
+    }
+   ],
+   "note": "copy_to_memory implies stored objects are references; append-copies is not stated",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "allow_storage": 16,
+    "copy": 76,
+    "reference": 70
+   }
+  },
+  "C07": {
+   "evidence": [],
+   "note": "no page says a tuple return arrives as a list",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "return": 614,
+    "tuple": 10
+   }
+  },
+  "C08": {
+   "evidence": [],
+   "note": "no page covers constants or attributes that are not declared fields",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "annotation": 8,
+    "constant": 4,
+    "immutable": 2
+   }
+  },
+  "C09": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/first-contract.mdx",
+     "line": 34,
+     "text": "Furthermore, public methods must be decorated with either `@gl.public.view` for read-only methods or `@gl.public.write` (or `@gl.public.write.payable`) for methods that modify storage. Constructor (`__init__`) must be private (not decorated)"
+    }
+   ],
+   "note": "__init__ must be private (not decorated)",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "__init__": 69,
+    "constructor": 37
+   }
+  },
+  "C10": {
+   "evidence": [],
+   "note": "no page mentions gl.Event or contract events",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "emit_raw_event": 0,
+    "event": 194,
+    "gl.Event": 0
+   }
+  },
+  "C11": {
+   "evidence": [],
+   "note": "types/address.mdx advises storing Address, but never says Address == str is False",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "Address(": 31,
+    "as_hex": 5,
+    "sender_address": 23
+   }
+  },
+  "C12": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/messages.mdx",
+     "line": 51,
+     "text": "- `gl.message.sender_address` = calling contract's address"
+    },
+    {
+     "file": "pages/developers/intelligent-contracts/features/messages.mdx",
+     "line": 52,
+     "text": "- `gl.message.origin_address` = original caller (preserved through the chain)"
+    }
+   ],
+   "note": "sender and origin through internal messages",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "origin_address": 6
+   }
+  },
+  "C13": {
+   "evidence": [],
+   "note": "no page covers custom decorators or functools.wraps",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "decorator": 6,
+    "functools.wraps": 0,
+    "modifier": 0
+   }
+  },
+  "C14": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/error-handling.mdx",
+     "line": 21,
+     "text": "raise Exception(\"Critical error\")  # Becomes exit(1)"
+    }
+   ],
+   "note": "unhandled exceptions become exit(1)",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "UserError": 29,
+    "assert": 50,
+    "exit_code": 0
+   }
+  },
+  "C15": {
+   "evidence": [],
+   "note": "same as Solidity's revert; only the Direct Mode difference is new",
+   "same_as_solidity": true,
+   "stated": false,
+   "term_hits": {
+    "discard": 5,
+    "rollback": 3,
+    "rolled back": 0
+   }
+  },
+  "C16": {
+   "evidence": [],
+   "note": "error-handling.mdx covers catching UserError from sub-VMs, not writes kept by a local except",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "except": 24,
+    "partial": 8,
+    "try:": 17
+   }
+  },
+  "C17": {
+   "evidence": [],
+   "note": "views are called read-only (first-contract.mdx:34); a write inside one is not described",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "read-only": 22,
+    "readonly": 9,
+    "view": 189
+   }
+  },
+  "C18": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/first-contract.mdx",
+     "line": 34,
+     "text": "Furthermore, public methods must be decorated with either `@gl.public.view` for read-only methods or `@gl.public.write` (or `@gl.public.write.payable`) for methods that modify storage. Constructor (`__init__`) must be private (not decorated)"
+    }
+   ],
+   "note": "public methods must be decorated",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "gl.private": 0,
+    "private": 29
+   }
+  },
+  "C19": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+     "line": 37,
+     "text": "`gl.message.value` is a `u256` containing the GEN sent with the call. It is only available in methods decorated with `@gl.public.write.payable`."
+    }
+   ],
+   "note": "value is only available in payable methods",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "message.value": 5,
+    "payable": 37
+   }
+  },
+  "C20": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+     "line": 55,
+     "text": "When a message with value is emitted, the value is **immediately deducted** from the sending contract's balance and held in the message. It is only credited to the recipient when the message's child transaction is activated. The flow is:"
+    }
+   ],
+   "note": "value is deducted from the sender immediately",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "balance": 236,
+    "emit_transfer": 5
+   }
+  },
+  "C21": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/types/primitive.mdx",
+     "line": 11,
+     "text": "**Important**: Sized integer types (`u8`, `u256`, etc.) are `typing.NewType` aliases that behave like regular Python `int` outside of storage context. Range checking and overflow protection only occur when assigning values to storage fields."
+    }
+   ],
+   "note": "range checks only when assigning to storage",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "OverflowError": 0,
+    "overflow": 6,
+    "range": 45
+   }
+  },
+  "C22": {
+   "evidence": [],
+   "note": "no page mentions floor division, modulo sign or float returns",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "//": 439,
+    "division": 0,
+    "float": 16
+   }
+  },
+  "C23": {
+   "evidence": [],
+   "note": "Keccak256 appears only in node API pages; developer pages use hashlib.sha3_256 for slot ids",
+   "same_as_solidity": false,
+   "stated": false,
+   "term_hits": {
+    "Keccak256": 2,
+    "keccak": 10,
+    "sha3": 3
+   }
+  },
+  "C24": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/transaction-context.mdx",
+     "line": 118,
+     "text": "- **No block number, no block hash.** The transaction context does not carry block-level metadata. If your contract needs block height, fetch it via [Web Access](/developers/intelligent-contracts/features/web-access) against an RPC inside a non-deterministic block."
+    }
+   ],
+   "note": "no block number, no block hash",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "block number": 45,
+    "datetime": 29,
+    "timestamp": 67
+   }
+  },
+  "C25": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/random.mdx",
+     "line": 7,
+     "text": "Randomness in an Intelligent Contract should use seeded random values because getting random data in the deterministic part may be difficult. Delegating randomness to a non-deterministic block can cause the contract to either never agree on that block or to trust the leader."
+    }
+   ],
+   "note": "says to seed randomness; does not say random repeats, counted as stated to stay conservative",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "random": 37,
+    "seed": 36
+   }
+  },
+  "C26": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx",
+     "line": 67,
+     "text": "- **`view()`** is synchronous — it reads state from another contract and returns the result immediately. The target contract's state is read as of the current block."
+    }
+   ],
+   "note": "view() is synchronous",
+   "same_as_solidity": true,
+   "stated": true,
+   "term_hits": {
+    "contract_interface": 15,
+    "get_contract_at": 13,
+    "view()": 12
+   }
+  },
+  "C27": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx",
+     "line": 68,
+     "text": "- **`emit()`** is asynchronous — it queues a write call that executes *after* the current transaction completes. The call is not blocking."
+    }
+   ],
+   "note": "emit() is asynchronous",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "asynchronous": 8,
+    "emit()": 13,
+    "reentran": 0
+   }
+  },
+  "C28": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/upgradability.mdx",
+     "line": 72,
+     "text": "The upgraded contract code must maintain the **same storage layout** for compatibility. Only the code changes — all storage data, the upgraders list, and locked slots persist across upgrades."
+    }
+   ],
+   "note": "native upgrades keep storage",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "lock_default": 3,
+    "upgraders": 17
+   }
+  },
+  "C29": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/web-access.mdx",
+     "line": 7,
+     "text": "Web Access lets Intelligent Contracts fetch external data, send HTTP requests, render web pages, capture screenshots, and handle API errors from non-deterministic blocks. Because leaders and validators make independent web requests, use stable fields or derived summaries when applying the Equivalence Principle to web data."
+    }
+   ],
+   "note": "web access page",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "strict_eq": 50,
+    "web.get": 32
+   }
+  },
+  "C30": {
+   "evidence": [
+    {
+     "file": "pages/developers/intelligent-contracts/features/calling-llms.mdx",
+     "line": 8,
+     "text": "Calling LLMs in Intelligent Contracts uses `gl.nondet.exec_prompt` to execute prompts, request JSON responses, process image inputs, and return model output through `run_nondet_unsafe` with custom validation. Because LLM outputs are non-deterministic, validators should check response structure, validity, and error behavior instead of requiring exact equality."
+    }
+   ],
+   "note": "calling LLMs page",
+   "same_as_solidity": false,
+   "stated": true,
+   "term_hits": {
+    "exec_prompt": 58
+   }
+  }
+ },
+ "docs_commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+ "rule": "stated = a docs line states all or part of the claim's surprise (conservative); a claim counts for H1 only if confirmed, not stated and not same_as_solidity"
+}

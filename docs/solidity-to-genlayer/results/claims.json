@@ -1,0 +1,1654 @@
+{
+ "claims": [
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p01_fields_start_at_zero_values"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p01_plain_int_field_is_refused"
+    },
+    {
+     "check": "read_err",
+     "contains": [
+      "private"
+     ],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": [
+       "private"
+      ]
+     },
+     "step": "sb.count_field"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 0,
+     "step": "sb.get_count",
+     "value": 0
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p01_defaults_and_auto_getter"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": true,
+   "id": "C01",
+   "pattern": 1,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "State variables"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p02_missing_key_raises_keyerror"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "xfailed",
+     "seen": "xfailed",
+     "test": "test_ctl_p02_missing_key_read_as_zero"
+    },
+    {
+     "check": "read_err",
+     "contains": [],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": []
+     },
+     "step": "sb.missing_key"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 0,
+     "step": "sb.missing_key_get",
+     "value": 0
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p02_missing_key_reads_zero"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": true,
+   "id": "C02",
+   "pattern": 2,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Reading a mapping"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p03_iteration_is_sorted_and_delete_of_missing_key_raises"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "xfailed",
+     "seen": "xfailed",
+     "test": "test_ctl_p03_delete_missing_is_noop"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p03_delete_missing_key_is_a_no_op"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 3,
+   "criteria_passed": 3,
+   "docs_state_it": true,
+   "id": "C03",
+   "pattern": 3,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Deleting, counting and iterating a mapping"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p04_nested_write_needs_inner_map"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p04_nested_mapping_first_write"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 2,
+   "criteria_passed": 2,
+   "docs_state_it": false,
+   "id": "C04",
+   "pattern": 4,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Nested mappings"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p05_negative_index_and_empty_pop"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p05_pop_on_empty_reverts"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 2,
+   "criteria_passed": 2,
+   "docs_state_it": false,
+   "id": "C05",
+   "pattern": 5,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Dynamic arrays"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p06_storage_reference_and_explicit_copy"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p06_storage_reference_and_memory_copy"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 2,
+   "criteria_passed": 2,
+   "docs_state_it": true,
+   "id": "C06",
+   "pattern": 6,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Structs"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_type",
+     "ok": true,
+     "seen": "list",
+     "step": "sb.tuple",
+     "type": "list"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": [
+      "",
+      0
+     ],
+     "step": "sb.tuple",
+     "value": [
+      "",
+      0
+     ]
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p07_direct_returns_python_tuple"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 3,
+   "criteria_passed": 3,
+   "docs_state_it": false,
+   "id": "C07",
+   "pattern": 7,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Returning several values"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "sb.set_undeclared"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 500,
+     "step": "sb.max_fee_after",
+     "value": 500
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p08_constant_guard"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p08_direct_keeps_undeclared_attribute"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p08_constant_guard"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": false,
+   "id": "C08",
+   "pattern": 8,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Constants and immutables"
+  },
+  {
+   "checks": [
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p09_constructor_args"
+    },
+    {
+     "check": "read_err",
+     "contains": [
+      "start with __"
+     ],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": [
+       "start with __"
+      ]
+     },
+     "step": "d.init_again"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 2,
+   "criteria_passed": 2,
+   "docs_state_it": true,
+   "id": "C09",
+   "pattern": 9,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Constructor"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "v.send"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 1,
+     "step": "v.sends",
+     "value": 1
+    },
+    {
+     "check": "receipt_lacks",
+     "ok": true,
+     "seen": {
+      "found": [],
+      "receipt_bytes": 37030
+     },
+     "step": "v.send",
+     "strings": [
+      "15f70fb47a199b3c14a6fc3f86f78ffeb048318c94e6566a0a7c5cb24423d03a",
+      "Transfer(from_,to)",
+      "EmitEvent"
+     ]
+    },
+    {
+     "addr_of": "D",
+     "check": "field_eq",
+     "field": "to",
+     "ok": true,
+     "seen": {
+      "got": "0x9E4FD04863480108a1B7cac85B450E0Bc00aD4F4",
+      "want": "0x9E4FD04863480108a1B7cac85B450E0Bc00aD4F4"
+     },
+     "step": "v.event_fields"
+    },
+    {
+     "addr_of": "SB",
+     "check": "field_eq",
+     "field": "from_",
+     "ok": true,
+     "seen": {
+      "got": "0x6C4cA2963de08f801cE8f1FcC59B06A7f55fA6Fd",
+      "want": "0x6C4cA2963de08f801cE8f1FcC59B06A7f55fA6Fd"
+     },
+     "step": "v.event_fields"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p10_indexed_fields_bind_in_sorted_order"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 6,
+   "criteria_passed": 6,
+   "docs_state_it": false,
+   "id": "C10",
+   "pattern": 10,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Events"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": true,
+     "step": "d.is_owner",
+     "value": true
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": false,
+     "step": "d.is_owner_by_string",
+     "value": false
+    },
+    {
+     "check": "read_eq_runner",
+     "ok": true,
+     "seen": "0x79b3fA76864b5B963bEF2880Bb480f81c11eddEA",
+     "step": "d.whoami"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p11_sender_is_an_address_not_a_string"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": false,
+   "id": "C11",
+   "pattern": 11,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "msg.sender"
+  },
+  {
+   "checks": [
+    {
+     "addr_of": "CR",
+     "check": "field_eq",
+     "field": "sender",
+     "ok": false,
+     "seen": {
+      "got": "",
+      "want": "0x5C92Cd018C39A92e94Fe672b2707B0ebEAB5461A"
+     },
+     "step": "ce.last_caller"
+    },
+    {
+     "check": "field_eq",
+     "field": "origin",
+     "ok": false,
+     "runner": true,
+     "seen": {
+      "got": "",
+      "want": "0x79b3fA76864b5B963bEF2880Bb480f81c11eddEA"
+     },
+     "step": "ce.last_caller"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p12_p27_calls_are_synchronous"
+    }
+   ],
+   "confirmed": false,
+   "counts_for_H1": false,
+   "criteria": 3,
+   "criteria_passed": 1,
+   "docs_state_it": true,
+   "id": "C12",
+   "pattern": 12,
+   "same_as_solidity": false,
+   "secondary": 1,
+   "secondary_checks": [
+    {
+     "addr_of": "CR",
+     "check": "field_eq",
+     "field": "sender",
+     "ok": false,
+     "seen": {
+      "got": "0x79b3fA76864b5B963bEF2880Bb480f81c11eddEA",
+      "want": "0x5C92Cd018C39A92e94Fe672b2707B0ebEAB5461A"
+     },
+     "step": "cr.callee_sees"
+    }
+   ],
+   "secondary_passed": 0,
+   "title": "tx.origin"
+  },
+  {
+   "checks": [
+    {
+     "check": "schema_has",
+     "method": "set_fee",
+     "ok": true,
+     "seen": [
+      "contract_balance",
+      "deposit",
+      "deposit_of",
+      "get_balance_seen_after_send",
+      "get_fee",
+      "get_touches",
+      "is_owner",
+      "is_owner_by_string",
+      "quote",
+      "register",
+      "set_fee",
+      "touch_in_view",
+      "whoami",
+      "withdraw"
+     ],
+     "step": "d.schema"
+    },
+    {
+     "check": "schema_lacks",
+     "method": "set_fee_broken",
+     "ok": true,
+     "seen": [
+      "contract_balance",
+      "deposit",
+      "deposit_of",
+      "get_balance_seen_after_send",
+      "get_fee",
+      "get_touches",
+      "is_owner",
+      "is_owner_by_string",
+      "quote",
+      "register",
+      "set_fee",
+      "touch_in_view",
+      "whoami",
+      "withdraw"
+     ],
+     "step": "d.schema"
+    },
+    {
+     "check": "read_err",
+     "contains": [
+      "private"
+     ],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": [
+       "private"
+      ]
+     },
+     "step": "d.set_fee_broken"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p13_owner_check_uses_usererror"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p13_direct_calls_unmarked_method"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": false,
+   "id": "C13",
+   "pattern": 13,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Modifiers"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "payload": "insufficient balance",
+     "seen": {
+      "payload": "insufficient balance",
+      "status": "rollback"
+     },
+     "status": "rollback",
+     "step": "e.withdraw"
+    },
+    {
+     "check": "tx",
+     "ok": true,
+     "payload": "exit_code 1",
+     "payload_lacks": "insufficient",
+     "seen": {
+      "payload": "exit_code 1",
+      "status": "contract_error"
+     },
+     "status": "contract_error",
+     "step": "e.withdraw_assert"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p14_usererror_message"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p14_direct_shows_assert_text"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p14_require_message_reaches_caller"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": true,
+   "id": "C14",
+   "pattern": 14,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "require and revert messages"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "payload": "rolled back",
+     "seen": {
+      "payload": "rolled back",
+      "status": "rollback"
+     },
+     "status": "rollback",
+     "step": "e.revert"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "100|",
+     "step": "e.state1",
+     "value": "100|"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p15_direct_keeps_writes_of_failed_call"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p15_revert_discards_writes"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": false,
+   "id": "C15",
+   "pattern": 15,
+   "same_as_solidity": true,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Revert discards every write"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "e.catch"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "1|caught",
+     "step": "e.state2",
+     "value": "1|caught"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p16_caught_error_keeps_earlier_writes"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p16_try_catch_undoes_the_callee_writes"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": false,
+   "id": "C16",
+   "pattern": 16,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "try/catch"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 1,
+     "step": "d.touch1",
+     "value": 1
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 0,
+     "step": "d.touches",
+     "value": 0
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 1,
+     "step": "d.touch2",
+     "value": 1
+    },
+    {
+     "check": "solc_refuses",
+     "ok": true,
+     "seen": {
+      "compiled": false
+     }
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p17_direct_keeps_write_in_view"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": false,
+   "id": "C17",
+   "pattern": 17,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "view and write"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_err",
+     "contains": [
+      "private"
+     ],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": [
+       "private"
+      ]
+     },
+     "step": "d.fee_for"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 9970,
+     "step": "d.quote",
+     "value": 9970
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p18_internal_helper"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p18_direct_calls_internal_helper"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": true,
+   "id": "C18",
+   "pattern": 18,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "internal and private functions"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "d.deposit"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 1000,
+     "step": "d.balance_after_deposit",
+     "value": 1000
+    },
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": "exit_code 1",
+      "status": "contract_error"
+     },
+     "status": "contract_error",
+     "stderr_contains": "non-payable",
+     "step": "d.register_with_value"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p19_direct_accepts_value_on_non_payable"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p19_value_to_non_payable_reverts"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": true,
+   "id": "C19",
+   "pattern": 19,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "payable and msg.value"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "d.withdraw"
+    },
+    {
+     "check": "read_eq",
+     "ok": false,
+     "seen": 600,
+     "step": "d.seen_after_send",
+     "value": 1000
+    },
+    {
+     "check": "poll_final",
+     "ok": true,
+     "seen": [
+      600
+     ],
+     "step": "d.balance_after_finalized",
+     "value": 600
+    },
+    {
+     "check": "triggered",
+     "ok": false,
+     "seen": [],
+     "step": "d.withdraw"
+    }
+   ],
+   "confirmed": false,
+   "counts_for_H1": false,
+   "criteria": 4,
+   "criteria_passed": 2,
+   "docs_state_it": true,
+   "id": "C20",
+   "pattern": 20,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Sending native tokens"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+     "step": "n.add_in_memory",
+     "value": 115792089237316195423570985008687907853269984665640564039457584007913129639936
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 300,
+     "step": "n.echo_u8_300",
+     "value": 300
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": -5,
+     "step": "n.echo_u8_minus5",
+     "value": -5
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p21_overflow_unchecked_in_memory_checked_on_store"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p21_arguments_not_range_checked"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p21_checked_overflow_wrapping_and_abi_range"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 6,
+   "criteria_passed": 6,
+   "docs_state_it": true,
+   "id": "C21",
+   "pattern": 21,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Integer overflow"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": -4,
+     "step": "n.div_floor",
+     "value": -4
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": -3,
+     "step": "n.div_like_solidity",
+     "value": -3
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 1,
+     "step": "n.mod_floor",
+     "value": 1
+    },
+    {
+     "check": "read_err",
+     "contains": [],
+     "ok": true,
+     "seen": {
+      "error": "gen_call failed (code=-32000): execution failed",
+      "matched": []
+     },
+     "step": "n.div_true"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p22_floor_division_and_modulo"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "xfailed",
+     "seen": "xfailed",
+     "test": "test_ctl_p22_floor_division_as_solidity"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p22_direct_returns_float"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p22_division_rounds_toward_zero"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 8,
+   "criteria_passed": 8,
+   "docs_state_it": false,
+   "id": "C22",
+   "pattern": 22,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Integer division"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": {
+      "keccak256": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "sha3_256": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+     },
+     "step": "n.hashes",
+     "value": {
+      "keccak256": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "sha3_256": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+     }
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p23_keccak_is_not_sha3"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "xfailed",
+     "seen": "xfailed",
+     "test": "test_ctl_p23_sha3_as_keccak"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p23_keccak_of_empty_string"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": true,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": false,
+   "id": "C23",
+   "pattern": 23,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "keccak256"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "v.stamp"
+    },
+    {
+     "check": "stamps_agree",
+     "ok": true,
+     "seen": {
+      "iso_unix": 1796499140,
+      "time": 1796499140,
+      "unix": 1796499140
+     },
+     "step": "v.stamps"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": [
+      "chain_id",
+      "contract_address",
+      "datetime",
+      "entry_data",
+      "entry_kind",
+      "entry_stage_data",
+      "is_init",
+      "origin_address",
+      "sender_address",
+      "stack",
+      "value"
+     ],
+     "step": "v.message_fields",
+     "value": [
+      "chain_id",
+      "contract_address",
+      "datetime",
+      "entry_data",
+      "entry_kind",
+      "entry_stage_data",
+      "is_init",
+      "origin_address",
+      "sender_address",
+      "stack",
+      "value"
+     ]
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p24_warp_does_not_move_time_time"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": true,
+   "id": "C24",
+   "pattern": 24,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "block.timestamp and block.number"
+  },
+  {
+   "checks": [
+    {
+     "a": "v.roll1",
+     "b": "v.roll2",
+     "check": "same",
+     "ok": true,
+     "seen": [
+      8585144856630300890,
+      8585144856630300890
+     ]
+    },
+    {
+     "a": "v.roll_seeded_a",
+     "b": "v.roll_seeded_b",
+     "check": "differ",
+     "ok": true,
+     "seen": [
+      12742752743897401085,
+      6902346349451654059
+     ]
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p25_direct_random_advances"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 3,
+   "criteria_passed": 3,
+   "docs_state_it": true,
+   "id": "C25",
+   "pattern": 25,
+   "same_as_solidity": false,
+   "secondary": 1,
+   "secondary_checks": [
+    {
+     "check": "field_eq",
+     "field": "roll_in_tx",
+     "ok": true,
+     "seen": {
+      "got": 8585144856630300890,
+      "want": 8585144856630300890
+     },
+     "step": "v.stamps",
+     "step_value": "v.roll1"
+    }
+   ],
+   "secondary_passed": 1,
+   "title": "Randomness"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 0,
+     "step": "cr.callee_hits0",
+     "value": 0
+    },
+    {
+     "check": "read_eq",
+     "ok": false,
+     "seen": 0,
+     "step": "cr.callee_hits1",
+     "value": 1
+    }
+   ],
+   "confirmed": false,
+   "counts_for_H1": false,
+   "criteria": 2,
+   "criteria_passed": 1,
+   "docs_state_it": true,
+   "id": "C26",
+   "pattern": 26,
+   "same_as_solidity": true,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Calling another contract's view"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "cr.poke_ok"
+    },
+    {
+     "check": "field_eq",
+     "field": "log",
+     "ok": false,
+     "seen": {
+      "got": "",
+      "want": "before=0 after=0 returned=None"
+     },
+     "step": "cr.log1",
+     "value": "before=0 after=0 returned=None"
+    },
+    {
+     "check": "poll_final",
+     "ok": false,
+     "seen": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "step": "ce.hits_after_ok",
+     "value": 1
+    },
+    {
+     "check": "tx",
+     "ok": false,
+     "seen": {},
+     "status": "return",
+     "step": "cr.poke_fail"
+    },
+    {
+     "check": "field_eq",
+     "field": "log",
+     "ok": false,
+     "seen": {
+      "got": "",
+      "want": "before=1 after=1 returned=None"
+     },
+     "step": "cr.log2",
+     "value": "before=1 after=1 returned=None"
+    },
+    {
+     "check": "poll_final",
+     "ok": false,
+     "seen": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "step": "ce.hits_after_fail",
+     "value": 1
+    },
+    {
+     "check": "triggered",
+     "ok": false,
+     "seen": null,
+     "step": "cr.poke_fail"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p12_p27_calls_are_synchronous"
+    }
+   ],
+   "confirmed": false,
+   "counts_for_H1": false,
+   "criteria": 8,
+   "criteria_passed": 2,
+   "docs_state_it": true,
+   "id": "C27",
+   "pattern": 27,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Calling another contract's write method"
+  },
+  {
+   "checks": [
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "v1",
+     "step": "u.version0",
+     "value": "v1"
+    },
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "u.upgrade"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "v2",
+     "step": "u.version1",
+     "value": "v2"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "hello",
+     "step": "u.note1",
+     "value": "hello"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": 0,
+     "step": "u.edits1",
+     "value": 0
+    },
+    {
+     "check": "tx_not",
+     "ok": true,
+     "seen": {
+      "payload": "exit_code 1",
+      "status": "contract_error"
+     },
+     "status": "return",
+     "step": "u.outsider_upgrade"
+    },
+    {
+     "check": "read_eq",
+     "ok": true,
+     "seen": "v2",
+     "step": "u.version2",
+     "value": "v2"
+    },
+    {
+     "check": "forge",
+     "ok": true,
+     "seen": "Success",
+     "test": "test_p28_proxy_keeps_storage_across_upgrade"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 8,
+   "criteria_passed": 8,
+   "docs_state_it": true,
+   "id": "C28",
+   "pattern": 28,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Upgrades"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "o.refresh"
+    },
+    {
+     "check": "votes_agree",
+     "min": 2,
+     "ok": true,
+     "seen": [
+      "agree",
+      "agree",
+      "agree",
+      "agree",
+      "idle"
+     ],
+     "step": "o.refresh"
+    },
+    {
+     "check": "field_eq",
+     "field": "first_line",
+     "ok": true,
+     "seen": {
+      "got": "Business Source License 1.1",
+      "want": "Business Source License 1.1"
+     },
+     "step": "o.state",
+     "value": "Business Source License 1.1"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p29_web_fetch_in_strict_eq"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 4,
+   "criteria_passed": 4,
+   "docs_state_it": true,
+   "id": "C29",
+   "pattern": 29,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "Oracles and web data"
+  },
+  {
+   "checks": [
+    {
+     "check": "tx",
+     "ok": true,
+     "seen": {
+      "payload": {
+       "readable": "null"
+      },
+      "status": "return"
+     },
+     "status": "return",
+     "step": "o.ask"
+    },
+    {
+     "check": "votes_agree",
+     "min": 2,
+     "ok": true,
+     "seen": [
+      "agree",
+      "agree",
+      "agree",
+      "idle",
+      "idle"
+     ],
+     "step": "o.ask"
+    },
+    {
+     "check": "field_eq",
+     "field": "answer",
+     "ok": true,
+     "seen": {
+      "got": 42,
+      "want": 42
+     },
+     "step": "o.state",
+     "value": 42
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_p30_llm_answer_parsed"
+    },
+    {
+     "check": "direct",
+     "ok": true,
+     "outcome": "passed",
+     "seen": "passed",
+     "test": "test_dm_p30_direct_mock_json_like_reply_becomes_int"
+    }
+   ],
+   "confirmed": true,
+   "counts_for_H1": false,
+   "criteria": 5,
+   "criteria_passed": 5,
+   "docs_state_it": true,
+   "id": "C30",
+   "pattern": 30,
+   "same_as_solidity": false,
+   "secondary": 0,
+   "secondary_checks": [],
+   "secondary_passed": 0,
+   "title": "LLM calls"
+  }
+ ],
+ "summary": {
+  "H1_count": 11,
+  "H1_supported": true,
+  "claims": 30,
+  "confirmed": 26,
+  "criteria": 130,
+  "criteria_passed": 119,
+  "secondary": 2,
+  "secondary_passed": 1
+ }
+}

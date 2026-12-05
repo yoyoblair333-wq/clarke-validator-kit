@@ -24,6 +24,35 @@ def load():
     return direct, sol, steps
 
 
+# Amendments A4 and A5: checks of these claims are judged on replacement steps (same checks, same values).
+ALIASES = {
+    "C20": {"d.withdraw": "w.withdraw", "d.seen_after_send": "w.seen_after_send",
+            "d.balance_after_finalized": "w.balance_after_finalized"},
+    "C02": {"sb.missing_key": "sb.missing_key.addr", "sb.missing_key_get": "sb.missing_key_get.addr"},
+}
+
+
+def effective(steps, sid):
+    """Amendment A3: a step whose transaction the network canceled is judged on its retry, if one ran."""
+    rec = steps.get(sid, {}).get("done", {})
+    retry = steps.get(sid + ".retry", {}).get("done")
+    if retry and ((rec.get("receipt") or {}).get("lifecycle") or {}).get("state") == "canceled":
+        return sid + ".retry"
+    return sid
+
+
+def error_text(steps, sid):
+    """Amendment A2: a failed read's text is the client error plus the full JSON-RPC error object(s)."""
+    st = steps.get(sid, {})
+    parts = []
+    for ev in ("done", "reread"):
+        r = st.get(ev) or {}
+        parts.append(r.get("error") or "")
+        if r.get("rpc_error"):
+            parts.append(json.dumps(r["rpc_error"]))
+    return "\n".join(parts)
+
+
 def addr_of(steps, name):
     for st in steps.values():
         dep = st.get("deployed")
@@ -41,8 +70,13 @@ def leader(steps, sid):
     return (rec.get("receipt") or {}).get("leader_result") or {}
 
 
-def check(c, direct, sol, steps):
+def check(c, direct, sol, steps, alias=None):
     k = c["check"]
+    alias = alias or {}
+    c = dict(c)
+    for key in ("step", "a", "b", "step_value"):
+        if key in c:
+            c[key] = effective(steps, alias.get(c[key], c[key]))
     done = lambda s: steps.get(s, {}).get("done", {})  # noqa: E731
     if k == "direct":
         t = direct.get(c["test"], {})
@@ -62,8 +96,9 @@ def check(c, direct, sol, steps):
         return bool(r.get("ok")) and str(r.get("value")).lower() == runner(steps).lower(), r.get("value")
     if k == "read_err":
         r = done(c["step"])
-        err = r.get("error", "")
-        return (r.get("ok") is False) and all(s in err for s in c["contains"]), err[:300]
+        err = error_text(steps, c["step"])
+        return (r.get("ok") is False) and all(s in err for s in c["contains"]), {
+            "matched": [s for s in c["contains"] if s in err], "error": r.get("error", "")[:200]}
     if k == "read_type":
         r = done(c["step"])
         return r.get("type") == c["type"], r.get("type")
@@ -136,15 +171,20 @@ def main():
     docs = json.load(open(os.path.join(DATA, "docs_check.json")))["claims"]
     out = []
     for cl in prereg["claims"]:
-        crit = [dict(c, ok=check(c, direct, sol, steps)[0], seen=check(c, direct, sol, steps)[1]) for c in cl["criteria"]]
-        sec = [dict(c, ok=check(c, direct, sol, steps)[0], seen=check(c, direct, sol, steps)[1])
-               for c in cl.get("secondary", [])]
+        al = ALIASES.get(cl["id"])
+        crit, sec = [], []
+        for src, dst in ((cl["criteria"], crit), (cl.get("secondary", []), sec)):
+            for c in src:
+                ok, seen = check(c, direct, sol, steps, al)
+                dst.append(dict(c, ok=ok, seen=seen))
         confirmed = all(c["ok"] for c in crit)
         stated = docs[cl["id"]]["stated"]
+        same = docs[cl["id"]]["same_as_solidity"]
         out.append({"id": cl["id"], "pattern": cl["pattern"], "title": cl["title"], "confirmed": confirmed,
                     "criteria_passed": sum(c["ok"] for c in crit), "criteria": len(crit),
                     "secondary_passed": sum(c["ok"] for c in sec), "secondary": len(sec),
-                    "docs_state_it": stated, "counts_for_H1": confirmed and not stated,
+                    "docs_state_it": stated, "same_as_solidity": same,
+                    "counts_for_H1": confirmed and not stated and not same,
                     "checks": crit, "secondary_checks": sec})
     h1 = sum(o["counts_for_H1"] for o in out)
     summary = {"claims": len(out), "confirmed": sum(o["confirmed"] for o in out), "H1_count": h1,

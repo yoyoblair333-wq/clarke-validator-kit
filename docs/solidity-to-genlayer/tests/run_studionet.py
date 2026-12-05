@@ -3,6 +3,7 @@
 
     python tests/run_studionet.py            # with genlayer-py 0.19.2
     python tests/run_studionet.py --dry-run  # print the plan and the transaction count
+    python tests/run_studionet.py --reread-errors  # repeat failed reads to record the full RPC error
 
 Accounts come from ~/.config/glkit/keys.json, roles "s2g-runner" (sends almost everything)
 and "s2g-outsider" (the one call that must be refused). A role that is missing is created
@@ -28,6 +29,7 @@ from eth_account import Account
 import genlayer_py.provider.provider as glprov
 from genlayer_py import create_account, create_client
 from genlayer_py.chains import studionet
+from genlayer_py.types import CalldataAddress
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -37,6 +39,7 @@ UA = "glkit-s2g/1.0 (GenLayer validator kit docs; solidity-to-genlayer)"
 MIN_GAP = 1.2  # seconds between requests: the anonymous studionet quota (500/hour) is shared
 LICENSE_URL = "https://raw.githubusercontent.com/genlayerlabs/genvm/387e1a66e920cb2dfadcdce40ab2d28da02efd1e/LICENSE"
 U256_MAX = 2 ** 256 - 1
+MAX_RETRIES = 2  # amendment A3: at most 2 extra transactions, so at most 27 in all
 FRESH = "0x" + "5a" * 20  # an address no test ever writes
 
 _last, _lock, _real_post = [0.0], threading.Lock(), requests.post
@@ -71,6 +74,20 @@ def _logged_post(url, json=None, headers=None, **kw):
 
 glprov.requests.post = _logged_post
 
+# genlayer-py keeps only the code and message of a JSON-RPC error; keep the whole error object
+# (its "data" carries GenVM's reason) so a failed read records why it failed (amendment A2).
+_LAST_ERR = threading.local()
+_orig_raise = glprov.GenLayerProvider._raise_on_error
+
+
+def _keep_error(self, resp, ctx):
+    if resp.get("error"):
+        _LAST_ERR.value = resp["error"]
+    return _orig_raise(self, resp, ctx)
+
+
+glprov.GenLayerProvider._raise_on_error = _keep_error
+
 
 def role_key(role):
     with open(KEYS + ".lock", "a+") as lk:
@@ -99,7 +116,8 @@ def code_of(name):
 #   read    gen_call; never a transaction
 #   schema  the contract's public schema (gen_getContractSchema)
 #   poll    re-read until options["until"] matches, at most options["tries"] times
-# Arguments: "$addr:NAME" is a deployed contract, "$me" the runner account,
+# Arguments: "$addr:NAME" is a deployed contract (as an Address), "$me" the runner account as a
+# hex string, "$me_addr" the same as an Address, "$fresh" an Address nothing ever wrote,
 # "$code:FILE" the bytes of a contract file.
 PLAN = [
     # P01, P02, P07, P08
@@ -108,6 +126,9 @@ PLAN = [
     ("sb.count_field", "read", "SB", "count", [], {}),
     ("sb.missing_key", "read", "SB", "balance_of_unchecked", [FRESH], {}),
     ("sb.missing_key_get", "read", "SB", "balance_of", [FRESH], {}),
+    # amendment A5: the two reads above passed the address as a str; repeat them with an Address
+    ("sb.missing_key.addr", "read", "SB", "balance_of_unchecked", ["$fresh"], {}),
+    ("sb.missing_key_get.addr", "read", "SB", "balance_of", ["$fresh"], {}),
     ("sb.tuple", "read", "SB", "summary_tuple", [], {}),
     ("sb.set_undeclared", "write", "SB", "set_undeclared", [7], {}),
     ("sb.max_fee_after", "read", "SB", "max_fee", [], {}),
@@ -132,6 +153,14 @@ PLAN = [
     ("d.seen_after_send", "read", "D", "get_balance_seen_after_send", [], {}),
     ("d.balance_after_finalized", "poll", "D", "contract_balance", [], {"until": 600, "tries": 8}),
     ("d.deposit_left", "read", "D", "deposit_of", ["$me"], {}),
+    ("d.deposit_left.addr", "read", "D", "deposit_of", ["$me_addr"], {}),
+    # P20 again, amendment A4: pay an account out through an EVM interface (an external message)
+    ("w.deploy", "deploy", "W", "vault.py", [], {}),
+    ("w.deposit", "write", "W", "deposit", [], {"value": 1000}),
+    ("w.withdraw", "write", "W", "withdraw", [400], {"wait": "finalized"}),
+    ("w.seen_after_send", "read", "W", "get_balance_seen_after_send", [], {}),
+    ("w.balance_after_finalized", "poll", "W", "contract_balance", [], {"until": 600, "tries": 8}),
+    ("w.deposit_left", "read", "W", "deposit_of", ["$me_addr"], {}),
     # P14, P15, P16
     ("e.deploy", "deploy", "E", "errors.py", [], {}),
     ("e.withdraw", "write", "E", "withdraw", [1000], {}),
@@ -153,7 +182,7 @@ PLAN = [
     ("n.hashes", "read", "N", "hashes", [""], {}),
     # P10, P24, P25
     ("v.deploy", "deploy", "V", "env.py", [], {}),
-    ("v.send", "write", "V", "send", [FRESH, 5], {}),
+    ("v.send", "write", "V", "send", ["$fresh", 5], {}),
     ("v.sends", "read", "V", "get_sends", [], {}),
     ("v.event_fields", "read", "V", "event_fields", ["$addr:SB", "$addr:D"], {}),
     ("v.stamp", "write", "V", "stamp", [], {}),
@@ -174,7 +203,7 @@ PLAN = [
     ("ce.hits_after_ok", "poll", "CE", "get_hits", [], {"until": 1, "tries": 8}),
     ("ce.last_caller", "read", "CE", "last_caller", [], {}),
     ("cr.callee_hits1", "read", "CR", "callee_hits", [], {}),
-    ("cr.poke_fail", "write", "CR", "poke", [True], {"wait": "finalized"}),
+    ("cr.poke_fail", "write", "CR", "poke", [True], {"wait": "finalized", "requires_ok": "cr.poke_ok"}),
     ("cr.log2", "read", "CR", "get_log", [], {}),
     ("ce.hits_after_fail", "poll", "CE", "get_hits", [], {"until": 101, "tries": 4}),
     # P28
@@ -201,7 +230,10 @@ def summarize(r):
     lr = (cd.get("leader_receipt") or [{}])[0] or {}
     g = lr.get("genvm_result") or {}
     return {
+        "status": "CANCELED" if (r.get("lifecycle") or {}).get("state") == "canceled" else r.get("status"),
+        "lifecycle": r.get("lifecycle"),
         "status_name": r.get("status_name"),
+        "consensus_error": cd.get("error"),
         "result_name": r.get("result_name"),
         "tx_execution_result": r.get("txExecutionResultName"),
         "leader_result": lr.get("result"),
@@ -214,13 +246,22 @@ def summarize(r):
     }
 
 
+def _default(o):
+    if isinstance(o, (bytes, bytearray)):
+        return o.hex()
+    if isinstance(o, CalldataAddress):
+        return {"$address": o.as_hex}
+    return str(o)
+
+
 def jsonable(x):
-    return json.loads(json.dumps(x, default=lambda o: o.hex() if isinstance(o, (bytes, bytearray)) else str(o)))
+    return json.loads(json.dumps(x, default=_default))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reread-errors", action="store_true", help="repeat failed reads, keeping the RPC error object")
     a = ap.parse_args()
     ntx = sum(1 for s in PLAN if s[1] in TX_KINDS)
     print(f"{len(PLAN)} steps, {ntx} transactions", flush=True)
@@ -260,9 +301,13 @@ def main():
 
     def resolve(v):
         if isinstance(v, str) and v.startswith("$addr:"):
-            return addrs[v[6:]]
+            return CalldataAddress(addrs[v[6:]])  # an Address argument, not a hex string
         if v == "$me":
-            return me.address
+            return me.address  # deliberately a str (pattern 11 compares it with an Address)
+        if v == "$me_addr":
+            return CalldataAddress(me.address)
+        if v == "$fresh":
+            return CalldataAddress(FRESH)
         if isinstance(v, str) and v.startswith("$code:"):
             return code_of(v[6:]).encode("utf-8")
         return v
@@ -270,8 +315,12 @@ def main():
     def wait(h, until):
         for attempt in range(3):
             try:
-                return dict(client.wait_for_transaction_receipt(
-                    transaction_hash=h, wait_until=until, interval=15000, retries=40))
+                r = dict(client.wait_for_transaction_receipt(
+                    transaction_hash=h, wait_until="decided", interval=15000, retries=40))
+                if until == "finalized" and (r.get("lifecycle") or {}).get("state") != "canceled":
+                    r = dict(client.wait_for_transaction_receipt(
+                        transaction_hash=h, wait_until="finalized", interval=15000, retries=40))
+                return r
             except Exception as e:  # noqa: BLE001
                 if "-32029" in str(e) or "Rate limit" in str(e):
                     print("  rate limited; sleeping 120 s", flush=True)
@@ -282,15 +331,51 @@ def main():
         raise RuntimeError("receipt not available for " + h)
 
     def read(target, method, args, account=None):
+        _LAST_ERR.value = None
         try:
             v = client.read_contract(address=addrs[target], function_name=method,
                                      args=[resolve(x) for x in args], account=account)
             return {"ok": True, "type": type(v).__name__, "value": v}
         except Exception as e:  # noqa: BLE001
-            return {"ok": False, "error": str(e)[:3000]}
+            return {"ok": False, "error": str(e)[:3000], "rpc_error": getattr(_LAST_ERR, "value", None)}
 
-    for sid, kind, target, method, args, opt in PLAN:
+    if a.reread_errors:
+        # Amendment A2: repeat each failed read once, keeping the full JSON-RPC error object.
+        for sid, kind, target, method, args, opt in PLAN:
+            st = log.get(sid, {})
+            if kind == "read" and st.get("done", {}).get("ok") is False and "reread" not in st:
+                res = read(target, method, args)
+                emit({"step": sid, "event": "reread", "kind": kind, "method": method, **res})
+                print(f"{sid} reread: {str(res)[:300]}", flush=True)
+        print(f"finished; requests this run: {NREQ[0]}", flush=True)
+        return
+
+    plan = []
+    for step in PLAN:
+        plan.append(step)
+        if step[1] in TX_KINDS:
+            # Amendment A3: a transaction the network cancels (status CANCELED) is sent once more
+            # under "<id>.retry"; the retry runs only if the first attempt was canceled.
+            plan.append((step[0] + ".retry",) + step[1:5] + (dict(step[5], retry_of=step[0]),))
+    for sid, kind, target, method, args, opt in plan:
         st = log.get(sid, {})
+        if opt.get("retry_of"):
+            first = log.get(opt["retry_of"], {}).get("done", {})
+            if str((first.get("receipt") or {}).get("status")).upper() != "CANCELED":
+                continue
+            used = sum(1 for k in log if k.endswith(".retry") and "sent" in log[k])
+            if "sent" not in st and used >= MAX_RETRIES:
+                print(f"{sid}: retry budget used up", flush=True)
+                continue
+        if opt.get("requires_ok") and "sent" not in st:
+            # Amendment A6: skip a message transaction when the previous one was canceled twice.
+            dep = [log.get(k, {}).get("done", {}) for k in (opt["requires_ok"], opt["requires_ok"] + ".retry")]
+            if not any(r.get("receipt") and ((r["receipt"].get("lifecycle") or {}).get("state") != "canceled") for r in dep):
+                if "done" not in st:
+                    emit({"step": sid, "event": "done", "kind": kind, "skipped": "amendment A6: " +
+                          opt["requires_ok"] + " and its retry were canceled"})
+                print(f"{sid}: skipped (A6)", flush=True)
+                continue
         if kind in TX_KINDS:
             if "done" in st:
                 continue
