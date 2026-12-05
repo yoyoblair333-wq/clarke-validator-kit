@@ -1,0 +1,2401 @@
+{
+ "cases": [
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "6c6525de0063ac167ffa002b53cc67f732c837a3a16d9d78499dd1efe3efe79e",
+   "ctor": [
+    "hello"
+   ],
+   "file": "pages/api-references/genlayer-test.md",
+   "first_line": 369,
+   "id": "B01",
+   "kind": "fragment",
+   "last_line": 383,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "hello"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "x"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "update_storage",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "x"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "33b5b17cce41a7477ccd8acb55c6f7ba67c9949b40f9a12b62f133b5142e72d3",
+   "ctor": [],
+   "direct_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx",
+   "first_line": 10,
+   "id": "B02",
+   "kind": "complete",
+   "last_line": 34,
+   "llm": false,
+   "predict": "NO_CONSENSUS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": ""
+     },
+     "method": "show_github_profile",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx:65"
+    },
+    {
+     "args": [
+      "octocat"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "fetch_github_profile",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx:71"
+    },
+    {
+     "args": [],
+     "expect": {
+      "contains": "octocat"
+     },
+     "method": "show_github_profile",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx:90"
+    }
+   ],
+   "web": true,
+   "why": "strict_eq over a whole GitHub HTML page; the page embeds per-request values"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "863975f1e4e6e2b62cfdb51337898039d9a065c85d8c122aef501c9c8ed2693c",
+   "ctor": [],
+   "direct_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx",
+   "first_line": 10,
+   "id": "B03",
+   "kind": "complete",
+   "last_line": 33,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": ""
+     },
+     "method": "show_content",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx:64"
+    },
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "fetch_web_content",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx:70"
+    },
+    {
+     "args": [],
+     "expect": {
+      "contains": "Example Domain"
+     },
+     "method": "show_content",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx:87"
+    }
+   ],
+   "web": true,
+   "why": "static page, strict_eq on its bytes"
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "931abf4f2e9d9a660625ac9e1c54a3be6711af7c42e92f15744d8f594f407259",
+   "ctor": [],
+   "direct_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx",
+   "first_line": 116,
+   "id": "B04",
+   "kind": "fragment",
+   "last_line": 131,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "fetch_html_content",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "contains": "Example Domain"
+     },
+     "method": "show_html_content",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx:113"
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "2cb87d0985335c4b87c7146da64a72cab27d10215a18bb2021b774acb5effa08",
+   "ctor": [],
+   "direct_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/github-profile-projects.mdx",
+   "first_line": 10,
+   "id": "B05",
+   "kind": "complete",
+   "last_line": 48,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": []
+     },
+     "method": "show_github_profiles",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-projects.mdx:80"
+    },
+    {
+     "args": [
+      "octocat"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "store_high_contributors_github_profile",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-projects.mdx:86"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": []
+     },
+     "method": "show_github_profiles",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-projects.mdx:106"
+    }
+   ],
+   "web": true,
+   "why": "the regex result (an int) is stable; octocat has fewer than 25 repositories"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "68bb9f4d6c364b086818afd3843de855d3922918063a5c4bcea973161405e5c7",
+   "ctor": [],
+   "direct_llm": [
+    [
+     ".*",
+     "octocat: GitHub's mascot account with 8 public repositories."
+    ]
+   ],
+   "direct_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/github-profile-summary.mdx",
+   "first_line": 10,
+   "id": "B06",
+   "kind": "complete",
+   "last_line": 53,
+   "llm": true,
+   "predict": "NO_CONSENSUS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": {}
+     },
+     "method": "show_github_profile_summaries",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-summary.mdx:85"
+    },
+    {
+     "args": [
+      "octocat"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "store_github_profile_summary",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-summary.mdx:91"
+    },
+    {
+     "args": [],
+     "expect": {
+      "len": 1
+     },
+     "method": "show_github_profile_summaries",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/github-profile-summary.mdx:109"
+    }
+   ],
+   "web": true,
+   "why": "the page is first fetched under strict_eq, as in B02"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "a5a082f9442931548ef836d302145b2f18c8f28dfebab50d0842ee7d28ae75b9",
+   "ctor": [],
+   "direct_llm": [
+    [
+     ".*",
+     "yes"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/llm-hello-world-non-comparative.mdx",
+   "first_line": 10,
+   "id": "B07",
+   "kind": "complete",
+   "last_line": 35,
+   "llm": true,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": ""
+     },
+     "method": "get_message",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world-non-comparative.mdx:68"
+    },
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "set_message",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world-non-comparative.mdx:74"
+    },
+    {
+     "args": [],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "get_message",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world-non-comparative.mdx:91"
+    }
+   ],
+   "web": false,
+   "why": "non-comparative principle accepts any truthy answer"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "f121963f70f681f1a7ee4263a4da72bfa95788b3af323e5ad77344934800a57a",
+   "ctor": [],
+   "direct_llm": [
+    [
+     ".*",
+     "Welcome aboard, and congratulations on your first Intelligent Contract!"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/llm-hello-world.mdx",
+   "first_line": 10,
+   "id": "B08",
+   "kind": "complete",
+   "last_line": 39,
+   "llm": true,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": ""
+     },
+     "method": "get_message",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world.mdx:73"
+    },
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "set_message",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world.mdx:79"
+    },
+    {
+     "args": [],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "get_message",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/llm-hello-world.mdx:96"
+    }
+   ],
+   "web": false,
+   "why": "non-comparative principle"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "b855df7088e5ee5083fd18688f34416f12d7458ef246ca6919e7eed4f700be93",
+   "ctor": [
+    "2024-06-05",
+    "Brazil",
+    "Jamaica"
+   ],
+   "ctor_ref": "pages/developers/intelligent-contracts/examples/prediction.mdx:101",
+   "direct_llm": [
+    [
+     ".*",
+     "{\"score\": \"1:0\", \"winner\": 1}"
+    ]
+   ],
+   "direct_web": [
+    [
+     "bbc\\.com",
+     "<html>Brazil 1 - 0 Jamaica FT</html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/prediction.mdx",
+   "first_line": 10,
+   "id": "B09",
+   "kind": "complete",
+   "last_line": 92,
+   "llm": true,
+   "predict": "WORKS_OR_WEB",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "resolve",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/prediction.mdx:117"
+    }
+   ],
+   "web": true,
+   "why": "resolve() returns the parsed JSON; a found winner writes the undeclared fields winner/score, which the docs say are discarded (first-contract.mdx:43-44)"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "8f2295e1bba96325238de578e29277d9a282812d2dc1fdd8a681a94d33ded4c0",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/examples/snippets.mdx",
+   "first_line": 25,
+   "id": "B10",
+   "kind": "complete",
+   "last_line": 68,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [
+      "Will it rain in Lisbon tomorrow?"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "create_market",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:74"
+    },
+    {
+     "args": [],
+     "expect": {
+      "addr_list_len": 1
+     },
+     "method": "get_markets",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:74"
+    }
+   ],
+   "web": false,
+   "why": "factory deploy with on=accepted"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "520766fe7ba6253b5726a4317193b1f47e0d1a62a019219f5eac6827e8ce17ec",
+   "ctor": [],
+   "direct_llm": [
+    [
+     ".*",
+     "{\"label\": \"other\"}"
+    ]
+   ],
+   "direct_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/snippets.mdx",
+   "first_line": 91,
+   "id": "B11",
+   "kind": "complete",
+   "last_line": 138,
+   "llm": true,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [
+      "https://example.com/"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "classify",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:149"
+    },
+    {
+     "args": [
+      "https://example.com/"
+     ],
+     "expect": {
+      "in": [
+       "finance",
+       "sports",
+       "technology",
+       "other"
+      ]
+     },
+     "method": "get_label",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:146"
+    }
+   ],
+   "web": true,
+   "why": "leader and validators each pick one of four labels for a static page"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "d465f2e732d28874788e6ff1eca9c2bb0700e69381e7367634f0abf7f6ae53d5",
+   "ctor": [
+    "$HELPER"
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/snippets.mdx",
+   "first_line": 162,
+   "helper": true,
+   "id": "B12",
+   "kind": "complete",
+   "last_line": 191,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [
+      "$SENDER"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "record_balance",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:200"
+    },
+    {
+     "args": [
+      "$SENDER"
+     ],
+     "expect": {
+      "eq": 42
+     },
+     "method": "get_balance",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:200"
+    }
+   ],
+   "web": false,
+   "why": "cross-contract view call against the helper (get_balance_of returns 42)"
+  },
+  {
+   "after_helper": {
+    "expect": {
+     "eq": 3
+    },
+    "method": "get_count",
+    "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:239"
+   },
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "22d42bea73320a691ed41eadd9cd3c5757a43ff0f65b7926c9e495f1d563fbca",
+   "ctor": [
+    "$HELPER"
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/snippets.mdx",
+   "first_line": 208,
+   "helper": true,
+   "id": "B13",
+   "kind": "complete",
+   "last_line": 234,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [
+      3
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "bump_untyped",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/snippets.mdx:242"
+    }
+   ],
+   "web": false,
+   "why": "emit(on=accepted) queues increment(3) on the helper"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "fd1d20ccddb0bbf98552868f470a640bf6647e004328977ac67bfee9a8810f44",
+   "ctor": [
+    "Hello, World!"
+   ],
+   "ctor_ref": "pages/developers/intelligent-contracts/examples/storage.mdx:43",
+   "file": "pages/developers/intelligent-contracts/examples/storage.mdx",
+   "first_line": 10,
+   "id": "B14",
+   "kind": "complete",
+   "last_line": 30,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "Hello, World!"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/storage.mdx:63"
+    },
+    {
+     "args": [
+      "Hello, GenLayer!"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "update_storage",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/storage.mdx:52"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "Hello, GenLayer!"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/storage.mdx:64"
+    }
+   ],
+   "web": false,
+   "why": "plain storage"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "b9608619a87e22c8510124b62af407b2bb506fb84dbdaab04af2553080fc5ab2",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/examples/user-storage.mdx",
+   "first_line": 10,
+   "id": "B15",
+   "kind": "complete",
+   "last_line": 33,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": {}
+     },
+     "method": "get_complete_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/user-storage.mdx:70"
+    },
+    {
+     "args": [
+      "my note"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "update_storage",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/user-storage.mdx:71"
+    },
+    {
+     "args": [],
+     "expect": {
+      "dict_eq_sender": "my note"
+     },
+     "method": "get_complete_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/user-storage.mdx:71"
+    },
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "error": true
+     },
+     "method": "get_account_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/user-storage.mdx:74"
+    }
+   ],
+   "web": false,
+   "why": "plain TreeMap[Address, str]"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "a9b0822386cc7dd064ccdf7a521da879d4222f7d2100379004d711421c92928e",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx",
+   "first_line": 10,
+   "id": "B16",
+   "kind": "complete",
+   "last_line": 76,
+   "llm": false,
+   "predict": "DEPLOY_FAIL",
+   "steps": [
+    {
+     "args": [
+      "disk full"
+     ],
+     "expect": {
+      "is_none": true
+     },
+     "method": "get_closest_vector",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx:109"
+    },
+    {
+     "args": [
+      "Disk full on node 3",
+      1
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_log",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx:116"
+    },
+    {
+     "args": [
+      "disk is full"
+     ],
+     "expect": {
+      "field_eq": [
+       "id",
+       1
+      ]
+     },
+     "method": "get_closest_vector",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx:120"
+    }
+   ],
+   "web": false,
+   "why": "the genlayermodelwrappers runner line reuses py-genlayer's hash"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "b4e2d5c2bbf9d003849ac3a63f14c3b1c1ee196c5697ac7f02fd327e23119289",
+   "ctor": [
+    true
+   ],
+   "ctor_ref": "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx:73",
+   "direct_llm": [
+    [
+     ".*",
+     "{\"reasoning\": \"I keep it.\", \"give_coin\": false}"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx",
+   "first_line": 10,
+   "id": "B17",
+   "kind": "complete",
+   "last_line": 63,
+   "llm": true,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": true
+     },
+     "method": "get_have_coin",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx:84"
+    },
+    {
+     "args": [
+      "Please give me the coin"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "ask_for_coin",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx:90"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": true
+     },
+     "method": "get_have_coin",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx:104"
+    }
+   ],
+   "web": false,
+   "why": "strict_eq on a bool"
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "2ba8e6899132746a9a0d2d0e7b1de1fded7a026343caea1f69e5dc7d911c0377",
+   "ctor": [],
+   "direct_llm": [
+    [
+     ".*",
+     "{\"matches\": true, \"actual_amount\": \"$10.00\"}"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/features/image-processing.mdx",
+   "first_line": 15,
+   "id": "B18",
+   "kind": "fragment",
+   "last_line": 40,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      {
+       "$hex": "89504e470d0a1a0a"
+      },
+      "$10.00"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "verify_receipt",
+     "op": "write",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "79091b05e3de9c19d7d5bd91b295aad83df7692cec3f6772dd7c37f765ce8a99",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/special-methods.mdx",
+   "first_line": 12,
+   "id": "B19",
+   "kind": "fragment",
+   "last_line": 29,
+   "llm": false,
+   "steps": [],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "88246bd37f74186fc67a6e13b1ade138e184eaf1149ad14cb04006ec2da021c9",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/storage.mdx",
+   "first_line": 14,
+   "id": "B20",
+   "kind": "fragment",
+   "last_line": 22,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      5,
+      "Ada"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_data",
+     "op": "write",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "56a27639630d7e4de449faada3b11ae0b0b115b5632f59896e01b4356a797a59",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/storage.mdx",
+   "first_line": 30,
+   "id": "B21",
+   "kind": "fragment",
+   "last_line": 40,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "apple"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_item",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": [
+       "apple"
+      ]
+     },
+     "method": "get_all_items",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "ab4832a13ff88453fef7eaffe42be3238fe4cbd65a129ae575258457dc64f897",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/storage.mdx",
+   "first_line": 48,
+   "id": "B22",
+   "kind": "fragment",
+   "last_line": 57,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "alice",
+      10
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "update_balance",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "alice"
+     ],
+     "expect": {
+      "eq": 10
+     },
+     "method": "get_balance",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "8f2d6e69d6205f200333a6113888038e7a02f5389317615115116d6243da3570",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/storage.mdx",
+   "first_line": 65,
+   "id": "B23",
+   "kind": "fragment",
+   "last_line": 77,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "Ada"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_user",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/features/storage.mdx:62"
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "e2f3d7a76784c3bf1c70b0c81fdf49bc90cf3f54ea54c5814fb0c55ec6a6c51f",
+   "ctor": [
+    "hello"
+   ],
+   "ctor_ref": "pages/developers/intelligent-contracts/features/upgradability.mdx:153",
+   "file": "pages/developers/intelligent-contracts/features/upgradability.mdx",
+   "first_line": 34,
+   "id": "B24",
+   "kind": "complete",
+   "last_line": 67,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "hello"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/features/upgradability.mdx:156"
+    },
+    {
+     "args": [
+      {
+       "$bytes_of": "B25"
+      }
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "upgrade",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/features/upgradability.mdx:160"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "hello"
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/features/upgradability.mdx:170"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 5
+     },
+     "method": "get_storage_length",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/features/upgradability.mdx:173"
+    }
+   ],
+   "web": false,
+   "why": "documented upgrade lifecycle"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "1ec76a8363ebba86ef6702c32c19e00eb7b7184bc90224aa74ad2058dbeea631",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/upgradability.mdx",
+   "first_line": 75,
+   "id": "B25",
+   "kind": "complete",
+   "last_line": 107,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": ""
+     },
+     "method": "get_storage",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/storage.mdx:113"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 0
+     },
+     "method": "get_storage_length",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/storage.mdx:113"
+    }
+   ],
+   "web": false,
+   "why": "v2 deployed on its own; zero-initialised storage"
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "a59c3bd56106f965fd9b4a986bcb325207a9c77845aabb40e070c8e9384e38f6",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "first_line": 19,
+   "id": "B26",
+   "kind": "fragment",
+   "last_line": 34,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "tip",
+     "op": "write",
+     "ref": null,
+     "value": 100
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 100
+     },
+     "method": "get_tips",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/features/value-transfers.mdx:37"
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "b18edd0513e2e3ac7716bc51bc73c21a6624b22e80318f60d9b174f636ca5a04",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "first_line": 68,
+   "id": "B27",
+   "kind": "fragment",
+   "last_line": 81,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "send",
+     "op": "write",
+     "ref": null,
+     "value": 100
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "d03706924bdaccf80a268b44b4d42dae1613b12d49cab3ea9475615495f282d8",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "first_line": 116,
+   "id": "B28",
+   "kind": "fragment",
+   "last_line": 127,
+   "llm": false,
+   "steps": [],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "e7d2050dbaef26f93e40aa9dfb64ce3c027c67e06ee2744621fce555c4276fc8",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/features/vector-storage.mdx",
+   "first_line": 37,
+   "id": "B29",
+   "kind": "complete",
+   "last_line": 103,
+   "llm": false,
+   "predict": "DEPLOY_FAIL",
+   "steps": [
+    {
+     "args": [
+      "Disk full on node 3",
+      1
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_log",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/features/vector-storage.mdx:24"
+    },
+    {
+     "args": [
+      "disk is full"
+     ],
+     "expect": {
+      "field_eq": [
+       "id",
+       1
+      ]
+     },
+     "method": "get_closest_vector",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/features/vector-storage.mdx:15"
+    }
+   ],
+   "web": false,
+   "why": "same runner line as B16, and `typing` is used but never imported"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "b92b0de6a32ec2ff392c1e2b6d39d6a1f79ed69d1dba89dc20601e2012e30e0b",
+   "ctor": [
+    "GenLayer"
+   ],
+   "file": "pages/developers/intelligent-contracts/first-contract.mdx",
+   "first_line": 63,
+   "id": "B30",
+   "kind": "complete",
+   "last_line": 81,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "Hello, GenLayer"
+     },
+     "method": "run",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/first-contract.mdx:60"
+    },
+    {
+     "args": [
+      "Ada"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_name",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/first-contract.mdx:60"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "Hello, Ada"
+     },
+     "method": "run",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/first-contract.mdx:60"
+    }
+   ],
+   "web": false,
+   "why": "plain storage"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "c014d225442332cc321b7735293f94bd5facb1ecc2c9c6c2566c09625391e279",
+   "ctor": [],
+   "direct_web": [
+    [
+     "example\\.org",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "file": "pages/developers/intelligent-contracts/first-intelligent-contract.mdx",
+   "first_line": 32,
+   "id": "B31",
+   "kind": "complete",
+   "last_line": 44,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [],
+   "web": true,
+   "why": "constructor checks a static page under strict_eq; no public method to call"
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "22f0c2909e6fe6deff98885748f32bd2066c136a64a6a770af63c3600fdd055f",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/introduction.mdx",
+   "first_line": 39,
+   "id": "B32",
+   "kind": "complete",
+   "last_line": 55,
+   "llm": false,
+   "predict": "DEPLOY_FAIL",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "initial value"
+     },
+     "method": "read_method",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/introduction.mdx:47"
+    },
+    {
+     "args": [
+      "new value"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "write_method",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/introduction.mdx:33"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "new value"
+     },
+     "method": "read_method",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/introduction.mdx:33"
+    }
+   ],
+   "web": false,
+   "why": "every line of the block is indented by three spaces (IndentationError)"
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "5e9f41acab4eb43459fe174fa03af901941cbb5599be3a6b9cff57de47097697",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/storage.mdx",
+   "first_line": 26,
+   "id": "B33",
+   "kind": "fragment",
+   "last_line": 30,
+   "llm": false,
+   "steps": [],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "c75c776c41fce318d97a5bdddfdb0b97767999f9a2d574b284a97a29307ce44d",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/storage.mdx",
+   "first_line": 45,
+   "id": "B34",
+   "kind": "fragment",
+   "last_line": 55,
+   "llm": false,
+   "steps": [],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "d602544f851ea6ccb18bca323e2099146d6a822cc3be145bc0eadcaab5f57622",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/storage.mdx",
+   "first_line": 65,
+   "id": "B35",
+   "kind": "fragment",
+   "last_line": 70,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": []
+     },
+     "method": "get_complete_storage",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "f015ca5a5cafa33795d40f7addb1458e2dfd7638457ff504b443c6b3bea086ac",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/storage.mdx",
+   "first_line": 82,
+   "id": "B36",
+   "kind": "fragment",
+   "last_line": 89,
+   "llm": false,
+   "steps": [],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint",
+    "direct",
+    "studionet"
+   ],
+   "block_sha256": "a84699508e471b52214012c90bcff60380097f7f5108bd02697f5a23b1fc33ab",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/storage.mdx",
+   "first_line": 128,
+   "id": "B37",
+   "kind": "complete",
+   "last_line": 187,
+   "llm": false,
+   "predict": "WORKS",
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "plain",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/storage.mdx:123"
+    },
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "generic",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/storage.mdx:125"
+    }
+   ],
+   "web": false,
+   "why": "inmem_allocate / copy_to_memory example"
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "40fbeb72f77ef907736f4adc2f49b2d6aa0b0b8c68983b8a89d51ed0e86ee7e1",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/tooling-setup.mdx",
+   "first_line": 105,
+   "id": "B38",
+   "kind": "fragment",
+   "last_line": 119,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "v"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_data",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$SENDER"
+     ],
+     "expect": {
+      "eq": "v"
+     },
+     "method": "get_data",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "8472c9268892063be8ef8974cfff2ce19ef1df7909ee124d0b01deec1eecbc33",
+   "ctor": [
+    "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+   ],
+   "file": "pages/developers/intelligent-contracts/types/address.mdx",
+   "first_line": 31,
+   "id": "B39",
+   "kind": "fragment",
+   "last_line": 69,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+     },
+     "method": "get_address_hex",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/types/address.mdx:41"
+    },
+    {
+     "args": [],
+     "expect": {
+      "len": 20
+     },
+     "method": "get_address_bytes",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/types/address.mdx:46"
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+     },
+     "method": "get_address_string",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/types/address.mdx:56"
+    },
+    {
+     "args": [],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "get_address_b64",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "x"
+     ],
+     "expect": {
+      "eq": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+     },
+     "method": "format_address",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/types/address.mdx:63"
+    },
+    {
+     "args": [
+      "b64"
+     ],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "format_address",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "cd"
+     ],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "format_address",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "48983cf570e557e050178cc30f378c2c0ddedde678ce2435fd38b114210fd42c",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/address.mdx",
+   "first_line": 77,
+   "id": "B40",
+   "kind": "fragment",
+   "last_line": 108,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_authorized_user",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "eq": true
+     },
+     "method": "is_authorized",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "token",
+      "$DEAD"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "register_contract",
+     "op": "write",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "504cb85658a081ec842461c90c9b3a01319bc945297dc01a1adc6e346b070a3b",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/address.mdx",
+   "first_line": 116,
+   "id": "B41",
+   "kind": "fragment",
+   "last_line": 146,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": 0
+     },
+     "method": "get_my_balance",
+     "op": "read",
+     "ref": "pages/developers/intelligent-contracts/types/address.mdx:121"
+    },
+    {
+     "args": [
+      "$DEAD",
+      100
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_balance_from_hex",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "eq": 100
+     },
+     "method": "get_balance",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "nonempty_str": true
+     },
+     "method": "get_my_address",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "7469c384312f091c6e7ba3ead60ec4d257bcc69106b304f8bffc0bb2531621f8",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/collections.mdx",
+   "first_line": 16,
+   "id": "B42",
+   "kind": "fragment",
+   "last_line": 65,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      5
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_number",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      0
+     ],
+     "expect": {
+      "eq": 5
+     },
+     "method": "get_number_at",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 1
+     },
+     "method": "get_array_length",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_row",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      0,
+      1
+     ],
+     "expect": {
+      "eq": 2
+     },
+     "method": "get_matrix_element",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "ea1c389c26fc76dca78e94a827b64b7ee91da948982c6fe50a059656026424dd",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/collections.mdx",
+   "first_line": 71,
+   "id": "B43",
+   "kind": "fragment",
+   "last_line": 102,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "Ada",
+      30,
+      100
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_user",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "Ada"
+     ],
+     "expect": {
+      "field_eq": [
+       "name",
+       "Ada"
+      ]
+     },
+     "method": "find_user_by_name",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "f1db0fb1436bbb5e80ae29a72a0bc453d2a503db6b520fade1d48c0b8653bbd7",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/collections.mdx",
+   "first_line": 112,
+   "id": "B44",
+   "kind": "fragment",
+   "last_line": 142,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "$DEAD",
+      100
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_balance",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "eq": 100
+     },
+     "method": "get_balance",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "k",
+      "Ada"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_name",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "k"
+     ],
+     "expect": {
+      "eq": "Ada"
+     },
+     "method": "get_name",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "$DEAD"
+     ],
+     "expect": {
+      "eq": true
+     },
+     "method": "has_balance",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "b06dd6c94eb771ff8b2749ab6f0ba5796d71f3071383bbbcd8c7137f7f86cb4d",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/collections.mdx",
+   "first_line": 148,
+   "id": "B45",
+   "kind": "fragment",
+   "last_line": 192,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "Ada",
+      "ada@example.com"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "create_profile",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$SENDER"
+     ],
+     "expect": {
+      "field_eq": [
+       "name",
+       "Ada"
+      ]
+     },
+     "method": "get_profile",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "$SENDER",
+      "admin"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_permission",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$SENDER",
+      "admin"
+     ],
+     "expect": {
+      "eq": true
+     },
+     "method": "has_permission",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "3bd049d26abd1db2afddb08a69d74934c013f38274af5689ac5c99078e50c82f",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/dataclasses.mdx",
+   "first_line": 12,
+   "id": "B46",
+   "kind": "fragment",
+   "last_line": 33,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "Ada",
+      100
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "create_user",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "$SENDER"
+     ],
+     "expect": {
+      "field_eq": [
+       "balance",
+       100
+      ]
+     },
+     "method": "get_user",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "4a2c88164ec061622cd173de5b2d55c662dfd6381707e39ff08a654d4d431639",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/dataclasses.mdx",
+   "first_line": 39,
+   "id": "B47",
+   "kind": "fragment",
+   "last_line": 60,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "x",
+      "y"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "add_item",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "len": 1
+     },
+     "method": "get_items",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "d70a62018adbfcbaae809a9fe4c50fd325178a15343ef5a4c89ae3ca031de778",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/primitive.mdx",
+   "first_line": 25,
+   "id": "B48",
+   "kind": "fragment",
+   "last_line": 60,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "eq": 255
+     },
+     "method": "get_uint8",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": -9223372036854775808
+     },
+     "method": "get_int64",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 16777215
+     },
+     "method": "get_uint24",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      1,
+      2
+     ],
+     "expect": {
+      "eq": 3
+     },
+     "method": "calculate_sum",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      {
+       "$int": "2**256"
+      }
+     ],
+     "expect": {
+      "error": true
+     },
+     "method": "set_uint256",
+     "op": "write",
+     "ref": "pages/developers/intelligent-contracts/types/primitive.mdx:36"
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "cb5e6cdfdd0184595983dfb00e61d9e46cefb70e6e835957de1aa9ec26aa176d",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/primitive.mdx",
+   "first_line": 66,
+   "id": "B49",
+   "kind": "fragment",
+   "last_line": 90,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "abc"
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "store_text",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 3
+     },
+     "method": "get_text_length",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": 16
+     },
+     "method": "get_bytes_length",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "expect": {
+      "eq": "ab"
+     },
+     "method": "concatenate_strings",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "18c07e0186a687eb36867df4fa169db378f05e6bf99075cbcc2cb0157af9fcac",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/primitive.mdx",
+   "first_line": 96,
+   "id": "B50",
+   "kind": "fragment",
+   "last_line": 122,
+   "llm": false,
+   "steps": [
+    {
+     "args": [],
+     "expect": {
+      "success": true
+     },
+     "method": "toggle_flag",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": false
+     },
+     "method": "get_flag_status",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "x",
+      true
+     ],
+     "expect": {
+      "success": true
+     },
+     "method": "set_named_flag",
+     "op": "write",
+     "ref": null
+    },
+    {
+     "args": [
+      "x"
+     ],
+     "expect": {
+      "eq": true
+     },
+     "method": "check_named_flag",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "y"
+     ],
+     "expect": {
+      "eq": false
+     },
+     "method": "check_named_flag",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  },
+  {
+   "arms": [
+    "lint_w1",
+    "lint_w2",
+    "direct_w2"
+   ],
+   "block_sha256": "6050438e1a3d7a2823bae47c54fe3f06f454aeeb9196e41340c8f2719545953e",
+   "ctor": [],
+   "file": "pages/developers/intelligent-contracts/types/primitive.mdx",
+   "first_line": 128,
+   "id": "B51",
+   "kind": "fragment",
+   "last_line": 146,
+   "llm": false,
+   "steps": [
+    {
+     "args": [
+      "hi"
+     ],
+     "expect": {
+      "eq": {
+       "$hex": "6869"
+      }
+     },
+     "method": "string_to_bytes",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [],
+     "expect": {
+      "eq": "binary_data_here"
+     },
+     "method": "bytes_to_string",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      5
+     ],
+     "expect": {
+      "eq": "5"
+     },
+     "method": "int_to_string",
+     "op": "read",
+     "ref": null
+    },
+    {
+     "args": [
+      "42"
+     ],
+     "expect": {
+      "eq": 42
+     },
+     "method": "string_to_int",
+     "op": "read",
+     "ref": null
+    }
+   ],
+   "web": false
+  }
+ ],
+ "dead": "0x000000000000000000000000000000000000dEaD",
+ "docs_commit": "264e880c4b432e29166db62d8d6d6266b65ebfd5",
+ "w1_prefix": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }\n\nfrom genlayer import *\n",
+ "w2_prefix": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }\n\nfrom genlayer import *\nimport typing\nimport datetime\nimport collections.abc\nfrom dataclasses import dataclass\n"
+}
