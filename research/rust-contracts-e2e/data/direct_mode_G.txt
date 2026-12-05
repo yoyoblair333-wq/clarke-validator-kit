@@ -1,0 +1,54 @@
+WARNING: File `gltest.config.yaml` not found in the current directory, using default config, create a `gltest.config.yaml` file to manage multiple networks
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studio_devnet', 'studionet', 'testnet_bradbury', 'testnet_clarke']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studio_devnet, studionet, testnet_bradbury, testnet_clarke
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_deploy_and_greet _____________________________
+
+direct_vm = VMContext(_sender=b'\xdc\x18\xaa=\xb8\xbc\x91\xa6\xe3\x90\xa3^}\x08\x11$o\xf3\xab\x01', _origin=None, _contract_addres...m_mocks_hit=set(), _live_web_handler=None, _live_llm_handler=None, _gl_call_hook=None, _traces=[], _trace_enabled=True)
+direct_deploy = <function direct_deploy.<locals>._deploy at 0x7f2f112e6c00>
+
+    def test_deploy_and_greet(direct_vm, direct_deploy):
+>       contract = direct_deploy(os.environ["RCE2E_WASM"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+<folder>/scripts/dm/test_rust_direct.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../venv-gltest/lib/python3.13/site-packages/gltest/direct/pytest_plugin.py:70: in _deploy
+    return deploy_contract(path, direct_vm, *args, sdk_version=sdk_version, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv-gltest/lib/python3.13/site-packages/gltest/direct/loader.py:100: in deploy_contract
+    contract_cls = load_contract_class(contract_path, vm, sdk_version)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv-gltest/lib/python3.13/site-packages/gltest/direct/loader.py:66: in load_contract_class
+    setup_sdk_paths(contract_path, sdk_version)
+../venv-gltest/lib/python3.13/site-packages/gltest/direct/sdk_loader.py:348: in setup_sdk_paths
+    contract_deps = parse_contract_header(contract_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv-gltest/lib/python3.13/site-packages/gltest/direct/sdk_loader.py:52: in parse_contract_header
+    content = f.read(2000)
+              ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x7f2f1110ef90>
+input = b'\x00asm\x01\x00\x00\x00\x01\xc9\x01\x1a`\x03\x7f\x7f\x7f\x00`\x01\x7f\x00`\x00\x00`\x03\x7f\x7f\x7f\x01\x7f`\x02\x7f...00\x00"\x07A\xff\x01F\r\x00 \x03-\x00\x01!\x08 \x02 \x03)\x00\x107\x00p \x02 \x03)\x00\n7\x01j \x02 \x03)\x00\x027\x01'
+final = False
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc9 in position 9: invalid continuation byte
+
+<frozen codecs>:325: UnicodeDecodeError
+=========================== short test summary info ============================
+FAILED test_rust_direct.py::test_deploy_and_greet - UnicodeDecodeError: 'utf-...
+1 failed in 0.09s

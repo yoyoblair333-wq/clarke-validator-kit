@@ -1,0 +1,126 @@
+diff --git a/pages/developers/intelligent-contracts/_meta.json b/pages/developers/intelligent-contracts/_meta.json
+index 64bc1d8..f34bfae 100644
+--- a/pages/developers/intelligent-contracts/_meta.json
++++ b/pages/developers/intelligent-contracts/_meta.json
+@@ -5,6 +5,7 @@
+   "tooling-setup": "Development Setup",
+   "first-contract": "Your First Contract",
+   "first-rust-contract": "Your First Rust Contract",
++  "deploy-rust-contract": "Deploy and Call Your Rust Contract",
+   "types": "Types",
+   "storage": "Contract Storage",
+   "first-intelligent-contract": "Your First Intelligent Contract",
+diff --git a/pages/developers/intelligent-contracts/deploy-rust-contract.mdx b/pages/developers/intelligent-contracts/deploy-rust-contract.mdx
+new file mode 100644
+index 0000000..394bcda
+--- /dev/null
++++ b/pages/developers/intelligent-contracts/deploy-rust-contract.mdx
+@@ -0,0 +1,96 @@
++import { Callout } from 'nextra-theme-docs'
++
++# Deploy and Call Your Rust Contract
++
++This page continues [Write Your First Rust Contract](/developers/intelligent-contracts/first-rust-contract). It takes `hello-genlayer.wasm` to Studio (studionet), deploys it and calls `greet("Ada")`. Everything below was run on studionet on 5 December 2026 with genlayer-py 0.20.0rc1, genlayer-js 2.2.0 and `genlayer_sdk` 0.0.2.
++
++<Callout type="warning">
++  The Rust SDK is experimental. Deploy with genlayer-py or genlayer-js. The `genlayer deploy` command (CLI 0.40.3 and earlier) reads the file as text and changes its bytes, so the deployment fails with `invalid_contract wasm validating`.
++</Callout>
++
++## Read the method name the SDKs send
++
++genlayer-py and genlayer-js send the method name under the calldata key `""`. `MainCalldata::parse` in `genlayer_sdk` 0.0.2 reads only the key `"method"`, so the guide's contract deploys but answers every call with `unknown method: ` (an empty name). Studio's GenVM rejects calldata that uses the key `"method"` with `malformed_entry`, so the SDKs cannot work around this from the client side.
++
++Add this helper to `src/main.rs`:
++
++```rust
++/// genlayer-py >= 0.19 and genlayer-js 2.x send the method name under the key "";
++/// GenVM's Python runner sends it under "method". Accept both.
++fn parse_call(data: &[u8]) -> Result<MainCalldata, String> {
++    let mut call = MainCalldata::parse(data).map_err(|error| error.to_string())?;
++    if call.method.is_empty() {
++        if let Ok(Value::Map(map)) = genlayer_sdk::calldata::decode(data) {
++            if let Some(Value::Str(method)) = map.get("") {
++                call.method = method.clone();
++            }
++        }
++    }
++    Ok(call)
++}
++```
++
++In `handle_main`, replace the `MainCalldata::parse` line with:
++
++```rust
++        let call = parse_call(&data)?;
++```
++
++Then rebuild:
++
++```bash
++cargo build --release --target wasm32-wasip1
++```
++
++## Deploy and call with genlayer-py
++
++Pass the file's bytes, not text. Studio charges fees, so send an estimate.
++
++```python
++from genlayer_py import create_account, create_client
++from genlayer_py.chains import studionet
++
++client = create_client(chain=studionet, account=create_account())
++code = open("target/wasm32-wasip1/release/hello-genlayer.wasm", "rb").read()
++
++tx_hash = client.deploy_contract(code=code, args=[], fees=client.estimate_transaction_fees())
++receipt = client.wait_for_transaction_receipt(transaction_hash=tx_hash)
++address = receipt["data"]["contract_address"]
++
++print(client.read_contract(address=address, function_name="greet", args=["Ada"]))  # Hello, Ada!
++```
++
++## Deploy and call with genlayer-js
++
++```typescript
++import fs from "node:fs";
++import { createClient, createAccount } from "genlayer-js";
++import { studionet } from "genlayer-js/chains";
++
++const client = createClient({ chain: studionet, account: createAccount() });
++const code = new Uint8Array(fs.readFileSync("target/wasm32-wasip1/release/hello-genlayer.wasm"));
++
++const fees = await client.estimateTransactionFees();
++const hash = await client.deployContract({ code, args: [], fees });
++const receipt = await client.waitForTransactionReceipt({ hash, waitUntil: "decided" });
++const address = receipt.data.contract_address;
++
++console.log(await client.readContract({ address, functionName: "greet", args: ["Ada"] })); // Hello, Ada!
++```
++
++## What the errors mean
++
++| You see | Cause | Fix |
++|:--|:--|:--|
++| `unknown method: ` (empty name) | The contract reads `"method"`; the SDK sent `""` | Use `parse_call` above |
++| `invalid_contract wasm validating` at deploy | The bytes are not a valid module: deployed with `genlayer deploy`, or the file is truncated | Deploy with genlayer-py or genlayer-js from the file's bytes |
++| `wasm_trap nondet_instruction` | A floating-point instruction ran in deterministic code | Use integer arithmetic |
++| `malformed_entry` | The calldata used the key `"method"` | Let the SDK build the calldata |
++
++## Current limits
++
++- **Version pinning.** A Rust Wasm has no version line. GenVM reads an optional custom section named `genvm.version`, but on studionet a module with `v99.0.0` in it deploys and runs exactly like one without it, and no transaction field shows which GenVM ran your contract. There is no way to pin a version yet.
++- **Testing.** Direct Mode (`genlayer-test`) loads contracts as Python source and cannot load a `.wasm`. Test Rust contracts on Studio.
++- **Calling a Rust contract from Python.** A Python contract on the current runner (`py-genlayer:1jb45aa8…`) gets `invalid_contract absent_runner_comment` when it calls a Rust contract's view.
++- **Web requests.** The `fetch_webpage` example in `genlayer_sdk` 0.0.2 does not reach consensus on studionet: its response decoding fails with `invalid UTF-8`.
++- **genlayer-test and `artifacts/`.** `pytest` with genlayer-test installed clears a folder named `artifacts/` in the working directory at start. Keep your `.wasm` builds elsewhere.
+diff --git a/pages/developers/intelligent-contracts/first-rust-contract.mdx b/pages/developers/intelligent-contracts/first-rust-contract.mdx
+index fcf584e..d272046 100644
+--- a/pages/developers/intelligent-contracts/first-rust-contract.mdx
++++ b/pages/developers/intelligent-contracts/first-rust-contract.mdx
+@@ -90,4 +90,6 @@ The `contract_main!` macro wires the GenVM entry points to the `Contract` implem
+ cargo build --release --target wasm32-wasip1
+ ```
+ 
+-Cargo writes the binary to `target/wasm32-wasip1/release/hello-genlayer.wasm`. GenVM forbids floating-point operations during deterministic execution.
++Cargo writes the binary to `target/wasm32-wasip1/release/hello-genlayer.wasm`. GenVM forbids floating-point operations during deterministic execution: a float instruction stops the call with `wasm_trap nondet_instruction`.
++
++Next: [Deploy and call your Rust contract](/developers/intelligent-contracts/deploy-rust-contract).

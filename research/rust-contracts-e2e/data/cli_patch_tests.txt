@@ -1,0 +1,13 @@
+# genlayer-cli 3396474 + patches/genlayer-cli-3396474-wasm-read.patch, vitest 3.2.4, 2026-12-05T19:02:03Z
+ ✓ tests/actions/deploy-wasm.test.ts (2 tests) 41ms
+ ✓ tests/actions/deploy.test.ts (30 tests) 644ms
+ ✓ tests/commands/deploy.test.ts (8 tests) 233ms
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+# without the src change (3396474 deploy.ts, new test file only)
+   × DeployAction.readContractCode with a Wasm contract > returns the file's exact bytes for a .wasm (\0asm magic) 42ms
+   ✓ DeployAction.readContractCode with a Wasm contract > still returns text for a Python contract 22ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '\u0000asm\u0001\u0000\u0000\u0000\uff…' to be an instance of Uint8Array
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)

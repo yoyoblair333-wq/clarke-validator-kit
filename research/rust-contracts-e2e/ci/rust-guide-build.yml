@@ -1,0 +1,26 @@
+# GitHub Actions job for genlayer-docs: build the Rust guide's code and check the module against GenVM.
+# Copy to .github/workflows/rust-guide-build.yml together with ci/check_rust_guide.sh,
+# ci/extract_guide_code.py and ci/check_imports.py.
+name: rust-guide-build
+on:
+  pull_request:
+    paths:
+      - "pages/developers/intelligent-contracts/first-rust-contract.mdx"
+      - "ci/**"
+  push:
+    branches: [main]
+    paths:
+      - "pages/developers/intelligent-contracts/first-rust-contract.mdx"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain with the guide's target
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add wasm32-wasip1
+      - name: wasm-tools
+        run: cargo install --locked wasm-tools@1.243.0
+      - name: Build and check the guide's contract
+        run: ci/check_rust_guide.sh pages/developers/intelligent-contracts/first-rust-contract.mdx

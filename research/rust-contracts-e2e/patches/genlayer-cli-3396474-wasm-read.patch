@@ -1,0 +1,54 @@
+diff --git a/src/commands/contracts/deploy.ts b/src/commands/contracts/deploy.ts
+index 845831c..530c93b 100644
+--- a/src/commands/contracts/deploy.ts
++++ b/src/commands/contracts/deploy.ts
+@@ -24,11 +24,12 @@ export class DeployAction extends BaseAction {
+     super();
+   }
+ 
+-  private readContractCode(contractPath: string): string {
++  private readContractCode(contractPath: string): string | Uint8Array {
+     if (!fs.existsSync(contractPath)) {
+       throw new Error(`Contract file not found: ${contractPath}`);
+     }
+-    return fs.readFileSync(contractPath, "utf-8");
++    const text = fs.readFileSync(contractPath, "utf-8");
++    return text.startsWith("\0asm") ? new Uint8Array(fs.readFileSync(contractPath)) : text;
+   }
+ 
+   private async executeTsScript(filePath: string, rpcUrl?: string): Promise<void> {
+diff --git a/tests/actions/deploy-wasm.test.ts b/tests/actions/deploy-wasm.test.ts
+new file mode 100644
+index 0000000..be36734
+--- /dev/null
++++ b/tests/actions/deploy-wasm.test.ts
+@@ -0,0 +1,29 @@
++// @vitest-environment node
++import fs from "fs";
++import os from "os";
++import path from "path";
++import {describe, test, expect, vi} from "vitest";
++import {DeployAction} from "../../src/commands/contracts/deploy";
++
++vi.mock("esbuild", () => ({buildSync: vi.fn()}));
++
++// A real file, not a mock: the bug only shows on bytes that are not valid UTF-8.
++describe("DeployAction.readContractCode with a Wasm contract", () => {
++  const wasm = Uint8Array.from([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0xc9, 0xff, 0x80, 0x00]);
++
++  test("returns the file's exact bytes for a .wasm (\\0asm magic)", () => {
++    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gl-wasm-"));
++    const file = path.join(dir, "hello-genlayer.wasm");
++    fs.writeFileSync(file, wasm);
++    const code = new DeployAction()["readContractCode"](file);
++    expect(code).toBeInstanceOf(Uint8Array);
++    expect(Array.from(code as Uint8Array)).toEqual(Array.from(wasm));
++  });
++
++  test("still returns text for a Python contract", () => {
++    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gl-py-"));
++    const file = path.join(dir, "contract.py");
++    fs.writeFileSync(file, "# v0.2.16\nfrom genlayer import *\n");
++    expect(new DeployAction()["readContractCode"](file)).toBe("# v0.2.16\nfrom genlayer import *\n");
++  });
++});
