@@ -87,7 +87,8 @@ def main():
     rec["end"] = utc()
     rec["ok"] = len(rec["steps"]) == 3 and all(s.get("ok") for s in rec["steps"])
     log.close()
-    with open(os.path.join(ROOT, "results", "control.jsonl"), "a") as f:
+    os.makedirs(os.path.join(ROOT, "results", "runs"), exist_ok=True)
+    with open(os.path.join(ROOT, "results", "runs", f"{run_id}.control.jsonl"), "a") as f:
         f.write(json.dumps(rec, sort_keys=True) + "\n")
     print(run_id, "NC1", "PASS" if rec["ok"] else "FAIL", flush=True)
 

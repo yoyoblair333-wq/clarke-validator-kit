@@ -223,10 +223,12 @@ def main():
             raise SystemExit(f"{base} exists; a clean run needs an empty directory")
         state = {"cwd": "work", "extra_path": [], "env_extra": {}, "caps": {}, "done": [], "seq": 0,
                  "password": secrets.token_hex(8), "bg": [], "started": utc(), "elapsed": 0.0}
+    state["caps"]["PATCHES"] = os.path.join(ROOT, "patches")  # proposed fixes shipped in this folder
     prepare_base(base, route)
     logdir = os.path.join(ROOT, "logs", a.run_id)
     os.makedirs(logdir, exist_ok=True)
-    out = open(os.path.join(ROOT, "results", "steps.jsonl"), "a")
+    os.makedirs(os.path.join(ROOT, "results", "runs"), exist_ok=True)
+    out = open(os.path.join(ROOT, "results", "runs", f"{a.run_id}.jsonl"), "a")  # one untracked file per run
     timebox = route.get("timebox_s", 1800)
 
     def save():

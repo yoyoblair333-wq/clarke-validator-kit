@@ -1,0 +1,57 @@
+[
+ {
+  "id": "T1",
+  "blocker": "B2,B3",
+  "apply_at": "S09",
+  "op": "insert_before",
+  "why": "stands in for a CLI release with the proposed template (patches/genlayer-cli-template.patch): pinned runner, current contract API, fee-aware deploy script with no run-time genlayer-js import",
+  "step": {
+   "id": "T1",
+   "kind": "sh",
+   "cmd": "cp -r ${PATCHES}/template-default/. . && head -1 contracts/football_bets.py",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "1jb45aa8"
+   }
+  }
+ },
+ {
+  "id": "F4",
+  "blocker": "B4",
+  "apply_at": "S10",
+  "op": "insert_before",
+  "why": "the CLI turns every numeric-looking --args value into an integer, also inside JSON, and has no syntax for the string \"1\" (genlayer-cli src/commands/contracts/index.ts:24-71: parseScalar, coerceValue re-parses JSON strings, parseArg ignores a JSON string). create_bet(predicted_winner: str) then fails in GenVM with AttributeError: 'int' object has no attribute 'encode'. Fix: a JSON-quoted value stays a string (patches/genlayer-cli-json-string-args.patch); applied here to the installed CLI to stand in for a patched release",
+  "step": {
+   "id": "F4",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "patched"
+   },
+   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched"
+  }
+ },
+ {
+  "id": "F5",
+  "blocker": "B4",
+  "apply_at": "S10",
+  "op": "replace",
+  "why": "with the patched CLI, a JSON-quoted '\"1\"' is passed as the string \"1\" (the docs patch documents this)",
+  "step": {
+   "id": "S10b",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy '\"1\"'",
+   "source": "cli:248",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   }
+  }
+ }
+]
