@@ -226,6 +226,10 @@ The scoring rules are in `prereg.json`. When the paper appears, score each predi
   - `verify.py`.
   None of them changes a model equation or a scenario.
 
+- **D4.** The pre-registration and `scripts/collect_sources.py` say that the whitepaper text is committed in this repository at `research/claims-ledger/papers/genlayer-whitepaper-v2.txt`. It is not: that folder is git-ignored there, and genlayerlabs/research has no licence file. The 12 whitepaper quotes, their text lines, PDF pages and the text's sha256 (`bed9c70a…58dc`) are committed in `data/sources.json`.
+  - To re-check them, run `pdftotext -layout` on the pinned PDF and put the result at that path.
+  - `verify.py` re-checks the quotes at their line and page whenever that file is present (an optional pass, outside the N/N count). On the machine that produced this study, all 12 matched.
+
 ## 9. Reproduce
 
 ```
@@ -233,6 +237,7 @@ git clone --depth 1 https://github.com/genlayerlabs/research /tmp/tok52/research
 git clone --depth 1 https://github.com/genlayerlabs/genlayer-docs /tmp/tok52/genlayer-docs
 git clone --depth 1 https://github.com/genlayerlabs/genlayer-networks /tmp/tok52/genlayer-networks
 python3 scripts/read_bytecode.py /tmp/tok52/genlayer-networks   # constants + 3,650-epoch curve, offline
+mkdir -p ../claims-ledger/papers && pdftotext -layout /tmp/tok52/research/papers/genlayer-whitepaper-v2.pdf ../claims-ledger/papers/genlayer-whitepaper-v2.txt
 python3 scripts/collect_sources.py /tmp/tok52                   # 60 quotes with file:line
 python3 scripts/run_all.py                                      # controls, grid, sensitivity, cross-check, charts
 python3 scripts/conflicts.py                                    # source table
