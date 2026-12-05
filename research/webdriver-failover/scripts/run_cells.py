@@ -84,6 +84,9 @@ class Sidecar:
         self.dir, self.port, self.logdir, self.proc = webdriver_dir, port, logdir, None
 
     def start(self):
+        if port_open(self.port):
+            raise RuntimeError("port %d is already taken; refusing to measure a sidecar this run did not start"
+                               % self.port)
         env = dict(NOPROXY_ENV, PUPPETEER_EXECUTABLE_PATH="/usr/bin/chromium")
         log = open(os.path.join(self.logdir, "sidecar-%d.log" % self.port), "ab")
         self.proc = subprocess.Popen(["node", "dist/index.js", "--port", str(self.port)], cwd=self.dir, env=env,
@@ -148,6 +151,8 @@ class Fixture:
         self.proc = subprocess.Popen([sys.executable, "-I", os.path.join(HERE, "fixtures.py")] + [str(a) for a in args],
                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         time.sleep(0.6)
+        if self.proc.poll() is not None:
+            raise RuntimeError("fixture %s exited at start (port taken?)" % name)
 
     def stop(self):
         if self.proc.poll() is None:
@@ -166,6 +171,8 @@ class Module:
         }
         if meta:
             cfg["meta"] = meta
+        if port_open(MODULE_PORT):
+            raise RuntimeError("module port %d is already taken" % MODULE_PORT)
         self.cfg_path = logpath + ".config.json"
         json.dump(cfg, open(self.cfg_path, "w"), indent=1)  # YAML is a superset of JSON
         self.logpath = logpath
@@ -348,6 +355,20 @@ def run_cell(cell, plan, a, cpu, outdir, gid0):
             pass
 
 
+def effective_plan(path):
+    """prereg/plan.json with the dated overrides of prereg/amendments.json applied, in order."""
+    plan = json.load(open(path))
+    am = os.path.join(os.path.dirname(path), "amendments.json")
+    if os.path.exists(am):
+        for _, entry in sorted(json.load(open(am)).items()):
+            for key, value in entry["set"].items():
+                node, parts = plan, key.split(".")
+                for k in parts[:-1]:
+                    node = node[k]
+                node[parts[-1]] = value
+    return plan
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", required=True)
@@ -361,7 +382,7 @@ def main():
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args()
     wire.load_codec(a.manager_src)
-    plan = json.load(open(a.plan))
+    plan = effective_plan(a.plan)
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(a.work, exist_ok=True)
     page = Fixture(["page", PAGE_IP, 80, os.path.join(ROOT, "pages"), plan["page_delay_s"]], a.work, "page")
