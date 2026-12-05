@@ -35,8 +35,11 @@ def wilson(k, n, z=1.959963984540054):
 
 
 def tx_ok(tx):
-    return bool(tx) and not tx.get("rpc_error") and tx.get("status") in OK_STATUS and \
-        all(r.get("execution_result") == "SUCCESS" for r in tx.get("leader", [])) and \
+    # consensus_data.leader_receipt holds the leader's execution (mode "leader") and the leader node's own
+    # validation pass (mode "validator", often "cancelled after quorum"); only the former is the leader.
+    leaders = [r for r in tx.get("leader", []) if r.get("mode") == "leader"] if tx else []
+    return bool(tx) and not tx.get("rpc_error") and tx.get("status") in OK_STATUS and bool(leaders) and \
+        all(r.get("execution_result") == "SUCCESS" for r in leaders) and \
         tx.get("exec") == "FINISHED_WITH_RETURN"
 
 
@@ -103,19 +106,22 @@ def classify(case, rt):
     return ("USER_ERROR_OK" if case["expect"] == "user_error" else "RUNS_OK"), "as expected"
 
 
-def load():
+def load(supplementary=False, lint_name="lint_verdicts.json"):
     cases = json.load(open(os.path.join(ROOT, "corpus", "cases.json")))["cases"]
-    lint = json.load(open(os.path.join(ROOT, "data", "lint_verdicts.json")))["cases"]
+    lint = json.load(open(os.path.join(ROOT, "data", lint_name)))["cases"]
     rt = {}
     for c in cases:
         src = "W001-requests" if c["id"] == "E103-import-missing" else c["id"]
         p = os.path.join(ROOT, "data", "runtime", src + ".json")
+        sp = os.path.join(ROOT, "data", "runtime_supplementary", src + ".json")
+        if supplementary and os.path.exists(sp):
+            p = sp
         rt[c["id"]] = json.load(open(p)) if os.path.exists(p) else None
     return cases, lint, rt
 
 
-def compute():
-    cases, lint, rt = load()
+def compute(supplementary=False, lint_name="lint_verdicts.json"):
+    cases, lint, rt = load(supplementary, lint_name)
     outcomes = {}
     for c in cases:
         if rt[c["id"]] is None:
@@ -181,12 +187,26 @@ def compute():
 
 def main():
     outcomes, rules, summary = compute()
+    o2, r2, s2 = compute(supplementary=True)
+    summary["sensitivity_S1"] = {
+        "what": "supplementary records (data/runtime_supplementary/) replace the pre-registered ones",
+        "changed_cases": {i: [outcomes[i]["class"], o2[i]["class"]] for i in outcomes if outcomes[i]["class"] != o2[i]["class"]},
+        "changed_verdicts": {r: [rules[r]["verdict"], r2[r]["verdict"]] for r in rules if rules[r]["verdict"] != r2[r]["verdict"]},
+        "overall_blocking": s2["overall_blocking"], "overall_any_finding": s2["overall_any_finding"]}
     with open(os.path.join(ROOT, "data", "outcomes.json"), "w") as f:
         json.dump(outcomes, f, indent=1, sort_keys=True)
         f.write("\n")
     with open(os.path.join(ROOT, "data", "matrix.json"), "w") as f:
         json.dump({"summary": summary, "rules": rules}, f, indent=1, sort_keys=True)
         f.write("\n")
+    if os.path.exists(os.path.join(ROOT, "data", "lint_verdicts_patched.json")):
+        # Post-hoc: the patched linter (patch/) scored against the same runtime records.
+        op, rp, sp = compute(lint_name="lint_verdicts_patched.json")
+        with open(os.path.join(ROOT, "data", "matrix_patched.json"), "w") as f:
+            json.dump({"summary": sp, "rules": rp, "codes_changed": {
+                i: [outcomes[i]["codes"], op[i]["codes"]] for i in outcomes if outcomes[i]["codes"] != op[i]["codes"]}},
+                f, indent=1, sort_keys=True)
+            f.write("\n")
     print(json.dumps(summary, indent=1))
     for r, x in rules.items():
         print(f"{r:7s} {x['verdict']:22s} flagged={x['flagged']:3d} TP={len(x['tp']):3d} FP={len(x['fp']):3d} "
