@@ -1,0 +1,38 @@
+{
+ "study": "decorrelated-consensus",
+ "written_utc": "2026-12-05T00:09:00Z",
+ "written_before": "any correlation estimate, committee selection, posterior or simulation in this study was computed; only the other studies' published summaries had been read",
+ "author": "3books / ForeignRiches Capital, Clarke validator operator",
+ "data": {
+  "gold_seat_table": "One row per (round, seat) with a 0/1 error indicator against a gold label. Sources: (a) research/peer-prediction-scoring data/items.csv + data/reports.csv (339 gold-labelled studionet rounds from jury-vs-single, judge-bias-replication, prediction-market-resolution, multilingual-consensus; leader error = 1 - proposal_correct, validator error = 1 - vote_correct); (b) research/replicate-od-security data/live/tx receipts for the 16 E4 'judge' transactions (every seat that returned yes/no, all rounds incl. appeal and recompute rounds), gold from data/items_subset.jsonl.",
+  "content_item": "jvs/odsec: LegalBench item id; jbr: case|manip|order; pmr: qid; mlc: case|lang|mode. Repeats of one prompt pool into one content item.",
+  "seat_error_definition": "binary: a validator's vote is wrong iff it agrees with a wrong proposal or rejects a right one; a leader is wrong iff its proposal is wrong; odsec seats compare their own yes/no answer with gold.",
+  "timestamps": "tx creation time from research/receipts-atlas data/atlas_tx.csv.gz (created_ts), or the receipt's created_at for odsec"
+ },
+ "splits": {
+  "S_time": "rounds sorted by tx creation time; train = earliest 50% of rounds, test = the rest",
+  "S_study": "train = jbr + pmr + mlc rounds; test = jvs + odsec rounds"
+ },
+ "mechanism_fixed_in_advance": {
+  "gold_free_estimator": "pairwise disagreement rate D_ab from co-seated votes (no gold) + per-validator error e_a from a seeded random 25% 'canary' subset of rounds (gold used only there), e_a shrunk to the pooled rate with 5 pseudo-seats; P11 = (e_a + e_b - D_ab)/2 clipped to the Frechet bounds; phi_ab = (P11 - e_a e_b)/sqrt(e_a(1-e_a)e_b(1-e_b)); shrunk to the pooled phi with kappa = 10 pseudo-pairs",
+  "gold_estimator": "same, but e_a from all rounds and P11 from counted both-wrong pairs",
+  "selection": "local pivotal method (Deville-Tille pivotal update; partner = undecided unit with the highest estimated phi), integer inclusion probabilities, every random choice = SHA-256(seed || step) mod total; stock = simple random sampling (equal stake) or the same LPM with shuffled distances (control)",
+  "sizing": "exact rational Beta-binomial: seat error p ~ Beta(alpha, beta) per item with mean e and ICC rho; P(majority wrong), appeal ladder n, n+2, ... with fresh seats sharing the item's p; posterior P(accepted answer wrong | a agree, d disagree)"
+ },
+ "hypotheses": [
+  {"id": "H1", "what": "gold-free phi tracks gold phi", "test": "Spearman(gold-free phi, gold phi) over validator pairs co-seated >= 5 times, full data; and |pooled rho gold-free - pooled rho gold| <= 0.10", "pass": "Spearman >= 0.5 and |diff| <= 0.10"},
+  {"id": "H2", "what": "pair correlation structure is stable out of sample", "test": "Spearman(train phi, test phi) over pairs with >= 5 co-seatings in both halves; one-sided permutation p", "pass": "rho_s > 0 with p < 0.05 in BOTH splits"},
+  {"id": "H3", "what": "decorrelated committees are wrong less often than stock committees on real held-out gold receipts at equal size", "test": "test-split content items with >= 5 distinct validators (n=3) and >= 7 (n=5); per item P(majority wrong) exact over stock SRS (full enumeration) vs LPM with train gold-free phi (2,000 hash-seeded draws); mean over items; paired item bootstrap 95% CI of the difference", "pass": "relative reduction >= 10% AND CI excludes 0, in BOTH splits (n=3 primary)", "author_prior": "I expect this NOT to pass: published kit data show cross-family ICC (0.52) about equal to same-family ICC (0.54), i.e. a shared item-difficulty factor that selection cannot remove"},
+  {"id": "H3c", "what": "control: LPM with shuffled phi equals stock", "test": "same as H3 with shuffled distances", "pass": "CI of difference includes 0"},
+  {"id": "H4", "what": "the correlation-aware posterior is better calibrated than the independence posterior", "test": "held-out rounds; predicted P(proposal wrong | a agree incl. leader, d disagree) from Beta-binomial(e, rho from train) vs rho = 0; mean log-loss; paired round bootstrap", "pass": "correlated log-loss lower with CI excluding 0 in BOTH splits"},
+  {"id": "H5", "what": "no harm when errors are independent", "test": "simulated 20-validator pool, independent errors with studionet-like heterogeneous e, phi estimated gold-free from 3,000 simulated rounds; n=5; 200,000 items", "pass": "relative difference of P(majority wrong) decor vs stock within +/-3% or within 3 MC SE"},
+  {"id": "H6", "what": "gain where correlation is heterogeneous", "test": "simulated pool of 4 families x 5 validators, within-family phi 0.8, between 0.1 (latent-Gaussian), phi estimated gold-free", "pass": "relative reduction >= 20% at n=5"},
+  {"id": "H7", "what": "stake fairness: marginals preserved", "test": "Bradbury epoch-9 48-validator stake table, k=5, 20,000 hash-seeded LPM draws with a synthetic correlation matrix; Pearson chi^2 of inclusion counts vs k*pi for linear and sqrt stake", "pass": "p > 0.01 for both"},
+  {"id": "H8", "what": "clone/sybil capture resistance", "test": "20 honest + 5 clones (clones answer identically), phi estimated gold-free from simulated receipts, equal stake, n=5; P(clones hold >= 3 seats)", "pass": "decor <= 0.5 x stock"},
+  {"id": "H9", "what": "faking diversity buys no extra co-seating", "test": "a colluding pair that disagrees on purpose (phi = -0.5); co-selection probability vs pi_i pi_j-based stock value", "pass": "lift <= 1.2x stock"},
+  {"id": "H10", "what": "on chain = offline", "test": "contract recomputes ledger estimates, 10 committee draws and 6 sizing vectors from a SHA-256-pinned ledger on studionet", "pass": "byte-identical to offline on every output"},
+  {"id": "H11", "what": "appeal sizing at measured correlation", "test": "minimum number of N+2 appeals (each appeal on every wrong result) so P(wrong final) <= 1%, at the measured e and rho, stock vs decor", "pass": "descriptive (no threshold); author_prior: unreachable (floor > 1%)"}
+ ],
+ "budget": {"studionet_transactions_cap": 80, "planned": "<= 30", "rate": "<= 25 requests/min, custom User-Agent", "key_role": "decorr"},
+ "reporting": "every hypothesis is reported with its pre-set threshold and verdict, including failures; thresholds will not be changed after results"
+}
