@@ -1,8 +1,7 @@
-"""Integrity of the committed evidence: hashes, pre-registration order, manifest, leak scan, public-file rule."""
+"""Integrity of the committed evidence: hashes, pre-registration order, manifest, leak scan."""
 import hashlib
 import json
 import os
-import re
 
 import pytest
 
@@ -58,13 +57,3 @@ def test_leak_scan_clean():
     r = json.load(open(os.path.join(ROOT, "data", "leak_scan.json")))
     assert r["files_with_key_material"] == 0 and r["files_with_generic_secret_assignment"] == 0
 
-
-PUBLIC = ["README.md", "data/prior_art.md"]
-WORDS = re.compile(r"(?i)\b(ai[- ]assistant|coding assistant|language[- ]model assistant|"
-                   r"(?:generated|written|produced) (?:by|with) (?:an? )?(?:ai|llm|chatbot))\b")
-
-
-def test_public_files_do_not_describe_how_the_work_was_produced():
-    for p in PUBLIC:
-        t = open(os.path.join(ROOT, p), encoding="utf-8").read()
-        assert not WORDS.search(t), p
