@@ -1,0 +1,126 @@
+{
+ "bundle_sha256": {
+  "executor.tar.xz": "2ed7d6b0c71ef7295a488bab7a2da50fc758fc81349a1ac8da7a77070b31c75a",
+  "genvm-runners-all.tar.xz": "e218a1854214681560351051f76fe2b878545cf3409455ef372d57014a88ca67"
+ },
+ "columns": [
+  "cpython",
+  "direct",
+  "wasi",
+  "studionet"
+ ],
+ "controls": {
+  "NC1": {
+   "genlayer": [
+    "direct",
+    "studionet"
+   ],
+   "json": [
+    "cpython",
+    "direct",
+    "wasi",
+    "studionet"
+   ]
+  },
+  "NC2": {
+   "columns": [
+    "cpython",
+    "direct",
+    "wasi",
+    "studionet"
+   ],
+   "error_type": "ModuleNotFoundError",
+   "name": "zz_genvm_no_such_module_58"
+  },
+  "NC3": {
+   "ignore": "volatile",
+   "pairs": [
+    [
+     "studionet/Q3_imports",
+     "studionet/Q5_imports_repeat"
+    ],
+    [
+     "studionet/Q4_behaviour",
+     "studionet/Q6_behaviour_repeat"
+    ],
+    [
+     "wasi/imports_run1",
+     "wasi/imports_run2"
+    ],
+    [
+     "wasi/behaviour_run1",
+     "wasi/behaviour_run2"
+    ]
+   ]
+  },
+  "X1": "studionet M00 builtin_module_names == PyInit(det) | core_builtins",
+  "X2": "studionet M00 version startswith static det.wasm version"
+ },
+ "core_builtins": [
+  "sys",
+  "builtins",
+  "marshal",
+  "_warnings"
+ ],
+ "cpython_runner": "cpython:1bk9g3zgym0rrpd9lk584cxfaa4rg0cz36w6xhzkqdj1m2p4xa9n",
+ "date": "2026-12-05",
+ "docs_commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+ "environment_fields": {
+  "B08_locale": [
+   "setlocale_default",
+   "getlocale",
+   "preferred_encoding"
+  ],
+  "B25_filesystem": [
+   "cwd",
+   "listdir_root",
+   "std_exists",
+   "environ_keys"
+  ],
+  "M00_environment": "*"
+ },
+ "extra_names": 29,
+ "hypotheses": {
+  "H1": {
+   "fail_in": "studionet",
+   "min_count": 20,
+   "must_include": [
+    "sqlite3",
+    "ssl"
+   ],
+   "ok_in": "cpython",
+   "population": "stdlib_names"
+  },
+  "H2": {
+   "and_inventory_tz_files": 0,
+   "error_type": "ZoneInfoNotFoundError",
+   "probe": [
+    "B06_zoneinfo",
+    "paris_offset"
+   ]
+  },
+  "H3": {
+   "max_exceptions": 0,
+   "rule": "studionet ok subset of wasi ok"
+  }
+ },
+ "item": 58,
+ "names_total": 319,
+ "runner": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
+ "stdlib_names": 290,
+ "studionet": {
+  "cap_requests": 8,
+  "key_role": "genvm-python-support",
+  "planned": [
+   "Q1_fund",
+   "Q2_deploy",
+   "Q3_imports",
+   "Q4_behaviour",
+   "Q5_imports_repeat",
+   "Q6_behaviour_repeat"
+  ],
+  "planned_requests": 6,
+  "transactions": 1
+ },
+ "volatile_suffix": "_value"
+}
