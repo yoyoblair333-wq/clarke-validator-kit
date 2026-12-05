@@ -1,0 +1,604 @@
+{
+ "scenarios": [
+  {
+   "id": "R01",
+   "layer": "raw",
+   "desc": "eth_chainId []",
+   "predict": "match",
+   "predict_field": null,
+   "why": "value masked as <CHAINID>; both hex strings",
+   "control": "NC1",
+   "studionet_tx": 0
+  },
+  {
+   "id": "R02",
+   "layer": "raw",
+   "desc": "eth_getBalance [fresh random address, 'latest']",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both '0x0'",
+   "control": "NC2",
+   "studionet_tx": 0
+  },
+  {
+   "id": "R03",
+   "layer": "raw",
+   "desc": "net_version []",
+   "predict": "match",
+   "predict_field": null,
+   "why": "value masked; both decimal strings",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R04",
+   "layer": "raw",
+   "desc": "eth_blockNumber []",
+   "predict": "match",
+   "predict_field": null,
+   "why": "value masked; both hex quantity",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R05",
+   "layer": "raw",
+   "desc": "eth_gasPrice []",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both '0x0' per code reading",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R06",
+   "layer": "raw",
+   "desc": "eth_estimateGas [{}]",
+   "predict": "differs",
+   "predict_field": "result",
+   "why": "GLSim constant 0x5208; Studio constant may differ",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R07",
+   "layer": "raw",
+   "desc": "eth_getTransactionCount [fresh address, 'latest']",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both '0x0'",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R08",
+   "layer": "raw",
+   "desc": "eth_getBlockByNumber ['latest', false]",
+   "predict": "differs",
+   "predict_field": "key set",
+   "why": "GLSim builds a synthetic block; Studio's block object differs",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R09",
+   "layer": "raw",
+   "desc": "sim_getFeeConfig []",
+   "predict": "differs",
+   "predict_field": "result.enabled / policy values",
+   "why": "GLSim gasless (enabled false); studionet charges fees",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R10",
+   "layer": "raw",
+   "desc": "unknown method glc_noSuchMethod",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both -32601 'Method not found'",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R11",
+   "layer": "raw",
+   "desc": "body is not JSON ('{')",
+   "predict": "match",
+   "predict_field": null,
+   "why": "-32700 both",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R12",
+   "layer": "raw",
+   "desc": "request without 'jsonrpc' member",
+   "predict": "differs",
+   "predict_field": "error.code",
+   "why": "GLSim -32600; Studio validation path may differ",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R13",
+   "layer": "raw",
+   "desc": "batch [eth_chainId, eth_blockNumber]",
+   "predict": "match",
+   "predict_field": null,
+   "why": "array of two responses",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R14",
+   "layer": "raw",
+   "desc": "empty batch []",
+   "predict": "differs",
+   "predict_field": "http status / body",
+   "why": "GLSim returns [] with HTTP 200; Studio returns HTTP 400 (fastapi_rpc_router.py:54)",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R15",
+   "layer": "raw",
+   "desc": "eth_getTransactionByHash [unknown 32-byte hash]",
+   "predict": "differs",
+   "predict_field": "outcome (null vs error)",
+   "why": "GLSim returns null; Studio raises NotFoundError (endpoints.py:1935-1974)",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R16",
+   "layer": "raw",
+   "desc": "eth_getTransactionReceipt [unknown hash]",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both null",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R17",
+   "layer": "raw",
+   "desc": "gen_getTransactionStatus [unknown hash]",
+   "predict": "differs",
+   "predict_field": "error.code",
+   "why": "GLSim -32000 (ValueError); Studio NotFoundError code",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R18",
+   "layer": "raw",
+   "desc": "gen_getContractSchema [address with no contract]",
+   "predict": "differs",
+   "predict_field": "error.code / message",
+   "why": "GLSim -32000 'No contract at'",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R19",
+   "layer": "raw",
+   "desc": "gen_getContractSchemaForCode [Box code, arm's header]",
+   "predict": "match",
+   "predict_field": null,
+   "why": "same schema after normalisation",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R20",
+   "layer": "raw",
+   "desc": "gen_getContractSchemaForCode [code with a syntax error]",
+   "predict": "differs",
+   "predict_field": "error.code",
+   "why": "GLSim -32000 or -32603; Studio GenVM error",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R21",
+   "layer": "raw",
+   "desc": "gen_call read 'get' at an address with no contract",
+   "predict": "differs",
+   "predict_field": "error.code / message",
+   "why": "",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R22",
+   "layer": "raw",
+   "desc": "gen_getContractCode [deployed Box address]",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim (-32601); called by genlayer-js",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R23",
+   "layer": "raw",
+   "desc": "gen_getTransactionLifecycle [{txId: Box deploy hash}]",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R24",
+   "layer": "raw",
+   "desc": "gen_estimateLatestAppealCharge [{txId: Box deploy hash}]",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R25",
+   "layer": "raw",
+   "desc": "sim_getTransactionsForAddress [sender]",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R26",
+   "layer": "raw",
+   "desc": "sim_getConsensusContract ['ConsensusMain']",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim; genlayer-py calls it on studio chains",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R27",
+   "layer": "raw",
+   "desc": "eth_call [{to: consensus address, data: '0x'}, 'latest']",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R28",
+   "layer": "raw",
+   "desc": "sim_cancelTransaction [unknown hash]",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "not registered in GLSim; Studio answers with an application error",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R29",
+   "layer": "raw",
+   "desc": "gen_getTransactionStatus [Box deploy hash] (string form)",
+   "predict": "differs",
+   "predict_field": "result value",
+   "why": "GLSim FINALIZED at once; studionet ACCEPTED or FINALIZED",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "R30",
+   "layer": "raw",
+   "desc": "eth_getTransactionByHash [Box deploy hash], read twice >=2 s apart",
+   "predict": "differs",
+   "predict_field": "created_at changes between reads on GLSim",
+   "why": "GLSim computes created_at at read time (server.py:780-782)",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T01",
+   "layer": "py",
+   "desc": "deploy Box('hi'); wait ACCEPTED; eth_getTransactionByHash + eth_getTransactionReceipt of the tx",
+   "predict": "differs",
+   "predict_field": "key sets of tx and receipt; receipt log topic",
+   "why": "GLSim NewTransaction event; Studio CreatedTransaction",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T02",
+   "layer": "py",
+   "desc": "read_contract get() after T01",
+   "predict": "match",
+   "predict_field": null,
+   "why": "'hi' on both",
+   "control": "NC3",
+   "studionet_tx": 0
+  },
+  {
+   "id": "T03",
+   "layer": "py",
+   "desc": "write set('x'); wait; read get()",
+   "predict": "match",
+   "predict_field": null,
+   "why": "read gives 'x' on both; status may differ (see R29)",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T04",
+   "layer": "py",
+   "desc": "write fail_user (UserError after a storage write); wait; read get()",
+   "predict": "differs",
+   "predict_field": "receipt/tx field values; status",
+   "why": "GLSim FINALIZED with error; studionet execution ERROR; storage rolled back on both",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T05",
+   "layer": "py",
+   "desc": "write fail_py (ValueError after a storage write); wait; read get()",
+   "predict": "differs",
+   "predict_field": "error text surfaced",
+   "why": "GLSim keeps the Python error text; GenVM reports exit_code 1 (item 25)",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T06",
+   "layer": "py",
+   "desc": "deploy BadCtor (constructor raises UserError); wait",
+   "predict": "differs",
+   "predict_field": "status / to_address / receipt status",
+   "why": "GLSim FINALIZED with zero to_address and receipt status 0x1",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T07",
+   "layer": "py",
+   "desc": "write nd (strict_eq on a constant); wait; vote record",
+   "predict": "differs",
+   "predict_field": "consensus_data.validators length / vote values",
+   "why": "GLSim synthetic votes for 5 addresses 0x0..0..4",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T08",
+   "layer": "py",
+   "desc": "write ping(self, 'msg') with the reused plain fee estimate; wait; read get(); triggered_transactions",
+   "predict": "differs",
+   "predict_field": "status / triggered_transactions / final value",
+   "why": "studionet cancels message without budget (docs-contracts-deployed F5); GLSim runs it",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T09",
+   "layer": "py",
+   "desc": "write ping(self, 'msg2') with a write-simulation fee estimate; wait; triggered_transactions",
+   "predict": "differs",
+   "predict_field": "triggered_transactions",
+   "why": "GLSim materialises only deploy children (server.py:1213-1218)",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T10",
+   "layer": "py",
+   "desc": "simulate_write_contract set('y') (sim_call)",
+   "predict": "differs",
+   "predict_field": "key set",
+   "why": "GLSim returns a simplified receipt",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T11",
+   "layer": "py",
+   "desc": "estimate_transaction_fees_for_write set('y') (sim_estimateTransactionFees)",
+   "predict": "differs",
+   "predict_field": "values",
+   "why": "GLSim gasless",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T12",
+   "layer": "raw",
+   "desc": "eth_getTransactionCount [sender, 'latest'] after T01-T09",
+   "predict": "differs",
+   "predict_field": "value",
+   "why": "GLSim counts deploys only (state nonce); Studio counts every tx",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T13",
+   "layer": "raw",
+   "desc": "re-send the exact signed raw transaction of T03",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "Studio rejects a replayed nonce; GLSim decodes and executes again",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "T14",
+   "layer": "py",
+   "desc": "get_transaction(T03) decoded by genlayer-py: status_name, result_name, tx_execution_result_name",
+   "predict": "differs",
+   "predict_field": "status_name / result_name",
+   "why": "",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T15",
+   "layer": "py",
+   "desc": "read_contract of a method that does not exist ('nope')",
+   "predict": "match",
+   "predict_field": null,
+   "why": "both raise",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "T16",
+   "layer": "py",
+   "desc": "write set() with no argument; wait",
+   "predict": "differs",
+   "predict_field": "status / execution result",
+   "why": "",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "J01",
+   "layer": "js",
+   "desc": "deployContract Box('hi') + waitForTransactionReceipt(ACCEPTED)",
+   "predict": "match",
+   "predict_field": null,
+   "why": "SDK outcome ok on both",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "J02",
+   "layer": "js",
+   "desc": "readContract get()",
+   "predict": "match",
+   "predict_field": null,
+   "why": "'hi'",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "J03",
+   "layer": "js",
+   "desc": "writeContract set('z') + waitForTransactionReceipt; readContract",
+   "predict": "match",
+   "predict_field": null,
+   "why": "'z'",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "J04",
+   "layer": "js",
+   "desc": "getTransaction(J03): statusName, resultName, txExecutionResultName",
+   "predict": "differs",
+   "predict_field": "resultName / txExecutionResultName",
+   "why": "",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "J05",
+   "layer": "js",
+   "desc": "writeContract fail_user + waitForTransactionReceipt; getTransaction",
+   "predict": "differs",
+   "predict_field": "txExecutionResultName",
+   "why": "",
+   "control": null,
+   "studionet_tx": 1
+  },
+  {
+   "id": "J06",
+   "layer": "js",
+   "desc": "advanced.getTransactionLifecycle(J03)",
+   "predict": "differs",
+   "predict_field": "value (fallback path on GLSim)",
+   "why": "GLSim -32601 triggers the SDK fallback",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "J07",
+   "layer": "js",
+   "desc": "getContractCode(J01 address)",
+   "predict": "differs",
+   "predict_field": "outcome",
+   "why": "GLSim has no gen_getContractCode",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "J08",
+   "layer": "js",
+   "desc": "estimateTransactionFeesForWrite set('w')",
+   "predict": "differs",
+   "predict_field": "values",
+   "why": "",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "C_ROLL01",
+   "layer": "carryover",
+   "desc": "direct-mode-fidelity case ROLL01 (storage rollback after UserError) through GLSim's JSON-RPC",
+   "predict": "differs",
+   "predict_field": "outcome/storage",
+   "why": "Direct Mode diverged; GLSim runs the same native runner",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "C_FLT01",
+   "layer": "carryover",
+   "desc": "direct-mode-fidelity case FLT01 (float return) through GLSim's JSON-RPC",
+   "predict": "differs",
+   "predict_field": "outcome/storage",
+   "why": "Direct Mode diverged; GLSim runs the same native runner",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "C_RET01",
+   "layer": "carryover",
+   "desc": "direct-mode-fidelity case RET01 (tuple return) through GLSim's JSON-RPC",
+   "predict": "match",
+   "predict_field": null,
+   "why": "Direct Mode diverged; GLSim runs the same native runner",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "C_DISP01",
+   "layer": "carryover",
+   "desc": "direct-mode-fidelity case DISP01 (call a method with no @gl.public) through GLSim's JSON-RPC",
+   "predict": "differs",
+   "predict_field": "outcome/storage",
+   "why": "Direct Mode diverged; GLSim runs the same native runner",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "C_DISP02",
+   "layer": "carryover",
+   "desc": "direct-mode-fidelity case DISP02 (value sent to a non-payable write) through GLSim's JSON-RPC",
+   "predict": "differs",
+   "predict_field": "outcome/storage",
+   "why": "Direct Mode diverged; GLSim runs the same native runner",
+   "control": null,
+   "studionet_tx": 0
+  },
+  {
+   "id": "X01",
+   "layer": "glsim-only",
+   "desc": "deploy a contract whose runner hash is not in the GenVM bundle, then a valid deploy",
+   "predict": "differs",
+   "predict_field": "later deploys fail",
+   "why": "seen in pilot P0: 'unexpected end of memory' after the first failure",
+   "control": null,
+   "studionet_tx": 0
+  }
+ ]
+}

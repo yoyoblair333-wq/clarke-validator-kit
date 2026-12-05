@@ -1,0 +1,21 @@
+# { "Depends": "py-genlayer:latest" }
+"""Direct Mode fidelity suite, case RET01: return a tuple"""
+import genlayer as gl
+from genlayer import *
+
+
+class Case(gl.contract.Contract):
+    n: u256
+    log: str
+
+    def __init__(self):
+        self.n = u256(0)
+        self.log = ""
+
+    @gl.public.write
+    def run(self) -> tuple:
+        return (1, 2)
+
+    @gl.public.view
+    def dump(self) -> str:
+        return str(self.n) + "|" + self.log
