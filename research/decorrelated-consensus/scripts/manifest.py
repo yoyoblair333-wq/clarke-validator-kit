@@ -23,7 +23,7 @@ PRODUCER = {
 def main():
     files = {}
     for d, _, fs in os.walk(ROOT):
-        if "__pycache__" in d:
+        if "__pycache__" in d or "/private" in d or d.endswith("private"):
             continue
         for f in sorted(fs):
             p = os.path.join(d, f)
