@@ -1,0 +1,51 @@
+{
+  "schema": "calldata-difffuzz.prereg.v1",
+  "written_utc": "2026-12-04T23:25Z",
+  "written_before": "any generated-value or malformed-input fuzzing run; before any studionet request",
+  "disclosure_of_prior_knowledge": [
+    "Before writing this file I read the source of every implementation below and ran 13 hand-made inputs through genlayer-js 2.2.0 only (lone surrogate string, two surrogate-key maps, and 10 short byte strings). Those probes showed: genlayer-js encodes a lone surrogate as U+FFFD, can emit unsorted or duplicate map keys for surrogate keys, and its decoder accepts an overlong ULEB128, duplicate and unsorted keys, and invalid UTF-8. These are therefore expected, not discovered, and are labelled 'anticipated' in the results.",
+    "From reading source I also expect: genlayer-py 0.19.2 decoder accepts overlong ULEB128 and checks key order with assert; GenVM Rust v0.3.0-rc7 rejects nesting deeper than 128; GenVM Python std encodes a memoryview without a header. Also anticipated."
+  ],
+  "reference": "GenVM calldata spec, doc/website/src/spec/04-contract-interface/01-calldata.rst at genvm v0.3.0-rc7 (identical text at v0.2.16). Where the spec is silent (overlong ULEB128, trailing bytes, duplicate keys, key order definition, depth), the reference behaviour is that of the GenVM v0.3.0-rc7 Python std decoder, and the result is labelled 'spec-silent'.",
+  "implementations": {
+    "encoders": ["genlayer-py@0.19.2", "genvm-py-std@v0.2.16", "genvm-py-std@v0.3.0-rc7", "studio-backend@v0.123.6", "genlayer-js@2.2.0", "genvm-rs@v0.2.16", "genvm-rs@v0.3.0-rc7"],
+    "decoders": ["genlayer-py@0.19.2", "genvm-py-std@v0.2.16", "genvm-py-std@v0.3.0-rc7", "studio-backend@v0.123.6", "genlayer-js@2.2.0", "genvm-rs@v0.2.16", "genvm-rs@v0.3.0-rc7", "genvm-rs-codec@v0.3.0-rc7"]
+  },
+  "claims": {
+    "C1": {
+      "statement": "On 100,000 generated values (seed 20261204), all encoders that can represent a value produce identical bytes or all refuse it, and all decoders decode the reference bytes to the same value.",
+      "n": 100000,
+      "seed": 20261204,
+      "strata": "ints near +-2^k for k in 0..300 incl. +-2^256 +-small, random ints, ASCII/BMP/astral strings, lone surrogates (never a high surrogate directly followed by a low one), bytes vs str with the same content, Address, nested arrays and maps (depth <= 6), empty containers, map keys chosen to sort differently by UTF-16 vs code point, deep nesting (depth 100..2000, small stratum)",
+      "pass": "0 values with a cross-implementation divergence",
+      "fail": "any divergence = bug candidate; each candidate is then classified (root cause, anticipated or not, version skew or not)",
+      "unrepresentable": "a value a language cannot construct (e.g. a lone surrogate in a Rust String) is counted separately and is not a divergence"
+    },
+    "C2": {
+      "statement": "On malformed inputs (overlong ULEB128 in header/length/int/key-length, trailing bytes, duplicate keys, unsorted keys, invalid UTF-8 in str and key, truncation, reserved type 7, unknown specials, excess depth) plus 50,000 seeded byte-level mutants of C1 encodings (seed 20261205), all decoders make the same accept/reject decision.",
+      "seed_mutants": 20261205,
+      "n_mutants": 50000,
+      "pass": "0 inputs with an accept/reject disagreement",
+      "fail": "any disagreement = bug candidate, grouped by root cause"
+    },
+    "C3": {
+      "statement": "Each bug candidate from C1/C2 that is reachable through studionet is confirmed end to end on studionet (https://studio.genlayer.com/api, chain 61999).",
+      "budget": "at most 20 transactions in total including deploys; gen_call reads are not transactions but count against the 25 requests/minute limit",
+      "pass": "each such candidate shows the predicted node behaviour on studionet",
+      "not_applicable": "candidates that live only in a client library and never reach the node are marked 'client-only' with the offline repro as evidence"
+    }
+  },
+  "controls": {
+    "K1": "GenVM's own fuzz corpora (genlayer-py-std calldata_decoding, 114 files; Rust genvm-common-decode, 165 files; at v0.3.0-rc7) through all 8 decoders: every input the reference accepts is accepted by every decoder with identical value. Rejected inputs are tallied by root cause and reported, not counted as K1 failures.",
+    "K2": "GenVM's calldata_encoding corpus (63 files) materialised with GenVM's own FuzzerBuilder logic: all encoders agree on every materialised value.",
+    "P1": "Power check: a deliberately broken encoder (map keys sorted by UTF-16 code units instead of code points) run as a 9th encoder on the C1 set must be flagged on at least 1 value.",
+    "P2": "Power check: a deliberately broken encoder (negative ints encoded as abs(v) instead of abs(v)-1) must be flagged on at least 1 value.",
+    "P3": "Power check: a deliberately broken decoder (accepts overlong ULEB128) run as a 9th decoder on C2 must be flagged on at least 1 input."
+  },
+  "cross_checks": [
+    "Results produced two ways: (a) the harness running the real implementations; (b) verify.py, an independent spec-only encoder/decoder written without importing harness code, recomputes the expected bytes for every C1 value and the expected decision for every C2 input, and recounts every headline number from the raw JSONL.",
+    "Each minimised repro is re-run in a clean Python venv (pip install genlayer-py==0.19.2 only) and a clean npm install (genlayer-js@2.2.0 only).",
+    "Each finding gets a hand-decoded hex walkthrough against the spec.",
+    "Version skew rule: a disagreement that exists only between two versions of the same component (e.g. GenVM Rust v0.2.16 vs v0.3.0-rc7) is reported as version skew, not as a bug."
+  ]
+}
