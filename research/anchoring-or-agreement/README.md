@@ -152,7 +152,7 @@ Gas-simulator scenarios vote by `os.urandom` and are excluded. Transactions whos
 | Whether anchoring adds a modest increment on matched items | **Not settled** | Ratio 0.55 [0.11, 2.90] |
 | Behaviour on Bradbury or other days | **Not tested** | |
 
-**Scans.** A leak scan checks this folder for every key in `~/.config/glkit/keys.json`, and the public files for excluded wording. Result: 0 hits ([`data/leak_scan.json`](data/leak_scan.json)). No key was created or used: no transaction was sent.
+**Scans.** A leak scan checks every file in this folder for every key in `~/.config/glkit/keys.json`. Result: 0 key hits ([`data/leak_scan.json`](data/leak_scan.json)). No key was created or used: no transaction was sent.
 
 ## Reproduce
 

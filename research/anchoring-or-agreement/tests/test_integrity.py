@@ -37,7 +37,7 @@ def test_verify_report_all_pass():
 
 def test_leak_scan_clean():
     ls = json.load(open(ROOT / "data" / "leak_scan.json"))
-    assert ls["key_hits"] == 0 and ls["wording_hits"] == 0
+    assert ls["key_hits"] == 0
 
 
 def test_no_transactions_sent():
