@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GenLayer research claims ledger",
+  "type": "object",
+  "required": ["ledger_version", "sources", "claims"],
+  "properties": {
+    "ledger_version": {"type": "string"},
+    "generated": {"type": "string"},
+    "sources": {
+      "type": "object",
+      "description": "Keyed by paper key WP, P1, P2, P3, P4.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "upstream_repo", "upstream_commit", "pdf_sha256", "txt_sha256", "pages"],
+        "properties": {
+          "file": {"type": "string"},
+          "upstream_repo": {"type": "string"},
+          "upstream_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "pdf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "txt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "pages": {"type": "integer"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "paper", "type", "anchor", "quote", "depends_on", "refers_to", "numbers", "tags", "paper_support", "checks", "check_status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^(WP|P1|P2|P3|P4):[a-z_A-Z]+:[^\\s]+$"},
+          "paper": {"type": "string", "enum": ["WP", "P1", "P2", "P3", "P4"]},
+          "type": {"type": "string", "enum": ["theorem", "lemma", "proposition", "corollary", "definition", "remark", "example", "assumption", "claim", "conjecture", "finding", "mechanism_invariant", "property", "number", "figure_value"]},
+          "kind_label": {"type": ["string", "null"], "description": "Printed label, e.g. 'Theorem C.6'; null for assumptions and numbers."},
+          "title": {"type": ["string", "null"]},
+          "anchor": {
+            "type": "object",
+            "required": ["page", "line", "section"],
+            "properties": {
+              "page": {"type": "integer", "minimum": 1},
+              "line": {"type": "integer", "minimum": 1},
+              "section": {"type": ["string", "null"]}
+            }
+          },
+          "quote": {"type": "string", "minLength": 1, "maxLength": 200},
+          "value": {"type": ["string", "null"], "description": "For number and figure_value: the printed token or the reading."},
+          "depends_on": {"type": "array", "items": {"type": "string"}},
+          "refers_to": {"type": "array", "items": {"type": "string"}},
+          "numbers": {"type": "array", "items": {"type": "string"}},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "paper_support": {"type": "string", "enum": ["proof_in_paper", "stated_without_proof", "not_applicable"]},
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["verdict", "repo", "commit", "path", "target", "note"],
+              "properties": {
+                "verdict": {"type": "string", "enum": ["reproduced_exact", "reproduced_within_tolerance", "consistent", "not_reproduced", "not_run", "pending"]},
+                "repo": {"type": "string"},
+                "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                "path": {"type": "string"},
+                "target": {"type": "string", "minLength": 1},
+                "note": {"type": "string"}
+              }
+            }
+          },
+          "check_status": {"type": "string", "enum": ["checked", "not_reproduced", "not_run", "pending", "unchecked"]}
+        }
+      }
+    }
+  }
+}
