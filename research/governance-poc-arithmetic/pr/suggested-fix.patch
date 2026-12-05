@@ -1,0 +1,47 @@
+diff --git a/src/lib/governance.test.ts b/src/lib/governance.test.ts
+index a01dff4..44525ef 100644
+--- a/src/lib/governance.test.ts
++++ b/src/lib/governance.test.ts
+@@ -312,8 +312,8 @@ describe('election time model (CON-864)', () => {
+     expect(calls.length).toBe(1)
+   })
+ 
+-  it('floors the quorum and compares turnout exactly, as settle does', () => {
+-    expect(electionQuorumRequired(800, 1_001n)).toBe(80n)
++  it('shows the smallest whole turnout that meets quorum and compares turnout exactly, as settle does', () => {
++    expect(electionQuorumRequired(800, 1_001n)).toBe(81n)
+     expect(electionQuorumMet(80n, 800, 1_001n)).toBe(false) // 800_000 < 800_800
+     expect(electionQuorumMet(81n, 800, 1_001n)).toBe(true)
+     expect(electionVerdict({ ...election, turnout: 81n }, 1_001n)).toBe('succeeded')
+diff --git a/src/lib/governance.ts b/src/lib/governance.ts
+index fe0dbed..154614b 100644
+--- a/src/lib/governance.ts
++++ b/src/lib/governance.ts
+@@ -301,13 +301,13 @@ export function voteVerdict(state: number, votes: VoteTotals, checks: ReturnType
+   // Failure order mirrors the rules: quorum first (nothing else matters
+   // without it), then the For floor, then the head-to-head threshold.
+   const why = () => {
+-    if (checks.turnout === 0n) return 'No votes were cast, so quorum could not be met.'
++    if (checks.turnout === 0n) return checks.quorumMet ? 'No votes were cast, so nothing carried.' : 'No votes were cast, so quorum could not be met.'
+     if (!checks.quorumMet) return 'Turnout did not reach quorum. The other rules are not reached.'
+     // Checked before the For floor: with no For or Against votes the floor
+     // trivially fails too, and naming that symptom hides the actual cause.
+     if (decided === 0n) return 'Only Abstain votes were cast. Abstain counts toward quorum but never toward the For floor or the approval threshold, so nothing carried.'
+     if (!checks.floorMet) return 'Quorum was met, but For votes stayed under the class For floor.'
+-    if (votes.for === votes.against) return 'For and Against tied. Approval needs strictly more than the threshold, so a tie fails.'
++    if (votes.for === votes.against && !checks.thresholdMet) return 'For and Against tied. Approval needs strictly more than the threshold, so a tie fails.'
+     if (!checks.thresholdMet) return 'Against outweighed For against the class approval threshold.'
+     return 'Quorum, For floor and approval threshold were all met.'
+   }
+@@ -705,9 +705,9 @@ export function electionSubPhase(election: ElectionDetails, elapsed: bigint): El
+   return 'endorsement'
+ }
+ 
+-/** quorumBps × GES / 10 000, floored — the figure settle compares turnout against. */
++/** quorumBps × GES / 10 000, rounded up: the smallest whole turnout that electionQuorumMet accepts. */
+ export function electionQuorumRequired(quorumBps: number, ges: bigint): bigint {
+-  return (BigInt(quorumBps) * ges) / 10_000n
++  return (BigInt(quorumBps) * ges + 9_999n) / 10_000n
+ }
+ 
+ /** Exact cross-multiplication, as settle does it: no rounding on either side. */
