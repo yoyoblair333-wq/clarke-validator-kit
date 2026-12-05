@@ -1,0 +1,406 @@
+[
+ {
+  "id": "Q1",
+  "question": "The GenVM licence sets the Change Date as \"four years from the date the Licensed Work is published\" and says the licence applies separately to each version. For a given GenVM release (for example the runner version v0.6.0-rc16 that gltest falls back to), which date does Labs regard as that version's publication date?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "LICENSE",
+    "lines": [
+     15,
+     49,
+     50,
+     51
+    ],
+    "text": {
+     "15": "Change Date: Four years from the date the Licensed Work is published",
+     "49": "of the Licensed Work, are subject to this License. This License applies",
+     "50": "separately for each version of the Licensed Work, and the Change Date may vary",
+     "51": "for each version of the Licensed Work released by Licensor."
+    }
+   },
+   {
+    "repo": "genlayer-testing-suite",
+    "commit": "aa8f27f",
+    "path": "gltest/direct/sdk_loader.py",
+    "lines": [
+     29
+    ],
+    "text": {
+     "29": "FALLBACK_VERSION = \"v0.6.0-rc16\""
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q2",
+  "question": "The GenVM licence names a Change Date and a Change License and says the work \"will eventually be made available under an Open Source License, as stated in this License\", but no sentence in the file states what happens on the Change Date (the SPDX BUSL-1.1 paragraph beginning \"Effective on the Change Date\" is not present; see data/busl_compare.json). How does Labs intend the Change Date to operate?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "LICENSE",
+    "lines": [
+     15,
+     16,
+     33,
+     34,
+     35
+    ],
+    "text": {
+     "15": "Change Date: Four years from the date the Licensed Work is published",
+     "16": "Change License: Apache License, Version 2.0",
+     "33": "The Business Source License (this document, or the “License”) is not an Open",
+     "34": "Source license. However, the Licensed Work will eventually be made available",
+     "35": "under an Open Source License, as stated in this License."
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q3",
+  "question": "runners/genlayer-py-std/ (the `genlayer` module that Python contracts import) carries its own LICENSE whose parameters differ from the root GenVM LICENSE: Licensor YeagerAI Corp. instead of GenLayer Labs Corp., and Change Date \"the earlier of: 2028-11-25 or ... the date in the 'change-date' record on genlayer.com/license\" instead of four years from publication. Which of the two files does Labs intend to govern that directory, and where is the 'change-date' record published? (genlayer.com was not reachable from the environment used for this study.)",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "runners/genlayer-py-std/LICENSE",
+    "lines": [
+     6,
+     7,
+     15
+    ],
+    "text": {
+     "6": "Licensor: YeagerAI Corp.",
+     "7": "Licensed Work: GenLayer GenVM, Copyright © 2024 YeagerAI Corp.",
+     "15": "Change Date: The earlier of: 2028-11-25 or if specified, the date in the 'change-date' record on genlayer.com/license"
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "LICENSE",
+    "lines": [
+     6,
+     7,
+     15
+    ],
+    "text": {
+     "6": "Licensor: GenLayer Labs Corp.",
+     "7": "Licensed Work: GenLayer GenVM, Copyright © 2024 GenLayer Labs Corp.",
+     "15": "Change Date: Four years from the date the Licensed Work is published"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q4",
+  "question": "The MIT-licensed boilerplate ships a contract whose first line is the py-genlayer dependency header and which does `from genlayer import *`. The GenVM licence speaks of \"forks or derivative works of the Software\" and says \"derivative works of the Licensed Work, are subject to this License\". How does Labs intend those lines to apply to contract source that imports the `genlayer` module but copies none of its files?",
+  "sources": [
+   {
+    "repo": "genlayer-project-boilerplate",
+    "commit": "e685f1f",
+    "path": "contracts/football_bets.py",
+    "lines": [
+     1,
+     5
+    ],
+    "text": {
+     "1": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }",
+     "5": "from genlayer import *"
+    }
+   },
+   {
+    "repo": "genlayer-project-boilerplate",
+    "commit": "e685f1f",
+    "path": "LICENSE",
+    "lines": [
+     1
+    ],
+    "text": {
+     "1": "MIT License"
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "LICENSE",
+    "lines": [
+     38,
+     39,
+     48,
+     49
+    ],
+    "text": {
+     "38": "You may create forks or derivative works of the Software, provided that such",
+     "39": "works are used exclusively within the GenLayer ecosystem and do not conflict",
+     "48": "All copies of the original and modified Licensed Work, and derivative works",
+     "49": "of the Licensed Work, are subject to this License. This License applies"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q5",
+  "question": "The Rust contract SDK crate (described as \"Genlayer SDK for building smart contracts in rust\") points its licence at a BUSL-1.1-titled file. How does Labs intend that licence to apply to a compiled Rust contract that depends on the genlayer_sdk crate, as distinct from the crate's source?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "executor/crates/sdk-rs/Cargo.toml",
+    "lines": [
+     6,
+     8
+    ],
+    "text": {
+     "6": "description = \"Genlayer SDK for building smart contracts in rust\"",
+     "8": "license-file = \"LICENSE.txt\""
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "executor/crates/sdk-rs/LICENSE.txt",
+    "lines": [
+     1,
+     6,
+     7
+    ],
+    "text": {
+     "1": "Business Source License 1.1",
+     "6": "Licensor: GenLayer Labs Corp.",
+     "7": "Licensed Work: GenLayer GenVM, Copyright © 2024 GenLayer Labs Corp."
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q6",
+  "question": "The GenVM licence is titled \"Business Source License 1.1\" but its terms differ from the SPDX BUSL-1.1 reference text (ecosystem-only use conditions, no Additional Use Grant parameter, an MIT-style permission paragraph inside the parameter block). crates.io displays the two published crates as \"non-standard\" because Cargo.toml uses license-file. Which identifier would Labs like tools and package metadata to record for it: BUSL-1.1, or a LicenseRef- identifier?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "LICENSE",
+    "lines": [
+     1,
+     9,
+     10,
+     11,
+     22,
+     23,
+     24
+    ],
+    "text": {
+     "1": "Business Source License 1.1",
+     "9": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+     "10": "of this software and associated documentation files (the “Software”), to deal",
+     "11": "in the Software subject to the terms listed below.",
+     "22": "1. The Software may be used solely with the GenLayer ecosystem.",
+     "23": "2. Any use of the Software to enable or interact with deployments on blockchains",
+     "24": "not approved by GenLayer governance is strictly prohibited."
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "executor/crates/sdk-rs/Cargo.toml",
+    "lines": [
+     8
+    ],
+    "text": {
+     "8": "license-file = \"LICENSE.txt\""
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "executor/crates/calldata/Cargo.toml",
+    "lines": [
+     8
+    ],
+    "text": {
+     "8": "license-file = \"LICENSE.txt\""
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q7",
+  "question": "The MIT-licensed testing suite downloads GenVM runner bundles (which contain genlayer-py-std) from genvm-manager releases at test time. Do those release bundles carry the GenVM licence file and the third-party notices of what they contain? (The bundles were not downloaded or inspected for this study.)",
+  "sources": [
+   {
+    "repo": "genlayer-testing-suite",
+    "commit": "aa8f27f",
+    "path": "gltest/direct/sdk_loader.py",
+    "lines": [
+     4,
+     21,
+     27
+    ],
+    "text": {
+     "4": "Handles downloading and extracting the correct genlayer-py-std version",
+     "21": "GITHUB_RELEASES_URL = \"https://github.com/genlayerlabs/genvm-manager/releases\"",
+     "27": "RUNNER_BUNDLE_ASSETS = (\"genvm-runners-all.tar.xz\", \"genvm-universal.tar.xz\")"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q8",
+  "question": "runners/genlayer-py-std/src/genlayer/types/keccak.py carries an Apache Software Foundation header that refers to \"the NOTICE file distributed with this work\". No NOTICE file exists anywhere in genvm at this commit. Is there a NOTICE file that should accompany it?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "runners/genlayer-py-std/src/genlayer/types/keccak.py",
+    "lines": [
+     1,
+     2,
+     5
+    ],
+    "text": {
+     "1": "# Licensed to the Apache Software Foundation (ASF) under one",
+     "2": "# or more contributor license agreements.  See the NOTICE file",
+     "5": "# to you under the Apache License, Version 2.0 (the"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q9",
+  "question": "Two third-party components reach the runners without a separate licence file in the tree: cloudpickle (its BSD-3-Clause notice is inline in the source file) and CPython (fetched from github.com/python/cpython at build time, so no PSF licence text is in the repo). Are these notices collected anywhere for the distributed runner artefacts?",
+  "sources": [
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "runners/py-libs/pure-py/cloudpickle/cloudpickle.py",
+    "lines": [
+     22,
+     27
+    ],
+    "text": {
+     "22": "Copyright (c) 2012-now, CloudPickle developers and contributors.",
+     "27": "Redistribution and use in source and binary forms, with or without"
+    }
+   },
+   {
+    "repo": "genvm",
+    "commit": "abb71bf",
+    "path": "runners/cpython/default.nix",
+    "lines": [
+     23,
+     24
+    ],
+    "text": {
+     "23": "\t\turl = \"https://github.com/python/cpython.git\";",
+     "24": "\t\trev = \"067145177975eadd61a0c907d0d177f7b6a5a3de\";"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q10",
+  "question": "genlayer-consensus-governance (a private-flagged npm package with no \"license\" field) and genlayerlabs/research (the built site of the research series) have no licence file and no SPDX tags at the pinned commits (data/scan/genlayer-consensus-governance.json, data/scan/research.json). What terms, if any, does Labs intend for them?",
+  "sources": [
+   {
+    "repo": "genlayer-consensus-governance",
+    "commit": "7267ca9",
+    "path": "package.json",
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "text": {
+     "2": "  \"name\": \"genlayer-consensus-governance\",",
+     "3": "  \"private\": true,",
+     "4": "  \"version\": \"0.1.0\","
+    }
+   },
+   {
+    "repo": "research",
+    "commit": "9ffae92",
+    "path": "README.md",
+    "lines": [
+     1,
+     3
+    ],
+    "text": {
+     "1": "# GenLayer Research",
+     "3": "Built site for the GenLayer research series, served at https://genlayerlabs.github.io/research/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q11",
+  "question": "`genlayer new` copies templates/default, including its LICENSE that reads \"Copyright (c) 2024 YeagerAI\", into the builder's new project directory; the boilerplate's LICENSE has the same line. Is that LICENSE meant to remain in builders' projects as copied?",
+  "sources": [
+   {
+    "repo": "genlayer-cli",
+    "commit": "3396474",
+    "path": "src/commands/scaffold/new.ts",
+    "lines": [
+     13,
+     28
+    ],
+    "text": {
+     "13": "    this.templatePath = path.join(basePath, \"templates\", \"default\");",
+     "28": "      fs.copySync(this.templatePath, targetPath);"
+    }
+   },
+   {
+    "repo": "genlayer-cli",
+    "commit": "3396474",
+    "path": "templates/default/LICENSE",
+    "lines": [
+     3
+    ],
+    "text": {
+     "3": "Copyright (c) 2024 YeagerAI"
+    }
+   },
+   {
+    "repo": "genlayer-project-boilerplate",
+    "commit": "e685f1f",
+    "path": "LICENSE",
+    "lines": [
+     3
+    ],
+    "text": {
+     "3": "Copyright (c) 2024 YeagerAI"
+    }
+   }
+  ]
+ },
+ {
+  "id": "Q12",
+  "question": "The boilerplate's frontend/package.json declares \"license\": \"ISC\" while the repository's root LICENSE is MIT. Is the ISC field intended?",
+  "sources": [
+   {
+    "repo": "genlayer-project-boilerplate",
+    "commit": "e685f1f",
+    "path": "frontend/package.json",
+    "lines": [
+     14
+    ],
+    "text": {
+     "14": "  \"license\": \"ISC\","
+    }
+   },
+   {
+    "repo": "genlayer-project-boilerplate",
+    "commit": "e685f1f",
+    "path": "LICENSE",
+    "lines": [
+     1
+    ],
+    "text": {
+     "1": "MIT License"
+    }
+   }
+  ]
+ }
+]
