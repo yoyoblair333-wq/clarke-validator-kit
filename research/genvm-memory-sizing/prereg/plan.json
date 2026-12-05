@@ -1,0 +1,65 @@
+{
+  "study": "genvm-memory-sizing",
+  "releases": {
+    "primary": {"tag": "v0.6.0-rc17", "commit": "56341a442a7d2926b54650389f6288768b5d45fb",
+      "asset_linux_sha256": "e30667132e3d40cae641d48efcb196b48942cd95889ff7a6a9d080b0095e24d9",
+      "asset_universal_sha256": "b786dafec89555cf45aad64e2634031898a65c7c02796689dead6a39aa5901f7",
+      "executor": "v0.4.0-rc1"},
+    "comparison": {"tag": "v0.6.0-rc19", "commit": "40eef3fdf288a7d7e5096bcf372884f7b5222412"}
+  },
+  "test_host_source": {"repo": "genlayerlabs/genvm-manager", "ref": "v0.6.0-rc17 (same tag as the release under test)",
+    "files": ["tests/runner/gvm_extra/mock_host.py", "tests/runner/origin/base_host.py"]},
+  "contracts": ["noop", "storage_heavy", "big_calldata", "web_render", "llm_call", "vecdb", "c2c", "rust"],
+  "control_contract": "alloc_1g",
+  "classes": {
+    "det": {"mode": "leader", "is_sync": false, "no_modules": true, "applies_to": "every contract except web_render and llm_call (they need modules)"},
+    "nondet": {"mode": "validator", "is_sync": false, "no_modules": false, "leader_public_data": "from one leader run per contract", "allow_two_workers": true},
+    "sync": {"mode": "sync replay", "is_sync": true, "no_modules": false, "leader_public_data": "from one leader run per contract"}
+  },
+  "reps_per_cell": 10,
+  "order": "rep outer, contract inner, class innermost; one run at a time; the executor tree must be empty before each measured run",
+  "rss_sampling": {
+    "primary": "peak_tree_rss: maximum over 10 ms samples of the sum of VmRSS over every descendant process of the manager (the executor tree). The manager process and its in-process llm/web modules are not in it.",
+    "secondary": "sum_hwm: sum over those processes of the last VmHWM read (per-process exact high-water mark; an upper bound of the tree peak).",
+    "tertiary": "cg_peak - cg_before: cgroup v1 memory.max_usage_in_bytes of a cgroup holding the manager and its children, reset before each run (includes manager growth and page cache).",
+    "why_not_memory_peak": "the build machine mounts cgroup v1 (memory.peak is a cgroup v2 file); memory.max_usage_in_bytes is the v1 equivalent and is reported as the tertiary measure"
+  },
+  "concurrency": {
+    "workload_rule": "validator (nondet) runs of the contract with the highest median nondet peak_tree_rss among the 8 contracts in the rc17 rss phase",
+    "cgroup_limit_bytes": 2147483648,
+    "arms": {"noswap": "memory.memsw.limit = limit", "swap": "memory.memsw.limit = limit + 1610612736 (1.5 GiB)"},
+    "steps_N": [1, 2, 3],
+    "rounds_per_step": 3,
+    "oom_score_adj": {"manager": -500, "executor": 500},
+    "run_timeout_s": 600,
+    "swap_touched_threshold_bytes": 67108864
+  },
+  "admission": {
+    "workload": "validator runs of storage_heavy",
+    "cases": [{"name": "nc3_total8", "total": 8, "K": 2}, {"name": "example_total32", "total": 32, "K": 5}],
+    "rounds": 3,
+    "waits_rule": "a run waits if its 'started' event comes no earlier than 0.05 s before the first-finishing run of the same round ends"
+  },
+  "autoperm": {"rounds": 5, "check": "manager permits with total null == floor((MemFree + SwapFree) / GiB) read around its start, raised to 8"},
+  "formulas": {
+    "F_mgr": "total = floor((free RAM + free swap) / GiB) * per_gib (per_gib 1), raised to max(sync, nondet) = 8; genvm-manager.yaml:13-17, run.rs:699-716 at rc17",
+    "F_node": "permits = max(2, min(CPUs * 8, memory GiB - 2)); the manager pool is never below 8; setup-guide.mdx:597-608 at docs a171ba9",
+    "F_example": "permits: 32 (setup-guide.mdx:610): 4 duty runs",
+    "duty_runs": "floor(permits / 8), at least 1 (the manager pool floor)"
+  },
+  "recommended_host": {"ram_gib": 14.9012, "swap_gib": 119.2093, "threads": 16, "source": "system-requirements.mdx:12,19 (16 GB RAM, 128 GB swap), :25 (8 cores / 16 threads)"},
+  "sizing_hosts": {"ram_gib": [4, 8, 16, 32], "swap_gib": "0, or 8 x RAM (the documented 16 GB : 128 GB ratio)", "threads": "RAM / 2", "reserve_gib": 2,
+    "per_run_bound_gib": "a + 2b = 9 (ADR-017 at 81ffbf0, two workers)"},
+  "hypotheses": {
+    "H1": "median nondet peak_tree_rss over all 80 nondet runs of the 8 contracts < 2 GiB, and every nondet run < 8 GiB",
+    "H2": "for the recommended host: (a) F_mgr duty runs x the worst contract's p95 nondet peak > RAM (14.90 GiB), and (b) F_node duty runs < F_mgr duty runs. Supported if both hold. F_mgr is evaluated with free RAM = RAM - 2 GiB, and with free RAM from 8 GiB to RAM as a sensitivity band",
+    "H3": "swap arm: B = median per-run makespan (round wall time / N) over the rounds of the largest N with no round touching swap; at the smallest N whose rounds all touched swap, median per-run makespan > 3 x B. Not testable if no N touches swap or no N stays below it"
+  },
+  "negative_controls": {
+    "NC1": "in each class, noop has the lowest median peak_tree_rss of the Python contracts (rust is compiled Wasm with no interpreter and is predicted lower than noop)",
+    "NC2": "in each class, median(alloc_1g) - median(noop) is within 10% of 1 GiB (0.9-1.1 GiB)",
+    "NC3": "with total 8 permits, the second of two concurrent nondet runs waits in every round"
+  },
+  "rc19_comparison": "rss phase on v0.6.0-rc19 with the same contracts, all classes, 10 reps if the disk and time allow (minimum: nondet class); descriptive only, no hypothesis",
+  "studionet_transactions": 0
+}
