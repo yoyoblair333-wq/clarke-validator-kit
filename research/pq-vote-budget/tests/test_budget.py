@@ -97,6 +97,6 @@ def test_independent_recompute_agrees():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_leak_and_wording_scan_clean():
+def test_leak_scan_clean():
     r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "scripts", "leak_scan.py")], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
