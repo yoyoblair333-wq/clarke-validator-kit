@@ -128,10 +128,13 @@ def py_verdict(x, prop):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jar", default=os.environ.get("TLA2TOOLS", "/home/claude/tla/tla2tools.jar"))
+    ap.add_argument("--jar", default=os.environ.get("TLA2TOOLS", os.path.expanduser("~/tla/tla2tools.jar")))
     ap.add_argument("--scopes", default="A,C")
     ap.add_argument("--skip-xcheck", action="store_true")
     ap.add_argument("--budget-min", type=float, default=45)
+    ap.add_argument("--runs", default="", help="regex; only TLC runs whose name matches")
+    ap.add_argument("--rebuild-from-logs", action="store_true",
+                    help="regrade from the kept results/tlc/*.log files without running TLC")
     a = ap.parse_args()
     budget = a.budget_min * 60
     scopes = a.scopes.split(",")
@@ -147,8 +150,18 @@ def main():
     if os.path.exists(rp):
         old = json.load(open(rp))
     tlc.update(old.get("tlc", {}))
+    if a.rebuild_from_logs:
+        for run in plan:
+            lp = os.path.join(RES, "tlc", run + ".log")
+            if os.path.exists(lp):
+                r = parse_tlc(open(lp).read())
+                r["rebuilt_from_log"] = True
+                tlc[run] = r
+        log("rebuilt TLC verdicts from %d kept logs" % sum(1 for r in plan if r in tlc), fh)
     for run, info in plan.items():
-        if info["scope"] in scopes:
+        if a.rebuild_from_logs:
+            break
+        if info["scope"] in scopes and re.search(a.runs, run):
             tlc[run] = run_tlc(a.jar, run, info, budget, fh)
     xc = dict(old.get("xcheck_summary", {}))
     xfull = {}
@@ -156,6 +169,9 @@ def main():
         for sc in scopes:
             consts = next(i for i in plan.values() if i["scope"] == sc)
             for system in SYSTEM_ARGS:
+                if not any(re.search(a.runs, r) and i["scope"] == sc and i["system"] == system
+                           for r, i in plan.items()):
+                    continue
                 d = run_xcheck(sc, system, consts, budget, fh)
                 if d is not None:
                     xfull[f"{sc}_{system}"] = d
@@ -176,8 +192,8 @@ def main():
         pv = {p: py_verdict(x, p) for p in props}
         if t["verdict"] == "holds":
             py_all = all(v == "holds" for v in pv.values()) if x else None
-        elif t["verdict"] == "violated":
-            py_all = (x is not None and t.get("violated") in pv and pv[t["violated"]] == "violated")
+        elif t["verdict"] == "violated" and x is not None:
+            py_all = t.get("violated") in pv and pv[t["violated"]] == "violated"
         else:
             py_all = None
         row = {"run": run, "expected": info["expected"], "tlc": t["verdict"], "tlc_violated": t.get("violated"),
@@ -220,7 +236,10 @@ def main():
             if prop == "S5s" and last is not None:
                 shape = shape and last["result"] == "MajorityAgree" and \
                     sum(1 for v in last["ballots"].values() if v == "agree") < len(last["committee"]) // 2 + 1
-            g[claim] = {"reproduced": bool(ok_pre and ok_tlc and shape), "prehotfix_holds": ok_pre,
+            if xh is None:   # TLC-only scope: judge the TLC trace alone
+                shape = None
+            g[claim] = {"reproduced": bool(ok_pre and ok_tlc and (shape is None or shape)),
+                        "cross_checked": xh is not None, "prehotfix_holds": ok_pre,
                         "tlc_counterexample_via_sweep": ok_tlc, "final_state_shape_as_paper": shape,
                         "final_state": last}
         xr = xfull.get(f"{sc}_Race")
@@ -228,11 +247,18 @@ def main():
         r_ok = (w is not None and w["tlc"] == "holds"
                 and all(rowof(f"{sc}_Race_{n}") and rowof(f"{sc}_Race_{n}")["tlc"] == "violated"
                         for n in ("NoHanging", "NoSweep", "NoInline"))
-                and xr is not None and xr["race"]["hanging_states"] > 0
-                and xr["race"]["hanging_states"] == xr["race"]["hanging_states_with_both_outcomes_as_described"])
-        g["F5.1"] = {"reproduced": bool(r_ok), "race": xr["race"] if xr else None}
+                and (xr is None or (xr["race"]["hanging_states"] > 0 and
+                     xr["race"]["hanging_states"] == xr["race"]["hanging_states_with_both_outcomes_as_described"])))
+        g["F5.1"] = {"reproduced": bool(r_ok), "cross_checked": xr is not None,
+                     "race": xr["race"] if xr else None}
+        for claim, prop in (("F5.2", "CR2p"), ("F5.4", "S5p")):
+            rr = rowof(f"{sc}_Hotfix_{prop}")
+            g[claim]["partial_commit_counterexample"] = bool(rr and rr["tlc"] == "violated")
+            if xh is not None and xh["invariants"].get(prop, {}).get("verdict") == "violated":
+                g[claim]["partial_commit_final_state"] = xh["invariants"][prop]["trace"][-1]
         rep = rowof(f"{sc}_Repaired_all")
-        g["REPAIR"] = {"reproduced": bool(rep and rep["tlc"] == "holds" and rep["verdicts_agree"])}
+        g["REPAIR"] = {"reproduced": bool(rep and rep["tlc"] == "holds" and rep["verdicts_agree"] is not False),
+                       "cross_checked": bool(rep and rep["verdicts_agree"])}
         s6old = rowof(f"{sc}_Repaired_S6old")
         g["S6"] = {"holds_in_scope": bool(rep and rep["tlc"] == "holds" and pre and pre["tlc"] == "holds"),
                    "identity_reuse_witness_reachable": bool(s6old and s6old["tlc"] == "violated"),

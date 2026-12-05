@@ -1,0 +1,727 @@
+{
+ "constants": {
+  "N": 4,
+  "NormalSize": 2,
+  "AppealSize": 2,
+  "MaxRound": 2,
+  "HangMode": "inline",
+  "RevealAppeal": false,
+  "Round0Fixed": true,
+  "Tribunals": true
+ },
+ "distinct_states": 233812,
+ "bfs_levels": 25,
+ "edges": 273117,
+ "invariants": {
+  "TypeOK": {
+   "verdict": "holds"
+  },
+  "CR1": {
+   "verdict": "holds"
+  },
+  "CR2": {
+   "verdict": "holds"
+  },
+  "CR2x": {
+   "verdict": "holds"
+  },
+  "CR3": {
+   "verdict": "holds"
+  },
+  "S1": {
+   "verdict": "holds"
+  },
+  "S2": {
+   "verdict": "holds"
+  },
+  "S3": {
+   "verdict": "holds"
+  },
+  "S3x": {
+   "verdict": "holds"
+  },
+  "S4": {
+   "verdict": "holds"
+  },
+  "S5": {
+   "verdict": "holds"
+  },
+  "S5x": {
+   "verdict": "holds"
+  },
+  "S6State": {
+   "verdict": "holds"
+  },
+  "S6old": {
+   "verdict": "violated",
+   "trace_states": 5,
+   "trace": [
+    {
+     "action": "Init",
+     "status": "Pending",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Activate",
+     "status": "Activated",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "StartRound0",
+     "status": "Proposing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "LeaderIdle",
+     "status": "LeaderTimeout",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "LeaderTimeout",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "LeaderAppeal",
+     "status": "Proposing",
+     "prev": "none",
+     "round": 1,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    }
+   ]
+  },
+  "CR2s": {
+   "verdict": "holds"
+  },
+  "S3s": {
+   "verdict": "holds"
+  },
+  "S5s": {
+   "verdict": "holds"
+  },
+  "CR2p": {
+   "verdict": "holds"
+  },
+  "S5p": {
+   "verdict": "holds"
+  },
+  "NoHanging": {
+   "verdict": "violated",
+   "trace_states": 10,
+   "trace": [
+    {
+     "action": "Init",
+     "status": "Pending",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Activate",
+     "status": "Activated",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "StartRound0",
+     "status": "Proposing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Propose",
+     "status": "Committing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Commit",
+     "status": "Committing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "CloseCommit",
+     "status": "LeaderRevealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "LeaderReveal",
+     "status": "Revealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Reveal",
+     "status": "Revealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "agree"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Decide",
+     "status": "Accepted",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "agree"
+     },
+     "result": "MajorityAgree",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "ValidatorAppeal",
+     "status": "AppealCommitting",
+     "prev": "Accepted",
+     "round": 1,
+     "round_kind": "appeal",
+     "leader": 0,
+     "committee": [
+      3,
+      4
+     ],
+     "commits": [],
+     "ballots": {
+      "3": "none",
+      "4": "none"
+     },
+     "result": "MajorityAgree",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    }
+   ]
+  },
+  "NoSweepOutcome": {
+   "verdict": "holds"
+  },
+  "NoInlineOutcome": {
+   "verdict": "violated",
+   "trace_states": 11,
+   "trace": [
+    {
+     "action": "Init",
+     "status": "Pending",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Activate",
+     "status": "Activated",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "none",
+     "leader": 0,
+     "committee": [],
+     "commits": [],
+     "ballots": {},
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "StartRound0",
+     "status": "Proposing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Propose",
+     "status": "Committing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Commit",
+     "status": "Committing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "CloseCommit",
+     "status": "LeaderRevealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "none",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "LeaderReveal",
+     "status": "Revealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "none"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Reveal",
+     "status": "Revealing",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "agree"
+     },
+     "result": "none",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "Decide",
+     "status": "Accepted",
+     "prev": "none",
+     "round": 0,
+     "round_kind": "normal",
+     "leader": 1,
+     "committee": [
+      1,
+      2
+     ],
+     "commits": [
+      1,
+      2
+     ],
+     "ballots": {
+      "1": "agree",
+      "2": "agree"
+     },
+     "result": "MajorityAgree",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "ValidatorAppeal",
+     "status": "AppealCommitting",
+     "prev": "Accepted",
+     "round": 1,
+     "round_kind": "appeal",
+     "leader": 0,
+     "committee": [
+      3,
+      4
+     ],
+     "commits": [],
+     "ballots": {
+      "3": "none",
+      "4": "none"
+     },
+     "result": "MajorityAgree",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "none",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    },
+    {
+     "action": "InlineHang",
+     "status": "Undetermined",
+     "prev": "none",
+     "round": 1,
+     "round_kind": "appeal",
+     "leader": 0,
+     "committee": [
+      3,
+      4
+     ],
+     "commits": [],
+     "ballots": {
+      "3": "none",
+      "4": "none"
+     },
+     "result": "NoMajority",
+     "restored_flag": false,
+     "restoredBy": "none",
+     "voidedBy": "inline",
+     "slashed": [],
+     "reduced_window": false,
+     "tribunal": "none"
+    }
+   ]
+  }
+ },
+ "action_properties": {
+  "S6Step": "holds",
+  "TribunalIsolation": "holds",
+  "HangOutcomes": "holds"
+ },
+ "liveness": {
+  "non_terminal_deadlocks": 0,
+  "cycle_found": false,
+  "terminal_with_open_tribunal": 0,
+  "L1": "holds",
+  "L2": "holds"
+ },
+ "seconds": 7.0
+}

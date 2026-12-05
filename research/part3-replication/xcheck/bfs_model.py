@@ -229,6 +229,8 @@ class Model:
             "CR2s": lambda s: s[6] != "sweep" or cr2(s),
             "S3s": lambda s: s[6] != "sweep" or s3(s),
             "S5s": lambda s: s[6] != "sweep" or s5(s),
+            "CR2p": lambda s: not (s[6] == "sweep" and s[3][s[2]][3]) or cr2(s),
+            "S5p": lambda s: not (s[6] == "sweep" and s[3][s[2]][3]) or s5(s),
             "NoHanging": lambda s: not self.hanging(s),
             "NoSweepOutcome": lambda s: s[7] != "sweep",
             "NoInlineOutcome": lambda s: s[7] != "inline",
