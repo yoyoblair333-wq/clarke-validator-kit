@@ -1,0 +1,476 @@
+{
+ "cases": [
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "rollback",
+   "covers": [
+    "ROLL01",
+    "ROLL02",
+    "ROLL03",
+    "ROLL04"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R01",
+   "predict": "diverge",
+   "title": "storage written before a UserError is kept",
+   "why": "storage written before a UserError is kept"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "usererror-vmerror",
+   "covers": [
+    "UERR03"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R02",
+   "predict": "diverge",
+   "title": "sys.exit(0) is a clean return in GenVM, an exception in Direct",
+   "why": "sys.exit(0) is a clean return in GenVM, an exception in Direct"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "return-encoding",
+   "covers": [
+    "FLT01",
+    "FLT04",
+    "RET02",
+    "RET03",
+    "RET05"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R03",
+   "predict": "diverge",
+   "title": "a float return succeeds in Direct",
+   "why": "a float return succeeds in Direct"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "return-encoding",
+   "covers": [
+    "RET01",
+    "STO02",
+    "STO03",
+    "STO04"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R04",
+   "predict": "diverge",
+   "title": "a tuple return stays a tuple in Direct",
+   "why": "a tuple return stays a tuple in Direct"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "recursion",
+   "covers": [
+    "REC01"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R05",
+   "predict": "diverge",
+   "title": "default recursion limit is 100000 in Direct",
+   "why": "default recursion limit is 100000 in Direct"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "hash-set-order",
+   "covers": [
+    "HASH01",
+    "HASH02",
+    "HASH03"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R06",
+   "predict": "diverge",
+   "title": "hash() of a str differs per process",
+   "why": "hash() of a str differs per process"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "datetime-warp",
+   "covers": [
+    "TIME02",
+    "TIME03",
+    "TIME04"
+   ],
+   "direct": {
+    "warp": "2024-06-15T12:00:00Z"
+   },
+   "expect": [
+    "see covers"
+   ],
+   "id": "R07",
+   "predict": "diverge",
+   "title": "time.time() ignores warp",
+   "why": "time.time() ignores warp"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "dispatch",
+   "covers": [
+    "DISP01",
+    "DISP04"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R08",
+   "predict": "diverge",
+   "title": "an undecorated method can be called",
+   "why": "an undecorated method can be called"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 1
+   },
+   "cat": "dispatch",
+   "covers": [
+    "DISP02"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R09",
+   "predict": "diverge",
+   "title": "value sent to a non-payable method is accepted",
+   "why": "value sent to a non-payable method is accepted"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "read",
+    "value": 0
+   },
+   "cat": "dispatch",
+   "covers": [
+    "DISP03"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R10",
+   "predict": "diverge",
+   "title": "a view's storage write is kept",
+   "why": "a view's storage write is kept"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "message-emission",
+   "covers": [
+    "MSG01"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R11",
+   "predict": "diverge",
+   "title": "emit_transfer beyond the balance succeeds in Direct",
+   "why": "emit_transfer beyond the balance succeeds in Direct"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "mock-web",
+   "covers": [
+    "NDW02"
+   ],
+   "direct": {
+    "mock_web": "LICENSE"
+   },
+   "expect": [
+    "see covers"
+   ],
+   "id": "R12",
+   "predict": "diverge",
+   "title": "mocked responses have no headers",
+   "why": "mocked responses have no headers"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "mock-web",
+   "covers": [
+    "NDW03"
+   ],
+   "direct": {
+    "mock_web": "LICENSE"
+   },
+   "expect": [
+    "see covers"
+   ],
+   "id": "R13",
+   "predict": "diverge",
+   "title": "render() returns the mock body verbatim",
+   "why": "render() returns the mock body verbatim"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "mock-web",
+   "covers": [
+    "NDW04",
+    "NDL03"
+   ],
+   "direct": {
+    "mock_web": "LICENSE"
+   },
+   "expect": [
+    "see covers"
+   ],
+   "id": "R14",
+   "predict": "diverge",
+   "title": "nondet calls work outside a nondet block",
+   "why": "nondet calls work outside a nondet block"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "mock-web",
+   "covers": [
+    "NDW05"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R15",
+   "predict": "diverge",
+   "title": "an unmocked request raises in Direct (documented)",
+   "why": "an unmocked request raises in Direct (documented)"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "mock-llm",
+   "covers": [
+    "NDL01",
+    "NDL02"
+   ],
+   "direct": {
+    "mock_llm": [
+     [
+      ".*",
+      "7"
+     ]
+    ]
+   },
+   "expect": [
+    "see covers"
+   ],
+   "id": "R16",
+   "predict": "diverge",
+   "title": "a mocked reply that looks like JSON is parsed",
+   "why": "a mocked reply that looks like JSON is parsed"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "nondet-semantics",
+   "covers": [
+    "NDV01"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R17",
+   "predict": "diverge",
+   "title": "validators never run (documented)",
+   "why": "validators never run (documented)"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "nondet-semantics",
+   "covers": [
+    "NDV02"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R18",
+   "predict": "diverge",
+   "title": "a leader result that calldata cannot encode is accepted",
+   "why": "a leader result that calldata cannot encode is accepted"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": true,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "nondet-semantics",
+   "covers": [
+    "NDV03"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R19",
+   "predict": "diverge",
+   "title": "storage can be written inside a nondet block",
+   "why": "storage can be written inside a nondet block"
+  },
+  {
+   "call": {
+    "args": [],
+    "leader_only": false,
+    "method": "f",
+    "mode": "write",
+    "value": 0
+   },
+   "cat": "sandbox-env",
+   "covers": [
+    "SBX01",
+    "SBX02",
+    "SBX03"
+   ],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R20",
+   "predict": "diverge",
+   "title": "the host interpreter, not wasm",
+   "why": "the host interpreter, not wasm"
+  },
+  {
+   "call": null,
+   "cat": "deploy-header",
+   "covers": [],
+   "direct": {},
+   "expect": [
+    "see covers"
+   ],
+   "id": "R21",
+   "predict": "diverge",
+   "title": "a second comment line under the runner header (incidental)",
+   "why": "a second comment line under the runner header (incidental)"
+  }
+ ],
+ "repeat_on_studionet": [],
+ "runner_v02": "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
+ "runner_v03": "1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh",
+ "warp": "2024-06-15T12:00:00Z",
+ "web_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/abb71bf891695b737e6a4f5211f4740a3b25543d/LICENSE"
+}

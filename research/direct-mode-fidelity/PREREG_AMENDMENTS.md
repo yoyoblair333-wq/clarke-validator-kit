@@ -28,3 +28,19 @@ the runner header with a regular expression over the first 2000 characters
 (`gltest/direct/sdk_loader.py`, `parse_contract_header`), so the same malformed header
 loads without complaint in Direct Mode. It is reported separately in the README as an
 incidental divergence and has its own reproducer.
+
+## Amendment 2 (5 Dec 2026, during the main studionet run)
+
+**What happened.** For two results that contain `bytes` (CTL08, CALL02), studionet's
+receipt gave the leader result as base64 of the raw result (`ABsA/xA=`, `ABUEAw==`)
+instead of the `{status, payload: {readable}}` object seen in the pilot. The comparison
+script stopped on the first one.
+
+**Change.** `harness/normlib.py` gained a decoder for this raw form: 1 result-code byte
+(0 return, 1 user error, 2 VM error), then calldata decoded with genlayer-py-std's
+`calldata.decode` rules into the same normal form. The readable parser, the normal form
+and every comparison rule are unchanged. `verify.py` decodes the raw form with its own,
+separate implementation.
+
+* `harness/normlib.py` before: `327f6be8e4f68bee82e5124b46a92b8df35b24786b189051eb300c6b2fd8d872`
+* `harness/normlib.py` after: `e3d3bf571c8757ee500043013b4919dba0ae42277f641b6d996074d2271b804c`

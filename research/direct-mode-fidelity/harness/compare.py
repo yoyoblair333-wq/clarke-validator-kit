@@ -209,7 +209,7 @@ def markdown(rows, S):
         s = r["studionet"]
         tx = ""
         if s:
-            tx = " ".join(f"`{v[:10]}…`" for v in s["txs"].values())
+            tx = " ".join(f"`{v}`" for v in s["txs"].values())
         L.append("| {id} | {cat} | {title} | {s} | {d} | **{v}**{u} | {f} | {b} | {c} | {p} | {doc} | {tx} |".format(
             id=r["id"], cat=r["cat"], title=r["title"], s=short(s), d=short(a.get("direct")),
             v=a.get("verdict"), u=" (unstable)" if a.get("direct_unstable") else "", f=", ".join(a.get("fields", [])),

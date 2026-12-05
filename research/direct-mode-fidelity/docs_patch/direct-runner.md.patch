@@ -1,0 +1,40 @@
+--- a/docs/direct-runner.md	2026-12-05 04:17:16.110170585 -0800
++++ b/docs/direct-runner.md	2026-12-05 04:17:16.145700734 -0800
+@@ -379,6 +379,37 @@
+ 
+ For these features, use Simulator mode.
+ 
++### Known divergences from GenVM
++
++Direct mode runs the contract in your test's own Python process. In the cases below a
++Direct mode test can pass while the same contract fails, or returns something else, on a
++GenLayer network. Each was observed on studionet with the runner `py-genlayer:1jb45aa8…`.
++
++| Behaviour | GenVM | Direct mode |
++|---|---|---|
++| A call fails after writing storage (`UserError`, any exception) | All writes are discarded | Writes stay in storage |
++| Error text of an exception other than `UserError` | Only `exit_code 1` is reported | Full Python message (so `expect_revert("text")` can pass) |
++| `sys.exit(0)` in a method | Returns `None` | Raises `SystemExit` |
++| Return value is a `float`, `set`, plain object or a dict with non-`str` keys | Call fails | Value returned as is |
++| Return value is a `tuple`, `TreeMap`, `DynArray` or dataclass | Arrives as `list` / `dict` | The Python object itself |
++| Method without `@gl.public.*`, or marked `@gl.private` | Call refused | Call runs |
++| Value sent to a method that is not `.payable` | Call refused | Call runs |
++| `@gl.public.view` method that writes storage, called as a read | No state change | Write is kept |
++| `gl.nondet.web.*` or `exec_prompt` outside `run_nondet` / an equivalence principle | Call fails | Mock is served |
++| Storage write inside a `run_nondet` leader function | Call fails | Write is kept |
++| Leader function returns a value calldata cannot encode (e.g. `float`) | Call fails | Value passed through |
++| `vm.mock_llm` reply that parses as JSON (`"100"`, `'{"a": 1}'`) without `response_format="json"` | `exec_prompt` returns `str` | Returns `int` / `dict` |
++| `vm.mock_web` flat response | Real headers | `headers` is always empty |
++| `gl.nondet.web.render(mode="text")` | Browser-rendered text | Mock body verbatim |
++| Recursion depth | Python's default limit | 100000 (raised process-wide by the `py_ecc` dependency) |
++| `hash()` of `str`, `set` iteration order, `random` | Fixed for every run | Different in every test process |
++| `vm.warp()` | All clocks follow the transaction time | Only `datetime.datetime.now()` follows; `time.time()`, `date.today()`, `datetime.utcnow()` read the host clock |
++| `sys.platform`, files, threads | `wasi`; no file system; no threads | Host platform, host files, threads work |
++| Extra comment line directly under the `# { "Depends": … }` header | Deployment rejected (`runner malformed`) | Loads normally |
++
++A failing test for each row (except the error-text row) is in
++`clarke-validator-kit/research/direct-mode-fidelity/reproducers/test_known_divergences.py`.
++
+ ## Example: Complete Test Suite
+ 
+ ```python
