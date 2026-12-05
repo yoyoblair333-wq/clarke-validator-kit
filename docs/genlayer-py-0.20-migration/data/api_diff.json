@@ -1,0 +1,4564 @@
+{
+ "old": {
+  "version": "0.19.2",
+  "web3": "8.0.0",
+  "python": "3.13.18"
+ },
+ "new": {
+  "version": "0.20.0rc1",
+  "web3": "8.0.0",
+  "python": "3.13.18"
+ },
+ "counts": {
+  "BREAKING": 14,
+  "ADDITIVE": 48,
+  "TYPING": 579,
+  "INCIDENTAL": 115
+ },
+ "import_failures": {
+  "old": {},
+  "new": {}
+ },
+ "ast_names_missing_from_inspect": {
+  "old": [],
+  "new": []
+ },
+ "changes": [
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.CalldataAddress",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.create_client",
+   "change": "param-annotation-changed",
+   "detail": "endpoint: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.create_client",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.generate_contract_types",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.testnet_asimov",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi",
+   "change": "__all__-changed",
+   "detail": "none -> 2 names"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata",
+   "change": "__all__-changed",
+   "detail": "none -> 12 names"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.CalldataEncodable",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.DataclassMixin",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.Decoded",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.DecodingError",
+   "change": "name-added",
+   "detail": "exception"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.Encodable",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.EncodableWithDefault",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.EncodingError",
+   "change": "name-added",
+   "detail": "exception"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.Raw",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.calldata_object",
+   "change": "name-added",
+   "detail": "module"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.decode",
+   "change": "param-added-optional",
+   "detail": "memview2bytes (KEYWORD_ONLY, default <class 'bytes'>)"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.decode",
+   "change": "param-kind-changed",
+   "detail": "mem0: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.decode",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> Decoded"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encode",
+   "change": "param-added-optional",
+   "detail": "default (KEYWORD_ONLY, default <function encode_default_parameter>)"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.encode",
+   "change": "param-kind-changed",
+   "detail": "x: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.encode",
+   "change": "param-annotation-changed",
+   "detail": "x: typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> EncodableWithDefault[T]"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.make_calldata_object",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.to_str",
+   "change": "param-kind-changed",
+   "detail": "d: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.to_str",
+   "change": "param-annotation-changed",
+   "detail": "d: typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> Encodable"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.calldata_object",
+   "change": "module-added",
+   "detail": "3 names"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.decoder.Any",
+   "change": "name-removed",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.decoder.Buffer",
+   "change": "name-removed",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.decoder.CalldataEncodable",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.decoder.Decoded",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.decoder.DecodingError",
+   "change": "name-added",
+   "detail": "exception"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.decoder.decode",
+   "change": "param-added-optional",
+   "detail": "memview2bytes (KEYWORD_ONLY, default <class 'bytes'>)"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.decoder.decode",
+   "change": "param-kind-changed",
+   "detail": "mem0: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.decoder.decode",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> Decoded"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.Any",
+   "change": "name-removed",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.CalldataEncodable",
+   "change": "moved-definition",
+   "detail": "typing.Union -> genlayer_py.abi.calldata.encoder.CalldataEncodable"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encoder.DataclassMixin",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.Encodable",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.EncodableWithDefault",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encoder.EncodingError",
+   "change": "name-added",
+   "detail": "exception"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.Mapping",
+   "change": "name-removed",
+   "detail": "class"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encoder.Raw",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.encoder.Sequence",
+   "change": "name-removed",
+   "detail": "class"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encoder.encode",
+   "change": "param-added-optional",
+   "detail": "default (KEYWORD_ONLY, default <function encode_default_parameter>)"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.encoder.encode",
+   "change": "param-kind-changed",
+   "detail": "x: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.encoder.encode",
+   "change": "param-annotation-changed",
+   "detail": "x: typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> EncodableWithDefault[T]"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.abi.calldata.encoder.encode_default_parameter",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.CalldataEncodable",
+   "change": "moved-definition",
+   "detail": "typing.Union -> genlayer_py.abi.calldata.encoder.CalldataEncodable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.Encodable",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.EncodingError",
+   "change": "name-added",
+   "detail": "exception"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.GenLayerError",
+   "change": "name-removed",
+   "detail": "exception"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.calldata.string.Raw",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.string.to_str",
+   "change": "param-kind-changed",
+   "detail": "d: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.calldata.string.to_str",
+   "change": "param-annotation-changed",
+   "detail": "d: typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> Encodable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.transactions.Any",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.abi.transactions.HexStr",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.transactions.serialize",
+   "change": "param-annotation-changed",
+   "detail": "data: None -> typing.Any"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.abi.transactions.serialize",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.accounts.account.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.accounts.actions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.accounts.actions.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.accounts.actions.fund_account",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress, ENS] -> Address | ChecksumAddress | ENS"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.accounts.actions.get_current_nonce",
+   "change": "param-annotation-changed",
+   "detail": "address: Optional[Union[Address, ChecksumAddress, ENS]] -> Address | ChecksumAddress | ENS | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.accounts.actions.get_current_nonce",
+   "change": "param-annotation-changed",
+   "detail": "block_identifier: Optional[BlockIdentifier] -> BlockIdentifier | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.accounts.actions.rpc_result",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains",
+   "change": "__all__-changed",
+   "detail": "6 -> 5 names"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains.testnet_asimov",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.actions.ContractInfo",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.actions.cast",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.actions.testnet_asimov",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.localnet.ContractInfo",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.studionet.ContractInfo",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains.testnet_asimov",
+   "change": "module-removed",
+   "detail": "14 names"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.testnet_clarke.BRADBURY_FEE_MANAGER_CONTRACT",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.testnet_clarke.BRADBURY_ROUNDS_STORAGE_CONTRACT",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.chains.testnet_clarke.testnet_bradbury",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.create_client",
+   "change": "param-annotation-changed",
+   "detail": "endpoint: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.create_client",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.client.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.client.create_client",
+   "change": "param-annotation-changed",
+   "detail": "endpoint: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.client.create_client",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.AddressLike",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.Any",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.AnyStr",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.FeePolicyQuote",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.FeesDistribution",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient()",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient()",
+   "change": "return-annotation-changed",
+   "detail": "None -> None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.active_validators",
+   "change": "return-annotation-changed",
+   "detail": "typing.List -> list[eth_typing.evm.ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "value: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.appeal_transaction",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.banned_validators",
+   "change": "return-annotation-changed",
+   "detail": "typing.List -> list[eth_typing.evm.ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.can_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.debug_trace_transaction",
+   "change": "return-annotation-changed",
+   "detail": "builtins.dict -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "code: typing.Union[str, bytes] -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: typing.Optional[genlayer_py.types.contracts.SimConfig] -> genlayer_py.types.contracts.SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: typing.Optional[genlayer_py.transactions.fees.TransactionFeeOptions] -> genlayer_py.transactions.fees.TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.deploy_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: typing.Optional[genlayer_py.transactions.fees.FeeEstimateOptions] -> genlayer_py.transactions.fees.FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_fees_distribution",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.transactions.fees.FeesDistribution"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "options: typing.Optional[genlayer_py.transactions.fees.FeeEstimateOptions] -> genlayer_py.transactions.fees.FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.transactions.fees.TransactionFeeEstimate"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "options: typing.Optional[genlayer_py.transactions.fees.FeeEstimateOptions] -> genlayer_py.transactions.fees.FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: typing.Optional[genlayer_py.types.contracts.SimConfig] -> genlayer_py.types.contracts.SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_for_write",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.transactions.fees.TransactionFeeEstimate"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_transaction_fees_from_simulation",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.transactions.fees.TransactionFeeEstimate"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_appeal_quote",
+   "change": "return-annotation-changed",
+   "detail": "typing.Dict[str, int] -> dict[str, int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_contract_schema_for_code",
+   "change": "param-annotation-changed",
+   "detail": "contract_code: ~AnyStr -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_current_fee_policy",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.transactions.fees.FeePolicyQuote"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_last_round_data",
+   "change": "return-annotation-changed",
+   "detail": "builtins.tuple -> list[typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_operator_transfer_context",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_operator_transfer_context",
+   "change": "return-annotation-changed",
+   "detail": "None -> genlayer_py.staking.operator_registration.OperatorRegistrationContext"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_pending_operator",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_pending_operator",
+   "change": "return-annotation-changed",
+   "detail": "builtins.dict -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_round_data",
+   "change": "return-annotation-changed",
+   "detail": "builtins.dict -> tuple[typing.Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "delegator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "builtins.dict -> builtins.int"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_transaction_lifecycle",
+   "change": "param-annotation-changed",
+   "detail": "timestamp: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_triggered_transaction_ids",
+   "change": "return-annotation-changed",
+   "detail": "builtins.list -> list[eth_typing.encoding.HexStr]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_validator_info",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_validator_info",
+   "change": "return-annotation-changed",
+   "detail": "builtins.dict -> tuple[typing.Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "registration: None -> genlayer_py.staking.operator_registration.OperatorRegistrationProof"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.is_validator",
+   "change": "param-annotation-changed",
+   "detail": "address: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.joined_validators",
+   "change": "return-annotation-changed",
+   "detail": "typing.List -> list[eth_typing.evm.ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: typing.Optional[genlayer_py.types.contracts.SimConfig] -> genlayer_py.types.contracts.SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.read_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "operator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: typing.Optional[genlayer_py.transactions.fees.TransactionFeeOptions] -> genlayer_py.transactions.fees.TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: typing.Optional[genlayer_py.types.contracts.SimConfig] -> genlayer_py.types.contracts.SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_write_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "value: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.top_up_fees",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "registration: typing.Optional[genlayer_py.staking.operator_registration.OperatorRegistrationProof] -> genlayer_py.staking.operator_registration.OperatorRegistrationProof | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "operator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str, NoneType]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "validator: None -> typing.Union[eth_typing.evm.Address, eth_typing.evm.ChecksumAddress, str]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: typing.Optional[eth_account.signers.local.LocalAccount] -> eth_account.signers.local.LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: typing.Optional[genlayer_py.types.contracts.SimConfig] -> genlayer_py.types.contracts.SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: typing.Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: typing.Optional[genlayer_py.transactions.fees.TransactionFeeOptions] -> genlayer_py.transactions.fees.TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.write_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.TransactionFeeEstimate",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.client.genlayer_client.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.active_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.active_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.active_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.banned_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.banned_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.can_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.debug_trace_transaction",
+   "change": "return-annotation-changed",
+   "detail": "Dict[str, Any] -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.delegator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "code: Union[str, bytes] -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.deploy_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.fund_account",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress, ENS] -> Address | ChecksumAddress | ENS"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_appeal_quote",
+   "change": "return-annotation-changed",
+   "detail": "Dict[str, int] -> dict[str, int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_contract_schema",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_contract_schema_for_code",
+   "change": "param-annotation-changed",
+   "detail": "contract_code: AnyStr -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_current_nonce",
+   "change": "param-annotation-changed",
+   "detail": "address: Optional[Union[Address, ChecksumAddress, ENS]] -> Address | ChecksumAddress | ENS | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_current_nonce",
+   "change": "param-annotation-changed",
+   "detail": "block_identifier: Optional[BlockIdentifier] -> BlockIdentifier | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_last_round_data",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> list[Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_operator_transfer_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_pending_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_pending_operator",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_round_data",
+   "change": "return-annotation-changed",
+   "detail": "dict -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> int"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_transaction_lifecycle",
+   "change": "param-annotation-changed",
+   "detail": "timestamp: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_triggered_transaction_ids",
+   "change": "return-annotation-changed",
+   "detail": "List[HexStr] -> list[HexStr]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_validator_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_validator_info",
+   "change": "return-annotation-changed",
+   "detail": "dict -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.is_validator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.joined_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.joined_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.joined_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.simulate_write_contract",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.staking_epoch",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.top_up_fees",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "registration: Optional[OperatorRegistrationProof] -> OperatorRegistrationProof | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "operator: Optional[AddressLike] -> AddressLike | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.client.genlayer_client.write_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> HexStr"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.consensus.abi",
+   "change": "__all__-changed",
+   "detail": "12 -> 12 names"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.consensus.consensus_main",
+   "change": "__all__-changed",
+   "detail": "7 -> 7 names"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decode_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "encoded_data: None -> builtins.str"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decode_add_transaction_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decode_tx_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decode_tx_data_call",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decode_tx_data_deploy",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "fees: typing.Optional[genlayer_py.transactions.fees.TransactionFeeOptions] -> genlayer_py.transactions.fees.TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_add_transaction_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_call",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_call",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_call",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "code: eth_typing.encoding.HexStr -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encode_tx_data_deploy",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.decoder.Any",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.decoder.HexStr",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "encoded_data: None -> builtins.str"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_add_transaction_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_fees_distribution_tuple",
+   "change": "param-annotation-changed",
+   "detail": "values: tuple -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_message_allocation_tuple",
+   "change": "param-annotation-changed",
+   "detail": "values: tuple -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_tx_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_tx_data_call",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.decoder.decode_tx_data_deploy",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.encoder.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.encoder.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.encoder.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.encoder.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "fees: typing.Optional[genlayer_py.transactions.fees.TransactionFeeOptions] -> genlayer_py.transactions.fees.TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_add_transaction_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "recipient_address: str -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "tx_data: Union[HexStr, str, bytes] -> HexStr | str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "transaction_fees: Optional[NormalizedTransactionFees] -> NormalizedTransactionFees | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_call",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_call",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_call",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "code: eth_typing.encoding.HexStr -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_deploy",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, bool | str | int | bytes | genlayer_py.types.calldata.CalldataAddress | collections.abc.Sequence['CalldataEncodable'] | collections.abc.Mapping[str, 'CalldataEncodable'] | None] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.encode_tx_data_deploy",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "method: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.make_calldata_object",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> CalldataEncodable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.encoder.make_calldata_object",
+   "change": "moved-definition",
+   "detail": "genlayer_py.contracts.utils.make_calldata_object -> genlayer_py.abi.calldata.calldata_object.make_calldata_object"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.normalize_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.serialize",
+   "change": "param-annotation-changed",
+   "detail": "data: None -> typing.Any"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.consensus.consensus_main.encoder.serialize",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.consensus.consensus_main.legacy_abi.keccak",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.contracts.codegen",
+   "change": "name-added",
+   "detail": "module"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.AnyStr",
+   "change": "name-removed",
+   "detail": "value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.appeal_transaction",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.build_estimated_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.can_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.create_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.create_top_up_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.decode_hex",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "code: Union[str, bytes] -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.deploy_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "recipient_address: str -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "tx_data: Union[HexStr, str, bytes] -> HexStr | str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "transaction_fees: Optional[NormalizedTransactionFees] -> NormalizedTransactionFees | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.encode_hex",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.estimate_transaction_fees_for_write",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.fees_distribution_to_abi_tuple",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> tuple[int, int, int, int, int, int, list[int], int, int, int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.get_appeal_quote",
+   "change": "return-annotation-changed",
+   "detail": "Dict[str, int] -> dict[str, int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.get_contract_schema",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.get_contract_schema_for_code",
+   "change": "param-annotation-changed",
+   "detail": "contract_code: AnyStr -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.get_last_round_data",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> list[Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.get_round_data",
+   "change": "return-annotation-changed",
+   "detail": "dict -> tuple[Any, ...]"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.keccak",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "method: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.make_calldata_object",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> CalldataEncodable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.make_calldata_object",
+   "change": "moved-definition",
+   "detail": "genlayer_py.contracts.utils.make_calldata_object -> genlayer_py.abi.calldata.calldata_object.make_calldata_object"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.normalize_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.read_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.actions.rpc_result",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.serialize",
+   "change": "param-annotation-changed",
+   "detail": "data: None -> typing.Any"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.serialize",
+   "change": "return-annotation-changed",
+   "detail": "None -> eth_typing.encoding.HexStr"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.simulate_write_contract",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.to_uint",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[BigNumberish] -> BigNumberish | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.top_up_and_submit_appeal",
+   "change": "param-annotation-changed",
+   "detail": "expected_decision_id: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.top_up_fees",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.transaction_fee_estimate_from_studio_estimate",
+   "change": "return-annotation-changed",
+   "detail": "Optional[TransactionFeeEstimate] -> TransactionFeeEstimate | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "address: Union[Address, ChecksumAddress] -> Address | ChecksumAddress"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "consensus_max_rotations: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "args: Optional[List[CalldataEncodable]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: Optional[Dict[str, CalldataEncodable]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "sim_config: Optional[SimConfig] -> SimConfig | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "valid_until: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.actions.write_contract",
+   "change": "return-annotation-changed",
+   "detail": "None -> HexStr"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.contracts.codegen",
+   "change": "module-added",
+   "detail": "3 names"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.contracts.utils",
+   "change": "__all__-changed",
+   "detail": "none -> 1 names"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.utils.CalldataEncodable",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.utils.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.utils.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.utils.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.utils.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "method: typing.Optional[str] -> str | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.utils.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "args: typing.Optional[typing.List[typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> list[CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.utils.make_calldata_object",
+   "change": "param-annotation-changed",
+   "detail": "kwargs: typing.Optional[typing.Dict[str, typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']]]] -> dict[str, CalldataEncodable] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.contracts.utils.make_calldata_object",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[NoneType, bool, str, int, bytes, genlayer_py.types.calldata.CalldataAddress, collections.abc.Sequence['CalldataEncodable'], collections.abc.Mapping[str, 'CalldataEncodable']] -> CalldataEncodable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.contracts.utils.make_calldata_object",
+   "change": "moved-definition",
+   "detail": "genlayer_py.contracts.utils.make_calldata_object -> genlayer_py.abi.calldata.calldata_object.make_calldata_object"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.provider.provider.GenLayerProvider.make_request",
+   "change": "param-annotation-changed",
+   "detail": "params: typing.List[typing.Any] -> list[typing.Any]"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.provider.provider.HTTPError",
+   "change": "name-removed",
+   "detail": "exception"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.provider.provider.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.provider.provider.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.provider.provider.rpc_result",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.staking",
+   "change": "__all__-changed",
+   "detail": "35 -> 35 names"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "args (VAR_POSITIONAL)"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "kwargs (VAR_KEYWORD)"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "param-added-optional",
+   "detail": "iterable (POSITIONAL_ONLY, default ())"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "moved-definition",
+   "detail": "typing.Tuple -> builtins.tuple"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.active_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.active_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.active_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.banned_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.banned_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.delegator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.epoch",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_operator_transfer_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_pending_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_pending_operator",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> int"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_validator_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_validator_info",
+   "change": "return-annotation-changed",
+   "detail": "dict -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.is_validator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.joined_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.joined_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.joined_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "registration: Optional[OperatorRegistrationProof] -> OperatorRegistrationProof | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "operator: Optional[AddressLike] -> AddressLike | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.Any",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.TxParams",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.actions.Wei",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.active_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.active_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.active_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.banned_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.banned_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.delegator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.epoch",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_operator_transfer_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_pending_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_pending_operator",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> int"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_validator_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_validator_info",
+   "change": "return-annotation-changed",
+   "detail": "dict -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.get_validator_join_context",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.is_validator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.joined_validators",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.joined_validators",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.joined_validators_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.set_operator",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "registration: Optional[OperatorRegistrationProof] -> OperatorRegistrationProof | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_join",
+   "change": "param-annotation-changed",
+   "detail": "operator: Optional[AddressLike] -> AddressLike | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_min_stake",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.staking.actions.validator_prime",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.operator_registration.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "args (VAR_POSITIONAL)"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.operator_registration.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "kwargs (VAR_KEYWORD)"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.staking.operator_registration.OperatorPublicKey",
+   "change": "param-added-optional",
+   "detail": "iterable (POSITIONAL_ONLY, default ())"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.operator_registration.OperatorPublicKey",
+   "change": "moved-definition",
+   "detail": "typing.Tuple -> builtins.tuple"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.staking.operator_registration.Tuple",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.transactions",
+   "change": "__all__-changed",
+   "detail": "18 -> 18 names"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.transactions.TYPE_CHECKING",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.transactions.annotations",
+   "change": "name-added",
+   "detail": "value"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.build_estimated_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.create_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.create_top_up_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.derive_external_message_call_key",
+   "change": "param-annotation-changed",
+   "detail": "selector_or_calldata: Union[str, bytes, bytearray, None] -> str | bytes | bytearray | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.encode_external_message_fee_params",
+   "change": "param-annotation-changed",
+   "detail": "params: Optional[ExternalMessageFeeParamsInput] -> ExternalMessageFeeParamsInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.encode_internal_message_fee_params",
+   "change": "param-annotation-changed",
+   "detail": "params: Optional[InternalMessageFeeParamsInput] -> InternalMessageFeeParamsInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.is_successful",
+   "change": "param-annotation-changed",
+   "detail": "transaction: None -> GenLayerTransaction"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.is_successful",
+   "change": "return-annotation-changed",
+   "detail": "None -> bool"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.actions.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.actions.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.actions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.calldata_to_user_friendly_json",
+   "change": "return-annotation-changed",
+   "detail": "typing.Dict[str, typing.Any] -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.debug_trace_transaction",
+   "change": "return-annotation-changed",
+   "detail": "Dict[str, Any] -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.get_transaction_lifecycle",
+   "change": "param-annotation-changed",
+   "detail": "timestamp: Optional[int] -> int | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.get_triggered_transaction_ids",
+   "change": "return-annotation-changed",
+   "detail": "List[HexStr] -> list[HexStr]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.result_to_user_friendly_json",
+   "change": "return-annotation-changed",
+   "detail": "typing.Dict[str, typing.Any] -> dict[str, typing.Any]"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.actions.rpc_result",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.transaction_lifecycle_from_protocol_status",
+   "change": "param-annotation-changed",
+   "detail": "status: typing.Union[int, str, genlayer_py.types.transactions.ProtocolTransactionStatus] -> int | str | genlayer_py.types.transactions.ProtocolTransactionStatus"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.transaction_lifecycle_from_protocol_status",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[genlayer_py.types.transactions.ProcessingTransactionLifecycle, genlayer_py.types.transactions.DecidedTransactionLifecycle, genlayer_py.types.transactions.FinalizedTransactionLifecycle, genlayer_py.types.transactions.CanceledTransactionLifecycle] -> genlayer_py.types.transactions.ProcessingTransactionLifecycle | genlayer_py.types.transactions.DecidedTransactionLifecycle | genlayer_py.types.transactions.FinalizedTransactionLifecycle | genlayer_py.types.transactions.CanceledTransactionLifecycle"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.actions.transaction_outcome_from_protocol_result",
+   "change": "param-annotation-changed",
+   "detail": "result: typing.Union[int, str, genlayer_py.types.transactions.TransactionResult] -> int | str | genlayer_py.types.transactions.TransactionResult"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.BigNumberish",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.Mapping",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.Required",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.build_add_transaction_params_tuple",
+   "change": "param-annotation-changed",
+   "detail": "recipient_address: str -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.build_add_transaction_params_tuple",
+   "change": "param-annotation-changed",
+   "detail": "tx_data: Union[HexStr, str, bytes] -> HexStr | str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.build_add_transaction_params_tuple",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.build_estimated_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "options: Optional[FeeEstimateOptions] -> FeeEstimateOptions | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.transactions.fees.cast",
+   "change": "name-added",
+   "detail": "function"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.create_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.create_top_up_fees_distribution",
+   "change": "param-annotation-changed",
+   "detail": "fee_distribution: Optional[FeesDistributionInput] -> FeesDistributionInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.decode_fees_distribution_tuple",
+   "change": "param-annotation-changed",
+   "detail": "values: tuple -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.decode_message_allocation_tuple",
+   "change": "param-annotation-changed",
+   "detail": "values: tuple -> tuple[Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.derive_external_message_call_key",
+   "change": "param-annotation-changed",
+   "detail": "selector_or_calldata: Union[str, bytes, bytearray, None] -> str | bytes | bytearray | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.encode_external_message_fee_params",
+   "change": "param-annotation-changed",
+   "detail": "params: Optional[ExternalMessageFeeParamsInput] -> ExternalMessageFeeParamsInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "recipient_address: str -> str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "tx_data: Union[HexStr, str, bytes] -> HexStr | str | bytes"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.encode_fee_aware_add_transaction_data",
+   "change": "param-annotation-changed",
+   "detail": "transaction_fees: Optional[NormalizedTransactionFees] -> NormalizedTransactionFees | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.encode_internal_message_fee_params",
+   "change": "param-annotation-changed",
+   "detail": "params: Optional[InternalMessageFeeParamsInput] -> InternalMessageFeeParamsInput | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.fee_accounting_from_simulation",
+   "change": "return-annotation-changed",
+   "detail": "Optional[dict] -> dict[str, Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.fee_report_from_simulation",
+   "change": "param-annotation-changed",
+   "detail": "accounting: Optional[dict] -> dict[str, Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.fee_report_from_simulation",
+   "change": "return-annotation-changed",
+   "detail": "Optional[dict] -> dict[str, Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.fees_distribution_to_abi_tuple",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> tuple[int, int, int, int, int, int, list[int], int, int, int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.message_allocation_to_abi_tuple",
+   "change": "return-annotation-changed",
+   "detail": "tuple -> tuple[int, bool, int, str, bytes, int, bytes]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.message_allocations_from_accounting",
+   "change": "param-annotation-changed",
+   "detail": "accounting: Optional[dict] -> dict[str, Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.message_allocations_from_accounting",
+   "change": "return-annotation-changed",
+   "detail": "Optional[list[MessageFeeAllocationInput]] -> list[MessageFeeAllocationInput] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.normalize_message_fee_allocations",
+   "change": "param-annotation-changed",
+   "detail": "allocations: Optional[list[MessageFeeAllocationInput]] -> list[MessageFeeAllocationInput] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.normalize_transaction_fees",
+   "change": "param-annotation-changed",
+   "detail": "fees: Optional[TransactionFeeOptions] -> TransactionFeeOptions | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.to_uint",
+   "change": "param-annotation-changed",
+   "detail": "value: Optional[BigNumberish] -> BigNumberish | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.transactions.fees.transaction_fee_estimate_from_studio_estimate",
+   "change": "return-annotation-changed",
+   "detail": "Optional[TransactionFeeEstimate] -> TransactionFeeEstimate | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.TransactionLifecycle",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.calldata.CalldataEncodable",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.calldata.TransactionDataElement",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.calldata.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.Chain()",
+   "change": "param-annotation-changed",
+   "detail": "rpc_urls: typing.Dict -> builtins.dict"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.Chain()",
+   "change": "param-annotation-changed",
+   "detail": "block_explorers: typing.Dict -> builtins.dict"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.chain.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "rpc_urls: typing.Dict -> builtins.dict"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "block_explorers: typing.Dict -> builtins.dict"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "consensus_main_contract: typing.Optional[genlayer_py.types.chain.ContractInfo] -> genlayer_py.types.chain.ContractInfo | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "consensus_data_contract: typing.Optional[genlayer_py.types.chain.ContractInfo] -> genlayer_py.types.chain.ContractInfo | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "fee_manager_contract: typing.Optional[genlayer_py.types.chain.SimpleContractInfo] -> genlayer_py.types.chain.SimpleContractInfo | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "rounds_storage_contract: typing.Optional[genlayer_py.types.chain.SimpleContractInfo] -> genlayer_py.types.chain.SimpleContractInfo | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "appeals_contract: typing.Optional[genlayer_py.types.chain.SimpleContractInfo] -> genlayer_py.types.chain.SimpleContractInfo | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.chain.GenLayerChain()",
+   "change": "param-annotation-changed",
+   "detail": "staking_contract: typing.Optional[genlayer_py.types.chain.SimpleContractInfo] -> genlayer_py.types.chain.SimpleContractInfo | None"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.chain.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.chain.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.contracts.ContractMethod",
+   "change": "bases-changed",
+   "detail": "['builtins.object'] -> ['builtins.dict']"
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.contracts.ContractMethod()",
+   "change": "signature-unavailable",
+   "detail": "True -> False"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.clear",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.copy",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.fromkeys",
+   "change": "member-added",
+   "detail": "classmethod_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.get",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.items",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.keys",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.pop",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.popitem",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.setdefault",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.update",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.types.contracts.ContractMethod.values",
+   "change": "member-added",
+   "detail": "method_descriptor"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.contracts.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.contracts.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction()",
+   "change": "param-annotation-changed",
+   "detail": "messages: typing.List[typing.Any] -> list[typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction()",
+   "change": "param-annotation-changed",
+   "detail": "consumed_validators: typing.List[eth_typing.evm.Address] -> list[eth_typing.evm.Address]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "tx_data: typing.Tuple -> tuple[typing.Any, ...]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "round_validators: typing.List[eth_typing.evm.Address] -> list[eth_typing.evm.Address]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "validator_votes: typing.List[int] -> list[int]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "validator_votes_hash: typing.List[eth_typing.encoding.HexStr] -> list[bytes]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "validator_result_hash: typing.List[eth_typing.encoding.HexStr] -> list[bytes]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.GenLayerRawTransaction.from_transaction_data_light",
+   "change": "param-annotation-changed",
+   "detail": "consumed_validators: typing.List[eth_typing.evm.Address] -> list[eth_typing.evm.Address]"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.TransactionLifecycle",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.Tuple",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.types.transactions.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.decode_tx_data",
+   "change": "return-annotation-changed",
+   "detail": "None -> dict[str, typing.Any] | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.transaction_lifecycle_from_protocol_status",
+   "change": "param-annotation-changed",
+   "detail": "status: typing.Union[int, str, genlayer_py.types.transactions.ProtocolTransactionStatus] -> int | str | genlayer_py.types.transactions.ProtocolTransactionStatus"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.transaction_lifecycle_from_protocol_status",
+   "change": "return-annotation-changed",
+   "detail": "typing.Union[genlayer_py.types.transactions.ProcessingTransactionLifecycle, genlayer_py.types.transactions.DecidedTransactionLifecycle, genlayer_py.types.transactions.FinalizedTransactionLifecycle, genlayer_py.types.transactions.CanceledTransactionLifecycle] -> genlayer_py.types.transactions.ProcessingTransactionLifecycle | genlayer_py.types.transactions.DecidedTransactionLifecycle | genlayer_py.types.transactions.FinalizedTransactionLifecycle | genlayer_py.types.transactions.CanceledTransactionLifecycle"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.types.transactions.transaction_outcome_from_protocol_result",
+   "change": "param-annotation-changed",
+   "detail": "result: typing.Union[int, str, genlayer_py.types.transactions.TransactionResult] -> int | str | genlayer_py.types.transactions.TransactionResult"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.utils.jsonifier.Dict",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.utils.jsonifier.calldata_to_user_friendly_json",
+   "change": "return-annotation-changed",
+   "detail": "typing.Dict[str, typing.Any] -> dict[str, typing.Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.utils.jsonifier.result_to_user_friendly_json",
+   "change": "return-annotation-changed",
+   "detail": "typing.Dict[str, typing.Any] -> dict[str, typing.Any]"
+  },
+  {
+   "class": "ADDITIVE",
+   "where": "genlayer_py.vesting",
+   "change": "__all__-changed",
+   "detail": "23 -> 23 names"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_validator_wallets",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_validator_wallets",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_contract",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_schedule",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_schedule",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_state",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.get_vesting_state",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.is_validator_wallet",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.unvested_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.validator_deposited",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.validator_wallet_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vested_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "extra_cid: Optional[ExtraCidLike] -> ExtraCidLike | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_withdraw",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.vesting_withdraw",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.withdrawable_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.Any",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.ExtraCidLike",
+   "change": "kind-changed",
+   "detail": "callable -> value"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.List",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.Optional",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.TxParams",
+   "change": "name-added",
+   "detail": "class"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.Union",
+   "change": "name-removed",
+   "detail": "callable"
+  },
+  {
+   "class": "INCIDENTAL",
+   "where": "genlayer_py.vesting.actions.Wei",
+   "change": "name-added",
+   "detail": "callable"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_validator_wallets",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_validator_wallets",
+   "change": "return-annotation-changed",
+   "detail": "List[ChecksumAddress] -> list[ChecksumAddress]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_contract",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_schedule",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_schedule",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_stake_info",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_stake_info",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_state",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.get_vesting_state",
+   "change": "return-annotation-changed",
+   "detail": "dict -> dict[str, Any]"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.is_validator_wallet",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.unvested_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.validator_deposited",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.validator_wallet_count",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vested_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_delegator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_cancel_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_claim",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_complete_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_deposit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_exit",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_initiate_operator_transfer",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_join",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_join",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "extra_cid: Optional[ExtraCidLike] -> ExtraCidLike | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_validator_set_identity",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_withdraw",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.vesting_withdraw",
+   "change": "param-annotation-changed",
+   "detail": "account: Optional[LocalAccount] -> LocalAccount | None"
+  },
+  {
+   "class": "TYPING",
+   "where": "genlayer_py.vesting.actions.withdrawable_amount",
+   "change": "param-annotation-changed",
+   "detail": "self: 'GenLayerClient' -> GenLayerClient"
+  }
+ ]
+}
