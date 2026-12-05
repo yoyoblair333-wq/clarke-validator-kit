@@ -33,6 +33,19 @@ def wilson(k, n, z=1.959963984540054):
     return [round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)]
 
 
+def jload(path):
+    """Read data/raw JSON stored as .json.gz (committed) or .json (fresh from run.py collect)."""
+    import gzip
+    if os.path.exists(path):
+        return json.load(open(path))
+    with gzip.open(path + ".gz", "rt") as f:
+        return json.load(f)
+
+
+def jexists(path):
+    return os.path.exists(path) or os.path.exists(path + ".gz")
+
+
 def ts(s):
     return datetime.fromisoformat(s).timestamp()
 
@@ -44,17 +57,17 @@ def final_items(outcome):
 def load(root=ROOT):
     raw = os.path.join(root, "data", "raw")
     runs = json.load(open(os.path.join(root, "data", "runs.json")))
-    sink = json.load(open(os.path.join(raw, "sink_state.json")))
-    emitter = json.load(open(os.path.join(raw, "emitter_state.json")))
+    sink = jload(os.path.join(raw, "sink_state.json"))
+    emitter = jload(os.path.join(raw, "emitter_state.json"))
     parents = []
     for p in runs.get("parents", []):
         if "final_status" not in p:
             continue
-        tx = json.load(open(os.path.join(raw, f"parent_{p['tx']}.json")))
+        tx = jload(os.path.join(raw, f"parent_{p['tx']}.json"))
         kids = []
         for h in tx.get("triggered_transactions") or []:
             fp = os.path.join(raw, "children", f"{h}.json")
-            kids.append(json.load(open(fp)) if os.path.exists(fp) else {"hash": h, "missing": True})
+            kids.append(jload(fp) if jexists(fp) else {"hash": h, "missing": True})
         parents.append((p, tx, kids))
     return runs, sink, emitter, parents
 
@@ -66,29 +79,36 @@ def seq_of(tx):
     res = (lr or {}).get("result")
     if isinstance(res, dict):
         res = res.get("payload") or res.get("readable") or res.get("raw")
-    s = str(res)
+    import base64
     import re
-    m = re.search(r"(\d+):(odd|even|unknown)", s)
+    s = str(res)
+    try:
+        b = base64.b64decode(s)
+        if b[:1] == b"\x00":                 # result code 0 = return, then a calldata value
+            s = str(decode_calldata(b[1:]))
+    except Exception:
+        pass
+    m = re.fullmatch(r"(\d+):(odd|even|unknown)", s)
     return (int(m.group(1)), m.group(2)) if m else (None, None)
 
 
 def analyze(root=ROOT):
     runs, sink, emitter, parents = load(root)
-    em_addr = runs["contracts"]["emitter"]["address"].lower()
+    em_default = runs["contracts"]["emitter"]["address"]
+    outcomes = {(a.lower(), int(k)): v for a, d in emitter.items() for k, v in d["outcomes"].items()}
     log = sink["log"]
     events = parse_log(log)
-    # positions of Sink log entries per (seq)
+    # positions of Sink log entries per (emitter, seq)
     by_seq = {}
     for pos, e in enumerate(events):
-        if e["parent"].lower() != em_addr:
-            continue
-        by_seq.setdefault(e["seq"], []).append((pos, e))
+        by_seq.setdefault((e["parent"].lower(), e["seq"]), []).append((pos, e))
     rows = []
     for p, tx, kids in parents:
+        em = p.get("emitter", em_default).lower()
         seq, parity_ret = seq_of(tx)
-        outcome = emitter["outcomes"].get(str(seq)) if seq is not None else None
+        outcome = outcomes.get((em, seq)) if seq is not None else None
         fin = final_items(outcome) if outcome else []
-        ev = by_seq.get(seq, [])
+        ev = by_seq.get((em, seq), [])
         acc = [(pos, e) for pos, e in ev if e["kind"] == "A"]
         com = [(pos, e) for pos, e in ev if e["kind"] == "F"]
         slot = {}
@@ -127,12 +147,16 @@ def analyze(root=ROOT):
             sink_payloads = [(e["idx"], e["payload"]) for _, e in acc]
             in_order = kid_payloads == sink_payloads if None not in kid_payloads else None
         commit_after_all = (bool(com) and all(pos < com[0][0] for pos, _ in acc)) if acc else None
+        later = sum(1 for d in delays if d["round"] > 0)
         rows.append({
-            "arm": p["arm"], "tx": p["tx"], "qualifies": p.get("qualifies"), "rounds": rounds,
+            "arm": p["arm"], "tx": p["tx"], "emitter": em, "qualifies": p.get("qualifies"), "rounds": rounds,
             "seq": seq, "final_outcome": outcome, "returned": parity_ret,
             "appeals_admitted": rounds.count("Validator Appeal Failed") + rounds.count("Validator Appeal Successful"),
             "appeal_attempts": p.get("appeals", []),
             "children_accepted": len(c_acc), "children_finalized": len(c_fin),
+            "accepted_children_after_first_acceptance": later,
+            "message_fee_consumed": str(((tx.get("data") or {}).get("fee_accounting") or {}).get("message_fee_consumed")),
+            "message_novelty": (((tx.get("data") or {}).get("fee_accounting") or {}).get("active_message_generation") or {}).get("novelty"),
             "children_hashes": [k.get("hash") for k in kids],
             "D": {str(i): len(v) for i, v in sorted(slot.items())},
             "payloads": {str(i): v for i, v in sorted(slot.items())},
@@ -157,7 +181,16 @@ def child_payload(k):
 
 
 def decode_deliver(b):
-    """Minimal GenVM calldata decoder (enough for {'method': str, 'args': [int, int, str]})."""
+    """(idx, payload) of a deliver(seq, idx, payload) call, or None."""
+    o = decode_calldata(b)
+    if not isinstance(o, dict) or o.get("method", o.get("")) != "deliver":   # GenVM puts the method under ""
+        return None
+    a = o["args"]
+    return (a[1], a[2])
+
+
+def decode_calldata(b):
+    """Minimal GenVM calldata decoder (null/bool/address, ints, bytes, str, list, map)."""
     pos = [0]
 
     def uleb():
@@ -202,11 +235,7 @@ def decode_deliver(b):
             return out
         raise ValueError(t)
 
-    o = val()
-    if not isinstance(o, dict) or o.get("method") != "deliver":
-        return None
-    a = o["args"]
-    return (a[1], a[2])
+    return val()
 
 
 def summarize(rows, sink, events, emitter):
@@ -223,6 +252,7 @@ def summarize(rows, sink, events, emitter):
         with_orph = sum(1 for r in q if r["orphans"])
         one_commit = sum(1 for r in q if r["commits"] == 1 and r["children_finalized"] == 1 and r["commit_items_match"])
         appeals = sum(r["appeals_admitted"] for r in q)
+        later_n = sum(r["accepted_children_after_first_acceptance"] for r in q)
         extra0 = sum(max(0, r["D"].get("0", 0) - len(set(r["payloads"].get("0", [])))) for r in q)
         out["arms"][arm] = {
             "tries": len(all_r), "qualifying": n,
@@ -238,7 +268,14 @@ def summarize(rows, sink, events, emitter):
             "admitted_appeals": appeals,
             "re_emissions_slot0_per_appeal": [extra0, appeals, wilson(extra0, appeals) if appeals else None],
             "appeals_admitted_per_parent": [r["appeals_admitted"] for r in q],
+            "message_fee_consumed_values": sorted({r["message_fee_consumed"] for r in q}),
+            "accepted_children_after_first_acceptance": [later_n, appeals, wilson(later_n, appeals) if appeals else None],
         }
+    kept = [r for r in rows if r["qualifies"] and r["arm"] in ("A1_kept_x1", "A2_kept_x2", "A4_cap")]
+    ka = sum(r["appeals_admitted"] for r in kept)
+    kl = sum(r["accepted_children_after_first_acceptance"] for r in kept)
+    out["kept_appeals_combined"] = {"failed_appeals": ka, "accepted_children_created_by_them": kl,
+                                    "rate_wilson95": wilson(kl, ka), "parents": len(kept)}
     # delays and ordering over all qualifying parents
     dl = [d for r in rows if r["qualifies"] for d in r["delays"]]
     c1 = [d["created_after_s"] for d in dl]
@@ -257,36 +294,34 @@ def summarize(rows, sink, events, emitter):
                        "commit_after_all_accepted": [ok2, len(ca), wilson(ok2, len(ca))]}
     # receivers over everything the Sink received
     mirror = replay(events)
-    truth_odd = sum(1 for v in emitter["outcomes"].values() if v == "odd")
+    all_out = [v for d in emitter.values() for v in d["outcomes"].values()]
+    truth_odd = sum(1 for v in all_out if v == "odd")
     committed_parents = sum(1 for e in events if e["kind"] == "F")
     st = sink["stats"]
-    applied_dups = 0   # glonce applies only NEW; duplicates are never applied by construction; check log
-    for ln in sink["log"]:
-        if ln.startswith("A|") and ln.endswith("glonce=new"):
-            pass
     new_entries = [e for e, ln in zip(events, sink["log"]) if e["kind"] == "A" and ln.endswith("glonce=new")]
     slots_new = [(e["parent"], e["seq"], e["idx"]) for e in new_entries]
     applied_dups = len(slots_new) - len(set(slots_new))
+    a3 = [r for r in rows if r["qualifies"] and r["arm"] == "A3_flipped"]
     out["receivers"] = {
         "sink_log_entries": len(sink["log"]),
         "accepted_deliveries": sum(1 for e in events if e["kind"] == "A"),
         "commits": committed_parents,
         "parents_with_final_outcome_odd": truth_odd,
-        "parents_in_emitter": len(emitter["outcomes"]),
+        "parents_in_emitters": len(all_out),
         "naive_credits": sink["naive_credits"],
         "glonce_credits": sink["g_credits"],
         "glonce_stats": st,
         "glonce_duplicates_applied": applied_dups,
         "mirror_matches_contract": (mirror["naive_credits"], mirror["g_credits"], mirror["stats"])
         == (sink["naive_credits"], sink["g_credits"], st),
-        "keyed_holds_overturned_payload": sum(
-            1 for r in rows if r["qualifies"] and r["arm"] == "A3_flipped"
-            and sink["keyed"].get(f"{r['tx'] and ''}") is None
-            and sink["keyed"].get(f"{list(sink['keyed'])[0].split('|')[0]}|{r['seq']}|0") != f"ping:{r['final_outcome']}"),
+        "keyed_wrong_slot0_in_A3": [sum(1 for r in a3 if sink["keyed"].get(f"{r['emitter']}|{r['seq']}|0")
+                                         != f"ping:{r['final_outcome']}"), len(a3)],
+        "keyed_wrong_slot0_all_parents": [sum(1 for r in rows if r["final_outcome"] and sink["keyed"].get(
+            f"{r['emitter']}|{r['seq']}|0") != f"ping:{r['final_outcome']}"), sum(1 for r in rows if r["final_outcome"])],
     }
     g = out["receivers"]
     g["glonce_pass"] = (g["glonce_duplicates_applied"] == 0 and g["glonce_credits"] == truth_odd
-                        and g["mirror_matches_contract"] and committed_parents == len(emitter["outcomes"]))
+                        and g["mirror_matches_contract"] and committed_parents == len(all_out))
     return out
 
 
@@ -298,7 +333,35 @@ def main():
     s["sender"] = runs.get("sender")
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     json.dump(s, open(os.path.join(ROOT, "results", "summary.json"), "w"), indent=1, sort_keys=True)
+    open(os.path.join(ROOT, "results", "summary.md"), "w").write(markdown(s))
     print(json.dumps({k: v for k, v in s.items() if k != "rows"}, indent=1, sort_keys=True))
+
+
+def markdown(s):
+    L = ["# Results (generated by scripts/analyze.py)", "",
+         "| Arm | Qualifying / tries | Admitted appeals | Accepted deliveries per slot 0 / slot 1 | "
+         "Accepted children created after the first acceptance | Duplicates | Parents with an orphan (95% CI) "
+         "| Orphans | Lost | Exactly one finalized commit |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for a, v in s["arms"].items():
+        L.append(f"| {a} | {v['qualifying']} / {v['tries']} | {v['admitted_appeals']} | "
+                 f"{sorted(set(v['D_slot0']))} / {sorted(set(v['D_slot1']))} | "
+                 f"{v['accepted_children_after_first_acceptance'][0]} of {v['admitted_appeals']} appeals | "
+                 f"{v['duplicates_total']} | {v['parents_with_orphan'][0]}/{v['parents_with_orphan'][1]} "
+                 f"{v['parents_with_orphan'][2]} | {v['orphans_total']} | {v['lost_total']} | "
+                 f"{v['exactly_one_commit'][0]}/{v['exactly_one_commit'][1]} |")
+    k = s["kept_appeals_combined"]
+    L += ["", f"Kept-outcome appeals combined: {k['accepted_children_created_by_them']} re-sent messages in "
+          f"{k['failed_appeals']} appeals over {k['parents']} parents (95% CI {k['rate_wilson95']}).", "",
+          "Delay (seconds after the parent's acceptance): " + json.dumps(s["delay_s"], sort_keys=True), "",
+          "Ordering: " + json.dumps(s["ordering"], sort_keys=True), "",
+          "Receivers over everything the Sink received: " + json.dumps(s["receivers"], sort_keys=True), "",
+          "| Arm | Parent | Rounds | Children (accepted / finalized) | Slot payloads | Orphans |", "|---|---|---|---|---|---|"]
+    for r in s["rows"]:
+        L.append(f"| {r['arm']}{'' if r['qualifies'] else ' (not scored)'} | `{r['tx']}` | {', '.join(r['rounds'])} | "
+                 f"{r['children_accepted']} / {r['children_finalized']} | {json.dumps(r['payloads'])} | "
+                 f"{json.dumps(r['orphans'])} |")
+    return "\n".join(L) + "\n"
 
 
 if __name__ == "__main__":

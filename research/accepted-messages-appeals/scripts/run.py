@@ -210,7 +210,8 @@ def collect(runs, c):
             json.dump(t, open(os.path.join(RAW, f"unfinished_{p['tx']}.json"), "w"), indent=1, sort_keys=True)
             save_runs(runs)
             continue
-        tx = json.load(open(os.path.join(RAW, f"parent_{p['tx']}.json")))
+        from analyze import jload
+        tx = jload(os.path.join(RAW, f"parent_{p['tx']}.json"))
         for ch in tx.get("triggered_transactions") or []:
             fp = os.path.join(RAW, "children", f"{ch}.json")
             if os.path.exists(fp):

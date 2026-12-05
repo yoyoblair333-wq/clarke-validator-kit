@@ -1,0 +1,31 @@
+--- a/pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx
++++ b/pages/developers/intelligent-contracts/features/interacting-with-intelligent-contracts.mdx
+@@ -79,10 +79,10 @@
+ 
+ **`on='accepted'` has important implications.** If the emitting transaction is appealed, two things can happen:
+ 
+-1. The appeal changes the contract state such that the message should not have been emitted — but it was already sent and cannot be recalled.
+-2. The transaction is re-executed during the appeal, and the message (or a similar one) is emitted again. This can repeat across multiple appeal rounds — up to ~6 times depending on the validator set size.
++1. **The appeal overturns the result.** The transaction is re-executed, and the messages of the new execution are sent *as well as* the ones already sent. A message the final outcome would not have produced was already delivered and cannot be recalled (an "orphan"), and a message slot can arrive twice with different arguments.
++2. **The appeal keeps the result.** The appeal validators re-check the receipt; the transaction is not re-executed and its messages are not sent again. Measured on studionet (Dec 2026): 0 re-sends in 28 appeals that kept the outcome; an appeal that overturned the outcome delivered the re-execution's messages in 8 of 8 cases, and the first execution's no-longer-valid messages stayed delivered in 8 of 8.
+ 
+-The receiving contract must be **idempotent** — it must handle duplicate or unexpected messages gracefully. If the receiving logic cannot tolerate duplicates or messages that "shouldn't have been sent" based on the final state, use `on='finalized'` instead.
++The receiving contract must therefore handle messages that "shouldn't have been sent" based on the final state, and should not rely on the network to never repeat a message. A pattern that handles both: the sender puts an id derived from its own state in every accepted message (for example a counter it increments in the same call, plus the message's position), and also emits one `on='finalized'` message listing the final payloads. The receiver treats accepted messages as provisional, ignores exact repeats, and on the finalized message keeps what is listed and compensates the rest. Deduplicating by sender and message position alone is not enough: after an overturned appeal the same position can carry a different payload. If the receiving logic cannot work with provisional messages, use `on='finalized'` instead.
+ 
+ ## Factory Pattern
+ 
+--- a/pages/developers/intelligent-contracts/features/messages.mdx
++++ b/pages/developers/intelligent-contracts/features/messages.mdx
+@@ -137,9 +137,9 @@
+ 
+ <Callout type="warning">
+   **Appeal risks with `on='accepted'`:**
+-  - The re-execution may emit the message again — potentially multiple times across appeal rounds.
+-  - If the appeal changes the outcome, the message may be "invalid" (would not have been emitted with the final outcome), but **it cannot be taken back** — it was already sent and executed.
+-  - The receiving contract must be **idempotent** and must handle duplicate or unexpected messages gracefully.
++  - If the appeal changes the outcome, the transaction is re-executed and the new execution's messages are sent in addition to the earlier ones. An earlier message may be "invalid" (would not have been emitted with the final outcome), but **it cannot be taken back** — it was already sent and executed.
++  - An appeal that keeps the outcome does not re-execute the transaction, and its messages are not sent again (studionet, Dec 2026: 0 re-sends in 28 such appeals).
++  - The receiving contract must be **idempotent** and must handle duplicate or unexpected messages gracefully. Deduplicate by an id the sender builds from its own state *and* the payload, and confirm with one `on='finalized'` message; see [Interacting with Intelligent Contracts](/developers/intelligent-contracts/features/interacting-with-intelligent-contracts#accepted-vs-finalized).
+   - Contract design must account for the possibility that accepted messages may not reflect the final state.
+ </Callout>
+ 
