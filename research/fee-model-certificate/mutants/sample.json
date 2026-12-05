@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "source": "EndogenousEvaluatorAttraction.tla",
+  "source_sha256": "725983b578ed15cfa14faa948751ebb8afa981d776e0afa22b3b257d4ed58d4c",
+  "seed": 47,
+  "quota": {
+   "FAIR": 2,
+   "GUARD": 3,
+   "BRANCH": 3,
+   "SIGN": 4,
+   "OBO": 4,
+   "REL": 4
+  }
+ },
+ "identity": {
+  "graded_id": "M00",
+  "id": "IDENTITY",
+  "category": "IDENTITY",
+  "line": 215,
+  "original": "",
+  "mutated": "   ",
+  "note": "trailing whitespace only"
+ },
+ "mutants": [
+  {
+   "category": "BRANCH",
+   "line": 80,
+   "original": "            IF GoodBasin THEN PreservationSpread ELSE -PreservationSpread",
+   "mutated": "            IF ~(GoodBasin) THEN PreservationSpread ELSE -PreservationSpread",
+   "note": "negate IF condition 'GoodBasin'",
+   "id": "C002",
+   "graded_id": "M01"
+  },
+  {
+   "category": "OBO",
+   "line": 88,
+   "original": "    /\\ epoch = 0",
+   "mutated": "    /\\ epoch = 1",
+   "note": "'= 0' -> '= 1' at col 14",
+   "id": "C004",
+   "graded_id": "M02"
+  },
+  {
+   "category": "REL",
+   "line": 95,
+   "original": "    /\\ epoch < MaxEpochs",
+   "mutated": "    /\\ epoch <= MaxEpochs",
+   "note": "'<' -> '<=' at col 14",
+   "id": "C009",
+   "graded_id": "M03"
+  },
+  {
+   "category": "REL",
+   "line": 96,
+   "original": "    /\\ slot < EpochLength",
+   "mutated": "    /\\ slot <= EpochLength",
+   "note": "'<' -> '<=' at col 13",
+   "id": "C011",
+   "graded_id": "M04"
+  },
+  {
+   "category": "GUARD",
+   "line": 96,
+   "original": "    /\\ slot < EpochLength",
+   "mutated": "    /\\ TRUE",
+   "note": "drop conjunct /\\ slot < EpochLength",
+   "id": "C012",
+   "graded_id": "M05"
+  },
+  {
+   "category": "BRANCH",
+   "line": 99,
+   "original": "               preservationTasks + IF kind = \"preservation\" THEN 1 ELSE 0",
+   "mutated": "               preservationTasks + IF ~(kind = \"preservation\") THEN 1 ELSE 0",
+   "note": "negate IF condition 'kind = \"preservation\"'",
+   "id": "C015",
+   "graded_id": "M06"
+  },
+  {
+   "category": "BRANCH",
+   "line": 101,
+   "original": "               correctionTasks + IF kind = \"correction\" THEN 1 ELSE 0",
+   "mutated": "               correctionTasks + IF ~(kind = \"correction\") THEN 1 ELSE 0",
+   "note": "negate IF condition 'kind = \"correction\"'",
+   "id": "C018",
+   "graded_id": "M07"
+  },
+  {
+   "category": "GUARD",
+   "line": 117,
+   "original": "       /\\ preservationDeficit + correctionDeficit <= remainingSlots",
+   "mutated": "       /\\ TRUE",
+   "note": "drop conjunct /\\ preservationDeficit + correctionDeficit <= remainingSlots",
+   "id": "C027",
+   "graded_id": "M08"
+  },
+  {
+   "category": "SIGN",
+   "line": 123,
+   "original": "              epochAdvantage + TaskSpread(kind) - CostSavingPerTask",
+   "mutated": "              epochAdvantage + TaskSpread(kind) + CostSavingPerTask",
+   "note": "' - ' -> ' + ' at col 48",
+   "id": "C028",
+   "graded_id": "M09"
+  },
+  {
+   "category": "SIGN",
+   "line": 123,
+   "original": "              epochAdvantage + TaskSpread(kind) - CostSavingPerTask",
+   "mutated": "              epochAdvantage - TaskSpread(kind) - CostSavingPerTask",
+   "note": "' + ' -> ' - ' at col 29",
+   "id": "C029",
+   "graded_id": "M10"
+  },
+  {
+   "category": "SIGN",
+   "line": 140,
+   "original": "                  competent..Min(Population, competent + TurnoverBound)",
+   "mutated": "                  competent..Min(Population, competent - TurnoverBound)",
+   "note": "' + ' -> ' - ' at col 55",
+   "id": "C034",
+   "graded_id": "M11"
+  },
+  {
+   "category": "OBO",
+   "line": 143,
+   "original": "    IF competent = 0",
+   "mutated": "    IF competent = 1",
+   "note": "'= 0' -> '= 1' at col 18",
+   "id": "C035",
+   "graded_id": "M12"
+  },
+  {
+   "category": "SIGN",
+   "line": 147,
+   "original": "                  Max(0, competent - TurnoverBound)..(competent - 1)",
+   "mutated": "                  Max(0, competent + TurnoverBound)..(competent - 1)",
+   "note": "' - ' -> ' + ' at col 35",
+   "id": "C038",
+   "graded_id": "M13"
+  },
+  {
+   "category": "GUARD",
+   "line": 152,
+   "original": "    /\\ epoch < MaxEpochs",
+   "mutated": "    /\\ TRUE",
+   "note": "drop conjunct /\\ epoch < MaxEpochs",
+   "id": "C041",
+   "graded_id": "M14"
+  },
+  {
+   "category": "REL",
+   "line": 154,
+   "original": "    /\\ IF EpochNet > 0",
+   "mutated": "    /\\ IF EpochNet >= 0",
+   "note": "'>' -> '>=' at col 20",
+   "id": "C043",
+   "graded_id": "M15"
+  },
+  {
+   "category": "REL",
+   "line": 156,
+   "original": "          ELSE IF EpochNet < 0",
+   "mutated": "          ELSE IF EpochNet <= 0",
+   "note": "'<' -> '<=' at col 28",
+   "id": "C044",
+   "graded_id": "M16"
+  },
+  {
+   "category": "OBO",
+   "line": 161,
+   "original": "    /\\ preservationTasks' = 0",
+   "mutated": "    /\\ preservationTasks' = 1",
+   "note": "'= 0' -> '= 1' at col 27",
+   "id": "C048",
+   "graded_id": "M17"
+  },
+  {
+   "category": "OBO",
+   "line": 163,
+   "original": "    /\\ zeroSpreadTasks' = 0",
+   "mutated": "    /\\ zeroSpreadTasks' = 1",
+   "note": "'= 0' -> '= 1' at col 25",
+   "id": "C050",
+   "graded_id": "M18"
+  },
+  {
+   "category": "FAIR",
+   "line": 171,
+   "original": "    /\\ WF_vars(SomeTask)",
+   "mutated": "    /\\ TRUE",
+   "note": "drop fairness /\\ WF_vars(SomeTask)",
+   "id": "C052",
+   "graded_id": "M19"
+  },
+  {
+   "category": "FAIR",
+   "line": 172,
+   "original": "    /\\ WF_vars(AdvanceEpoch)",
+   "mutated": "    /\\ TRUE",
+   "note": "drop fairness /\\ WF_vars(AdvanceEpoch)",
+   "id": "C053",
+   "graded_id": "M20"
+  }
+ ]
+}

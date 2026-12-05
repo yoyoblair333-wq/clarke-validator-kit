@@ -1,0 +1,52 @@
+{
+ "study": "fee-model-certificate",
+ "frozen": "2026-12-05, before any graded TLC run",
+ "target": {
+  "repo": "genlayerlabs/genlayer-fee-distribution-simulator",
+  "commit": "101c31ea73c393ff1de546bdadf4addd520a56cd",
+  "files": ["formal/tla/README.md", "formal/tla/EndogenousEvaluatorAttraction.tla",
+            "formal/tla/PaperFeeKernel.tla", "formal/tla/*.cfg (5)",
+            "scripts/09_verify_paper_payoff_kernel.py", "scripts/10_generate_paper_fee_kernel_tla.py",
+            "scripts/11_check_paper_attraction_tla.py",
+            "tests/fee_distributions/test_paper_payoff_properties.py",
+            "tests/fee_distributions/test_tlc_result_classification.py"]
+ },
+ "tools": {"tla2tools": "TLA+ Tools 2.0 build 2026-12-03, git 5073dc5, sha256 05d7411488abe0abaa2a9f6c8cbb2a1cfa5003e25775b3b8e4c80999bb32f63e",
+           "java": "OpenJDK 21.0.13.1"},
+ "tlc_settings": "README limits for every run: -workers 1, -Xmx768m, -XX:ActiveProcessorCount=1, -nowarning, fresh -metadir in a temp dir, 300 s timeout; at most 2 runs in parallel",
+ "hypotheses": {
+  "H1": "The published chain reproduces 5/5: 09 exits 0 with spreads 400/200/0/0; 10 --check exits 0; 11 exits 0 printing 5 PASS lines; and our own logged TLC run of each of the 5 configurations gives exit 0/12/12/13/13 with the README's property (GoodBasin, GoodBasin, EventuallyStableFullCompetence x2). The two formal pytest files pass.",
+  "H2": ">= 80% (>= 16 of 20) of the graded mutants are killed by the published campaign suite (green must pass; each red must fail with its exit code and property, judged by the same predicate as scripts/11 outcome_matches). The identity mutant M00 must survive all 5 campaigns.",
+  "H3a": "Behavioural frontier: with the behavioural property set (B), every margin-map point is green iff 400m + 200c - 4s - k > 0, with no exceptions across G1 and G2.",
+  "H3b": "Published-configuration frontier: with the full published green set (F), a point is green iff BOTH 400m + 200c - 4s - k > 0 AND 200c - 4s - k > 0 (CorrectionReserveFunded). So H3 as worded in the backlog ('the frontier is exactly the closed form') is predicted FALSE for the published configuration whenever m >= 1: the binding margin at the README point is 50, not 450.",
+  "H4": "Rotation: the 72 rotation runs match the ROT_PRED table in plan.py (hand-derived). Predicted summary: the basin survives iff churn <= 1 seat/epoch and, for mid-epoch churn, initial headroom above the threshold >= churn; full convergence is lost under any worst-case churn except (R=1, anytime, start at full)."
+ },
+ "margin_map": {
+  "B_set": ["TypeOK", "FeeKernelLinked", "BoundaryMarginRealized", "GoodBasin", "CompetenceNeverFalls", "ConvergedByHorizon", "PROPERTY EventuallyStableFullCompetence"],
+  "F_set": "the published green .cfg invariant and property list",
+  "varied": "m = MinPreservationTasks, c = MinCorrectionTasks, s = CostSavingPerTask, k = CapabilityCostPerEpoch; all other constants as the published green cfg",
+  "G1": "(m,c)=(1,1); s in 0..160 step 10; k in 0..700 step 50; B and F at each point (510 runs)",
+  "G2": "every (m,c) with m+c<=4 (15 pairs), B and F: s-scan at k=50 over {s*-1, s*, s*+1} and k-scan at s=25 over {k*-1, k*, k*+1}, where s*/k* is the first red value predicted by the closed form (168 runs)",
+  "predicted_violated_property": "F: RewardCorridor if M<=0 else CorrectionReserveFunded if R<=0. B: GoodBasin if M<0, ConvergedByHorizon if M=0."
+ },
+ "mutation": {
+  "generator": "gen_mutants.py, SEED 47, operators REL/OBO/SIGN/BRANCH/GUARD/FAIR on the transition system (TaskSpread .. Spec); stratified sample FAIR 2, GUARD 3, BRANCH 3, SIGN 4, OBO 4, REL 4",
+  "graded": "mutants/sample.json: M01..M20 plus identity M00",
+  "census": "all 53 census mutants run as a supplementary, ungraded measurement",
+  "kill_rule": "killed if any of the 5 campaigns deviates from its published expectation (scripts/11 predicate). A TLC error or timeout counts as killed but is reported separately as 'killed by crash/timeout'; H2 is reported both counting and not counting those.",
+  "equivalence": "every surviving mutant is examined and classified as equivalent (provably same behaviours on all 5 configurations) or a real gap in the property set"
+ },
+ "rotation": {
+  "module": "spec/RotatingEvaluatorAttraction.tla (EXTENDS Labs' module unchanged)",
+  "scope": "Population 5, threshold 3, EpochLength 4, MaxEpochs 3, green fee constants; R in {0,1,2}; timing in {boundary, anytime}; InitialCompetent in {3,4,5}",
+  "properties": "P1 GoodBasin, P2 EpochFloor, P3 BoundaryMarginRealized, P4 EventuallyStableFullCompetence; one TLC run per property so every verdict is known",
+  "control": "rot_control_R0: R=0 with the published green constants must hold and give exactly the same distinct-state count as repro_green"
+ },
+ "cross_check": {
+  "tool": "xcheck/bfs.py: independent explicit-state BFS in Python (stdlib), written from the TLA+ text, sharing no code with TLC",
+  "scope": "every REPRO, G1, G2, ROT_CONTROL and ROT run (mutants excluded)",
+  "agreement": "(1) same verdict; (2) for invariant violations, TLC's named invariant is violated in Python and TLC's trace length equals Python's shortest counterexample for it; (3) for runs TLC explores completely (holds, or temporal violation), identical distinct-state counts. Temporal check in Python: under the specs' weak fairness every behaviour ends in a state with no fair action enabled, so <>[]Full fails iff some reachable such state is not Full (the graph is acyclic; Python asserts this)."
+ },
+ "budget": {"transactions": 0, "max_run_seconds": 300},
+ "disclosed_before_freeze": "One timing run of the unmodified published green configuration (51 distinct states, 1.4 s) and a SANY parse of the rotation module were made before this file was frozen. No other TLC run was made."
+}
