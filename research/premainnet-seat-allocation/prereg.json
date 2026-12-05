@@ -1,0 +1,104 @@
+{
+ "study": "premainnet-seat-allocation",
+ "created_utc": "2026-12-05T09:02:49Z",
+ "written_before": [
+  "any simulation",
+  "any computation of results.json"
+ ],
+ "question": "Does the Pre-Mainnet Staking -> mainnet validator-seat rule resist stake splitting and deposit timing, how concentrated is the resulting seat set, and what does that imply for committee capture?",
+ "rules_modelled": {
+  "official_as_quoted_by_secondary_sources": {
+   "points": "1 Staking Point per GEN per day from THE DAY until mainnet, no minimum, no weighting",
+   "unclaimed_airdrop": "counts as staked while locked",
+   "withdrawals": "Portal stake withdrawable at any time",
+   "allocation": "live Portal leaderboard decides node seats; winners start as validators backed by Foundation GEN"
+  },
+  "not_official_reported_only": {
+   "seat_count": "1,543 (airdrops.io Weekly Radar; whitepaper v2 uses N = 1543 only as a documented scenario)",
+   "hybrid": "about one third of seats to early contributors with 42K GEN staked + 30 days on a Clarke node; smaller stakers enter a lottery"
+  },
+  "unknown_treated_as_parameters": [
+   "point accrual granularity (continuous vs daily snapshot vs daily minimum)",
+   "per-wallet vs per-entity ranking",
+   "lottery ticket rule",
+   "Clarke participation rate among 42K+ holders",
+   "whether own stake must stay after award"
+  ]
+ },
+ "assumptions": {
+  "entities_N": [
+   10000,
+   50000
+  ],
+  "stake_distribution": "Pareto(alpha) with x_min = 500 GEN, alpha in {1.1, 1.3, 1.6, 2.0}; robustness: lognormal(mu = ln 2000, sigma in {1.5, 2.5})",
+  "seats_S": 1543,
+  "seats_sensitivity": [
+   514,
+   3000
+  ],
+  "early_contributor_seats_A": 514,
+  "early_contributor_stake_floor_gen": 42000,
+  "clarke_participation_q": [
+   0.1,
+   0.3,
+   1.0
+  ],
+  "days_T": 30,
+  "replicates": 200,
+  "committee_sizes": [
+   5,
+   7
+  ],
+  "majority": "strict (whitepaper v2: strict majority of realised committee length)",
+  "seat_weight_at_mainnet": "equal per seat (Foundation backs each winner; docs weight = (0.6 self + 0.4 delegated)^0.5, so equal Foundation delegation gives equal weight)",
+  "baseline_config": "N = 50000, Pareto alpha = 1.3, S = 1543"
+ },
+ "seed_root": 20261205,
+ "rules_compared": {
+  "R1h": "pure leaderboard, top-S wallets, one wallet per entity",
+  "R1s": "pure leaderboard, entities split freely (equivalent to D'Hondt / Jefferson apportionment of S seats over entity points)",
+  "R2lin": "hybrid: A seats by points among 42K+ Clarke operators (one seat per 42K-backed node), remaining S-A by lottery without replacement, tickets proportional to points, one seat per wallet",
+  "R2uni": "hybrid with lottery one ticket per wallet holding >= 42 GEN (split-amplified variant)",
+  "R3sqrt": "lottery without replacement, weight sqrt(points) per wallet",
+  "R4cap": "pure leaderboard with per-entity cap c in {1, 3, 10}, enforced (and evaded = R1s)"
+ },
+ "pre_registered_claims": {
+  "P1": {
+   "claim": "Under pure leaderboard, free splitting raises the top-10 entities' seat share at baseline by at least 10x over single-wallet ranking",
+   "test": "median ratio over replicates >= 10"
+  },
+  "P2_control": {
+   "claim": "Under a points-proportional lottery, splitting a holding into k = 10 wallets changes expected seats by less than 5% (split-neutral control)",
+   "test": "ratio CI within [0.95, 1.05] for a holder with 0.01% to 0.1% of points"
+  },
+  "P3": {
+   "claim": "Under a one-ticket-per-wallet lottery, splitting into k wallets multiplies win probability by about k (within 10% for k = 10 at small odds)",
+   "test": "ratio in [9, 11]"
+  },
+  "P4": {
+   "claim": "Under daily-snapshot accrual, a deposit held one hour across the snapshot earns 24x the points per GEN-hour of continuous accrual; under daily-minimum accrual it earns 0",
+   "test": "exact"
+  },
+  "P5": {
+   "claim": "Points are capital-days, so under continuous accrual a late entrant needs the same GEN-days as an early one (late-whale timing neutral)",
+   "test": "exact, GEN-days to reach cutoff identical across entry days"
+  },
+  "P6": {
+   "claim": "At baseline under R1s the Nakamoto coefficient for one third of seats is <= 25 entities",
+   "test": "median over replicates"
+  },
+  "P7": {
+   "claim": "At baseline under R1s the largest entity holds a strict majority of a 5-seat committee with probability > 1%",
+   "test": "median over replicates, exact hypergeometric"
+  },
+  "P8": {
+   "claim": "A sqrt-weighted lottery is less concentrated than R1s with one wallet per entity, but splitting erases at least half of that gain",
+   "test": "top-10 share, baseline"
+  },
+  "P9_null": {
+   "claim": "With equal stakes for every entity, every rule gives seat Gini 0 among winners and top-10 share 10/S",
+   "test": "exact up to tie-breaking"
+  }
+ },
+ "analysis_rules": "Intervals are 2.5-97.5 percentiles across 200 replicate stake draws (distributional) unless stated; lottery probabilities use >= 200000 Monte Carlo draws with Wilson intervals; committee probabilities use exact hypergeometric sums. A claim that fails its test is reported as failed, not re-specified."
+}
