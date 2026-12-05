@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case REC02: limit raised, recursion 100000 deep
+"""Direct Mode fidelity suite, case REC02: limit raised, recursion 100000 deep"""
 import genlayer as gl
 from genlayer import *
 import sys

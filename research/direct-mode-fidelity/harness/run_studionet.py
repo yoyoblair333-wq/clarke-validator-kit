@@ -72,14 +72,21 @@ def sender_key():
 
 
 def retry(fn, tries=4, wait=6):
-    for i in range(tries):
+    """Retry; studionet's shared-IP rate limit (-32029) gets a long back-off and does not use up a try."""
+    i = 0
+    while True:
         try:
             return fn()
         except Exception as e:  # noqa: BLE001
-            if i == tries - 1:
+            if "-32029" in str(e) or "Rate limit" in str(e):
+                print("  rate limited; sleeping 120 s", flush=True)
+                time.sleep(120)
+                continue
+            i += 1
+            if i >= tries:
                 raise
             print("  retry:", str(e)[:140], flush=True)
-            time.sleep(wait * (i + 1))
+            time.sleep(wait * i)
 
 
 def decode_args(a):
@@ -120,7 +127,7 @@ def main():
     ap.add_argument("--cases")
     ap.add_argument("--tag", default="main")
     ap.add_argument("--out")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--contracts", default="v02")
     ap.add_argument("--prereg", default=os.path.join(ROOT, "prereg.json"))
@@ -150,6 +157,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("fund:", str(e)[:100], flush=True)
     wlock, slock = threading.Lock(), threading.Lock()
+    fees = retry(lambda: client.estimate_transaction_fees())  # one estimate per run, reused (rate limit)
 
     def emit(rec):
         rec["at"] = now()
@@ -159,7 +167,7 @@ def main():
 
     def wait(h):
         return dict(retry(lambda: client.wait_for_transaction_receipt(
-            transaction_hash=h, wait_until="decided", interval=4000, retries=200), tries=3))
+            transaction_hash=h, wait_until="decided", interval=12000, retries=100), tries=3))
 
     def one(job):
         jid, c = job
@@ -170,7 +178,7 @@ def main():
         src = open(src_path).read()
         if "deploy_sent" not in st:
             with slock:
-                h = retry(lambda: client.deploy_contract(code=src, args=[], fees=client.estimate_transaction_fees()), tries=2)
+                h = retry(lambda: client.deploy_contract(code=src, args=[], fees=fees), tries=2)
                 time.sleep(1.0)
             h = h if isinstance(h, str) else h.hex()
             emit({"job": jid, "case": c["id"], "event": "deploy_sent", "tx": h, "contract": f"contracts/{a.contracts}/{c['id']}.py"})
@@ -200,7 +208,7 @@ def main():
                         h = retry(lambda: client.write_contract(
                             address=addr, function_name=call["method"], args=decode_args(call["args"]),
                             value=call.get("value", 0), leader_only=call.get("leader_only", False),
-                            fees=client.estimate_transaction_fees()), tries=2)
+                            fees=fees), tries=2)
                         time.sleep(1.0)
                     h = h if isinstance(h, str) else h.hex()
                     emit({"job": jid, "case": c["id"], "event": "call_sent", "tx": h})

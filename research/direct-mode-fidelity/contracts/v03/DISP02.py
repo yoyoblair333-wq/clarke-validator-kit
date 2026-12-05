@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case DISP02: send value to a non-payable write
+"""Direct Mode fidelity suite, case DISP02: send value to a non-payable write"""
 import genlayer as gl
 from genlayer import *
 

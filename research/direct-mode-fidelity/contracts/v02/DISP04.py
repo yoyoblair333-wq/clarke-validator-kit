@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-# Direct Mode fidelity suite, case DISP04: call a @gl.private method
+"""Direct Mode fidelity suite, case DISP04: call a @gl.private method"""
 from genlayer import *
 
 

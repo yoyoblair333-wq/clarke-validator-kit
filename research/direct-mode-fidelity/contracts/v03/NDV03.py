@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case NDV03: storage write inside the leader function
+"""Direct Mode fidelity suite, case NDV03: storage write inside the leader function"""
 import genlayer as gl
 from genlayer import *
 

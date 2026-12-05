@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case TIME03: date.today() agrees with the message date
+"""Direct Mode fidelity suite, case TIME03: date.today() agrees with the message date"""
 import genlayer as gl
 from genlayer import *
 import datetime

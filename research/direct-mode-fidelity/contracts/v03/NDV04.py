@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case NDV04: strict_eq on a deterministic value
+"""Direct Mode fidelity suite, case NDV04: strict_eq on a deterministic value"""
 import genlayer as gl
 from genlayer import *
 

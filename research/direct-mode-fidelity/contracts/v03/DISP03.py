@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case DISP03: view method that writes storage, called as a read
+"""Direct Mode fidelity suite, case DISP03: view method that writes storage, called as a read"""
 import genlayer as gl
 from genlayer import *
 

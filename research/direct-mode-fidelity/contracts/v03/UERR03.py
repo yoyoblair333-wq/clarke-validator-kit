@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case UERR03: sys.exit(0) inside a method
+"""Direct Mode fidelity suite, case UERR03: sys.exit(0) inside a method"""
 import genlayer as gl
 from genlayer import *
 import sys

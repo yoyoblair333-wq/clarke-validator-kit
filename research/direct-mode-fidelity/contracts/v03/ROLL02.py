@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case ROLL02: write then ValueError
+"""Direct Mode fidelity suite, case ROLL02: write then ValueError"""
 import genlayer as gl
 from genlayer import *
 

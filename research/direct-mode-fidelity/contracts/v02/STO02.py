@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-# Direct Mode fidelity suite, case STO02: return the TreeMap object
+"""Direct Mode fidelity suite, case STO02: return the TreeMap object"""
 from genlayer import *
 
 
