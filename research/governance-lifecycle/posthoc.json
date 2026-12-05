@@ -1,0 +1,302 @@
+{
+ "note": "post-hoc runs, added after the first TLC runs (see PREREG_AMENDMENTS.md). Runs marked scope S use the base constants from prereg.json overridden by scope_S, then by the run's own config. TLC flags come from prereg.json.",
+ "runs": [
+  {
+   "id": "X01",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12
+   },
+   "invariants": [
+    "TypeOK",
+    "P1u",
+    "P1w",
+    "P2",
+    "P3a",
+    "P4w",
+    "P5",
+    "ClockBudget"
+   ],
+   "expect": "hold",
+   "replaces": "R01",
+   "scope": "S"
+  },
+  {
+   "id": "X03",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12
+   },
+   "invariants": [
+    "P1bStrict"
+   ],
+   "expect": "hold",
+   "replaces": "R03",
+   "scope": "S"
+  },
+  {
+   "id": "X06",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "WithOverride": false
+   },
+   "invariants": [
+    "P3"
+   ],
+   "expect": "hold",
+   "replaces": "R06",
+   "scope": "S"
+  },
+  {
+   "id": "X12",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "WithMaint": true
+   },
+   "invariants": [
+    "P4w",
+    "P1u",
+    "P2",
+    "P3a",
+    "ClockBudget"
+   ],
+   "expect": "hold",
+   "replaces": "R12",
+   "scope": "S"
+  },
+  {
+   "id": "X12b",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "WithMaint": true
+   },
+   "invariants": [
+    "P1u",
+    "P2",
+    "P3a",
+    "ClockBudget"
+   ],
+   "expect": "hold",
+   "scope": "S",
+   "why": "X12 stopped at an unpredicted P4w violation; this re-checks its other properties",
+   "companion": "X12"
+  },
+  {
+   "id": "X15",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "SettleDelay": 0
+   },
+   "invariants": [
+    "X1"
+   ],
+   "expect": "hold",
+   "replaces": "R15",
+   "scope": "S"
+  },
+  {
+   "id": "X10",
+   "module": "PostHoc",
+   "config": {
+    "Budget": 1,
+    "Period": 2,
+    "Vote": 3,
+    "SoftCap": 1,
+    "HardCap": 1
+   },
+   "invariants": [
+    "P4w"
+   ],
+   "expect": "violation",
+   "companion": "R10"
+  },
+  {
+   "id": "X11",
+   "module": "PostHoc",
+   "config": {
+    "WithMaint": true
+   },
+   "invariants": [
+    "P4mw"
+   ],
+   "expect": "violation",
+   "companion": "R11"
+  },
+  {
+   "id": "XN2",
+   "module": "PostHoc",
+   "config": {
+    "FreezeBounded": false
+   },
+   "invariants": [
+    "P4w"
+   ],
+   "expect": "violation",
+   "companion": "NC2"
+  },
+  {
+   "id": "X09",
+   "module": "PostHoc",
+   "action_constraint": "NotDead",
+   "scope": "S",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "MaxLateExt": 4
+   },
+   "bound_overrides": {
+    "MaxLateExt": 1
+   },
+   "invariants": [
+    "P1u"
+   ],
+   "expect": "violation",
+   "replaces": "R09",
+   "why": "R09 could not violate: with LateExt = 1 an extension to at most now + 1 never moves a deadline that is at least one tick away. In scope S (LateExt = 2) each extension adds one tick, and four extensions exceed the bound computed for one"
+  },
+  {
+   "id": "XC1",
+   "module": "PostHoc",
+   "scope": "S",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 4
+   },
+   "invariants": [
+    "TypeOK"
+   ],
+   "expect": "hold",
+   "purpose": "state-count cross-check against scripts/twin.py bfs(); scope S at Horizon 4"
+  },
+  {
+   "id": "XC2",
+   "module": "PostHoc",
+   "scope": "S",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 4,
+    "WithMaint": true,
+    "IncidentRecheck": false,
+    "WithTimelock": false,
+    "FreezeBounded": false
+   },
+   "invariants": [
+    "TypeOK"
+   ],
+   "expect": "hold",
+   "purpose": "state-count cross-check against scripts/twin.py bfs(); the switched-off branches: maintenance, no re-check, no timelock, unbounded freeze"
+  },
+  {
+   "id": "XC3",
+   "module": "PostHoc",
+   "scope": "S",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 4,
+    "SettleDelay": -1,
+    "MaxLateExt": 2
+   },
+   "invariants": [
+    "TypeOK"
+   ],
+   "expect": "hold",
+   "purpose": "state-count cross-check against scripts/twin.py bfs(); no keeper, two late extensions, with the NotDead restriction",
+   "action_constraint": "NotDead"
+  },
+  {
+   "id": "XR",
+   "module": "PostHoc",
+   "scope": "S",
+   "config": {
+    "Vote": 1,
+    "LateExt": 2,
+    "ReviewW": 1,
+    "HardCap": 1,
+    "Budget": 1,
+    "Period": 10,
+    "Horizon": 12,
+    "WithOverride": false
+   },
+   "invariants": [
+    "P1b"
+   ],
+   "expect": "violation",
+   "why": "a trace for the retry exit from a terminal state, the second exit R02 predicted (R02 showed the override exit)"
+  }
+ ],
+ "scope_S": {
+  "Vote": 1,
+  "LateExt": 2,
+  "ReviewW": 1,
+  "HardCap": 1,
+  "Budget": 1,
+  "Period": 10,
+  "Horizon": 12
+ }
+}
