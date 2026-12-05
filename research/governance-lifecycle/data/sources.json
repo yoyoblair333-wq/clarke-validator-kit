@@ -1,0 +1,229 @@
+{
+ "excerpts": {
+  "ACTION_PROPOSAL_STATES": {
+   "file": "src/lib/governance.ts",
+   "file_sha256": "38fc4ef710bec5f9fd71c7f7e6106206b9db396fb47d9d1c9407061a4b7ef79f",
+   "lines": "30-43",
+   "text": [
+    "/* Which proposal states a council action can actually be created against.",
+    "   Three of the four are enforced where the action EXECUTES, not where it is",
+    "   created \u2014 designateSpam and raiseClass demand Pending, voidProposal demands",
+    "   Active \u2014 so an action created against the wrong one is accepted, approved to",
+    "   threshold, and only then reverts WrongState. RiskReview is the exception:",
+    "   SecurityCouncil.createAction itself rejects anything outside RiskReview or",
+    "   Timelock with NoActiveIncident. Offering only eligible proposals is what",
+    "   keeps the first three from being discovered days later at execution. */",
+    "export const ACTION_PROPOSAL_STATES: Record<number, number[]> = {",
+    "  0: [0], // DesignateSpam  -> Pending",
+    "  1: [1], // VoidProposal   -> Active",
+    "  2: [0], // RaiseClass     -> Pending",
+    "  3: [6, 7], // RiskReview  -> Risk Review or Timelock",
+    "}"
+   ]
+  },
+  "STATE_NAMES": {
+   "file": "src/lib/governance.ts",
+   "file_sha256": "38fc4ef710bec5f9fd71c7f7e6106206b9db396fb47d9d1c9407061a4b7ef79f",
+   "lines": "21-21",
+   "text": [
+    "export const STATE_NAMES = ['Pending', 'Active', 'Defeated', 'Succeeded', 'Veto Window', 'Vetoed', 'Risk Review', 'Timelock', 'Queued', 'Executed', 'Execution Failed', 'Expired', 'Voided', 'Spam']"
+   ]
+  },
+  "actionStatesTest": {
+   "file": "src/lib/governance.test.ts",
+   "file_sha256": "3e60e1c6796356d72ecef4031713fec311adece46a25c279fcf448c656420a48",
+   "lines": "141-157",
+   "text": [
+    "    expect(formatGen(parseEther('1501'))).toBe('1,501')",
+    "    expect(formatGen(parseEther('1234.5678'))).toBe('1,234.56')",
+    "  })",
+    "",
+    "  it('offers a council action only the proposal states it can target', () => {",
+    "    // Enforced in three different places: designateSpam and raiseClass demand",
+    "    // Pending, voidProposal demands Active \u2014 all at EXECUTION, so a wrong pick",
+    "    // survives creation and the whole approval round before reverting",
+    "    // WrongState. RiskReview is checked in createAction itself.",
+    "    expect(ACTION_PROPOSAL_STATES[0]).toEqual([0]) // DesignateSpam -> Pending",
+    "    expect(ACTION_PROPOSAL_STATES[1]).toEqual([1]) // VoidProposal  -> Active",
+    "    expect(ACTION_PROPOSAL_STATES[2]).toEqual([0]) // RaiseClass    -> Pending",
+    "    expect(ACTION_PROPOSAL_STATES[3]).toEqual([6, 7]) // RiskReview -> Risk Review or Timelock",
+    "    // the types that reference no proposal must stay absent, or the picker",
+    "    // would demand one for a Freeze and never enable the button",
+    "    for (const type of [4, 5, 6]) expect(ACTION_PROPOSAL_STATES[type]).toBeUndefined()",
+    "    expect(actionProposalRequirement(1)).toBe('Active')"
+   ]
+  },
+  "clarkeCustody": {
+   "file": "clarke/README.md",
+   "file_sha256": "f92cc0d60de277fac49e2599b15764f6c88719b8b9925ad913b1b00bf3a769a5",
+   "lines": "84-88",
+   "text": [
+    "## Custody",
+    "",
+    "The deployer owns the protocol contracts, the Governance stack, the vesting factory, the reserve",
+    "placeholder and every ProxyAdmin. A transfer to a Safe and the Governance handoff are planned and",
+    "not done."
+   ]
+  },
+  "clarkeHandoff": {
+   "file": "clarke/README.md",
+   "file_sha256": "f92cc0d60de277fac49e2599b15764f6c88719b8b9925ad913b1b00bf3a769a5",
+   "lines": "72-72",
+   "text": [
+    "| Governance | deployed, production windows; `genesisGES` 1,764,000 GEN; handoff not before epoch 5 |"
+   ]
+  },
+  "electionSucceededTransient": {
+   "file": "src/lib/governance.test.ts",
+   "file_sha256": "3e60e1c6796356d72ecef4031713fec311adece46a25c279fcf448c656420a48",
+   "lines": "68-81",
+   "text": [
+    "",
+    "  it('pins the election enums, which state() and ElectionStarted index into', () => {",
+    "    // Scheduled is declared but state() never returns it, so index 1 is the",
+    "    // first state actually observable \u2014 an off-by-one here mislabels everything.",
+    "    expect(ELECTION_STATE_NAMES[0]).toBe('Scheduled')",
+    "    expect(ELECTION_STATE_NAMES[1]).toBe('Nomination')",
+    "    expect(ELECTION_STATE_NAMES[4]).toBe('Succeeded')",
+    "    expect(ELECTION_STATE_NAMES[6]).toBe('Settled')",
+    "    expect(ELECTION_KIND_NAMES[0]).toBe('Bootstrap')",
+    "    expect(ELECTION_KIND_NAMES[4]).toBe('Runoff')",
+    "    // Succeeded is transient and can still fail at settle, so its next action",
+    "    // must not read as \"won\"",
+    "    expect(electionNextAction(4)).toMatch(/settle/i)",
+    "    expect(electionNextAction(5)).toMatch(/quorum/i)"
+   ]
+  },
+  "executeCatchesFailure": {
+   "file": "src/components/TransactionButton.tsx",
+   "file_sha256": "030cd678bf2a593cdc52432f740b967f7c4c275d45eebf373d8be0b43af3573a",
+   "lines": "19-28",
+   "text": [
+    "  /**",
+    "   * Send with an explicit gas limit well above the node's estimate. Needed for",
+    "   * calls that CATCH their own failure \u2014 GovernanceVoting.execute runs the",
+    "   * operation batch in a self-call and records a failure instead of",
+    "   * reverting \u2014 because eth_estimateGas then finds the smallest gas at which",
+    "   * the outer call survives, which is exactly the gas at which the inner",
+    "   * batch runs out and is caught. Sent that way, the proposal reads",
+    "   * ProposalExecutionFailed and stays Queued. Seen on gov3 proposal 7.",
+    "   */",
+    "  gasHeadroom?: boolean"
+   ]
+  },
+  "freezeBudgetHint": {
+   "file": "src/pages/CouncilPage.tsx",
+   "file_sha256": "c95c9448528c1247be2f574267e382c96eb9939a0daddcbc1b59b5e66ce6ef10",
+   "lines": "32-33",
+   "text": [
+    "  freezeBudget:",
+    "    'Freezing spends from a rolling allowance. Once it is exhausted a freeze is capped short regardless of the per-freeze cap, which is what stops the clock being held stopped indefinitely.',"
+   ]
+  },
+  "lifecycleTimeline": {
+   "file": "src/pages/ProposalPage.tsx",
+   "file_sha256": "660fc282d95b396c75c7de137804ca71a181a20da8e6b342443c4738ad7518de",
+   "lines": "60-92",
+   "text": [
+    "",
+    "function Lifecycle({ state, creationTime, voteStart, voteEnd, eta, deadline, requiresRiskReview, hasL1, rules, postVote }: { state: number; creationTime: number; voteStart: bigint; voteEnd: bigint; eta: bigint; deadline: bigint; requiresRiskReview: boolean; hasL1: boolean; rules: ProposalSummary['rules']; postVote: ProposalSummary['postVote'] }) {",
+    "  // vetoClose = voteEnd + the window in force; the two-member extension",
+    "  // (\u00a75.5 rule 1) swaps in extendedVetoWindow, so read the flag rather than",
+    "  // assuming. Both later deadlines hang off this instant.",
+    "  const vetoClose = voteEnd + BigInt(postVote.vetoExtended ? rules.extendedVetoWindow : rules.vetoWindow)",
+    "  // Approval offsets are unfrozen seconds from creation; both bodies may",
+    "  // approve, and the FIRST one sets the eta, so report whichever landed.",
+    "  const approvedAt = (offset: number) => formatDate(BigInt(creationTime) + BigInt(offset))",
+    "  const riskReviewStatus = postVote.scApprovedAtOffset !== 0",
+    "    ? `Approved by the Security Council ${approvedAt(postVote.scApprovedAtOffset)}`",
+    "    : postVote.glfApprovedAtOffset !== 0",
+    "      ? `Approved by the GLF signer ${approvedAt(postVote.glfApprovedAtOffset)}`",
+    "      : `Approve before ${formatDate(vetoClose + BigInt(rules.reviewWindow))} or the proposal expires`",
+    "  const steps = [",
+    "    { label: 'Created & preparation', when: `Voting opens ${formatDate(voteStart)}`, done: state > 0, current: state === 0 },",
+    "    { label: 'Active voting', when: `Deadline ${formatDate(voteEnd)}`, done: state > 1, current: state === 1 },",
+    "    { label: 'Vote outcome', when: state === 2 ? 'Defeated \u2014 see passage rules' : 'Succeeded after settlement', done: state >= 3 && state !== 13, current: state === 2 || state === 3 || state === 13 },",
+    "    { label: 'GLF veto window', when: `Closes ${formatDate(vetoClose)}${postVote.vetoExtended ? ' (extended)' : ''}`, done: state > 4 && state !== 5, current: state === 4 || state === 5 },",
+    "    // Risk Review is not open-ended: _postVoteState expires the proposal at",
+    "    // anchor + reviewWindow if neither body has approved, so the deadline",
+    "    // belongs on the step that is waiting for a human.",
+    "    // Once a body has approved, the expiry warning is not just redundant but",
+    "    // wrong \u2014 nothing expires any more, and it repeats the ETA shown below it",
+    "    // for a different reason. Report WHO approved instead; the deadline only",
+    "    // belongs on a step still waiting for someone.",
+    "    ...(requiresRiskReview ? [{ label: 'Risk Review', when: riskReviewStatus, done: state > 6 && state !== 5, current: state === 6 }] : []),",
+    "    { label: 'Class timelock', when: eta ? `Execution ETA ${formatDate(eta)}` : 'ETA is set during settlement', done: state > 7 && state !== 11, current: state === 7 },",
+    "    { label: 'Execution window', when: deadline ? `Expires ${formatDate(deadline)}` : 'Permissionless after timelock', done: state === 9, current: state === 8 || state === 10 || state === 11 },",
+    "    ...(hasL1 ? [{ label: 'L2 \u2192 L1 execution leg', when: 'Bridge message, L1 timelock, execution, cancellation, and expiry are verified from the deployed bridge', done: state === 9, current: state === 8 || state === 10 }] : []),",
+    "  ]",
+    "  return <ol className=\"timeline\">{steps.map((step) => <li className={step.current ? 'current' : step.done ? 'done' : ''} key={step.label}><span>{step.done ? <Check size={14} /> : <Circle size={14} />}</span><div><b>{step.label}</b><small>{step.when}</small></div></li>)}</ol>",
+    "}"
+   ]
+  },
+  "maintenanceNote": {
+   "file": "src/pages/CouncilPage.tsx",
+   "file_sha256": "c95c9448528c1247be2f574267e382c96eb9939a0daddcbc1b59b5e66ce6ef10",
+   "lines": "311-313",
+   "text": [
+    "        {freeze.maintenanceActive && <div className=\"role-note\"><AlertTriangle size={18} /><p><b>Ledger maintenance</b>",
+    "          Maintenance is a voting-power ledger state, not a council freeze. Governance timing is stopped, and the",
+    "          ledger is intentionally out of sync with staking while it lasts.</p></div>}"
+   ]
+  },
+  "proposalButtons": {
+   "file": "src/pages/ProposalPage.tsx",
+   "file_sha256": "660fc282d95b396c75c7de137804ca71a181a20da8e6b342443c4738ad7518de",
+   "lines": "224-226",
+   "text": [
+    "        {(proposal.state === 2 || proposal.state === 3) && <TransactionButton address={voting} functionName=\"settle\" args={[id]} onConfirmed={refresh}>Settle proposal</TransactionButton>}",
+    "        {(proposal.state === 8 || (proposal.state === 10 && proposal.core.retryAllowed)) && <TransactionButton address={voting} functionName=\"execute\" args={[id]} gasHeadroom onConfirmed={refresh}>{proposal.state === 10 ? 'Retry execution' : 'Execute proposal'}</TransactionButton>}",
+    "        {proposal.state === 11 && <TransactionButton address={voting} functionName=\"expire\" args={[id]} onConfirmed={refresh}>Record expiry</TransactionButton>}"
+   ]
+  },
+  "proposalNextAction": {
+   "file": "src/lib/governance.ts",
+   "file_sha256": "38fc4ef710bec5f9fd71c7f7e6106206b9db396fb47d9d1c9407061a4b7ef79f",
+   "lines": "785-793",
+   "text": [
+    "export function proposalNextAction(state: number, retryAllowed = false): string {",
+    "  return [",
+    "    'Wait for voting to open', 'Vote before the deadline', 'Settle the defeated proposal',",
+    "    'Settle and enter post-vote review', 'GLF may veto or extend the window', 'No further action',",
+    "    'Security Council / GLF risk review', 'Wait for the class timelock', 'Execute permissionlessly',",
+    "    'No further action', retryAllowed ? 'Retry execution' : 'No further action', 'Expire permissionlessly',",
+    "    'No further action', 'No further action',",
+    "  ][state] ?? 'Inspect contract state'",
+    "}"
+   ]
+  },
+  "readmeCouncilTargets": {
+   "file": "README.md",
+   "file_sha256": "5b330f4f2c6cb547cf419e959e90b96d2e9f5b6d0f81c23ac6ef2b756df19144",
+   "lines": "25-31",
+   "text": [
+    "- The proposal an action targets is picked from the ones it can legally target \u2014 `DesignateSpam` and `RaiseClass` list Pending proposals, `VoidProposal` lists Active, `RiskReview` lists Risk Review and Timelock. Three of the four are enforced where the action *executes*, so an unfiltered pick would be approved by five members before reverting.",
+    "- `RaiseClass` computes its target classes from `classParams`, `isAtLeastAsStrict` and a per-operation `isPermittedFor` check; ineligible classes are listed disabled with the reason.",
+    "- Execute is gated on a simulation. An approved action can already be dead \u2014 `DesignateSpam` needs the proposal Pending, and voting opening mid-approval kills it with no event \u2014 so the card says the action can no longer execute rather than offering a button that reverts.",
+    "- The action log names the proposal each action targets and lists every approver with the time their approval landed, derived from the block of each `CouncilActionApproved`. Where the deployment exposes `actionCount()`, the list is the contract's own and an open action bound to an older membership version is flagged stale instead of offering an Approve that would revert.",
+    "",
+    "**GLF actions on a proposal.** Approve Risk Review, veto with a ground and rationale, extend the veto window. The roles are read from `glfVetoSigner()` and `glfMembers()` where the deployment exposes them, and the signer is shown to every visitor. Where it does not, the account is probed by simulating the call: allowed gets the button alone, refused gets an explanation, and an unanswerable probe shows both \u2014 an RPC failure must never read as a denial.",
+    ""
+   ]
+  },
+  "readmeLifecycle": {
+   "file": "README.md",
+   "file_sha256": "5b330f4f2c6cb547cf419e959e90b96d2e9f5b6d0f81c23ac6ef2b756df19144",
+   "lines": "15-15",
+   "text": [
+    "- Inspect lifecycle, veto/Risk Review influence, timelock, execution window, and retry state."
+   ]
+  }
+ },
+ "genlayer-consensus-governance": {
+  "commit": "7267ca99752529753a4ddf503d0118563acee68d"
+ },
+ "genlayer-networks": {
+  "clarke_COMMIT": "02d00d1d0f1524d5622d93d6759968ee42460d18",
+  "commit": "f1f0c92ab7503eb127c1b55d8e300359a08a9242"
+ }
+}
