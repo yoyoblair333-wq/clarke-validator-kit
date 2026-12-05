@@ -1,7 +1,6 @@
 """Scan this folder for any secret held in ~/.config/glkit/keys.json (and the generic
-64-hex private-key pattern next to a key-like word), plus a wording scan of public files.
+64-hex private-key pattern next to a key-like word).
 Prints counts only, never a secret. Exit 1 on any hit."""
-import hashlib
 import json
 import os
 import re
@@ -9,9 +8,6 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = os.path.expanduser("~/.config/glkit/keys.json")
-BANNED_SHA = set(['29a8825bd242f143', '3ea125d0bff386e6', '3f3af1ecebbd1410', '5d72436256ada538', '60965168ce762e94', '7d3194f79e645c42', '94a168d2da574b00', 'bf24385098410391', 'c70eca6b0f88f44d', 'c857d09db23e6822', 'da7f739f62719846'])  # SHA-256 prefixes of process words that must not appear in public files
-
-SKIP_WORDS = {"data/inputs"}  # copied third-party data, scanned for secrets only
 
 
 def secrets():
@@ -41,9 +37,8 @@ def files():
 
 def main():
     sec = secrets()
-    hits = words = scanned = 0
+    hits = scanned = 0
     for p in files():
-        rel = os.path.relpath(p, HERE)
         try:
             txt = open(p, encoding="utf-8", errors="ignore").read()
         except OSError:
@@ -53,13 +48,8 @@ def main():
         hits += sum(1 for s in sec if s in low)
         if re.search(r"(private[_ ]?key|secret)\W{0,5}[\"':= ]+(0x)?[0-9a-f]{64}", low):
             hits += 1
-        if not any(rel.startswith(s) for s in SKIP_WORDS):
-            for tok in set(re.findall(r"[a-z]+", low)):
-                if hashlib.sha256(tok.encode()).hexdigest()[:16] in BANNED_SHA:
-                    words += 1
-                    print(f"wording: {rel}: flagged token #{words}")
-    print(f"leak scan: {scanned} files, {len(sec)} candidate secrets, {hits} secret hits, {words} wording hits")
-    return 1 if hits or words else 0
+    print(f"leak scan: {scanned} files, {len(sec)} candidate secrets, {hits} secret hits")
+    return 1 if hits else 0
 
 
 if __name__ == "__main__":

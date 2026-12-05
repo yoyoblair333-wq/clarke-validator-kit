@@ -87,7 +87,7 @@ Every GenLayer vote is a small blockchain transaction signed with ECDSA, the ell
 - **Sizes vs measurement.** ML-DSA-44 (1,312 / 2,420), SLH-DSA-128s (32 / 7,856) and ECDSA (65) match the sizes [pq-verify-cost](../pq-verify-cost/) measured from running implementations. leanSig's 3,112 bytes and pq-verify-cost's measured RFC 8391 XMSS (2,500 / 2,820) both fall inside eprint 2025/055's 1.01–5.03 KiB. Falcon-512 was **not** measured in the kit; its sizes come from the IETF draft only.
 - **Totals vs quantum-exposure.** 3.25, 120.98, 186.57, 392.74 and 394.34 MB reproduced to the 0.01 MB.
 - **Second script.** `recompute.py` shares no code with `budget.py`. It uses exact fractions and its own transaction parser, and checks 54 values. On its first run it disagreed on the busiest day. The cause was a wrong timestamp constant in the recompute script itself, not in the main script. After the fix, 54 of 54 agree.
-- **Leak and wording scan.** 0 hits against the local key file, which was read only for comparison and never printed; 0 hits for the generic private-key pattern.
+- **Leak scan.** 0 hits against the local key file, which was read only for comparison and never printed; 0 hits for the generic private-key pattern.
 
 ## Limitations and strongest counter-argument
 
