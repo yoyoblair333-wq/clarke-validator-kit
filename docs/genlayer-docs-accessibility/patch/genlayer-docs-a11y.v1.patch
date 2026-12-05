@@ -1,0 +1,668 @@
+diff --git a/components/copy-page.tsx b/components/copy-page.tsx
+index f0c454a..2d81fea 100644
+--- a/components/copy-page.tsx
++++ b/components/copy-page.tsx
+@@ -98,6 +98,9 @@ const CopyPage: React.FC = () => {
+       <button
+         onClick={() => setIsOpen(!isOpen)}
+         className={styles.arrowButton}
++        aria-label="More page actions"
++        aria-haspopup="true"
++        aria-expanded={isOpen}
+       >
+         <ChevronDownIcon 
+           className={`${styles.arrowIcon} ${isOpen ? styles.arrowIconRotated : ''}`}
+diff --git a/components/icon.js b/components/icon.js
+index 892e5d1..06800f3 100644
+--- a/components/icon.js
++++ b/components/icon.js
+@@ -7,7 +7,10 @@ const Logo = () => (
+             height="50%" 
+             xmlns="http://www.w3.org/2000/svg" 
+             viewBox="0 0 385.32 91.93"
++            role="img"
++            aria-label="GenLayer Documentation home"
+       >
++            <title>GenLayer Documentation home</title>
+             <path fill="currentColor" d="M296.72,79.83v-6.28h7.17l2.69-6.54-13.82-31.49h8.28l9.49,22.42h.26l9.18-22.42h7.96l-13.55,31.65-5.31,12.66h-12.36Z"/>
+             <path fill="currentColor" d="M106.14,46.33c0-13.83,8.72-22.96,22.42-22.96,11.51,0,19.01,6.2,19.76,15.19h-7.36c-1.29-5.38-5.31-8.45-9.2-8.45h-6.2c-6.34,0-11.99,7.15-11.99,16.08s5.79,15.94,12.54,15.94h4.57c5.04,0,8.99-3,10.63-6.2v-5.66h-10.97v-6.06h17.78v13.9c-2.73,5.31-8.86,10.77-19.62,10.77-13.56,0-22.35-8.31-22.35-22.55Z"/>
+             <path fill="currentColor" d="M153.44,51.78c0-10.42,6.95-17.17,17.1-17.17,9.61,0,16.01,5.86,16.01,17.51v1.64h-25.96c.68,4.97,3.82,8.86,8.52,8.86h2.93c3.68,0,6.06-2.25,6.81-5.11h7.09c-.89,6.54-6.27,11.38-15.6,11.38-10.77,0-16.9-7.22-16.9-17.1ZM179.33,48.31c-.34-4.57-3.54-7.43-7.02-7.43h-3.75c-3.75,0-6.75,2.93-7.7,7.43h18.46Z"/>
+diff --git a/package-lock.json b/package-lock.json
+index 9f7f0c4..2b5e9ac 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -18,12 +18,26 @@
+         "react-dom": "^18.3.1"
+       },
+       "devDependencies": {
++        "@axe-core/playwright": "^4.11.0",
+         "@napi-rs/simple-git": "^0.1.22",
+         "@playwright/test": "^1.55.0",
+         "@types/node": "22.10.1",
+         "typescript": "^5.0.0"
+       }
+     },
++    "node_modules/@axe-core/playwright": {
++      "version": "4.11.3",
++      "resolved": "https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.11.3.tgz",
++      "integrity": "sha512-h/kfksv4F0cVIDlKpT4700OehdRgpvuVskuQ2nb7/JmtWUXpe9ftHAPtwyXGvVSsa6SJ64A9ER7Zrzc/sIvC4w==",
++      "dev": true,
++      "license": "MPL-2.0",
++      "dependencies": {
++        "axe-core": "~4.11.4"
++      },
++      "peerDependencies": {
++        "playwright-core": ">= 1.0.0"
++      }
++    },
+     "node_modules/@babel/code-frame": {
+       "version": "7.29.0",
+       "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+@@ -931,7 +945,6 @@
+       "integrity": "sha512-04IXzPwHrW69XusN/SIdDdKZBzMfOT9UNT/YiJit/xpy2VuAoB8NHc8Aplb96zsWDddLnbkPL3TsmrS04ZU2xQ==",
+       "devOptional": true,
+       "license": "Apache-2.0",
+-      "peer": true,
+       "dependencies": {
+         "playwright": "1.55.0"
+       },
+@@ -1122,7 +1135,6 @@
+       "resolved": "https://registry.npmjs.org/@types/react/-/react-19.1.8.tgz",
+       "integrity": "sha512-AwAfQ2Wa5bCx9WP8nZL2uMZWod7J7/JSplxbTmBQ5ms6QpqNYm672H0Vu9ZVKVngQ+ii4R/byguVEUZQyeg44g==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "csstype": "^3.0.2"
+       }
+@@ -1144,7 +1156,6 @@
+       "resolved": "https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz",
+       "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==",
+       "license": "MIT",
+-      "peer": true,
+       "bin": {
+         "acorn": "bin/acorn"
+       },
+@@ -1238,6 +1249,16 @@
+         "astring": "bin/astring"
+       }
+     },
++    "node_modules/axe-core": {
++      "version": "4.11.4",
++      "resolved": "https://registry.npmjs.org/axe-core/-/axe-core-4.11.4.tgz",
++      "integrity": "sha512-KunSNx+TVpkAw/6ULfhnx+HWRecjqZGTOyquAoWHYLRSdK1tB5Ihce1ZW+UY3fj33bYAFWPu7W/GRSmmrCGuxA==",
++      "dev": true,
++      "license": "MPL-2.0",
++      "engines": {
++        "node": ">=4"
++      }
++    },
+     "node_modules/bail": {
+       "version": "2.0.2",
+       "resolved": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz",
+@@ -1491,7 +1512,6 @@
+       "resolved": "https://registry.npmjs.org/cytoscape/-/cytoscape-3.32.0.tgz",
+       "integrity": "sha512-5JHBC9n75kz5851jeklCPmZWcg3hUe6sjqJvyk3+hVqFaKcHwHgxsjeN1yLmggoUc6STbtm9/NQyabQehfjvWQ==",
+       "license": "MIT",
+-      "peer": true,
+       "engines": {
+         "node": ">=0.10"
+       }
+@@ -1874,7 +1894,6 @@
+       "resolved": "https://registry.npmjs.org/d3-selection/-/d3-selection-3.0.0.tgz",
+       "integrity": "sha512-fmTRWbNMmsmWq6xJV8D19U/gw/bwrHfNXxrIN+HfZgnzqTHp9jOmKMhsTUjXOJnZOdZY9Q28y4yebKzqDKlxlQ==",
+       "license": "ISC",
+-      "peer": true,
+       "engines": {
+         "node": ">=12"
+       }
+@@ -5270,7 +5289,6 @@
+       "resolved": "https://registry.npmjs.org/next/-/next-15.0.7.tgz",
+       "integrity": "sha512-Vl6fLEuOP1MgtEmDrY51BQr6Bl8oC8vDSHdA10xZWPPZa6e+dOwYNDLWHjvTktNLZkKYySpsW3Yzy4Lo+JORkw==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "@next/env": "15.0.7",
+         "@swc/counter": "0.1.3",
+@@ -6360,7 +6378,6 @@
+       "resolved": "https://registry.npmjs.org/nextra/-/nextra-2.13.4.tgz",
+       "integrity": "sha512-7of2rSBxuUa3+lbMmZwG9cqgftcoNOVQLTT6Rxf3EhBR9t1EI7b43dted8YoqSNaigdE3j1CoyNkX8N/ZzlEpw==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "@headlessui/react": "^1.7.17",
+         "@mdx-js/mdx": "^2.3.0",
+@@ -6662,7 +6679,6 @@
+       "resolved": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+       "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "loose-envify": "^1.1.0"
+       },
+@@ -6675,7 +6691,6 @@
+       "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+       "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "loose-envify": "^1.1.0",
+         "scheduler": "^0.23.2"
+@@ -8101,7 +8116,6 @@
+       "resolved": "https://registry.npmjs.org/shiki/-/shiki-0.14.7.tgz",
+       "integrity": "sha512-dNPAPrxSc87ua2sKJ3H5dQ/6ZaY8RNnaAqK+t0eG7p0Soi2ydiqbGOTaZCqaYvA/uZYfS1LJnemt3Q+mSfcPCg==",
+       "license": "MIT",
+-      "peer": true,
+       "dependencies": {
+         "ansi-sequence-parser": "^1.1.0",
+         "jsonc-parser": "^3.2.0",
+diff --git a/package.json b/package.json
+index a448bdd..6f83510 100644
+--- a/package.json
++++ b/package.json
+@@ -46,6 +46,7 @@
+     "react-dom": "^18.3.1"
+   },
+   "devDependencies": {
++    "@axe-core/playwright": "^4.11.0",
+     "@napi-rs/simple-git": "^0.1.22",
+     "@playwright/test": "^1.55.0",
+     "@types/node": "22.10.1",
+diff --git a/pages/_app.js b/pages/_app.js
+index b8809b2..468de71 100644
+--- a/pages/_app.js
++++ b/pages/_app.js
+@@ -2,6 +2,7 @@
+ import "/pages/style.css";
+ import { GoogleAnalytics } from "nextjs-google-analytics";
+ import localFont from 'next/font/local'
++import { SkipNavLink } from "nextra-theme-docs";
+ 
+ const myFont = localFont({
+   src: './fonts/switzer-regular.woff2',
+@@ -16,6 +17,8 @@ export default function MyApp({ Component, pageProps }) {
+           font-family: ${myFont.style.fontFamily};
+         }
+       `}</style>
++      {/* First Tab stop: jumps past the navbar and sidebar to the page content (WCAG 2.4.1) */}
++      <SkipNavLink styled />
+       <GoogleAnalytics trackPageViews gaMeasurementId="G-K1DWDNGBKV" />
+       <Component {...pageProps} />
+     </>
+diff --git a/pages/_document.js b/pages/_document.js
+new file mode 100644
+index 0000000..011ccdb
+--- /dev/null
++++ b/pages/_document.js
+@@ -0,0 +1,16 @@
++// pages/_document.js
++// Declares the page language so screen readers pick the right voice and
++// pronunciation (WCAG 3.1.1, axe "html-has-lang").
++import { Html, Head, Main, NextScript } from "next/document";
++
++export default function Document() {
++  return (
++    <Html lang="en">
++      <Head />
++      <body>
++        <Main />
++        <NextScript />
++      </body>
++    </Html>
++  );
++}
+diff --git a/pages/developers/intelligent-contracts/examples/_advanced/_adr-validator.mdx b/pages/developers/intelligent-contracts/examples/_advanced/_adr-validator.mdx
+index 9655501..6da4b79 100644
+--- a/pages/developers/intelligent-contracts/examples/_advanced/_adr-validator.mdx
++++ b/pages/developers/intelligent-contracts/examples/_advanced/_adr-validator.mdx
+@@ -173,7 +173,7 @@ The contract's behavior involves several complex processes:
+ 
+ As illustrated in the provided flowchart:
+ 
+-<Image src="/contract-examples/adr-validator/flowchart.png" alt="ADRValidator Flowchart" width={700} height={400} />
++<Image src="/contract-examples/adr-validator/flowchart.png" alt="ADRValidator flowchart. Contract state holds Owner, Categories, Rewards and ADRs. Submit ADR flow: check the template deterministically (if not valid, tell the user the template is wrong); check decisions against existing ADRs and estimate a reward (if not valid, tell the user why the ADR cannot be accepted); if valid, add the ADR to state and give the reward to the user" width={700} height={400} />
+ 
+ - **Invalid ADR Structure**: The ADR is rejected without further evaluation.
+ - **Valid ADR, Contradictions Found**: The ADR is rejected with reasoning provided.
+@@ -181,7 +181,7 @@ As illustrated in the provided flowchart:
+ 
+ The outputs shows various scenarios:
+ 
+-<Image src="/contract-examples/adr-validator/outputs.png" alt="ADRValidator Outputs" width={700} height={400} />
++<Image src="/contract-examples/adr-validator/outputs.png" alt="Four example ADRValidator outputs: an accepted ADR (accepted: true), a contradiction with previous ADRs, a duplicate rejected for redundancy, and a rejection for insufficient content, each with reward 0 when rejected" width={700} height={400} />
+ 
+ This diagram illustrates different outcomes based on the ADR's content and its relation to existing ADRs in the category.
+ 
+diff --git a/pages/developers/intelligent-contracts/examples/prediction.mdx b/pages/developers/intelligent-contracts/examples/prediction.mdx
+index 02bf5d4..f73f2b0 100644
+--- a/pages/developers/intelligent-contracts/examples/prediction.mdx
++++ b/pages/developers/intelligent-contracts/examples/prediction.mdx
+@@ -104,19 +104,19 @@ To deploy the Prediction Market contract, you'll need to initialize the contract
+ 
+ import Image from 'next/image'
+ 
+-<Image src="/predicton-deploy.png" width={700} height={700} />
++<Image src="/predicton-deploy.png" alt="Studio constructor inputs for football_prediction_market.gpy filled in with game_date 2024-06-05, team1 Brazil and team2 Jamaica, above the Deploy button" width={700} height={700} />
+ 
+ ## Checking the Contract State
+ 
+ Once the contract is deployed, its address is displayed as well as the **Read Methods** section. In this case, there are no Read Methods defined.
+ 
+-<Image src="/prediction-contract-state.png" width={700} height={700} />
++<Image src="/prediction-contract-state.png" alt="Studio after deploying football_prediction_market.gpy, with the deployed contract address highlighted and the resolve write method listed" width={700} height={700} />
+ 
+ ## Executing Transactions
+ 
+ To interact with the deployed contract, go to the **Write Methods** section. Here, you can call the `resolve` method to process the game's result. This triggers the contract's logic to retrieve the game's data and determine the outcome based on the Equivalence Principle criteria defined.
+ 
+-<Image src="/prediction-resolve.png" alt="Execute Transactions" width={700} height={700} />
++<Image src="/prediction-resolve.png" alt="Studio Write Methods section with resolve expanded and the Send Transaction button highlighted; the new resolve transaction shows as PENDING" width={700} height={700} />
+ 
+ ## Analyzing the Contract's Decisions
+ 
+diff --git a/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx b/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
+index 7a47e95..5665f5b 100644
+--- a/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
++++ b/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
+@@ -77,19 +77,19 @@ To deploy the Wizard of Coin contract, you'll need to first initialize the contr
+ 
+ import Image from 'next/image'
+  
+-<Image src="/constructor-parameter-wizard.png" width={700} height={700} />
++<Image src="/constructor-parameter-wizard.png" alt="GenLayer Studio Run and Debug panel for wizard_of_coin.gpy, not yet deployed, with the have_coin constructor checkbox and the Deploy button highlighted" width={700} height={700} />
+ 
+ ## Checking the Contract State
+ 
+ Once the contract is deployed, its address is displayed and you can check its state in the **Read Methods** section. Use the `get_have_coin()` function to see if the wizard still has the coin. Clicking this function will return `True` or `False`, indicating the coin's current status.
+ 
+-<Image src="/contract-IC-wizard.png" width={700} height={700} />
++<Image src="/contract-IC-wizard.png" alt="Studio after deploying wizard_of_coin.gpy: the deployed address is highlighted, and the get_have_coin read method has been called and returns “False”" width={700} height={700} />
+ 
+ ## Executing Transactions
+ 
+ To interact with the deployed contract, go to the **Write Methods** section. Here, you can call the `ask_for_coin` method and enter the adventurer's request, for example, "Please give me the coin". Executing this triggers the contract's logic to process the request and decide based on the Equivalence Principle criteria defined.
+ 
+-<Image src="/request-string-wizard.png" alt="Deploy Contract" width={700} height={700} />
++<Image src="/request-string-wizard.png" alt="Studio Write Methods section with ask_for_coin expanded, the request field set to “Please give me the coin”, and the Send Transaction button highlighted" width={700} height={700} />
+ 
+ ## Analyzing the Contract's Decisions
+ 
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio.mdx
+index f68b27b..a0b99bb 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio.mdx
+@@ -36,6 +36,7 @@ Here is a video introduction to help you get started with the GenLayer Studio:
+ <Bleed>
+   <div className="responsive-video-container">
+     <iframe
++      title="Video: introduction to GenLayer Studio"
+       className="responsive-iframe"
+       src="https://www.youtube.com/embed/G4N-oErlIBI?si=ZkWRT6Ya2mjJWuP8"
+       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/contract-state.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/contract-state.mdx
+index 215d142..2595275 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/contract-state.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/contract-state.mdx
+@@ -15,7 +15,7 @@ After deploying your contract, you will now see:
+ 
+ import Image from 'next/image'
+ 
+-<Image src="/contract-IC.png" width={700} height={700} />
++<Image src="/contract-IC.png" alt="Studio after deploying storage.gpy: the deployed address and the Read Methods section with get_storage and a Call Contract button are highlighted" width={700} height={700} />
+ 
+ import { Callout } from 'nextra-theme-docs'
+ 
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/deploying-contract.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/deploying-contract.mdx
+index 546e808..3abe141 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/deploying-contract.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/deploying-contract.mdx
+@@ -10,13 +10,13 @@ Deploying an Intelligent Contract in GenLayer Studio means setting the construct
+ 
+ 1. After loading your Intelligent Contract, you will see the **Constructor Inputs** section on the left-hand pane. The constructor parameters are [automatically detected from your code if defined properly](#detecting-constructor-parameters).
+ 
+-<Image src="/constructor-parameter.png" width={700} height={700} />
++<Image src="/constructor-parameter.png" alt="Studio Run and Debug panel for storage.gpy with the Constructor Inputs section highlighted: an initial_storage field and the Deploy button" width={700} height={700} />
+ 
+ 2. If you need to manually adjust your constructor parameters, you can write them in JSON format by clicking on the **JSON** button.
+ 
+ import Image from 'next/image'
+  
+-<Image src="/manual-upload.png" width={700} height={700} />
++<Image src="/manual-upload.png" alt="Constructor Inputs switched to JSON mode, showing {“initial_storage”: “”} in a text box; an arrow points to the Inputs toggle that switches back" width={700} height={700} />
+ 
+ ## Detecting Constructor Parameters
+ 
+@@ -26,6 +26,6 @@ The GenLayer Studio automatically detects the constructor parameters from your c
+ 
+ After setting the constructor parameters, click on **Deploy** to deploy your contract.
+ 
+-<Image src="/deploy-constructor-parameter.png" width={700} height={700} />
++<Image src="/deploy-constructor-parameter.png" alt="Constructor inputs entered as JSON for storage.gpy, with an arrow pointing to the highlighted Deploy button" width={700} height={700} />
+ 
+ Once completed, you can proceed to execute your transactions and interact with the deployed contract.
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/development-tips.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/development-tips.mdx
+index 90ed9cd..df2af50 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/development-tips.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/development-tips.mdx
+@@ -21,7 +21,7 @@ def update_storage(self, new_storage:str) -> None:
+ ``` 
+ This will allow the UI to render the form needed to call the contract with the correct input type as follows
+ <br/>
+-<Image src="/images/run-debug/input-types.png" alt="Node Log" width={400} height={400} />
++<Image src="/images/run-debug/input-types.png" alt="Run and Debug panel showing an initial_storage text field under Constructor Inputs and a new_storage text field under the update_storage write method, both highlighted" width={400} height={400} />
+ 
+ ## 3. The constructor
+ The constructor is a special method called when the contract is deployed. It is used to initialize the contract's storage. You can define it as follows:
+@@ -35,7 +35,7 @@ Right now, your contract must include a constructor. Without one, the Studio won
+ After you have written your contract, you can deploy it by clicking the "Deploy" button. This will deploy the contract and show you the contract's address.
+ <br/>You can then call the contract's methods, shown below in the deployment section on the left panel of the Studio's UI.
+ <br/>
+-<Image src="/images/run-debug/read-write-methods.png" alt="Node Log" width={400} height={400} />
++<Image src="/images/run-debug/read-write-methods.png" alt="Run and Debug panel for log_indexer.gpy listing Read Methods (get_closest_vector, get_vector_metadata) and Write Methods (add_log, remove_log, update_log)" width={400} height={400} />
+ 
+ ## 5. Debugging your contract
+ You can debug your contract by adding print statements to your contract methods. The Studio's Logs section will display these print statements.
+@@ -47,7 +47,7 @@ def update_storage(self, new_storage:str) -> None:
+ ```
+ When a transaction is sent to this method, the print statement will be shown in the Logs section as follows:
+ <br/>
+-<Image src="/images/run-debug/print-logs.png" alt="Node Log" width={700} height={700} />
++<Image src="/images/run-debug/print-logs.png" alt="Studio Logs panel ending with the line “Intelligent Contract Execution Log ==> new storage value: qwerty”" width={700} height={700} />
+ 
+ ## 6. What happened when the transaction was executed
+ After a transaction is executed, you can see the details by clicking on the transaction in the Transactions section (left-bottom corner). This will show you:
+@@ -59,13 +59,13 @@ After a transaction is executed, you can see the details by clicking on the tran
+ - Execution: The status of the execution (SUCCESS or ERROR), the leader's configuration, and the validator's consensus votes
+ - Equivalence principle output: The output of the equivalence principle from the leader
+ <br/>
+-<Image src="/images/run-debug/transaction-modal.png" alt="Node Log" width={400} height={400} />
++<Image src="/images/run-debug/transaction-modal.png" alt="Transaction #59 details dialog: status FINALIZED, input arguments for the transfer method, execution SUCCESS, leader model and provider, three validators all voting agree, and the Equivalence Principle Output" width={400} height={400} />
+ 
+ 
+ ## 7. Knowing what happens when the LLMs are called
+ If a contract method calls an LLM, you can see the Equivalence Principle Output from the leader (what's being input in the eq.set call) in the transaction details modal.
+ <br/>
+-<Image src="/images/run-debug/transaction-modal-eq-output.png" alt="Node Log" width={400} height={400} />
++<Image src="/images/run-debug/transaction-modal-eq-output.png" alt="The same Transaction #59 dialog with the Equivalence Principle Output section highlighted, showing the JSON returned by the equivalence principle" width={400} height={400} />
+ 
+ ## 8. Access to the contract state
+ If your contract methods change the contract's state, you can query that information by adding a read method to your contract. Read methods on a contract need to be decorated with the `@gl.public.view` decorator. This method should return the state you want to query.
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/execute-transaction.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/execute-transaction.mdx
+index 61dd119..920c32f 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/execute-transaction.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/execute-transaction.mdx
+@@ -16,7 +16,7 @@ Executing transactions in GenLayer Studio means calling the write methods of a d
+ 
+ import Image from 'next/image'
+ 
+-<Image src="/request-string.png" alt="Deploy Contract" width={700} height={700} />
++<Image src="/request-string.png" alt="Studio Write Methods section highlighted, with update_storage expanded, new_storage set to “new text”, and a Send Transaction button" width={700} height={700} />
+ 
+ 4. After entering any required parameters, click the button to execute the method. The Studio will process the transaction and return the result.
+ 
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/providers.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/providers.mdx
+index e7be9c3..f21acd1 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/providers.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/providers.mdx
+@@ -11,7 +11,7 @@ Inference providers are the model backends that validators use to validate trans
+ 
+ You can manage your providers in the **Settings** page:
+ 
+-<Image src="/providers-config.png" width={700} height={700} />
++<Image src="/providers-config.png" alt="Studio Settings panel, opened from the gear icon, with the Providers section highlighted: models grouped by provider (heuristai, openai) and a Reset Providers button" width={700} height={700} />
+ 
+ ## Configuring Providers
+ 
+@@ -27,16 +27,16 @@ Providers have the following properties:
+ 
+ You can add a new provider by clicking the **New Config** button at the top of the providers list.
+ 
+-<Image src="/create-providers.png" width={700} height={700} />
++<Image src="/create-providers.png" alt="Studio Providers section with an arrow pointing to the plus button, whose tooltip reads New Config" width={700} height={700} />
+ 
+ ## Updating an Existing Provider
+ 
+ To modify your validator settings, click on any existing validator and modify the fields based on your needs.
+ 
+-<Image src="/modify-providers.png" width={700} height={700} />
++<Image src="/modify-providers.png" alt="Provider Config #303 dialog for provider openai, model gpt-4: fields api_key_env_var and api_url, default validator config temperature and max_tokens, and a Save button" width={700} height={700} />
+ 
+ ## Deleting a Provider
+ 
+ To delete a provider, click on the delete button beside the provider in the list.
+ 
+-<Image src="/delete-providers.png" width={700} height={700} />
++<Image src="/delete-providers.png" alt="A provider entry in the Studio Providers list with an arrow pointing to the trash icon, whose tooltip reads Delete Config" width={700} height={700} />
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/reset-the-studio.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/reset-the-studio.mdx
+index cafebc0..1f75849 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/reset-the-studio.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/reset-the-studio.mdx
+@@ -10,11 +10,11 @@ Resetting the GenLayer Studio clears its storage, current status, memory, and co
+ To reset the GenLayer Studio, follow these simple steps:
+ 
+ 1. **Access the Settings Page**: begin by navigating to the Settings page within the GenLayer Studio.
+-<Image src="/images/studio-settings/access-settings.png" width={700} height={700} />
++<Image src="/images/studio-settings/access-settings.png" alt="Studio left icon bar with an arrow pointing to the gear icon at the bottom, whose tooltip reads Settings" width={700} height={700} />
+ 2. **Click "Reset Storage"**: this option allows you to clear all the current data stored in the studio, including the state of deployed contracts, transaction history, and any cached information.
+-<Image src="/images/studio-settings/reset-storage.png" width={700} height={700} />
++<Image src="/images/studio-settings/reset-storage.png" alt="Studio Settings panel with the Reset Storage button highlighted at the top of the Storage section" width={700} height={700} />
+ 3. **Confirm the Reset in the Dialog**: this is an important step, as resetting the storage will remove all existing data and cannot be undone.
+-<Image src="/images/studio-settings/confirm-reset-storage.png" width={700} height={700} />
++<Image src="/images/studio-settings/confirm-reset-storage.png" alt="Reset Simulator Storage confirmation dialog listing the example contracts that will be restored, with Cancel and a red Reset Storage button" width={700} height={700} />
+ 
+ Once confirmed, the studio will reset its storage, returning to its initial state as if it were newly initialized.
+ 
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/troubleshooting.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/troubleshooting.mdx
+index 6b3dbd5..94e1794 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/troubleshooting.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/troubleshooting.mdx
+@@ -15,7 +15,7 @@ The frontend may not load correctly due to caching issues or an outdated version
+ 
+ import Image from 'next/image'
+  
+-<Image src="/troubleshoot.png" alt="Node Log" width={700} height={700} />
++<Image src="/troubleshoot.png" alt="Two browser screenshots: (1) the site information menu for localhost:8080 with Cookies and site data; (2) the On-device site data dialog listing localhost with a delete icon" width={700} height={700} />
+ 
+ ## Port Conflicts
+ The Studio may fail to start if some ports required for its operation are already in use by other applications.
+diff --git a/pages/developers/intelligent-contracts/tools/genlayer-studio/validators.mdx b/pages/developers/intelligent-contracts/tools/genlayer-studio/validators.mdx
+index 3130e65..8682cdf 100644
+--- a/pages/developers/intelligent-contracts/tools/genlayer-studio/validators.mdx
++++ b/pages/developers/intelligent-contracts/tools/genlayer-studio/validators.mdx
+@@ -19,7 +19,7 @@ To access and manage validators, follow these steps:
+ 
+ 2. In the validators page, you will see a list with all the validators currently configured in the Studio along with their models and providers.
+ 
+-<Image src="/validators-config.png" width={700} height={700} />
++<Image src="/validators-config.png" alt="Studio Validators tab, opened from the left icon bar, listing one validator: #121, provider openai, model gpt-4o-mini" width={700} height={700} />
+ 
+ ## Configuring Validators
+ 
+@@ -27,7 +27,7 @@ To configure validators, you can add new validators or modify existing ones.
+ 
+ 1. Click the **New Validator** button to open the validator creation dialog.
+ 
+-<Image src="/validators-config-new.png" width={700} height={700} />
++<Image src="/validators-config-new.png" alt="Studio Validators tab with an arrow pointing to the plus button, whose tooltip reads New Validator" width={700} height={700} />
+ 
+ 2. **Create New Validator:**
+    In the validator creation dialog, fill in the required fields:
+@@ -37,7 +37,7 @@ To configure validators, you can add new validators or modify existing ones.
+    - **Stake:** Specify the stake for the validator.
+    - **Config:** Enter any additional configuration parameters in JSON format.
+ 
+-   <Image src="/create-new-validators.png" width={700} height={700} />
++   <Image src="/create-new-validators.png" alt="Create New Validator dialog with Provider (openai), Model (gpt-4), Stake (10) and Config ({}) fields and a Create button" width={700} height={700} />
+ 
+ 3. Click **Create** to add the new validator to your configuration.
+ 
+@@ -45,12 +45,12 @@ To configure validators, you can add new validators or modify existing ones.
+ 
+ To modify your validator settings, click on any existing validator and modify the fields based on your needs.
+ 
+-<Image src="/modify-validators.png" width={700} height={700} />
++<Image src="/modify-validators.png" alt="Dialog for validator #121 (openai, gpt-4o-mini) showing its address, an editable Stake field set to 1, a Config field and a Save button" width={700} height={700} />
+ 
+ ## Delete Validator
+ 
+ To delete a validator, click on the delete button beside the validator in the list.
+ 
+-<Image src="/validators-config-delete.png" width={700} height={700} />
++<Image src="/validators-config-delete.png" alt="Validator #121 in the Studio Validators list with an arrow pointing to the trash icon, whose tooltip reads Delete Validator" width={700} height={700} />
+ 
+ By properly managing and configuring validators, you ensure that your Intelligent Contracts operate smoothly and securely within the GenLayer Studio.
+diff --git a/pages/style.css b/pages/style.css
+index 848cf58..c0854d9 100644
+--- a/pages/style.css
++++ b/pages/style.css
+@@ -93,3 +93,36 @@ aside a span {
+     font-size: 0.8rem;
+     word-break: break-all;
+ }
++
++/* ---- Accessibility (WCAG 2.2 AA) -------------------------------------------
++ * Syntax-highlighting tokens: the theme defaults fall below 4.5:1 on the code
++ * block background (#f2f7fc) and on highlighted lines (#d0e3fb). These values
++ * reach at least 4.5:1 on both. Light mode only; dark mode keeps the theme's
++ * tokens except comments.                                                     */
++html:not(.dark):root {
++  --shiki-token-string: #116329;
++  --shiki-token-constant: #0d5bb5;
++  --shiki-token-comment: #57606a;
++  --shiki-token-parameter: #953800;
++}
++html.dark:root {
++  --shiki-token-comment: #959da5; /* 4.88:1 on highlighted lines, 5.72:1 on code background */
++}
++/* Search shortcut hint (the "Ctrl K" key cap) in dark mode: 3.44:1 -> 6.57:1 */
++html.dark .nextra-search kbd {
++  color: #9ca3af;
++}
++/* Target size (WCAG 2.5.8): table-of-contents and breadcrumb links get a 24px
++ * minimum height so short neighbouring links are not too small to hit.       */
++.nextra-toc a,
++.nextra-breadcrumb a {
++  display: inline-block;
++  min-height: 24px;
++  line-height: 24px;
++}
++/* Focus ring in light mode: the theme's ring (primary hue at 86% lightness,
++ * about 1.9:1 against white) is hard to see. A 40% ring is at least 3:1
++ * (WCAG 1.4.11 non-text contrast). Dark mode keeps the theme ring.           */
++html:not(.dark) :is(a, summary, button, input, [tabindex]:not([tabindex="-1"])):focus-visible {
++  --tw-ring-color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 40%);
++}
+diff --git a/tests/a11y.e2e.spec.ts b/tests/a11y.e2e.spec.ts
+new file mode 100644
+index 0000000..a503b95
+--- /dev/null
++++ b/tests/a11y.e2e.spec.ts
+@@ -0,0 +1,61 @@
++import { test, expect } from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import path from 'path';
++
++// Accessibility guard: every docs route is checked with axe-core against the
++// automatable WCAG 2.2 level A and AA rules, in light and dark mode. The test
++// fails when a route has any serious or critical violation, so a new image
++// without alt text, an unlabeled button or a low-contrast colour fails CI.
++//
++// Run locally: npx playwright test tests/a11y.e2e.spec.ts
++// Extra routes (for example a page under review) can be added with
++// A11Y_EXTRA_ROUTES="/path/one,/path/two".
++
++// eslint-disable-next-line @typescript-eslint/no-var-requires
++const { listDocsRoutes } = require(path.join(process.cwd(), 'scripts', 'list-docs-routes.js'));
++
++const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
++const BLOCKING = new Set(['serious', 'critical']);
++
++const routes: string[] = [
++  ...listDocsRoutes(),
++  ...(process.env.A11Y_EXTRA_ROUTES || '').split(',').map((r) => r.trim()).filter(Boolean),
++];
++
++test.describe.configure({ mode: 'parallel' });
++
++for (const scheme of ['light', 'dark'] as const) {
++  test.describe(`a11y (${scheme})`, () => {
++    test.use({ colorScheme: scheme });
++
++    for (const route of routes) {
++      test(`${route} has no serious or critical WCAG violations`, async ({ page }) => {
++        await page.addInitScript((s) => {
++          try {
++            localStorage.setItem('theme', s);
++          } catch (e) {
++            /* ignore */
++          }
++        }, scheme);
++        await page.goto(route, { waitUntil: 'networkidle' });
++
++        const results = await new AxeBuilder({ page })
++          .withTags(WCAG_TAGS)
++          .analyze();
++
++        const blocking = results.violations
++          .map((v) => ({
++            rule: v.id,
++            impact: v.impact,
++            help: v.help,
++            nodes: v.nodes
++              .filter((n) => BLOCKING.has(n.impact || v.impact || ''))
++              .map((n) => n.target.join(' ')),
++          }))
++          .filter((v) => v.nodes.length > 0);
++
++        expect(blocking, `serious/critical axe violations on ${route} (${scheme})`).toEqual([]);
++      });
++    }
++  });
++}
+diff --git a/theme.config.tsx b/theme.config.tsx
+index 9db6950..c333168 100644
+--- a/theme.config.tsx
++++ b/theme.config.tsx
+@@ -7,6 +7,7 @@ import TwitterLogo from "./components/icons/twitter";
+ import DiscordIcon from "./components/icons/discord";
+ import GitHubIcon from "./components/icons/github";
+ import CopyPage from "./components/copy-page";
++import { Pre, Table } from "nextra/components";
+ 
+ const SITE_URL = "https://docs.genlayer.com";
+ const DEFAULT_DESCRIPTION =
+@@ -102,22 +103,31 @@ const config: DocsThemeConfig = {
+     extraContent: (
+       <div style={{ display: "flex", alignItems: "center" }}>
+         <CopyPage />
+-        <a href="https://github.com/genlayerlabs" style={{ marginRight: 10 }}>
++        <a href="https://github.com/genlayerlabs" aria-label="GenLayer on GitHub" style={{ marginRight: 10 }}>
+           <GitHubIcon />
+         </a>
+-        <a href="https://t.me/genlayer" style={{ marginRight: 10 }}>
++        <a href="https://t.me/genlayer" aria-label="GenLayer on Telegram" style={{ marginRight: 10 }}>
+           <TelegramIcon />
+         </a>
+-        <a href="https://x.com/GenLayer" style={{ marginRight: 10 }}>
++        <a href="https://x.com/GenLayer" aria-label="GenLayer on X" style={{ marginRight: 10 }}>
+           <TwitterLogo />
+         </a>
+-        <a href="https://discord.gg/8Jm4v89VAu" style={{ marginRight: 10 }}>
++        <a href="https://discord.gg/8Jm4v89VAu" aria-label="GenLayer on Discord" style={{ marginRight: 10 }}>
+           <DiscordIcon />
+         </a>
+       </div>
+     ),
+   },
+ 
++  // Accessibility: code blocks and tables can scroll sideways, so keyboard users
++  // must be able to focus them (WCAG 2.1.1, axe "scrollable-region-focusable").
++  components: {
++    pre: (props) => <Pre tabIndex={0} {...props} />,
++    table: (props) => (
++      <Table tabIndex={0} className="nextra-scrollbar nx-mt-6 nx-p-0 first:nx-mt-0" {...props} />
++    ),
++  },
++
+   useNextSeoProps: () => {
+     const { asPath } = useRouter();
+     const { frontMatter, title } = useConfig();
