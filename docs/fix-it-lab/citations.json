@@ -1,0 +1,304 @@
+{
+ "citations": [
+  {
+   "id": "docs-storage-list",
+   "used_by": "01",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/storage.mdx",
+   "from": 34,
+   "to": 35,
+   "text": "- `list[T]` needs to be replaced with `DynArray[T]`\n- `dict[K, V]` needs to be replaced with `TreeMap[K, V]`",
+   "sha256": "80169de3ca76457726d2cf42a3b0b1b5b89da7f7663e80d774535d9a8d1f9fdf"
+  },
+  {
+   "id": "docs-storage-list-example",
+   "used_by": "01",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/storage.mdx",
+   "from": 48,
+   "to": 49,
+   "text": "    # c: list[str]           # ❌ `list` is forbidden!\n    c: DynArray[str]",
+   "sha256": "3d93c421d82fed9bd70da702701b159abe586ca20a9ef198fb3bda2abd95f792"
+  },
+  {
+   "id": "docs-storage-generic",
+   "used_by": "02",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/storage.mdx",
+   "from": 39,
+   "to": 39,
+   "text": "    Only fully instantiated generic types can be used, so `TreeMap` is forbidden, while `TreeMap[str, u256]` is not",
+   "sha256": "20ae2fa459c1e16e01c1d895f23081ae14eb8956744feac0922caef8980e5aac"
+  },
+  {
+   "id": "docs-storage-generic-example",
+   "used_by": "02",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/storage.mdx",
+   "from": 51,
+   "to": 52,
+   "text": "    # b: TreeMap             # ❌ only fully specialized generic types are allowed!\n    b: TreeMap[Address, u256]",
+   "sha256": "499a04dac01067ff43012507182a82d06ae943304fd258cc6fcc6fff38d8e641"
+  },
+  {
+   "id": "docs-primitive-range",
+   "used_by": "03",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/types/primitive.mdx",
+   "from": 11,
+   "to": 11,
+   "text": "**Important**: Sized integer types (`u8`, `u256`, etc.) are `typing.NewType` aliases that behave like regular Python `int` outside of storage context. Range checking and overflow protection only occur when assigning values to storage fields.",
+   "sha256": "f834505eb44b48318034b7a164509f2483c795968f4321ecf2a47c63fda77b5c"
+  },
+  {
+   "id": "docs-nondet-inside",
+   "used_by": "04",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/non-determinism.mdx",
+   "from": 25,
+   "to": 25,
+   "text": "All `gl.nondet.*` calls — web requests, LLM prompts — must be inside a nondet block. They cannot run in regular contract code.",
+   "sha256": "8be128e0b1ee953c58004ec99f5b5a33a2e34a1c4dcb0a9d5b127ac054922804"
+  },
+  {
+   "id": "docs-web-access",
+   "used_by": "04",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/web-access.mdx",
+   "from": 7,
+   "to": 7,
+   "text": "Web Access lets Intelligent Contracts fetch external data, send HTTP requests, render web pages, capture screenshots, and handle API errors from non-deterministic blocks. Because leaders and validators make independent web requests, use stable fields or derived summaries when applying the Equivalence Principle to web data.",
+   "sha256": "3edc6e0b2558eb91ef3561fdb2fae7c5f0f98714356ea81710f419f5ea152797"
+  },
+  {
+   "id": "docs-strict-eq-when",
+   "used_by": "05",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/equivalence-principle.mdx",
+   "from": 16,
+   "to": 19,
+   "text": "Can validators reproduce the exact same normalized output?\n├── YES → strict_eq\n│         Exact match. Use when outputs are deterministic or can be\n│         canonicalized (e.g., JSON with sort_keys=True).",
+   "sha256": "37311791fef63f114e49bc4990d6027b1edcbb063ff2d3f873b16ab7e8e0c607"
+  },
+  {
+   "id": "genvm-strict-eq-validator",
+   "used_by": "05",
+   "repo": "genvm",
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "path": "runners/genlayer-py-std/src/genlayer/gl/eq_principle.py",
+   "from": 33,
+   "to": 37,
+   "text": "\tdef validator_fn(\n\t\tleaders_res: vm.Result,\n\t) -> bool:\n\t\tmy_res = vm.spawn_sandbox(fn)\n\t\treturn my_res == leaders_res",
+   "sha256": "ba4940f9c402cfda9fd41cbb0bdec466a84946226a117d1c7449a9fabe100d94"
+  },
+  {
+   "id": "docs-json-format",
+   "used_by": "06",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/crafting-prompts.mdx",
+   "from": 36,
+   "to": 36,
+   "text": "Without `response_format=\"json\"`, LLMs may wrap output in markdown code fences, add commentary, or return malformed JSON. With it, you get a parsed dict directly.",
+   "sha256": "4c5c9801a256d2b8f31096604e02e0516c5c2fd63cfebb9465652dde4a013b4d"
+  },
+  {
+   "id": "genvm-exec-prompt-format",
+   "used_by": "06",
+   "repo": "genvm",
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "path": "runners/genlayer-py-std/src/genlayer/gl/nondet/__init__.py",
+   "from": 101,
+   "to": 101,
+   "text": "\t\t\t\t'response_format': config.get('response_format', 'text'),",
+   "sha256": "d9020bfe89e0530d6ce85a3cdb09b51d250d24d7e1481dea2de0183228c9a44f"
+  },
+  {
+   "id": "docs-decorators",
+   "used_by": "07,08",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/first-contract.mdx",
+   "from": 34,
+   "to": 34,
+   "text": "Furthermore, public methods must be decorated with either `@gl.public.view` for read-only methods or `@gl.public.write` (or `@gl.public.write.payable`) for methods that modify storage. Constructor (`__init__`) must be private (not decorated)",
+   "sha256": "b2d675edefa30c884035293cb356faf3b88ad220495908241278617f551f29d3"
+  },
+  {
+   "id": "studio-readonly-discard",
+   "used_by": "07",
+   "repo": "genlayer-studio",
+   "commit": "41c7366b4384e6d2f50133d51b3c242bf50282af",
+   "path": "backend/node/genvm/base.py",
+   "from": 636,
+   "to": 637,
+   "text": "        if not getattr(state, \"readonly\", False):\n            apply_storage_changes(res.result_storage_deltas, state)",
+   "sha256": "6bff2e123de78384d90b509b007722c9ffc72a3a83fb64273b34c226ba0d4bbf"
+  },
+  {
+   "id": "genvm-runner-public",
+   "used_by": "08",
+   "repo": "genvm",
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "path": "runners/genlayer-py-std/src/_genlayer_runner.py",
+   "from": 88,
+   "to": 89,
+   "text": "\t\tif not _get_schema._is_public(meth):\n\t\t\treturn f'call to private method `{meth}`'",
+   "sha256": "71629da2f2d08ffa5aedb56a7b8cd324db19507eb51ebbe0fa766e53335b1598"
+  },
+  {
+   "id": "docs-calldata-types",
+   "used_by": "09",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/examples/snippets.mdx",
+   "from": 201,
+   "to": 201,
+   "text": "- **Arguments and return values** must be types that can be encoded as calldata, such as `int`, `str`, `bool`, `bytes`, `Address`, lists and dicts.",
+   "sha256": "e834e514c310bd0f88efd412979ea44de6e45522ac77401a8b994894d57a6351"
+  },
+  {
+   "id": "docs-payable",
+   "used_by": "10",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "from": 16,
+   "to": 16,
+   "text": "Mark a method as payable with `@gl.public.write.payable` to accept GEN:",
+   "sha256": "fa9d48e33cf38285e079ac4120553f8c04b23b2687e3450732c408ce1c1a0fb1"
+  },
+  {
+   "id": "docs-payable-example",
+   "used_by": "10",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/value-transfers.mdx",
+   "from": 25,
+   "to": 25,
+   "text": "    @gl.public.write.payable",
+   "sha256": "91372deca0928cf2f1185a9e1c25361d1e654e54b4932e19a898d51f3beeaa41"
+  },
+  {
+   "id": "genvm-runner-payable",
+   "used_by": "10",
+   "repo": "genvm",
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "path": "runners/genlayer-py-std/src/_genlayer_runner.py",
+   "from": 92,
+   "to": 93,
+   "text": "\t\tif ctx.msg['value'] > 0 and not getattr(meth, _get_schema.PAYABLE_ATTR, False):\n\t\t\treturn f'called non-payable method `{meth} with non-zero value`'",
+   "sha256": "c2dff4da7645f3de0e483ab9be1c16d4f753e22acc0cb5854b7626daa85e3a83"
+  },
+  {
+   "id": "docs-write-estimate",
+   "used_by": "11",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/decentralized-applications/writing-data.mdx",
+   "from": 28,
+   "to": 28,
+   "text": "const estimate = await client.estimateTransactionFeesForWrite(write);",
+   "sha256": "dbe160c195913e3c59c6d695c4e5cf1cb743e52d53e54668ad714614f7f0c464"
+  },
+  {
+   "id": "kit-no-message-budget",
+   "used_by": "11",
+   "repo": "kit",
+   "commit": "this repository",
+   "path": "docs/docs-contracts-deployed/README.md",
+   "from": 52,
+   "to": 53,
+   "text": "| F5 | B10 | `developers/intelligent-contracts/examples/snippets.mdx:25–68` (Factory) | `create_market` is **cancelled** (`CANCELED`, `max_recovery_cycles_exceeded`) although the leader succeeded (tx `0xbd159119…2f01e3`) | The write emits a message (the child deployment); the transaction was sent with a plain fee estimate, so its message fee budget was 0 | Code unchanged. The page gains a warning that a message-emitting write needs a message fee budget, estimated from a simulation (`estimate_transaction_fees_for_write` / `estimateTransactionFeesForWrite`, as `decentralized-applications/writing-data.mdx:13–45` already explains) | Read-only: the simulation-based estimate for this exact call asks for 1 message allocation with a 0.12 GEN budget; the plain estimate has 0; a non-emitting control (B14 `update_storage`) gets 0 ([data/fee_probe.json](data/fee_probe.json)). Not re-sent: budget |\n| F6 | B13 | `snippets.mdx:208–234` (Write to Another Contract) | `bump_untyped` cancelled the same way (tx `0x22a31ee0…088fb3`) | Same as F5 (an `emit` message) | Same warning in that section | Same probe as F5 |",
+   "sha256": "e00b6c25161b97d13fc1be4eda52a109b8017357ee4a779f18c1653afd08d4cf"
+  },
+  {
+   "id": "docs-clock",
+   "used_by": "12",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/transaction-context.mdx",
+   "from": 57,
+   "to": 57,
+   "text": "The Python standard library's clock is wired to the transaction datetime — `datetime.now()`, `datetime.now(tz)`, and `time.time()` all return the same value across validators.",
+   "sha256": "bce56a7d8cefa05a5dafdf6fd255c0b027788a8703986fb9732e4c81ea98430b"
+  },
+  {
+   "id": "gltest-datetime-default",
+   "used_by": "12",
+   "repo": "gltest",
+   "commit": "genlayer-test 0.29.2",
+   "path": "direct/vm.py",
+   "from": 164,
+   "to": 164,
+   "text": "    _datetime: str = field(default_factory=_now_iso)",
+   "sha256": "dfd86ce52fc31f6098ac904d29e5bd1f5fedc70fac6448b8a5584a64e4851e6c",
+   "file_sha256": "520fb1c3875612b1de964f8b97642ad363be142b93a2ce1238422aec156e9d08"
+  },
+  {
+   "id": "gltest-warp",
+   "used_by": "12",
+   "repo": "gltest",
+   "commit": "genlayer-test 0.29.2",
+   "path": "direct/vm.py",
+   "from": 240,
+   "to": 242,
+   "text": "    def warp(self, timestamp: str) -> None:\n        \"\"\"Set block timestamp (ISO format).\"\"\"\n        self._datetime = timestamp",
+   "sha256": "b641e1855849ef3c8bbcc9bb3d0d2711611d9a78b6a30e66df105ec9ddbd2b33",
+   "file_sha256": "520fb1c3875612b1de964f8b97642ad363be142b93a2ce1238422aec156e9d08"
+  },
+  {
+   "id": "kit-warp-only-datetime",
+   "used_by": "12",
+   "repo": "kit",
+   "commit": "this repository",
+   "path": "research/direct-mode-fidelity/README.md",
+   "from": 58,
+   "to": 58,
+   "text": "| R07 | `warp()` moves only `datetime.datetime.now()`; `time.time()`, `date.today()`, `utcnow()` stay on the host clock | All clocks follow the transaction time | TIME02–04 |",
+   "sha256": "0c7e14d9ef9c4ebf5348119a12677166189fce16176493ca3743319bfb4018b6"
+  },
+  {
+   "id": "gltest-sandbox-noop",
+   "used_by": "A1",
+   "repo": "gltest",
+   "commit": "genlayer-test 0.29.2",
+   "path": "direct/wasi_mock.py",
+   "from": 165,
+   "to": 171,
+   "text": "    if \"Sandbox\" in request:\n        warnings.warn(\n            \"gl.sandbox is not fully isolated in direct test mode.\",\n            RuntimeWarning,\n            stacklevel=3,\n        )\n        return {\"ok\": None}",
+   "sha256": "fcefb36e78d7124bec0c2cfafb9cfbefeb6543bb476f4d37cef6bf58845d0835",
+   "file_sha256": "c3c3ff6f62429f8d3561fe06368bcd2e0a7e051467f2a373d542f26cf84f3d56"
+  },
+  {
+   "id": "genvm-one-contract",
+   "used_by": "A2",
+   "repo": "genvm",
+   "commit": "387e1a66e920cb2dfadcdce40ab2d28da02efd1e",
+   "path": "runners/genlayer-py-std/src/genlayer/gl/genvm_contracts.py",
+   "from": 460,
+   "to": 464,
+   "text": "\t\tglobal __known_contract__\n\t\tif __known_contract__ is not None:\n\t\t\traise TypeError(\n\t\t\t\tf'only one contract is allowed; first: `{__known_contract__}` second: `{cls}`'\n\t\t\t)",
+   "sha256": "a3d2d50ab61e3cdafcc3f03d63ff0cb3e0eb72dde1a2b5910e0667d40485a484"
+  }
+ ],
+ "absent": [
+  {
+   "id": "docs-messages-no-fee",
+   "used_by": "11",
+   "repo": "genlayer-docs",
+   "commit": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+   "path": "pages/developers/intelligent-contracts/features/messages.mdx",
+   "lines": 193,
+   "matches_fee_or_budget": 0
+  }
+ ]
+}
