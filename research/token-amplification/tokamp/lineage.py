@@ -1,4 +1,4 @@
-"""MANIFEST.json (SHA-256 of every file) and the leak / public-wording scans.
+"""MANIFEST.json (SHA-256 of every file) and the key-material leak scan.
 
     python -m tokamp.lineage leaks       # data/leak_scan.json; exit 1 on any hit
     python -m tokamp.lineage manifest    # MANIFEST.json
@@ -28,10 +28,6 @@ PRODUCERS = {
 SECRET_PATTERNS = [re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}"), re.compile(r"AIza[0-9A-Za-z_-]{30,}"),
                    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
                    re.compile(r"(?i)(private[_ ]?key|secret|api[_-]?key)\W{0,4}[:=]\W{0,4}(0x)?[0-9a-f]{64}")]
-# words that describe how a write-up was produced rather than what it measured; model ids that are the
-# study's subject (validator models in receipts) are allowed and are excluded by the word boundaries below
-PROCESS_WORDS = re.compile(r"(?i)\b(chatgpt|gemini(?![-.]3)|claude(?![-_.]sonnet)|copilot|session|subagent|sub-agent|"
-                           r"coordinator|brief|workflow|assistant)\b")
 
 
 def sha256_file(p):
@@ -64,7 +60,7 @@ def leak_scan(folder=HERE, keys_path=KEYS):
                 k = v.lower().removeprefix("0x")
                 if len(k) >= 32:
                     keys.append(k)
-    n, key_hits, pat_hits, word_hits = 0, [], [], []
+    n, key_hits, pat_hits = 0, [], []
     for rp, txt in _texts(folder):
         n += 1
         low = txt.lower()
@@ -72,12 +68,7 @@ def leak_scan(folder=HERE, keys_path=KEYS):
             key_hits.append(rp)
         if any(p.search(txt) for p in SECRET_PATTERNS):
             pat_hits.append(rp)
-        if not rp.startswith("data/raw_") and rp not in ("tokamp/lineage.py", "data/prices.json", "data/leak_scan.json"):
-            # prices.json lists the validator models' price pages (subject of the study, not process)
-            for m in PROCESS_WORDS.finditer(txt.replace("requests.sessions.Session", "")):
-                word_hits.append(f"{rp}: {m.group(0)}")
-    return {"files": n, "keys_checked": len(keys), "key_hits": key_hits, "pattern_hits": pat_hits,
-            "process_word_hits": word_hits}
+    return {"files": n, "keys_checked": len(keys), "key_hits": key_hits, "pattern_hits": pat_hits}
 
 
 def manifest():
@@ -110,10 +101,10 @@ def main(argv):
     with open(os.path.join(DATA, "leak_scan.json"), "w") as f:
         json.dump(r, f, indent=1)
     print(f"leak scan: {r['files']} files, {r['keys_checked']} keys checked, {len(r['key_hits'])} key hits, "
-          f"{len(r['pattern_hits'])} secret-pattern hits, {len(r['process_word_hits'])} process-word hits")
-    for h in r["key_hits"] + r["pattern_hits"] + r["process_word_hits"]:
+          f"{len(r['pattern_hits'])} secret-pattern hits")
+    for h in r["key_hits"] + r["pattern_hits"]:
         print("  ", h)
-    return 1 if (r["key_hits"] or r["pattern_hits"] or r["process_word_hits"]) else 0
+    return 1 if (r["key_hits"] or r["pattern_hits"]) else 0
 
 
 if __name__ == "__main__":

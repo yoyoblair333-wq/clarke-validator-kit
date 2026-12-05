@@ -166,7 +166,7 @@ python reproduce.py --live     # also resume the studionet run first (needs genl
 
 Offline needs Python 3.11+, NumPy, pandas, pytest, `genlayer-test` 0.29.2 and `genvm-linter` 0.11.0. Recounting tokens needs Node and `gpt-tokenizer@2` (`TOKAMP_NODE_PATH`); the counts are cached in `data/token_counts.json` and checked against the registered ones by the tests.
 
-Leak scan ([`data/leak_scan.json`](data/leak_scan.json)): 36 files checked against 153 local keys: 0 key hits, 0 secret-pattern hits.
+Leak scan ([`data/leak_scan.json`](data/leak_scan.json)): 36 files checked against 175 local keys: 0 key hits, 0 secret-pattern hits.
 
 ## Transactions
 
