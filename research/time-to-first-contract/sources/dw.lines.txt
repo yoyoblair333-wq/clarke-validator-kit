@@ -1,0 +1,16 @@
+34	Environments running **Studio v0.123 or later** charge protocol fees on deploys and writes. Earlier Studio versions do not. The fee-specific steps below apply only to environments on v0.123 or later.
+36	**Current status:** Studio-dev runs v0.123; Studionet and a Localnet started with `genlayer init` run earlier versions.
+38	For Studio v0.123 or later, use GenLayer CLI **v0.40.0 or later**, the first release that sends fee options. v0.40.0 is currently published only as a release candidate (`genlayer@rc`, for example 0.40.0-rc.6), so install it explicitly. `npm install -g genlayer@latest` still installs the pre-fee 0.39 line, which matches earlier Studio versions.
+51	npm install -g genlayer@latest
+54	npm install -g genlayer@rc       # for example 0.40.0-rc.6
+56	genlayer network set studionet   # or: genlayer network set studio-dev
+58	genlayer --version
+59	genlayer network info            # confirm the RPC and chain ID before signing
+84	genlayer account create --name studio-dev-account   # creates an encrypted keystore (--name is required)
+85	genlayer account          # shows the address, balance, and active network
+88	Funding is optional for deploys and writes. On Studio v0.123 or later, if the sender's balance is below the fee deposit, Studio credits the shortfall before debiting it, so a new account with 0 GEN can deploy and write. Earlier Studio versions do not charge a deposit at all.
+119	On an environment running Studio before v0.123 (see the current status above), deploy without fee options:
+122	genlayer deploy --contract contracts/my_contract.py
+125	On an environment running Studio v0.123 or later, every deploy needs a fee distribution. The RPC does not reject a deploy without one: the transaction is mined with a failed receipt. Pass a fee profile instead. Generate it with the genlayer-test 0.30 prerelease, which is the first version with the `--fee-profile` flag:
+129	gltest --network studio_devnet --fee-profile fee-profile.json   # runs your tests against Studio-dev and writes the measured profile
+153	3. Call the contract from Studio, from the CLI (`genlayer call` / `genlayer write`), or from your frontend, using the same environment you deployed to.

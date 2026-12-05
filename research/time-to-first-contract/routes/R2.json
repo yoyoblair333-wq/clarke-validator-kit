@@ -1,0 +1,159 @@
+{
+ "route": "R2",
+ "title": "Boilerplate README Quick Start (genlayer-project-boilerplate)",
+ "timebox_s": 1800,
+ "steps": [
+  {
+   "id": "S01",
+   "kind": "sh",
+   "cmd": "npm install -g genlayer",
+   "source": "bp:21",
+   "stage": "installed",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "sh",
+   "cmd": "git clone https://github.com/genlayerlabs/genlayer-project-boilerplate.git",
+   "source": "ts:70",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S02c",
+   "kind": "sh",
+   "cmd": "git -C genlayer-project-boilerplate rev-parse HEAD",
+   "source": "harness",
+   "harness": true,
+   "expect": {
+    "exit": 0,
+    "regex": "e685f1f12c4c357787d48390692a654baf576f03"
+   }
+  },
+  {
+   "id": "S03",
+   "kind": "cd",
+   "cmd": "genlayer-project-boilerplate",
+   "source": "ts:71"
+  },
+  {
+   "id": "S04",
+   "kind": "sh",
+   "cmd": "python3 -m venv .venv",
+   "source": "bp:49",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S05",
+   "kind": "activate",
+   "cmd": ".venv",
+   "source": "bp:50"
+  },
+  {
+   "id": "S06",
+   "kind": "sh",
+   "cmd": "pip install -r requirements.txt",
+   "source": "bp:51",
+   "stage": "installed",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "sh",
+   "cmd": "genvm-lint check contracts/football_bets.py",
+   "source": "bp:59",
+   "stage": "linted",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S08",
+   "kind": "sh",
+   "cmd": "pytest tests/direct/ -v",
+   "source": "bp:74",
+   "stage": "tested_direct",
+   "expect": {
+    "exit": 0,
+    "regex": "=+ .*\\b\\d+ passed",
+    "not_regex": "\\b\\d+ (failed|errors?)\\b"
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "sh",
+   "cmd": "genlayer network",
+   "source": "bp:87",
+   "expect": {
+    "exit": 0,
+    "regex": "Network successfully set to"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "sh",
+   "cmd": "genlayer deploy",
+   "source": "bp:88",
+   "stage": "deployed",
+   "live": true,
+   "confirm_required": true,
+   "capture": {
+    "ADDR": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   },
+   "expect": {
+    "exit": 0,
+    "regex": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   }
+  },
+  {
+   "id": "S11",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy 1",
+   "source": "dw:153",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   },
+   "args_from": "football_bets tests: create_bet(\"2024-06-20\", \"Spain\", \"Italy\", \"1\")"
+  },
+  {
+   "id": "S12",
+   "kind": "sh",
+   "cmd": "genlayer call ${ADDR} get_bets",
+   "source": "dw:153",
+   "stage": "read",
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "regex": "2024-06-20_spain_italy"
+   }
+  },
+  {
+   "id": "S13",
+   "kind": "sh",
+   "cmd": "gltest tests/integration/ -v -s",
+   "source": "bp:95",
+   "stage": "tested_integration",
+   "live": true,
+   "a_run_only": true,
+   "continue_on_fail": true,
+   "timeout_s": 1500,
+   "expect": {
+    "exit": 0,
+    "regex": "=+ .*\\b\\d+ passed",
+    "not_regex": "\\b\\d+ (failed|errors?)\\b"
+   }
+  }
+ ]
+}

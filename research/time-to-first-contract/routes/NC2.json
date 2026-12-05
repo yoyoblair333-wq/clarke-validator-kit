@@ -1,0 +1,125 @@
+{
+ "route": "NC2",
+ "title": "Planted typo control: R1 with 'genlayer neww myProject' at S03",
+ "timebox_s": 1800,
+ "steps": [
+  {
+   "id": "S01",
+   "kind": "sh",
+   "cmd": "npm install -g genlayer",
+   "source": "cli:12",
+   "stage": "installed",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "sh",
+   "cmd": "genlayer --version",
+   "source": "dw:58",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S03",
+   "kind": "sh",
+   "cmd": "genlayer neww myProject",
+   "source": "cli:120",
+   "stage": "scaffolded",
+   "expect": {
+    "exit": 0
+   },
+   "planted_typo": true
+  },
+  {
+   "id": "S04",
+   "kind": "cd",
+   "cmd": "myProject",
+   "source": "cli:120"
+  },
+  {
+   "id": "S05",
+   "kind": "sh",
+   "cmd": "genlayer network set studionet",
+   "source": "dw:56",
+   "expect": {
+    "exit": 0,
+    "regex": "Network successfully set to"
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "sh",
+   "cmd": "genlayer network info",
+   "source": "dw:59",
+   "expect": {
+    "exit": 0,
+    "regex": "61999|studio\\.genlayer\\.com"
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "sh",
+   "cmd": "genlayer account create --name studio-dev-account",
+   "source": "dw:84",
+   "expect": {
+    "exit": 0,
+    "regex": "created at"
+   }
+  },
+  {
+   "id": "S08",
+   "kind": "sh",
+   "cmd": "genlayer account",
+   "source": "dw:85",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "sh",
+   "cmd": "genlayer deploy",
+   "source": "cli:242",
+   "stage": "deployed",
+   "live": true,
+   "confirm_required": true,
+   "capture": {
+    "ADDR": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   },
+   "expect": {
+    "exit": 0,
+    "regex": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy 1",
+   "source": "cli:248",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   },
+   "args_from": "football_bets tests: create_bet(\"2024-06-20\", \"Spain\", \"Italy\", \"1\")"
+  },
+  {
+   "id": "S11",
+   "kind": "sh",
+   "cmd": "genlayer call ${ADDR} get_bets",
+   "source": "cli:247",
+   "stage": "read",
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "regex": "2024-06-20_spain_italy"
+   }
+  }
+ ]
+}

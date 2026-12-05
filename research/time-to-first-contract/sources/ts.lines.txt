@@ -1,0 +1,62 @@
+40	    title="Python 3.12+"
+48	    description="For GenLayer CLI and frontend"
+54	    title="Docker 26+"
+62	  Docker is only required if you want to run GenLayer Studio locally. Direct mode tests and GLSim work without Docker.
+70	git clone https://github.com/genlayerlabs/genlayer-project-boilerplate.git
+71	cd genlayer-project-boilerplate
+77	pip install -r requirements.txt
+102	Create or edit a contract in `contracts/`:
+105	from genlayer import *
+106	
+107	class MyContract(gl.Contract):
+108	    data: TreeMap[Address, str]
+109	
+110	    def __init__(self):
+111	        self.data = TreeMap()
+112	
+113	    @gl.public.view
+114	    def get_data(self, addr: Address) -> str:
+115	        return self.data.get(addr, "")
+116	
+117	    @gl.public.write
+118	    def set_data(self, value: str):
+119	        self.data[gl.message.sender_address] = value
+127	genvm-lint check contracts/my_contract.py
+143	pytest tests/direct/ -v
+146	Direct mode provides Foundry-style test fixtures:
+149	import json
+150	
+151	def test_create_and_read(direct_vm, direct_deploy, direct_alice):
+152	    contract = direct_deploy("contracts/my_contract.py")
+153	
+154	    # Set the transaction sender
+155	    direct_vm.sender = direct_alice
+156	
+157	    # Call write methods directly
+158	    contract.set_data("hello")
+159	
+160	    # Call view methods
+161	    result = contract.get_data(direct_alice)
+162	    assert result == "hello"
+214	Integration tests use the `genlayer-test` SDK to deploy and interact with contracts through the JSON-RPC API:
+217	from gltest import get_contract_factory
+218	from gltest.assertions import tx_execution_succeeded
+219	
+220	def test_full_flow():
+221	    factory = get_contract_factory("MyContract")
+222	    contract = factory.deploy(args=[])
+223	
+224	    # Write methods return transaction receipts
+225	    tx_receipt = contract.set_data(args=["hello"]).transact()
+226	    assert tx_execution_succeeded(tx_receipt)
+227	
+228	    # Read methods return values directly
+229	    result = contract.get_data(args=[contract.address]).call()
+230	    assert result == "hello"
+241	**Setup:** `pip install genlayer-test[sim]`
+245	GLSim runs the Python runner natively — **not inside GenVM** — so there can be minor incompatibilities with the full runtime. Use it for fast development cycles, then validate against Studio before deploying.
+249	glsim --port 4000 --validators 5
+253	gltest tests/integration/ -v -s
+295	Hosted Studio — convenient when you don't want to run Docker locally. Rate limited compared to a local instance. You can also import any deployed contract by address to interact with it directly in the browser.
+298	gltest tests/integration/ -v -s --network studionet
+303	**Setup:** account with private keys, genlayer-test 0.30.2 or later

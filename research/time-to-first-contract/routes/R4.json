@@ -1,0 +1,105 @@
+{
+ "route": "R4",
+ "title": "GLSim: pip install genlayer-test[sim], glsim, gltest (boilerplate), then validate on studionet",
+ "timebox_s": 1800,
+ "steps": [
+  {
+   "id": "S01",
+   "kind": "sh",
+   "cmd": "git clone https://github.com/genlayerlabs/genlayer-project-boilerplate.git",
+   "source": "ts:70",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S02c",
+   "kind": "sh",
+   "cmd": "git -C genlayer-project-boilerplate rev-parse HEAD",
+   "source": "harness",
+   "harness": true,
+   "expect": {
+    "exit": 0,
+    "regex": "e685f1f12c4c357787d48390692a654baf576f03"
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "cd",
+   "cmd": "genlayer-project-boilerplate",
+   "source": "ts:71"
+  },
+  {
+   "id": "S03",
+   "kind": "sh",
+   "cmd": "python3 -m venv .venv",
+   "source": "bp:49",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S04",
+   "kind": "activate",
+   "cmd": ".venv",
+   "source": "bp:50"
+  },
+  {
+   "id": "S05",
+   "kind": "sh",
+   "cmd": "pip install -r requirements.txt",
+   "source": "bp:51",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "sh",
+   "cmd": "pip install genlayer-test[sim]",
+   "source": "ts:241",
+   "stage": "installed",
+   "expect": {
+    "exit": 0
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "bg",
+   "cmd": "glsim --port 4000 --validators 5",
+   "source": "ts:249",
+   "stage": "glsim_up",
+   "port": 4000,
+   "ready_s": 120
+  },
+  {
+   "id": "S08",
+   "kind": "sh",
+   "cmd": "gltest tests/integration/ -v -s",
+   "source": "ts:253",
+   "stage": "glsim_tested",
+   "timeout_s": 1500,
+   "continue_on_fail": true,
+   "expect": {
+    "exit": 0,
+    "regex": "=+ .*\\b\\d+ passed",
+    "not_regex": "\\b\\d+ (failed|errors?)\\b"
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "sh",
+   "cmd": "gltest tests/integration/ -v -s --network studionet",
+   "source": "ts:298",
+   "stage": "read",
+   "live": true,
+   "a_run_only": true,
+   "timeout_s": 1500,
+   "expect": {
+    "exit": 0,
+    "regex": "=+ .*\\b\\d+ passed",
+    "not_regex": "\\b\\d+ (failed|errors?)\\b"
+   }
+  }
+ ]
+}
