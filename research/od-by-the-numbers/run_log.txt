@@ -1,0 +1,48 @@
+gamma=0.05  error at n=1,5,25,101,401: ['4.50e-01', '4.07e-01', '3.06e-01', '1.56e-01', '2.23e-02']
+gamma=0.1   error at n=1,5,25,101,401: ['4.00e-01', '3.17e-01', '1.54e-01', '2.09e-02', '2.58e-05']
+gamma=0.2   error at n=1,5,25,101,401: ['3.00e-01', '1.63e-01', '1.75e-02', '1.29e-05', '2.96e-17']
+2n = 3070  ln(10^6) = 13.815510557964274104
+gamma_H = 0.067083278881743863249
+[A1] printed 0.0671                       derived 0.0670832788817                    -> reproduced exactly
+gamma_exact = 0.060430455287048995675
+check: error at gamma_exact = 1.0e-6
+ratio Hoeffding / exact = 1.1100906
+[A2] printed 0.06043                      derived 0.060430455287                     -> reproduced exactly
+normal-approximation margin (with continuity correction) = 0.060221187
+ladder ( 18 entries): [5, 7, 11, 13, 23, 25, 47, 49, 95, 97, 191, 193, 383, 385, 767, 769, 1535, 1537]
+[A3] printed 5, 7, 11, 13, ..., 767, 769, 1535, 1537 derived 18 entries, [5, 7, 11, 13] ... [767, 769, 1535, 1537] -> reproduced exactly  (the elided middle is 23, 25, 47, 49, 95, 97, 191, 193, 383, 385)
+eight juries: [7, 13, 25, 49, 97, 193, 385, 769]  sum = 1538
+validators consumed = 5 + 1538 = 1543
+successor size = 766 + 769 = 1535
+unconsumed left for a ninth jury of 1537 : 0
+cross-check: every successor drops one leader -> 1543 - 8 = 1535
+[A4] printed N = 1543 -> 1535 after eight juries derived consumed 1543; successor 1535; 0 left -> reproduced exactly  (1543 is the smallest validator set that can seat all eight juries)
+[A5] printed 768                          derived 768                                -> reproduced exactly
+[B2] printed 772                          derived 772                                -> reproduced exactly
+  gamma 0.10: exact 31.744% (printed 31.7%, reproduced exactly); n > 138.629 -> 139 (printed 139)
+  gamma 0.20: exact 16.308% (printed 16.3%, reproduced exactly); n > 34.6574 -> 35 (printed 35)
+  gamma 0.30: exact 5.792% (printed 5.8%, reproduced exactly); n > 15.4033 -> 16 (printed 16)
+  gamma 0.40: exact 0.856% (printed 0.86%, reproduced exactly); n > 8.66434 -> 9 (printed 9)
+  gamma 0.45: exact 0.1158125% (printed 0.12%, reproduced exactly); n > 6.8459 -> 7 (printed 7)
+[B1] printed 16.3%                        derived 16.308%                            -> reproduced exactly
+[B4] printed five-row table               derived see rows                           -> reproduced exactly
+  accept, pA=0.70 (8.4%)           exact 8.37% -> reproduced exactly
+  reject, pA=0.30 (34.8%)          exact 34.83% -> reproduced exactly
+  reject, pA=0.20 (18.1%)          exact 18.08% -> reproduced exactly
+  five exchangeable, 0.20 (5.8%)   exact 5.792% -> reproduced exactly
+[B5] printed 8.4%, 34.8%, 18.1%, 5.8%     derived 8.37%, 34.83%, 18.08%, 5.792%      -> reproduced exactly
+cumulative work through 1535 = 4595
+chi = 4595/769 = 5.9753  at transition 769 -> 1535
+integer-grid ratio = 919/154 = 5.9675
+[B3] printed 4595/769 ~ 5.9753; 4595/770 ~ 5.9675 derived 4595/769 ~ 5.9753; 919/154 ~ 5.9675 -> reproduced exactly
+  n=    5: exact 0.4524 / 0.4953   Hoeffding 0.8311 / 1.1754
+  n=   11: exact 0.3751 / 0.4631   Hoeffding 0.5603 / 0.7925
+  n=   23: exact 0.2888 / 0.3927   Hoeffding 0.3875 / 0.5480
+  n=   47: exact 0.2134 / 0.3076   Hoeffding 0.2711 / 0.3834
+  n=   95: exact 0.1542 / 0.2295   Hoeffding 0.1907 / 0.2697
+  n=  191: exact 0.1103 / 0.1668   Hoeffding 0.1345 / 0.1902
+  n=  383: exact 0.0784 / 0.1196   Hoeffding 0.0950 / 0.1343
+  n=  767: exact 0.0556 / 0.0852   Hoeffding 0.0671 / 0.0949
+  n= 1535: exact 0.0394 / 0.0604   Hoeffding 0.0474 / 0.0671
+
+10/10 reproduced exactly; runtime 30.7 s
