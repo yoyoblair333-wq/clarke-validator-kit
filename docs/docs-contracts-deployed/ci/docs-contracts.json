@@ -1,0 +1,246 @@
+{
+ "_comment": "Per-block settings for check_docs_contracts.py (key = page#n, the n-th contract block on the page). E105 is ignored: genvm-lint 0.11.1-rc.2 reports it for any class named Contract, and such contracts deploy on Studionet. The allowed fragment failures are lint rules that the docs contradict and that were not tested on chain.",
+ "ignore_lint_codes": [
+  "E105"
+ ],
+ "allow_fragment_failures": {
+  "pages/developers/intelligent-contracts/features/special-methods.mdx#1": "E013/E019 on methods the page documents as public; untested on chain",
+  "pages/developers/intelligent-contracts/features/value-transfers.mdx#2": "E106 __init__ absent (fragment); untested on chain",
+  "pages/developers/intelligent-contracts/features/value-transfers.mdx#3": "E019 on __receive__ decorated @gl.public.write.payable; untested on chain",
+  "pages/developers/intelligent-contracts/storage.mdx#2": "E106 __init__ absent (fragment); untested on chain",
+  "pages/developers/intelligent-contracts/storage.mdx#3": "E106 __init__ absent (fragment); untested on chain"
+ },
+ "blocks": {
+  "pages/api-references/genlayer-test.md#1": {
+   "ctor": [
+    "hello"
+   ],
+   "_block": "B01"
+  },
+  "pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx#1": {
+   "mock_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "_block": "B02"
+  },
+  "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx#1": {
+   "mock_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "_block": "B03"
+  },
+  "pages/developers/intelligent-contracts/examples/fetch-web-content.mdx#2": {
+   "mock_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "_block": "B04"
+  },
+  "pages/developers/intelligent-contracts/examples/github-profile-projects.mdx#1": {
+   "mock_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "_block": "B05"
+  },
+  "pages/developers/intelligent-contracts/examples/github-profile-summary.mdx#1": {
+   "mock_web": [
+    [
+     "github\\.com/octocat",
+     "<html><body><span>octocat</span> Repositories 8 Projects 0 Packages 0</body></html>"
+    ]
+   ],
+   "mock_llm": [
+    [
+     ".*",
+     "octocat: GitHub's mascot account with 8 public repositories."
+    ]
+   ],
+   "_block": "B06"
+  },
+  "pages/developers/intelligent-contracts/examples/llm-hello-world-non-comparative.mdx#1": {
+   "mock_llm": [
+    [
+     ".*",
+     "yes"
+    ]
+   ],
+   "_block": "B07"
+  },
+  "pages/developers/intelligent-contracts/examples/llm-hello-world.mdx#1": {
+   "mock_llm": [
+    [
+     ".*",
+     "Welcome aboard, and congratulations on your first Intelligent Contract!"
+    ]
+   ],
+   "_block": "B08"
+  },
+  "pages/developers/intelligent-contracts/examples/prediction.mdx#1": {
+   "ctor": [
+    "2024-06-05",
+    "Brazil",
+    "Jamaica"
+   ],
+   "mock_web": [
+    [
+     "bbc\\.com",
+     "<html>Brazil 1 - 0 Jamaica FT</html>"
+    ]
+   ],
+   "mock_llm": [
+    [
+     ".*",
+     "{\"score\": \"1:0\", \"winner\": 1}"
+    ]
+   ],
+   "_block": "B09"
+  },
+  "pages/developers/intelligent-contracts/examples/snippets.mdx#2": {
+   "mock_web": [
+    [
+     "example\\.com",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "mock_llm": [
+    [
+     ".*",
+     "{\"label\": \"other\"}"
+    ]
+   ],
+   "_block": "B11"
+  },
+  "pages/developers/intelligent-contracts/examples/snippets.mdx#3": {
+   "ctor": [
+    "0x000000000000000000000000000000000000dEaD"
+   ],
+   "_block": "B12"
+  },
+  "pages/developers/intelligent-contracts/examples/snippets.mdx#4": {
+   "ctor": [
+    "0x000000000000000000000000000000000000dEaD"
+   ],
+   "_block": "B13"
+  },
+  "pages/developers/intelligent-contracts/examples/storage.mdx#1": {
+   "ctor": [
+    "Hello, World!"
+   ],
+   "_block": "B14"
+  },
+  "pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx#1": {
+   "ctor": [
+    true
+   ],
+   "mock_llm": [
+    [
+     ".*",
+     "```json\n{\"reasoning\": \"I keep it.\", \"give_coin\": false}\n```"
+    ]
+   ],
+   "calls": [
+    [
+     "ask_for_coin",
+     [
+      "Please give me the coin"
+     ],
+     null
+    ],
+    [
+     "get_have_coin",
+     [],
+     true
+    ]
+   ],
+   "_block": "B17"
+  },
+  "pages/developers/intelligent-contracts/features/image-processing.mdx#1": {
+   "mock_llm": [
+    [
+     ".*",
+     "{\"matches\": true, \"actual_amount\": \"$10.00\"}"
+    ]
+   ],
+   "_block": "B18"
+  },
+  "pages/developers/intelligent-contracts/features/storage.mdx#4": {
+   "calls": [
+    [
+     "add_user",
+     [
+      "Ada"
+     ],
+     null
+    ]
+   ],
+   "_block": "B23"
+  },
+  "pages/developers/intelligent-contracts/features/upgradability.mdx#1": {
+   "ctor": [
+    "hello"
+   ],
+   "_block": "B24"
+  },
+  "pages/developers/intelligent-contracts/first-contract.mdx#1": {
+   "ctor": [
+    "GenLayer"
+   ],
+   "_block": "B30"
+  },
+  "pages/developers/intelligent-contracts/first-intelligent-contract.mdx#1": {
+   "mock_web": [
+    [
+     "example\\.org",
+     "<!doctype html><html><head><title>Example Domain</title></head><body><div><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p><p><a href=\"https://www.iana.org/domains/example\">More information...</a></p></div></body></html>"
+    ]
+   ],
+   "_block": "B31"
+  },
+  "pages/developers/intelligent-contracts/tooling-setup.mdx#1": {
+   "calls": [
+    [
+     "set_data",
+     [
+      "v"
+     ],
+     null
+    ],
+    [
+     "get_data",
+     [
+      "0x000000000000000000000000000000000000dEaD"
+     ],
+     ""
+    ]
+   ],
+   "_block": "B38"
+  },
+  "pages/developers/intelligent-contracts/types/address.mdx#1": {
+   "ctor": [
+    "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+   ],
+   "_block": "B39"
+  },
+  "pages/developers/intelligent-contracts/types/address.mdx#3": {
+   "calls": [
+    [
+     "get_my_balance",
+     [],
+     0
+    ]
+   ],
+   "_block": "B41"
+  }
+ }
+}
