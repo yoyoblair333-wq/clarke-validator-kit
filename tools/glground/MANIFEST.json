@@ -1,0 +1,130 @@
+{
+ "external_inputs": {
+  "research/burden-flip/data/blindspot_v1.json": "faab73849d1ee09d2bd55780f4bd1cd4f1f54636b34f7a7068d03c8d0c29944c",
+  "research/jury-vs-single/data/items.jsonl": "11a0fd1daa35a6831b3bfc8ccd99deef73bc7fcb617c13a2eec3e4d6fcc39129"
+ },
+ "files": {
+  "README.md": {
+   "inputs": {},
+   "producer": "(source)",
+   "producer_sha256": null,
+   "sha256": "7123fda6511e1cc580dab110d9ac6e5d9e184d67437d00868f22d4b515718f6d"
+  },
+  "contracts/ground_probe.py": {
+   "inputs": {
+    "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7",
+    "src/ground_probe.py": "ff0aec8a00ecd8dca81351ecb563e5a1bdcab5aeb80db765188ffc8bd1da8c36"
+   },
+   "producer": "build.py",
+   "producer_sha256": "24b474987ce9e72315b0119996b817dc855ca03a7f6ec9270ef497e86dc3a421",
+   "sha256": "009d8284853ce0a116eb2a02b7534cc3cbad62611d804ce0e3f3bac75f85bea8"
+  },
+  "data/blind_questions.json": {
+   "inputs": {},
+   "producer": "gg/items.py",
+   "producer_sha256": "227e1f79df6475336d0b71afdc13c820a2545afc6d63221361b4d2bb11982ef2",
+   "sha256": "2b193397d6faeb64e00c39c2ac802d53f34d50431cfc7e37d5e146b38896528b"
+  },
+  "data/checklists.commit.json": {
+   "inputs": {
+    "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b"
+   },
+   "producer": "gg/checklists.py",
+   "producer_sha256": "f261f572eb4f92db8c69e952cc41feeb59865ec028a188102e669b07c96017dc",
+   "sha256": "6f1afbf78b45871baf06f70de479ee8d9182cd9587cbfb881d2271a011416071"
+  },
+  "data/checklists.json": {
+   "inputs": {
+    "data/blind_questions.json": "2b193397d6faeb64e00c39c2ac802d53f34d50431cfc7e37d5e146b38896528b",
+    "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7"
+   },
+   "producer": "gg/checklists.py",
+   "producer_sha256": "f261f572eb4f92db8c69e952cc41feeb59865ec028a188102e669b07c96017dc",
+   "sha256": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b"
+  },
+  "data/items_lock.json": {
+   "inputs": {},
+   "producer": "gg/items.py",
+   "producer_sha256": "227e1f79df6475336d0b71afdc13c820a2545afc6d63221361b4d2bb11982ef2",
+   "sha256": "d322023ec22baca4393859aefa8a1d5e2b84a17099b0ee68ab712e5f6437b52e"
+  },
+  "data/leak_scan.json": {
+   "inputs": {},
+   "producer": "gg/leakscan.py",
+   "producer_sha256": "70cc4a4b31cf4302e29385cf3d7be634f45163dd54cce809ddcd34d87fbd4807",
+   "sha256": "9b844593213a7264f59c09cac0204a37b05afdbebdf63e4e7cb0c3322ba60fb2"
+  },
+  "data/live/run.json": {
+   "inputs": {
+    "contracts/ground_probe.py": "009d8284853ce0a116eb2a02b7534cc3cbad62611d804ce0e3f3bac75f85bea8",
+    "data/prereg.json": "0f0b2136316c67c6e07c3144fc5bcda81ab4d81168993c73bba9fa5b02fd2f32"
+   },
+   "producer": "gg/live.py",
+   "producer_sha256": "52d7066ad45bc5ff1dc29a5426633e1d099bf2a18ec591b8b53e94f4236f5763",
+   "sha256": "9ff3da2011758a962d19f644eb5e5e2a7a466deda1e75882e4571ba4c3b539bb"
+  },
+  "data/live/transactions.jsonl.gz": {
+   "inputs": {
+    "contracts/ground_probe.py": "009d8284853ce0a116eb2a02b7534cc3cbad62611d804ce0e3f3bac75f85bea8",
+    "data/prereg.json": "0f0b2136316c67c6e07c3144fc5bcda81ab4d81168993c73bba9fa5b02fd2f32"
+   },
+   "producer": "gg/live.py",
+   "producer_sha256": "52d7066ad45bc5ff1dc29a5426633e1d099bf2a18ec591b8b53e94f4236f5763",
+   "sha256": "8bfac2ad379681bf94fbac044c2b6dab6a2a1bfaa2312f33e35e1c0c31d38b9b"
+  },
+  "data/prereg.json": {
+   "inputs": {
+    "contracts/ground_probe.py": "009d8284853ce0a116eb2a02b7534cc3cbad62611d804ce0e3f3bac75f85bea8",
+    "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b",
+    "gg/live.py": "52d7066ad45bc5ff1dc29a5426633e1d099bf2a18ec591b8b53e94f4236f5763",
+    "gg/plan.py": "17db81e1bf88767e5e0bd641bab3a761aa3358edeb5b904a7ac2353186fc73a1",
+    "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7"
+   },
+   "producer": "gg/prereg.py",
+   "producer_sha256": "236f6843c04a100a22a16a841e86f84274399e2af4a7cd867aba84a19d90cef8",
+   "sha256": "0f0b2136316c67c6e07c3144fc5bcda81ab4d81168993c73bba9fa5b02fd2f32"
+  },
+  "data/rows.json": {
+   "inputs": {
+    "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b",
+    "data/live/run.json": "9ff3da2011758a962d19f644eb5e5e2a7a466deda1e75882e4571ba4c3b539bb",
+    "data/live/transactions.jsonl.gz": "8bfac2ad379681bf94fbac044c2b6dab6a2a1bfaa2312f33e35e1c0c31d38b9b",
+    "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7"
+   },
+   "producer": "gg/analyze.py",
+   "producer_sha256": "09d17937a6c04edb3cdc684af7403fb37a3ee3bf886db2b004284abf9f9463d3",
+   "sha256": "9eb6070ba3be8f8611724ac0dd2865253ff9780efe368ce98ba0e8e2221808ea"
+  },
+  "data/summary.json": {
+   "inputs": {
+    "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b",
+    "data/live/run.json": "9ff3da2011758a962d19f644eb5e5e2a7a466deda1e75882e4571ba4c3b539bb",
+    "data/live/transactions.jsonl.gz": "8bfac2ad379681bf94fbac044c2b6dab6a2a1bfaa2312f33e35e1c0c31d38b9b",
+    "data/prereg.json": "0f0b2136316c67c6e07c3144fc5bcda81ab4d81168993c73bba9fa5b02fd2f32",
+    "glground.py": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7"
+   },
+   "producer": "gg/analyze.py",
+   "producer_sha256": "09d17937a6c04edb3cdc684af7403fb37a3ee3bf886db2b004284abf9f9463d3",
+   "sha256": "0518ae7837280034102912665022a604d2a78f61bb4569e0f9f697e9df4823c6"
+  },
+  "data/verify.json": {
+   "inputs": {
+    "data/checklists.json": "1d8dc98b409229e21fea0b8885bfbaff921d3131b2d8f24177693ba83ebfb07b",
+    "data/live/run.json": "9ff3da2011758a962d19f644eb5e5e2a7a466deda1e75882e4571ba4c3b539bb",
+    "data/live/transactions.jsonl.gz": "8bfac2ad379681bf94fbac044c2b6dab6a2a1bfaa2312f33e35e1c0c31d38b9b",
+    "data/prereg.json": "0f0b2136316c67c6e07c3144fc5bcda81ab4d81168993c73bba9fa5b02fd2f32",
+    "data/summary.json": "0518ae7837280034102912665022a604d2a78f61bb4569e0f9f697e9df4823c6"
+   },
+   "producer": "verify.py",
+   "producer_sha256": "10ca35cb8129605e1460f2b0d6f65cf349c538deb9d9c93cf237d7976e810aa3",
+   "sha256": "f6210ca30e2a2551e09ed5dfd25585d6cf78a09d585b1ac412d277383bbb97f9"
+  },
+  "glground.py": {
+   "inputs": {},
+   "producer": "(source)",
+   "producer_sha256": null,
+   "sha256": "a24d5ffdde03a2d5baea066f957035a18409f83006ca09fdc2195fa82727b3a7"
+  }
+ },
+ "schema": "glground.manifest.v1"
+}
