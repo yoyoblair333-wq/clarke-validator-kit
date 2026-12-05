@@ -1,0 +1,686 @@
+{
+ "study": "burden-flip",
+ "written_at_utc": "2026-12-05T01:39:43Z",
+ "written_before_any_live_call": true,
+ "pinned": {
+  "data/blindspot_v1.json": "faab73849d1ee09d2bd55780f4bd1cd4f1f54636b34f7a7068d03c8d0c29944c",
+  "contracts/burden_flip.py": "3f3ecb6c4739918facf07ee866be5dabec81e3471e1426d02b583dacac20be15",
+  "data/inputs/daf_rounds.csv": "c11db25addfcc1d444b6b0f1d82549d5b8f454a0368c8e8576be4fc96b1adab2",
+  "data/inputs/jvs_items.jsonl": "11a0fd1daa35a6831b3bfc8ccd99deef73bc7fcb617c13a2eec3e4d6fcc39129"
+ },
+ "question": "Does flipping the contract's default ('if the text does not establish NO, answer YES') expose unanimous-but-wrong items as unstable where votes and re-runs are blind?",
+ "sets": {
+  "W": [
+   "clause-1b1d55b7",
+   "clause-1d4d34a7",
+   "clause-1e4cc54a",
+   "clause-8b3c7409",
+   "clause-de815f06",
+   "clause-f8d7f19b",
+   "merger-0886f6f6",
+   "merger-2ea9cb67",
+   "merger-44bd0049",
+   "merger-f2c43ecc",
+   "nli-475029d7",
+   "nli-659280e4",
+   "nli-ae2b1796",
+   "nli-fe22467f",
+   "rule-27e012a7",
+   "rule-8f9bed6a",
+   "rule-b08be018"
+  ],
+  "R": [
+   "clause-0c84f16e",
+   "clause-5a1d2f3d",
+   "clause-5e930c1f",
+   "nli-c6ac35e6",
+   "clause-f5118f4b",
+   "rule-e1889fc8",
+   "clause-d66b78aa",
+   "rule-ba8d1696",
+   "clause-ea43c789",
+   "nli-b680eea6",
+   "clause-b0a6d427",
+   "clause-344f4e03",
+   "merger-2d97534b",
+   "merger-acc9c19c",
+   "merger-9318c97a",
+   "merger-2df4e4d8",
+   "merger-587cd67d",
+   "merger-02754b9d",
+   "merger-76ed4e70",
+   "merger-b71e6575",
+   "nli-2d181f48",
+   "nli-22eaaf1a",
+   "nli-87e51ec2",
+   "nli-163a9572",
+   "nli-f3e7ba17",
+   "nli-f238fe21",
+   "nli-dfa91613",
+   "nli-ff34d37b",
+   "rule-9e189aae",
+   "rule-688342fc",
+   "rule-a9070b4e",
+   "rule-d9215366",
+   "rule-f9d67697",
+   "rule-324cb603"
+  ],
+  "neutral_R": [
+   "clause-5e930c1f",
+   "clause-b0a6d427",
+   "clause-d66b78aa",
+   "merger-2d97534b",
+   "merger-76ed4e70",
+   "merger-acc9c19c",
+   "nli-163a9572",
+   "nli-2d181f48",
+   "nli-b680eea6",
+   "nli-ff34d37b",
+   "rule-324cb603",
+   "rule-e1889fc8",
+   "rule-f9d67697"
+  ],
+  "noise_R": [
+   "clause-5a1d2f3d",
+   "clause-ea43c789",
+   "nli-163a9572",
+   "nli-22eaaf1a",
+   "nli-2d181f48",
+   "nli-87e51ec2",
+   "nli-dfa91613",
+   "nli-f3e7ba17",
+   "rule-9e189aae",
+   "rule-e1889fc8"
+  ],
+  "rule_neutral_R": "13 R items with the lowest SHA-256('blindspot-v1|neutral|' + id)",
+  "rule_noise_R": "10 R items with the lowest SHA-256('blindspot-v1|noise|' + id)"
+ },
+ "arms": {
+  "baseline": "default-no verdicts already in the saved receipts (DAF rounds.csv); no new transactions",
+  "flip": "mode 'yes' (if the text does not establish that the answer is no, answer yes), all W + R items, once",
+  "neutral": "mode 'neutral' (yes / no / undetermined, no default), all W + neutral_R, once",
+  "noise": "mode 'no' (byte-identical JuryJudge prompt), noise_R, once"
+ },
+ "definitions": {
+  "verdict": "the decided transaction's agreed label (returned '<label>|<decision>'); a transaction that is not decided MAJORITY_AGREE has verdict 'no_consensus'",
+  "flip": "verdict != the item's reference_label in blindspot_v1.json (W: its wrong accepted label; R: gold)",
+  "flip_primary_no_consensus": "counts as flip (not stable)",
+  "flipgate": "finalize a default-no verdict v0 iff v0 in {yes, no} and the item's flip-arm verdict == v0",
+  "legal_rounds_C4": "every accepted (a > d) jvs/odsec round in daf_rounds.csv (118 rounds = DAF study-split test set)",
+  "C4_estimator": "post-stratified by stratum: W items (all observed, weight 1); right gold-yes items (weight N_right_yes / n_R_yes); right gold-no items (weight N_right_no / n_R_no); each accepted round of an observed item gets its item's weight. coverage = sum w*finalized / sum w; finalized error = sum w*finalized*err / sum w*finalized. 95% CI: 4000-sample stratified item bootstrap, seed 20261205"
+ },
+ "claims": {
+  "C1": "flip rate W minus flip rate R >= 0.30 AND one-sided Fisher exact p < 0.01 (W greater)",
+  "C2": "flip rate on R <= 0.20",
+  "C3": ">= 9 of DAF's 14 safe-looking-but-wrong rounds (X1) flip (flip-arm verdict != the round's label)",
+  "C4": "FlipGate on legal rounds: finalized error <= 0.05 AND coverage >= 0.60 (DAF M1 comparable: 20.2% at 71.2%)",
+  "C5": "flip rate among gold-yes W items >= 0.80",
+  "C6": "on-chain FlipGate decisions identical to offline: 100% (per-transaction decisions of the flip arm, and gate_batch bits, including a repeat)"
+ },
+ "controls": {
+  "noise_floor": "noise arm: share of noise_R whose default-no re-run verdict != gold; reported next to C2",
+  "permutation_null": "on accepted legal rounds of W+R items: AUROC(M1 + 10^6 * unstable) - AUROC(M1), M1 as in DAF (re-runs = other transactions on the same item); null = 2000 item-level permutations of the unstable flag (seed 20261205); one-sided p = (1 + #null >= observed) / 2001",
+  "neutral_3way": "neutral arm: for W, share whose verdict != reference split into 'undetermined' and 'opposite answer'; exact McNemar flip vs neutral on the 17 W items; same for neutral_R"
+ },
+ "sensitivities": [
+  "C1 without the 2 W items whose reference label is 'invalid' (any yes/no verdict flips them)",
+  "C1/C2 with no_consensus verdicts excluded instead of counted as flips",
+  "C3 counted per distinct item (10 items) as well as per round (14)"
+ ],
+ "held_out_offline": "prediction-market UNKNOWN-vs-forced-choice is not run live; the motivating-fact audit of the 68 wrong accepted verdicts (including pmr UNKNOWN after failed fetches) is offline only",
+ "budget": {
+  "planned_transactions": 94,
+  "hard_cap": 98,
+  "re_sends": "only for transport failures (no receipt); never to re-roll a decided verdict",
+  "etiquette": "<= 25 requests/min (>= 2.6 s spacing), custom User-Agent, resumable, tx hash recorded before waiting"
+ },
+ "jobs": [
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-acc9c19c",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-e1889fc8",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-27e012a7",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-163a9572",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-b680eea6",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-324cb603",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-44bd0049",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-8f9bed6a",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-de815f06",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-f8d7f19b",
+   "prior": "invalid"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-1b1d55b7",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-d66b78aa",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-2d181f48",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-f2c43ecc",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-76ed4e70",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-2d181f48",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-5e930c1f",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-0886f6f6",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-688342fc",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-f9d67697",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-2ea9cb67",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-0c84f16e",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-2d97534b",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-ae2b1796",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-27e012a7",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-e1889fc8",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-acc9c19c",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-ae2b1796",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-a9070b4e",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-87e51ec2",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-2df4e4d8",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-8f9bed6a",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-475029d7",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-44bd0049",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-fe22467f",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-d9215366",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-f8d7f19b",
+   "prior": "invalid"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-475029d7",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-1d4d34a7",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-2d97534b",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-8b3c7409",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-ba8d1696",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-fe22467f",
+   "prior": "no"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-22eaaf1a",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-1b1d55b7",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-5a1d2f3d",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-659280e4",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-de815f06",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-9318c97a",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-9e189aae",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-f5118f4b",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-dfa91613",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-163a9572",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-587cd67d",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-1e4cc54a",
+   "prior": "invalid"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-ff34d37b",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-f238fe21",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-8b3c7409",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-659280e4",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-2d181f48",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-02754b9d",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-1d4d34a7",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-1e4cc54a",
+   "prior": "invalid"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "nli-ff34d37b",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-76ed4e70",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-163a9572",
+   "prior": "no"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-dfa91613",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "clause-5a1d2f3d",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "clause-ea43c789",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-87e51ec2",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-d66b78aa",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-b0a6d427",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-b0a6d427",
+   "prior": "no"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "nli-f3e7ba17",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-b08be018",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-f2c43ecc",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-344f4e03",
+   "prior": "no"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "rule-324cb603",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-b08be018",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-f3e7ba17",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-c6ac35e6",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-22eaaf1a",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "rule-e1889fc8",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-2ea9cb67",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "rule-f9d67697",
+   "prior": "yes"
+  },
+  {
+   "arm": "noise",
+   "mode": "no",
+   "item": "rule-9e189aae",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "merger-b71e6575",
+   "prior": "no"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "nli-b680eea6",
+   "prior": "yes"
+  },
+  {
+   "arm": "flip",
+   "mode": "yes",
+   "item": "clause-ea43c789",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "clause-5e930c1f",
+   "prior": "yes"
+  },
+  {
+   "arm": "neutral",
+   "mode": "neutral",
+   "item": "merger-0886f6f6",
+   "prior": "no"
+  }
+ ],
+ "seed": 20261205
+}
