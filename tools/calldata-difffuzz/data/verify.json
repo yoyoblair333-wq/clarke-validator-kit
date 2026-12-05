@@ -1,0 +1,130 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "check": "V9 prereg sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "V1 C1 n == 100000",
+   "ok": true,
+   "detail": "100000"
+  },
+  {
+   "check": "V1 strata",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "V2 own spec encoding == reference bytes for every value the reference encodes",
+   "ok": true,
+   "detail": "mismatches=0 of 93125"
+  },
+  {
+   "check": "V3 every reference refusal explained (lone surrogate or depth>=500)",
+   "ok": true,
+   "detail": "{\"lone_surrogate\": 6740, \"recursion_depth>=500\": 135}"
+  },
+  {
+   "check": "V4 divergent values recount",
+   "ok": true,
+   "detail": "7003"
+  },
+  {
+   "check": "V4 causes recount",
+   "ok": true,
+   "detail": "{\"RC1_js_encodes_lone_surrogate\": 6740, \"RC2_rust_rc7_depth_limit_128_on_decode\": 128, \"RC3_python_recursion_limit_on_encode\": 135}"
+  },
+  {
+   "check": "V4 every RC2 value is deeper than 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "V7 P1 broken-utf16sort flagged >= 1",
+   "ok": true,
+   "detail": "2013"
+  },
+  {
+   "check": "V7 P2 broken-negoff flagged >= 1",
+   "ok": true,
+   "detail": "26084"
+  },
+  {
+   "check": "V5 C2 n (public subset)",
+   "ok": true,
+   "detail": "50295"
+  },
+  {
+   "check": "V5 C2 public + withheld == pre-registered size",
+   "ok": true,
+   "detail": "50295 + 291"
+  },
+  {
+   "check": "V5 own strict decoder == reference decision, except Python-recursion depth cases",
+   "ok": true,
+   "detail": "agree=50289 deep_recursion=6 other={'own_accepts_ref_rejects': 6}"
+  },
+  {
+   "check": "V6 C2 disagreement count",
+   "ok": true,
+   "detail": "1790"
+  },
+  {
+   "check": "V6 accepts-what-reference-rejects per decoder",
+   "ok": true,
+   "detail": "{\"genlayer-js@2.2.0\": 1762, \"genlayer-py@0.19.2\": 202, \"genvm-rs@v0.2.16\": 6}"
+  },
+  {
+   "check": "V6 public C2 subset holds no withheld input",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "check": "V6p private withheld rows: count matches and own strict decoder rejects every one",
+   "ok": true,
+   "detail": "291"
+  },
+  {
+   "check": "V7 P3 broken-overlong flagged >= 1",
+   "ok": true,
+   "detail": "202"
+  },
+  {
+   "check": "V7 K1 py-std calldata_decoding: accepted inputs identical across all decoders",
+   "ok": true,
+   "detail": "52/52"
+  },
+  {
+   "check": "V7 K1 rust genvm-common-decode: accepted inputs identical across all decoders",
+   "ok": true,
+   "detail": "81/82"
+  },
+  {
+   "check": "V7 K2 encoders identical on materialised corpus",
+   "ok": true,
+   "detail": "35/35"
+  },
+  {
+   "check": "V8 live transactions <= 20",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "check": "V8 live requests <= 25 in any 60 s",
+   "ok": true,
+   "detail": "{\"max_in_60s\": 20, \"non_200\": 0, \"total\": 55}"
+  },
+  {
+   "check": "V8p withheld probes absent from public run.json",
+   "ok": true,
+   "detail": "1 withheld"
+  },
+  {
+   "check": "V8 each probe's calldata is valid/invalid exactly as labelled",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}
