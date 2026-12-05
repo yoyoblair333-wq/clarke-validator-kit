@@ -1,0 +1,21 @@
+# Drop-in GitHub Actions job for genlayer-js: packs the package and checks what consumers will resolve.
+#   - attw: type resolution for ESM, CJS and node10 entry points,
+#   - tsc --strict on a consumer file with skipLibCheck false (catches broken imports inside dist/*.d.ts).
+name: typecheck-gate-js
+on: [pull_request]
+jobs:
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm ci && npm run build && npm pack
+      - run: npx -y @arethetypeswrong/cli@0.18.5 genlayer-js-*.tgz
+      - name: consumer compiles with skipLibCheck false
+        run: |
+          mkdir /tmp/consumer && cd /tmp/consumer && echo '{"type":"module"}' > package.json
+          npm i $GITHUB_WORKSPACE/genlayer-js-*.tgz typescript@5.9.3
+          cp $GITHUB_WORKSPACE/ci/client_ok.ts . && cp $GITHUB_WORKSPACE/ci/tsconfig.json .
+          sed -i 's/"skipLibCheck": true/"skipLibCheck": false/' tsconfig.json
+          npx tsc -p tsconfig.json
