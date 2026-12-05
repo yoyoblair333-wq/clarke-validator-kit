@@ -1,0 +1,75 @@
+diff --git a/github/runtime.mjs b/github/runtime.mjs
+index bfac13455d8c..b15efd90fd12 100644
+--- a/github/runtime.mjs
++++ b/github/runtime.mjs
+@@ -22,11 +22,27 @@ export const clientFor=key=>{
+  const endpoint=studioEndpoint();
+  return createStudioClient({...(key?{account:createAccount(key)}:{}),...(endpoint?{endpoint}:{})});
+ };
+-export async function retry(fn,{wait=sleep}={}){
++// A short Studio limit (a minute window, retry-after of 60 s or less) is waited out here with
++// jitter, so one limited read does not end the run and restart it from the top. An hour-window
++// or longer limit still stops at once and leaves the claim to the scheduled sweep.
++export const MAX_SHORT_RATE_LIMIT_WAITS=3;
++export function shortRateLimitDelay(limit,random=Math.random){
++ const seconds=limit?.retryAfterSeconds;
++ if(!limit||limit.window==='hour'||!Number.isSafeInteger(seconds)||seconds<1||seconds>60)return null;
++ return seconds*1000+Math.floor(random()*Math.min(seconds,15)*1000);
++}
++export async function retry(fn,{wait=sleep,random=Math.random}={}){
++ let limited=0;
+  for(let attempt=1;attempt<=5;attempt++){
+   try{return await fn();}
+   catch(error){
+    const limit=rpcRateLimit(error);
++   const delay=shortRateLimitDelay(limit,random);
++   if(delay!==null&&limited<MAX_SHORT_RATE_LIMIT_WAITS){
++    limited++;attempt--;
++    await wait(delay);
++    continue;
++   }
+    if(limit){
+     const {retryAfterSeconds,...data}=limit;
+     const guidance=retryAfterSeconds===undefined?'':` Retry after ${retryAfterSeconds} seconds.`;
+diff --git a/tests/runtime-rate-limit.test.mjs b/tests/runtime-rate-limit.test.mjs
+index 0e621aa22623..5bbf6ff942da 100644
+--- a/tests/runtime-rate-limit.test.mjs
++++ b/tests/runtime-rate-limit.test.mjs
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict';
+ import test from 'node:test';
+-import {clientFor, finalized, retry} from '../github/runtime.mjs';
++import {clientFor, finalized, retry, shortRateLimitDelay, MAX_SHORT_RATE_LIMIT_WAITS} from '../github/runtime.mjs';
+ import {rpcRateLimit} from '../src/rpc-errors.mjs';
+ 
+ const details = {bucket: 'standard', window: 'hour', limit: 500, current: 500, retry_after_seconds: 1020};
+@@ -89,3 +89,29 @@ test('the pinned SDK retains explicit Studio quota information from a mocked JSO
+   }), {wait: unexpectedWait}), {code: -32029, data: details});
+   assert.equal(nativeReads, 1);
+ });
++
++test('a short minute-window limit is waited out with jitter and does not use ordinary attempts', async () => {
++  const short = {code: -32029, data: {bucket: 'standard', limit: 600, current: 600, retry_after_seconds: 39}};
++  let reads = 0;
++  const waits = [];
++  const result = await retry(async () => {
++    if (++reads <= 2) throw short;
++    return 'read';
++  }, {wait: async ms => { waits.push(ms); }, random: () => 0.5});
++  assert.equal(result, 'read');
++  assert.equal(reads, 3);
++  assert.deepEqual(waits, [39000 + 7500, 39000 + 7500]);
++});
++
++test('short-limit waits are bounded and then report the limit', async () => {
++  const short = {code: -32029, data: {retry_after_seconds: 2}};
++  let reads = 0;
++  const waits = [];
++  await assert.rejects(retry(async () => { reads++; throw short; }, {wait: async ms => { waits.push(ms); }, random: () => 0}),
++    error => error.code === -32029 && /Retry after 2 seconds/.test(error.message));
++  assert.equal(reads, MAX_SHORT_RATE_LIMIT_WAITS + 1);
++  assert.deepEqual(waits, Array(MAX_SHORT_RATE_LIMIT_WAITS).fill(2000));
++  assert.equal(shortRateLimitDelay({retryAfterSeconds: 1020, window: 'hour'}), null);
++  assert.equal(shortRateLimitDelay({retryAfterSeconds: 61}), null);
++  assert.equal(shortRateLimitDelay({}), null);
++});

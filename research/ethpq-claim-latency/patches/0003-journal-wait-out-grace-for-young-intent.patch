@@ -1,0 +1,139 @@
+diff --git a/github/journaled-transaction.mjs b/github/journaled-transaction.mjs
+index ee316f3..9ec20ec 100644
+--- a/github/journaled-transaction.mjs
++++ b/github/journaled-transaction.mjs
+@@ -30,7 +30,7 @@ function sameIntent(saved, expected) {
+ // An intent-only stage protects an uncertain broadcast even while Studio history lags.
+ export async function journaledTransaction({
+   client, address, sender, method, args, independent = false, transactions, stage, save, recoverOnly = false,
+-  staleIntentAt, now = Date.now,
++  staleIntentAt, now = Date.now, graceWait,
+ }) {
+   if (typeof address !== 'string' || !ADDRESS.test(address) ||
+       typeof sender !== 'string' || !ADDRESS.test(sender) ||
+@@ -115,32 +115,53 @@ export async function journaledTransaction({
+         return entry;
+       }
+       if (entry) {
+-        const recordedNonce = Number.isSafeInteger(entry.nonce) && entry.nonce >= 0 ? entry.nonce : null;
+-        const recordedAt = Date.parse(entry.signedAt ?? staleIntentAt ?? '');
+-        const ageConfirmed = Number.isFinite(recordedAt) && now() - recordedAt >= UNBROADCAST_GRACE_MS;
+-        let droppedConfirmed = false;
+-        if (!entry.transportFailure && !entry.ambiguousHistory &&
+-            typeof client?.getTransactionCount === 'function' && (recordedNonce !== null || ageConfirmed)) {
+-          const [latestRaw, pendingRaw] = await Promise.all([
+-            client.getTransactionCount({ address: sender, blockTag: 'latest' }),
+-            client.getTransactionCount({ address: sender, blockTag: 'pending' }),
+-          ]);
+-          const latestCount = validNonceCount(latestRaw);
+-          const pendingCount = validNonceCount(pendingRaw);
+-          const nonceConsumed = recordedNonce !== null && latestCount !== null && latestCount > recordedNonce;
+-          const nonceSettled = latestCount !== null && latestCount === pendingCount &&
+-            (recordedNonce === null || latestCount >= recordedNonce);
+-          if (nonceSettled && (nonceConsumed || ageConfirmed)) {
+-            const rechecked = await recoverReceipt(client, expected);
+-            if (rechecked) {
+-              remember({ hash: rechecked.hash, receipt: clean(rechecked.receipt) });
+-              await save();
+-              return entry;
++        // Returns the recovered entry, true when the intent is confirmed dropped, or false.
++        async function reconcile() {
++          const recordedNonce = Number.isSafeInteger(entry.nonce) && entry.nonce >= 0 ? entry.nonce : null;
++          const recordedAt = Date.parse(entry.signedAt ?? staleIntentAt ?? '');
++          const ageConfirmed = Number.isFinite(recordedAt) && now() - recordedAt >= UNBROADCAST_GRACE_MS;
++          if (!entry.transportFailure && !entry.ambiguousHistory &&
++              typeof client?.getTransactionCount === 'function' && (recordedNonce !== null || ageConfirmed)) {
++            const [latestRaw, pendingRaw] = await Promise.all([
++              client.getTransactionCount({ address: sender, blockTag: 'latest' }),
++              client.getTransactionCount({ address: sender, blockTag: 'pending' }),
++            ]);
++            const latestCount = validNonceCount(latestRaw);
++            const pendingCount = validNonceCount(pendingRaw);
++            const nonceConsumed = recordedNonce !== null && latestCount !== null && latestCount > recordedNonce;
++            const nonceSettled = latestCount !== null && latestCount === pendingCount &&
++              (recordedNonce === null || latestCount >= recordedNonce);
++            if (nonceSettled && (nonceConsumed || ageConfirmed)) {
++              const rechecked = await recoverReceipt(client, expected);
++              if (rechecked) {
++                remember({ hash: rechecked.hash, receipt: clean(rechecked.receipt) });
++                await save();
++                return entry;
++              }
++              return true;
+             }
+-            droppedConfirmed = true;
+           }
++          return false;
+         }
+-        if (!droppedConfirmed) {
++        let outcome = await reconcile();
++        // Opt-in: when the only open question is the young intent's grace period, wait it out once
++        // in this run instead of failing the run and waiting for the next sweep. Never with a
++        // transport failure or ambiguous history, which still need a later, independent look.
++        const signedAt = Date.parse(entry.signedAt ?? staleIntentAt ?? '');
++        const remaining = UNBROADCAST_GRACE_MS - (now() - signedAt);
++        if (outcome === false && typeof graceWait === 'function' && !entry.transportFailure &&
++            !entry.ambiguousHistory && Number.isFinite(signedAt) && remaining > 0) {
++          await graceWait(remaining + 1000);
++          const late = await recoverReceipt(client, expected);
++          if (late) {
++            remember({ hash: late.hash, receipt: clean(late.receipt) });
++            await save();
++            return entry;
++          }
++          outcome = await reconcile();
++        }
++        if (outcome !== true && outcome !== false) return outcome;
++        if (!outcome) {
+           throw Error(`Ambiguous broadcast for journal stage ${stage}. No matching call is visible yet.`);
+         }
+         delete transactions[stage];
+diff --git a/github/open-worker.mjs b/github/open-worker.mjs
+index 0a04a65..1456d39 100644
+--- a/github/open-worker.mjs
++++ b/github/open-worker.mjs
+@@ -587,6 +587,7 @@ async function main(){
+    client,address:d.contract,sender:client===verifier?d.verifier:d.executor,method,args,
+    independent:['adjudicate','review_impact'].includes(method),recoverOnly,transactions:report.transactions,stage,save:saveTransaction,
+    retryHash:method==='adjudicate'&&!recoverOnly?requestedRetry:undefined,staleIntentAt:priorUpdatedAt,
++   graceWait:ms=>sleep(ms+Math.floor(Math.random()*5000)),
+   });
+   return result.hash;
+  }
+diff --git a/tests/journaled-transaction.test.mjs b/tests/journaled-transaction.test.mjs
+index 002ccd3..92b7fc9 100644
+--- a/tests/journaled-transaction.test.mjs
++++ b/tests/journaled-transaction.test.mjs
+@@ -390,3 +390,32 @@ test('a dropped unbroadcast intent clears only after settled nonces, grace windo
+   );
+   assert.deepEqual(staleRecoverOnly.transactions, {});
+ });
++
++test('an opt-in grace wait settles a young unbroadcast intent in the same run', async () => {
++  const signedAt = '2026-12-05T12:00:00.000Z';
++  let clock = Date.parse(signedAt) + 30_000;
++  const probe = harness();
++  probe.state.onWrite = () => { throw Error('rate limited send'); };
++  probe.input.client.writeContractWithIntent = async (call, beforeSign) => {
++    await beforeSign({ signedAt, nonce: 5 });
++    return probe.input.client.writeContract(call);
++  };
++  await assert.rejects(probe.run(), /rate limited send/);
++  const saved = probe.state.saved.at(-1);
++  assert.equal(saved[stage].nonce, 5);
++
++  const counts = { latest: 5, pending: 5 };
++  const withCounts = h => {
++    h.input.client.getTransactionCount = async ({ blockTag }) => counts[blockTag];
++    return h;
++  };
++  const strict = withCounts(harness(structuredClone(saved)));
++  await assert.rejects(strict.run({ now: () => clock }), /Ambiguous broadcast/);
++
++  const waited = [];
++  const patient = withCounts(harness(structuredClone(saved)));
++  const result = await patient.run({ now: () => clock, graceWait: async ms => { waited.push(ms); clock += ms; } });
++  assert.equal(result.hash, hash);
++  assert.deepEqual(waited, [91_000]);
++  assert.equal(patient.state.calls.filter(call => call === 'write').length, 1);
++});

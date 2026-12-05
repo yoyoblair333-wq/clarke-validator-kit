@@ -1,0 +1,117 @@
+diff --git a/github/open-select.mjs b/github/open-select.mjs
+index 6b47059..8bf6f82 100644
+--- a/github/open-select.mjs
++++ b/github/open-select.mjs
+@@ -147,2 +147,8 @@ export function eligibleOpenClaim({candidate,pr,deployment,canonicalHead,report,
+ // rebinds the signed comment and checks the finalized native request again.
++// A claim waiting for Studio storage capacity is skipped by the sweep until its retry time, so
++// it does not take every scheduled run while the contract cannot accept writes.
++export function deferredEntry(entry,now=Date.now()){
++ const until=Date.parse(entry?.deferredUntil??'');
++ return Number.isFinite(until)&&until>now;
++}
+ function awaitingFirstVerification(report){
+@@ -290,3 +296,3 @@ export async function selectOpenClaim({github,problem,event={},eventName,readEvi
+  // disappears. Normal selection remains blocked by the saved failure journal.
+- const resumable=entries.filter(e=>(e.needsResume===true||['submitted','provisional','challenged','approved','registration-pending'].includes(e.status))&&!terminalEntry(e)&&positiveId(e.commentId))
++ const resumable=entries.filter(e=>!deferredEntry(e)&&(e.needsResume===true||['submitted','provisional','challenged','approved','registration-pending'].includes(e.status))&&!terminalEntry(e)&&positiveId(e.commentId))
+   .sort((a,b)=>Date.parse(a.updatedAt)-Date.parse(b.updatedAt)||a.commentId-b.commentId).slice(0,100);
+diff --git a/github/open-worker.mjs b/github/open-worker.mjs
+index 0a04a65..eaab44a 100644
+--- a/github/open-worker.mjs
++++ b/github/open-worker.mjs
+@@ -3,3 +3,3 @@
+ import fs from 'node:fs';
+-import {recoverResearchOperation,temporaryResearchFailure} from './research-recovery.mjs';
++import {recoverResearchOperation,temporaryResearchFailure,studioStorageBudget,STORAGE_BUDGET_DEFER_MS} from './research-recovery.mjs';
+ import os from 'node:os';
+@@ -220,3 +220,3 @@ export function openClaimFailureOutcome(report,error){
+ 
+-export async function recordOpenFailure({report,error,failure=String(error.message),save,check,finalizedCheck}){
++export async function recordOpenFailure({report,error,failure=String(error.message),save,check,finalizedCheck,now=Date.now}){
+  failure=redactStudioSecrets(failure);
+@@ -224,2 +224,4 @@ export async function recordOpenFailure({report,error,failure=String(error.messa
+  report.status=status;
++ if(!registrationRejection&&studioStorageBudget(error))report.deferredUntil=new Date(now()+STORAGE_BUDGET_DEFER_MS).toISOString();
++ else delete report.deferredUntil;
+  if(registrationRejection){
+@@ -416,2 +418,6 @@ export function formatOpenTrackingComment({report,problem,candidate}){
+   stage1='Passed';stage2='Undetermined (awaiting wallet retry)';stage3='Pending';stage4='Pending';
++ }else if(report.deferredUntil){
++  headline=`**Waiting for Studio storage capacity.** This track's contract has used its daily Studio snapshot storage budget. Progress is journaled; the worker retries after \`${report.deferredUntil}\`.`;
++  whoActsNext='**Platform worker (automatic)** — nothing to do; keep your original signed claim comment unedited.';
++  stage1=report.attestation?'Passed':'Resuming';stage2=report.record?'In progress':'Queued';stage3='Pending';stage4='Pending';
+  }else if(report.temporaryFailure){
+@@ -536,2 +542,3 @@ async function main(){
+    needsResume:!report.completedAt&&!report.blockedConsensus&&!terminal.has(report.status)&&report.status!=='dependency-audit-pending',
++   ...(report.deferredUntil?{deferredUntil:report.deferredUntil}:{}),
+   });
+@@ -747,2 +754,3 @@ async function main(){
+   delete report.blockedConsensus;
++  delete report.deferredUntil;
+   await save();
+diff --git a/github/research-recovery.mjs b/github/research-recovery.mjs
+index 1b09469..0660413 100644
+--- a/github/research-recovery.mjs
++++ b/github/research-recovery.mjs
+@@ -9,2 +9,14 @@ export function temporaryStudioHistoryFailure(message) {
+ 
++// Studio refuses writes once a contract's daily snapshot storage budget is used up. Retrying at
++// once only fails again, so the claim is deferred instead of taking the next sweep.
++export const STORAGE_BUDGET_DEFER_MS = 60 * 60 * 1000;
++export function studioStorageBudget(error) {
++ for (let depth = 0; error && depth < 6; depth++, error = error.cause) {
++  const m = typeof error.message === 'string' &&
++   error.message.match(/exceeded the daily snapshot storage budget \((\d+) of (\d+) bytes used; this write costs (\d+)\)/);
++  if (m) return { used: Number(m[1]), budget: Number(m[2]), cost: Number(m[3]) };
++ }
++ return null;
++}
++
+ export function temporaryResearchFailure(error) {
+diff --git a/tests/storage-budget-deferral.test.mjs b/tests/storage-budget-deferral.test.mjs
+new file mode 100644
+index 0000000..f369674
+--- /dev/null
++++ b/tests/storage-budget-deferral.test.mjs
+@@ -0,0 +1,40 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import {studioStorageBudget,STORAGE_BUDGET_DEFER_MS,temporaryResearchFailure} from '../github/research-recovery.mjs';
++import {recordOpenFailure,formatOpenTrackingComment} from '../github/open-worker.mjs';
++import {deferredEntry} from '../github/open-select.mjs';
++
++const refusal = 'An unknown RPC error occurred.\n\nDetails: Contract 0x' + '1'.repeat(40) +
++  ' exceeded the daily snapshot storage budget (265684368 of 268435456 bytes used; this write costs 3287329). The public Studio is a shared sandbox.';
++
++test('the Studio storage refusal is parsed from the error or its cause', () => {
++  assert.deepEqual(studioStorageBudget(Error(refusal)), {used: 265684368, budget: 268435456, cost: 3287329});
++  assert.deepEqual(studioStorageBudget(Error('wrapped', {cause: Error(refusal)})), {used: 265684368, budget: 268435456, cost: 3287329});
++  assert.equal(studioStorageBudget(Error('fetch failed')), null);
++  assert.equal(temporaryResearchFailure(Error(refusal)), false);
++});
++
++test('a storage refusal defers the claim, and the sweep skips it until then', async () => {
++  const report = {id: 'pr-1-aaaaaaaaaaaa-bbbbbbbbbbbb', transactions: {register: {intent: {}}}, status: 'verifying'};
++  const at = Date.parse('2026-12-05T12:00:00Z');
++  let saved = 0;
++  await recordOpenFailure({report, error: Error(refusal), save: async () => { saved++; }, check: async () => {}, now: () => at});
++  assert.equal(saved, 1);
++  assert.equal(report.status, 'registration-pending');
++  assert.equal(report.deferredUntil, new Date(at + STORAGE_BUDGET_DEFER_MS).toISOString());
++  assert.equal(deferredEntry({deferredUntil: report.deferredUntil}, at + 1000), true);
++  assert.equal(deferredEntry({deferredUntil: report.deferredUntil}, at + STORAGE_BUDGET_DEFER_MS + 1), false);
++  assert.equal(deferredEntry({}, at), false);
++  await recordOpenFailure({report, error: Error('fetch failed'), save: async () => {}, check: async () => {}, now: () => at});
++  assert.equal(report.deferredUntil, undefined);
++});
++
++test('the tracker tells the author the claim is waiting for storage capacity', () => {
++  const body = formatOpenTrackingComment({
++    report: {id: 'pr-1-aaaaaaaaaaaa-bbbbbbbbbbbb', status: 'registration-pending', deferredUntil: '2026-12-05T13:00:00.000Z', transactions: {}},
++    problem: {deployment: {repository: 'o/r', branch: 'research'}},
++    candidate: {claim: {head: 'a'.repeat(40), wallet: '0x' + '2'.repeat(40), pr: 1}, commentId: 7},
++  });
++  assert.match(body, /Waiting for Studio storage capacity/);
++  assert.match(body, /2026-12-05T13:00:00.000Z/);
++});
