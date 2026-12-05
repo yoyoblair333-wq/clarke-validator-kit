@@ -123,6 +123,7 @@ function hideInPage(idx, on) {
 		el.style.setProperty('-webkit-text-stroke-width', '0', 'important');
 	} else {
 		const old = el.dataset.vtOracle;
+		if (old === undefined) return;
 		if (old === '\u0000') el.removeAttribute('style');
 		else el.setAttribute('style', old);
 		delete el.dataset.vtOracle;
@@ -133,11 +134,30 @@ const outDir = path.resolve(args.out);
 fs.mkdirSync(outDir, { recursive: true });
 const rows = [];
 for (const p of pages) {
+	const done = path.join(outDir, p.id + '.json');
+	if (fs.existsSync(done)) {
+		rows.push(JSON.parse(fs.readFileSync(done, 'utf8')));
+		continue;
+	}
 	const page = await browser.newPage();
 	await page.setViewport({ width: 1920 / 2, height: 1080 / 2 });
 	const resp = await page.goto(`http://127.0.0.1:${PORT}/${p.file}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
 	const t0 = Date.now();
-	const r = await page.evaluate(visibleTextInPage, DEFAULT_VISIBLE_TEXT_OPTIONS);
+	let r;
+	try {
+		r = await page.evaluate(visibleTextInPage, DEFAULT_VISIBLE_TEXT_OPTIONS);
+	} catch (e) {
+		// The webdriver launches puppeteer with the default protocolTimeout (180 s), so a filter run
+		// that takes longer fails the render there too. Record it and move on (deviation D3).
+		const ms = Date.now() - t0;
+		const inner = normalizeWhitespace(await page.evaluate(() => document.body.innerText).catch(() => ''));
+		rows.push({ page: p.id, status: resp ? resp.status() : null, filter_ms: ms, error: String(e.message || e).slice(0, 300),
+			inner_sha256: sha(inner), inner_nonws_chars: nonWs(inner) });
+		fs.writeFileSync(done, JSON.stringify(rows[rows.length - 1]));
+		console.log(p.id, 'ERROR', ms + 'ms', String(e.message || e).slice(0, 120));
+		await page.close().catch(() => {});
+		continue;
+	}
 	const ms = Date.now() - t0;
 	const inner = normalizeWhitespace(r.innerText);
 	const vis = normalizeWhitespace(r.text);
@@ -153,7 +173,7 @@ for (const p of pages) {
 		let verdict;
 		const clip = await page.evaluate(locateInPage, node.index);
 		if (!clip) verdict = 'no-pixels';
-		else {
+		else try {
 			const a1 = await page.screenshot({ clip });
 			const a2 = await page.screenshot({ clip });
 			if (!a1.equals(a2)) verdict = 'unstable';
@@ -163,6 +183,10 @@ for (const p of pages) {
 				await page.evaluate(hideInPage, node.index, false);
 				verdict = a1.equals(b) ? 'invisible' : 'visible';
 			}
+		} catch (e) {
+			// Chrome sometimes refuses a clip on very large pages; recorded, not guessed (deviation D3).
+			verdict = 'oracle-error';
+			await page.evaluate(hideInPage, node.index, false).catch(() => {});
 		}
 		oracle[k] = verdict;
 	}
@@ -187,6 +211,7 @@ for (const p of pages) {
 	fs.writeFileSync(path.join(outDir, p.id + '.inner.txt.gz'), zlib.gzipSync(inner, { level: 9 }));
 	fs.writeFileSync(path.join(outDir, p.id + '.visible.txt.gz'), zlib.gzipSync(vis, { level: 9 }));
 	rows.push(rec);
+	fs.writeFileSync(done, JSON.stringify(rec));
 	console.log(p.id, rec.inner_nonws_chars, rec.visible_nonws_chars, removed.length, ms + 'ms');
 	await page.close();
 }
