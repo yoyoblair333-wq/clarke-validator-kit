@@ -142,3 +142,27 @@ validator host.
 ## Amendments
 
 (none yet)
+
+### A1 (5 Dec 2026, after the first real run): report context only
+
+Findings from C2 and C8 for a missing ABI entry now also list which other artifacts of the same
+deployment contain that entry (for example `Queues`). The address lookup used by C1, C5, C6 and
+C8 now covers every book listed in `index.json`, as section 3 already required for C8 ("checked
+against every book"); the first draft looked only in the two compared books. No check, level or
+category changed.
+
+### A2 (5 Dec 2026): fixture construction error, tool unchanged
+
+The first run of the planted fixture reported 20 of 20 planted changes plus one extra item,
+`index.changed consensusCommit`. The cause was the fixture generator: it gave the two fixture
+deployments different release commits, which is a real index change that had not been planted
+on purpose. The generator now gives both the same commit. The tool was not changed.
+
+### A3 (5 Dec 2026): supplementary check, not pre-registered
+
+Besides the pre-registered 30-item sample, `verify.py` also re-checks **every** reported change
+(274) with the independent reader. Its first run flagged one item (`param.changed Governance`);
+the fault was in the independent reader, which read the `Governance` row of the README's
+key-address table instead of the parameter table. The reader now reads only the `## Parameters`
+section; 274 of 274 then agree. The pre-registered 30-item sample contained no `param.*` item
+and passed before and after the fix.

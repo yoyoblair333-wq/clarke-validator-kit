@@ -1,0 +1,322 @@
+{
+ "all_pass": true,
+ "golden_report": {
+  "changes": 275,
+  "drift": 5,
+  "findings": 83,
+  "pass": true
+ },
+ "independent_all_changes": {
+  "correct": 274,
+  "note": "supplementary, not pre-registered: every reported change (except unchanged keys) re-checked by the independent reader",
+  "pass": true,
+  "population": 274,
+  "sampled": 274
+ },
+ "keccak": {
+  "pass": true
+ },
+ "live_mode_mock": {
+  "calls": 321,
+  "clean_failures": 0,
+  "note": "local mock server only; untested against the real chain RPC",
+  "pass": true,
+  "tampered_failures": [
+   "getAddress(Staking)"
+  ]
+ },
+ "manifest": {
+  "files": 60,
+  "mismatched": [],
+  "pass": true
+ },
+ "negative_controls": {
+  "controls": [
+   {
+    "control": "m_c1",
+    "expect": "C1 DRIFT",
+    "lost": 0,
+    "new": [
+     "C1 DRIFT: genlayer-py:testnet_clarke staking address differs from the clarke book key Staking"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c2",
+    "expect": "C2 DRIFT",
+    "lost": 0,
+    "new": [
+     "C2 DRIFT: genlayer-js@feat/testnet-clarke:testnetClarke feeManager: ABI entry function:bogusFee() is not in the deployed FeeManager ABI (clarke)"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c3",
+    "expect": "C3 DRIFT",
+    "lost": 0,
+    "new": [
+     "C3 DRIFT: genlayer-py:testnet_clarke chain RPC differs from genlayer-docs Testnet Clarke"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c4",
+    "expect": "C4 DRIFT",
+    "lost": 0,
+    "new": [
+     "C4 DRIFT: genlayer-docs networks.mdx AddressManager (Testnet Clarke) differs from the clarke book AddressManager"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c5",
+    "expect": "C5 DRIFT",
+    "lost": 0,
+    "new": [
+     "C5 DRIFT: genlayer-docs clarke manifest entry Staking points elsewhere than the book"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c6",
+    "expect": "C6 DRIFT",
+    "lost": 0,
+    "new": [
+     "C6 DRIFT: clarke README key address Staking differs from the book"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c7",
+    "expect": "C7 DRIFT",
+    "lost": 0,
+    "new": [
+     "C7 DRIFT: clarke index.json consensusCommit differs from COMMIT"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c8",
+    "expect": "C8 DRIFT",
+    "lost": 0,
+    "new": [
+     "C8 DRIFT: governance POC GovernanceClock: ABI entry function:bogusClock() is not in the deployed GovernanceClock ABI (clarke)"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c9",
+    "expect": "C9 NOTE",
+    "lost": 0,
+    "new": [
+     "C9 NOTE: text says Clarke is/runs the Bradbury Phase 3 contracts; per SDK role: consensusMain identical, consensusData identical, staking differs (+2, -0, ~0 entries), feeManager identical, roundsStorage identical, appeals identical; Clarke has 20 artifacts Phase 3 lacks and lacks 1; 8 shared artifacts have different runtime code"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c10",
+    "expect": "C10 NOTE",
+    "lost": 0,
+    "new": [
+     "C10 NOTE: mixed-case address literal with an invalid EIP-55 checksum"
+    ],
+    "pass": true
+   },
+   {
+    "control": "m_c11",
+    "expect": "C11 NOTE",
+    "lost": 0,
+    "new": [
+     "C11 NOTE: clarke book key ZzzUnpublishedContract has no resolvable ABI artifact"
+    ],
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "passed": 11,
+  "total": 11
+ },
+ "planted_fixture": {
+  "false_positives": [],
+  "missed": [],
+  "pass": true,
+  "planted": 20,
+  "reported": 20,
+  "unchanged_keys_listed": 6
+ },
+ "rebuild": {
+  "pass": true,
+  "runtime_s": 0.839,
+  "runtime_under_10s": true,
+  "snapshot_matches_committed": true
+ },
+ "spot_check": {
+  "correct": 30,
+  "items": [
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "GovernanceClassRegistry"
+   },
+   {
+    "category": "artifact.code_changed",
+    "correct": true,
+    "subject": "AddressManager"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "SecurityCouncil"
+   },
+   {
+    "category": "artifact.added",
+    "correct": true,
+    "subject": "GovernanceVotingPowerLib"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ContributionLedgerImplementation"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "TransactionManagerImplementation"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "RoundsVoting"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "MessageFeeAllocationsImplementation"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ActivationPhase"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "GovernanceSettlementLib"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "QueuesProxyAdmin"
+   },
+   {
+    "category": "artifact.added",
+    "correct": true,
+    "subject": "SecurityCouncil"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ValidatorSlashProgress"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ResolutionKernel"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "Idleness"
+   },
+   {
+    "category": "artifact.added",
+    "correct": true,
+    "subject": "InflationFeeVault"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "RemedySelectionKernel"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ProposalPhase"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "ContributionLedgerProxyAdmin"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "IdlenessPolicyHelpers"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "NFTMinterImplementation"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "MessagePaymentsProxyAdmin"
+   },
+   {
+    "category": "entry.added",
+    "correct": true,
+    "subject": "AddressManager error:ProtocolPauseAlreadyBound()"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "GhostBlueprintProxyAdmin"
+   },
+   {
+    "category": "entry.added",
+    "correct": true,
+    "subject": "StakingValidators error:InvalidSlashChain()"
+   },
+   {
+    "category": "artifact.added",
+    "correct": true,
+    "subject": "GovernanceElectionsLib"
+   },
+   {
+    "category": "book.key_added",
+    "correct": true,
+    "subject": "GovernanceCouncilElectionsImplementation"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "IdlenessCrank"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "FeesProcessorImplementation"
+   },
+   {
+    "category": "book.key_repointed",
+    "correct": true,
+    "subject": "ConsensusManagerImplementation"
+   }
+  ],
+  "pass": true,
+  "population": 274,
+  "sampled": 30
+ },
+ "summary": {
+  "golden_report": true,
+  "independent_all_changes": true,
+  "keccak": true,
+  "live_mode_mock": true,
+  "manifest": true,
+  "negative_controls": true,
+  "planted_fixture": true,
+  "rebuild": true,
+  "spot_check": true
+ }
+}
