@@ -10,7 +10,8 @@ Rules (frozen in PREREG.md):
 - admin methods (require_admin_access at Studio v0.123.6) are never forwarded; the proxy answers
   JSON-RPC error -32098 "blocked by study proxy: admin method".
 - requests are spaced at least --min-gap seconds apart; HTTP 429 / -32029 back off (Retry-After, else 60 s).
-- validator `node_config` blocks in responses are replaced by "<scrubbed>" before logging.
+- validator `node_config`, `config`, `plugin_config` and `llm` blocks and the `provider`, `model` and `plugin`
+  strings in responses are replaced by "<scrubbed>" before logging (they name model providers).
 
 GET /_stats returns {"tx": n, "requests": m}. POST /_label {"label": "..."} sets the current test id.
 
@@ -48,9 +49,14 @@ def parse(b):
         return {"_raw": b.decode("utf-8", "replace")[:4000]}
 
 
+SCRUB_BLOCKS = ("node_config", "config", "plugin_config", "llm")  # validator setup and per-model token use
+SCRUB_VALUES = ("provider", "model", "plugin")                     # validator model/provider names
+
+
 def scrub(x):
     if isinstance(x, dict):
-        return {k: ("<scrubbed>" if k in ("node_config", "config", "plugin_config") and isinstance(v, (dict, list)) else scrub(v))
+        return {k: ("<scrubbed>" if (k in SCRUB_BLOCKS and isinstance(v, (dict, list)))
+                    or (k in SCRUB_VALUES and isinstance(v, str)) else scrub(v))
                 for k, v in x.items()}
     if isinstance(x, list):
         return [scrub(v) for v in x]

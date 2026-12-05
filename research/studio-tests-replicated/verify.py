@@ -162,19 +162,49 @@ check("studionet plan node ids all collect (offline collect-only, 19 items)",
 st = json.load(open(p("integration", "proxy_selftest.json")))
 check("transaction-cap proxy self-test: 40 forwarded, 2 refused, admin refused and never forwarded", st.get("pass") is True, st)
 
-# 8. studionet arm (only if it ran)
-sj = p("integration", "studionet", "summary.json")
-if os.path.exists(sj):
-    recs = [json.loads(line) for line in open(p("integration", "studionet", "proxy.jsonl"))]
-    tx = sum(1 for r in recs if not r["blocked"] for m in r["methods"]
-             if m in ("eth_sendRawTransaction", "sim_fundAccount", "sim_upgradeContractCode"))
-    adm = sum(1 for r in recs if r["blocked"] != "admin" and any(m.startswith(("sim_create", "sim_delete", "sim_replace",
-                                                                               "sim_update", "admin_")) for m in r["methods"]))
-    check("NC4: studionet transactions forwarded <= 40", tx <= 40, tx)
-    check("NC4: no admin method forwarded to studionet", adm == 0, adm)
-    check("no validator node_config left in the studionet log", '"node_config": {' not in open(p("integration", "studionet", "proxy.jsonl")).read())
-else:
-    check("studionet arm: not run (prepared only); no studionet data present", not os.path.exists(p("integration", "studionet")))
+# 8. studionet arm (first run + amendment A5 re-run of the 6 tests that never reached the network)
+TXM = ("eth_sendRawTransaction", "sim_fundAccount", "sim_upgradeContractCode")
+ADMIN_PREFIX = ("sim_create", "sim_delete", "sim_replace", "sim_update", "sim_addProvider", "sim_resetDefaults",
+                "sim_clearDb", "sim_setFinality", "sim_restore", "admin_")
+
+
+def proxy(d):
+    return [json.loads(line) for line in open(p("integration", d, "proxy.jsonl"))]
+
+
+def tc_outcome(path):
+    return next(outcomes(path))
+
+
+r1, r5 = proxy("studionet"), proxy("studionet_a5")
+tx1 = sum(1 for r in r1 if not r["blocked"] for m in r["methods"] if m in TXM)
+tx5 = sum(1 for r in r5 if not r["blocked"] for m in r["methods"] if m in TXM)
+check("NC4: studionet transactions forwarded: 20 (first run) + 16 (A5) = 36 <= 40", (tx1, tx5) == (20, 16) and tx1 + tx5 <= 40,
+      (tx1, tx5))
+check("NC4: no admin method forwarded and none blocked (no test reached one)",
+      not any(m.startswith(ADMIN_PREFIX) for r in r1 + r5 for m in r["methods"]) and not any(r["blocked"] for r in r1 + r5))
+s1 = json.load(open(p("integration", "studionet", "summary.json")))
+s5 = json.load(open(p("integration", "studionet_a5", "summary.json")))
+check("runner summaries agree with the proxy logs", s1["final_stats"]["tx"] == tx1 and s5["final_stats"]["tx"] == tx5)
+raw = open(p("integration", "studionet", "proxy.jsonl")).read() + open(p("integration", "studionet_a5", "proxy.jsonl")).read()
+check("studionet logs: node_config blocks scrubbed and no model-provider names left",
+      '"node_config": {' not in raw and '"llm": {' not in raw
+      and not re.search(r'"(provider|model|plugin)": "(?!<scrubbed>)', raw))
+first = {int(t["n"]): tc_outcome(p("integration", "studionet", f"t{t['n']:02d}.xml")) for t in s1["tests"]}
+a5 = {int(t["n"]): tc_outcome(p("integration", "studionet_a5", f"t{t['n']:02d}.xml")) for t in s5["tests"] if t["status"] == "ran"}
+check("first run: 11 passed, 8 failed/error (2 InvalidChainId + 6 duplicate-contract lookups)",
+      sum(v == "passed" for v in first.values()) == 11 and len(first) == 19
+      and {n for n, v in first.items() if v != "passed"} == {7, 8, 11, 12, 14, 16, 18, 19})
+dup = [n for n in (11, 12, 14, 16, 18, 19) if "Multiple contracts named" in open(p("integration", "studionet", f"t{n:02d}.log")).read()]
+chain = [n for n in (7, 8) if "InvalidChainId" in open(p("integration", "studionet", f"t{n:02d}.log")).read()]
+check("the 6 environment failures are gltest duplicate-contract errors sent before any transaction; the 2 others are InvalidChainId",
+      len(dup) == 6 and chain == [7, 8] and all(t["tx_before"] == t["tx_after"] for t in s1["tests"] if t["n"] in dup))
+check("A5: 5 of the 6 re-run tests passed; multi_read_erc20 not run (budget)",
+      a5 == {11: "passed", 12: "passed", 14: "passed", 16: "passed", 18: "passed"}
+      and [t["status"] for t in s5["tests"] if t["n"] == 19] == ["not_run_budget"])
+final = {**first, **a5}
+check("combined over the 19 planned tests: 16 passed, 2 failed (local-only chain id, H2 holds), 1 not run",
+      sum(v == "passed" for v in final.values()) == 16 and {n for n, v in final.items() if v != "passed"} == {7, 8, 19})
 
 # 9. manifest
 man = os.path.join(ROOT, "MANIFEST.sha256")

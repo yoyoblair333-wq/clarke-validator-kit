@@ -1,0 +1,120 @@
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4271/api
+INFO:   Selected Network: studionet
+INFO:   Available networks: ['studionet']
+INFO:   Selected chain type: studionet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: .
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 140
+INFO:   Leader only mode: False
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.0.2, pluggy-1.7.0 -- /tmp/w71/venv-integ/bin/python3
+rootdir: /tmp
+configfile: pytest.ini
+plugins: typeguard-4.4.4, platformdirs-4.14.9, xdist-3.8.0, asyncio-1.3.0, timeout-2.4.0, anyio-4.16.0, genlayer-test-0.29.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+tests/integration/icontracts/tests/test_multi_read_erc20.py::test_multi_read_erc20 FAILED
+
+=================================== FAILURES ===================================
+____________________________ test_multi_read_erc20 _____________________________
+
+setup_validators = <function setup_validators.<locals>._setup at 0x7f2a93cd9da0>
+
+    def test_multi_read_erc20(setup_validators):
+        """
+        This test verifies the functionality of a multi-read ERC20 contract. It deploys two separate ERC20 token contracts
+        (referred to as 'doge' and 'shiba') and a multi-read ERC20 contract. The test aims to:
+    
+        1. Deploy two different ERC20 token contracts with a total supply of 1000 tokens each.
+        2. Deploy a multi-read ERC20 contract that can interact with multiple ERC20 tokens.
+        3. Test the ability of the multi-read contract to update and retrieve token balances for multiple ERC20 tokens
+           and multiple accounts simultaneously.
+        4. Ensure the multi-read contract correctly maintains and reports balances for different account-token combinations.
+    
+        This test demonstrates the integration contract to contract reads
+        """
+        setup_validators()
+        TOKEN_TOTAL_SUPPLY = 1000
+        from_account_doge = create_account()
+        from_account_shiba = create_account()
+    
+        # LLM ERC20
+>       llm_erc20_factory = get_contract_factory("LlmErc20")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/icontracts/tests/test_multi_read_erc20.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../venv-integ/lib/python3.12/site-packages/gltest/contracts/contract_factory.py:273: in get_contract_factory
+    return ContractFactory.from_name(contract_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv-integ/lib/python3.12/site-packages/gltest/contracts/contract_factory.py:64: in from_name
+    contract_info = find_contract_definition_from_name(contract_name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/gltest_compat.py:151: in find_contract_definition_from_name
+    main_file_path = search_path_by_class_name(contracts_dir, contract_name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+contracts_dir = PosixPath('.'), contract_name = 'LlmErc20'
+
+    def search_path_by_class_name(contracts_dir: Path, contract_name: str) -> Path:
+        """Search for a file by class name in the contracts directory."""
+        matching_files = []
+        # `node_modules` holds third-party files this parser has no business
+        # reading: the documented `--contracts-dir .` walks the whole repo, and a
+        # single stray Python 2 script in there fails the run. CI never hits it
+        # because it does not install frontend deps.
+        exclude_dirs = {
+            ".venv",
+            "venv",
+            "env",
+            "build",
+            "dist",
+            "__pycache__",
+            ".git",
+            "node_modules",
+        }
+    
+        for file_path in contracts_dir.rglob("*"):
+            if any(exclude_dir in file_path.parts for exclude_dir in exclude_dirs):
+                continue
+            if file_path.suffix not in [".gpy", ".py"]:
+                continue
+            try:
+                with open(file_path, "r") as f:
+                    content = f.read()
+                tree = ast.parse(content)
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.ClassDef) and node.name == contract_name:
+                        for base in node.bases:
+                            if _is_genlayer_contract_base(base):
+                                matching_files.append(file_path)
+                                break
+                        break
+            except Exception as e:
+                raise ValueError(f"Error reading file {file_path}: {e}") from e
+    
+        if len(matching_files) == 0:
+            raise FileNotFoundError(
+                f"Contract {contract_name} not found at: {contracts_dir}"
+            )
+        if len(matching_files) > 1:
+            file_paths_str = ", ".join(str(f) for f in matching_files)
+>           raise ValueError(
+                f"Multiple contracts named '{contract_name}' found in contracts directory. "
+                f"Found in files: {file_paths_str}. Please ensure contract names are unique."
+            ) from None
+E           ValueError: Multiple contracts named 'LlmErc20' found in contracts directory. Found in files: frontend/src/assets/examples/contracts/llm_erc20.py, examples/contracts/llm_erc20.py. Please ensure contract names are unique.
+
+tests/integration/gltest_compat.py:75: ValueError
+- generated xml file: <folder>/data/integration/studionet/t19.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/icontracts/tests/test_multi_read_erc20.py::test_multi_read_erc20
+============================== 1 failed in 12.48s ==============================

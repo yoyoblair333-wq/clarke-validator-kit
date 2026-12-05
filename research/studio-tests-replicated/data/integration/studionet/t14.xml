@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="11.692" timestamp="2026-12-05T13:32:10.487221-08:00" hostname="vm"><testcase classname="w71.genlayer-studio.tests.integration.icontracts.tests.test_read_erc20" name="test_read_erc20" time="9.184"><failure message="ValueError: Multiple contracts named 'LlmErc20' found in contracts directory. Found in files: frontend/src/assets/examples/contracts/llm_erc20.py, examples/contracts/llm_erc20.py. Please ensure contract names are unique.">setup_validators = &lt;function setup_validators.&lt;locals&gt;._setup at 0x7f541a8854e0&gt;
+default_account = &lt;eth_account.signers.local.LocalAccount object at 0x7f541df59220&gt;
+
+    def test_read_erc20(setup_validators, default_account):
+        """
+        Tests that recursive contract calls work by:
+        1. creating an LLM ERC20 contract
+        2. creating a read_erc20 contract that reads the LLM ERC20 contract
+        3. creating a read_erc20 contract that reads the previous read_erc20 contract
+        Repeats step 3 a few times.
+    
+        It's like a linked list, but with contracts.
+        """
+        setup_validators()
+        TOKEN_TOTAL_SUPPLY = 1000
+    
+        # LLM ERC20
+&gt;       llm_erc20_factory = get_contract_factory("LlmErc20")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/icontracts/tests/test_read_erc20.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../venv-integ/lib/python3.12/site-packages/gltest/contracts/contract_factory.py:273: in get_contract_factory
+    return ContractFactory.from_name(contract_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv-integ/lib/python3.12/site-packages/gltest/contracts/contract_factory.py:64: in from_name
+    contract_info = find_contract_definition_from_name(contract_name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/gltest_compat.py:151: in find_contract_definition_from_name
+    main_file_path = search_path_by_class_name(contracts_dir, contract_name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+contracts_dir = PosixPath('.'), contract_name = 'LlmErc20'
+
+    def search_path_by_class_name(contracts_dir: Path, contract_name: str) -&gt; Path:
+        """Search for a file by class name in the contracts directory."""
+        matching_files = []
+        # `node_modules` holds third-party files this parser has no business
+        # reading: the documented `--contracts-dir .` walks the whole repo, and a
+        # single stray Python 2 script in there fails the run. CI never hits it
+        # because it does not install frontend deps.
+        exclude_dirs = {
+            ".venv",
+            "venv",
+            "env",
+            "build",
+            "dist",
+            "__pycache__",
+            ".git",
+            "node_modules",
+        }
+    
+        for file_path in contracts_dir.rglob("*"):
+            if any(exclude_dir in file_path.parts for exclude_dir in exclude_dirs):
+                continue
+            if file_path.suffix not in [".gpy", ".py"]:
+                continue
+            try:
+                with open(file_path, "r") as f:
+                    content = f.read()
+                tree = ast.parse(content)
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.ClassDef) and node.name == contract_name:
+                        for base in node.bases:
+                            if _is_genlayer_contract_base(base):
+                                matching_files.append(file_path)
+                                break
+                        break
+            except Exception as e:
+                raise ValueError(f"Error reading file {file_path}: {e}") from e
+    
+        if len(matching_files) == 0:
+            raise FileNotFoundError(
+                f"Contract {contract_name} not found at: {contracts_dir}"
+            )
+        if len(matching_files) &gt; 1:
+            file_paths_str = ", ".join(str(f) for f in matching_files)
+&gt;           raise ValueError(
+                f"Multiple contracts named '{contract_name}' found in contracts directory. "
+                f"Found in files: {file_paths_str}. Please ensure contract names are unique."
+            ) from None
+E           ValueError: Multiple contracts named 'LlmErc20' found in contracts directory. Found in files: frontend/src/assets/examples/contracts/llm_erc20.py, examples/contracts/llm_erc20.py. Please ensure contract names are unique.
+
+tests/integration/gltest_compat.py:75: ValueError</failure></testcase></testsuite></testsuites>

@@ -1,6 +1,6 @@
 """Integration arm on studionet (rule R6 in PREREG.md). Run ONLY when the studionet slot is free.
 
-python3 -I scripts/run_studionet.py [--dry-run]
+/tmp/w71/venv-integ/bin/python -I scripts/run_studionet.py [--dry-run]   (needs the integration venv: eth_account)
 
 1. Starts scripts/txproxy.py (cap 40 transactions, admin methods blocked) in front of studionet.
 2. Loads the study key (role "studio-tests" in ~/.config/glkit/keys.json; created if missing, never printed)
@@ -28,8 +28,10 @@ ROLE = "studio-tests"
 UPSTREAM = "https://studio.genlayer.com/api"
 PORT = 4271
 PROXY = f"http://127.0.0.1:{PORT}/api"
-OUT = os.path.join(HERE, "data", "integration", "studionet")
-CAP = 40
+OUT = os.path.join(HERE, "data", "integration", os.environ.get("STUDIONET_OUT", "studionet"))
+CAP = int(os.environ.get("STUDIONET_TX_CAP", "40"))          # A5 re-run: 40 minus the transactions already sent
+ONLY = [int(x) for x in os.environ.get("STUDIONET_ONLY", "").split(",") if x]  # A5: plan positions to run
+FUND = os.environ.get("STUDIONET_FUND", "1") == "1"
 
 
 def load_key():
@@ -70,20 +72,22 @@ def main():
     summary = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tests": []}
     try:
         time.sleep(1.5)
-        sys.path.insert(0, os.path.join(VINTEG, "lib", "python3.12", "site-packages"))
         key = load_key()
         from eth_account import Account
         addr = Account.from_key(key).address
         with open(cfg, "w") as f:
             f.write(f"networks:\n  default: studionet\n  studionet:\n    accounts:\n      - \"{key}\"\n    from: \"{key}\"\n")
         os.chmod(cfg, 0o600)
-        post("/_label", {"label": "setup:fund"})
-        fund = post("/api", {"jsonrpc": "2.0", "id": 1, "method": "sim_fundAccount", "params": [addr, 10 ** 20]})
-        summary["fund_ok"] = "result" in fund
-        time.sleep(20)
+        if FUND:
+            post("/_label", {"label": "setup:fund"})
+            fund = post("/api", {"jsonrpc": "2.0", "id": 1, "method": "sim_fundAccount", "params": [addr, 10 ** 20]})
+            summary["fund_ok"] = "result" in fund
+            time.sleep(20)
         env = dict(os.environ, TEST_JSONRPC_URL=PROXY, TEST_WITH_MOCK_LLMS="false", PYTHONPATH=STUDIO,
                    PATH=os.path.join(VINTEG, "bin") + ":" + os.environ["PATH"])
         for i, t in enumerate(plan["tests"]):
+            if ONLY and i + 1 not in ONLY:
+                continue
             sent = stats()["tx"]
             row = {"n": i + 1, "id": t["id"], "projected_writes": t["projected_writes"], "tx_before": sent}
             if sent + t["projected_writes"] > CAP:

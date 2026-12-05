@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="12.659" timestamp="2026-12-05T13:28:12.768061-08:00" hostname="vm"><testcase classname="w71.genlayer-studio.tests.integration.test_deploy_reroute_to" name="test_schema_of_explicitly_pinned_legacy_contract" time="10.022"><failure message="AssertionError: RPC error on eth_sendRawTransaction: {'code': -32602, 'message': 'InvalidChainId'}">def test_schema_of_explicitly_pinned_legacy_contract():
+&gt;       address = _deploy(CONTRACT_B, args=["legacy_pinned"], reroute_to=LEGACY_EXECUTOR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_deploy_reroute_to.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_deploy_reroute_to.py:268: in _deploy
+    tx_hash = rpc_call("eth_sendRawTransaction", params)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = 'eth_sendRawTransaction'
+params = {'signed_rollup_transaction': '0xf907f180808307a12094b7278a61aa25c888815afc32ad3cc52ff24fe57588016345785d8a2870b907843...8f49cdade3c74194376a37cbcdb531d2d8e9bac67c42b5c919dd4202ae953c1', 'sim_config': {'genvm_executor_selector': 'v0.2.17'}}
+
+    def rpc_call(method: str, params, *, allow_not_found: bool = False):
+        response = requests.post(
+            RPC_URL,
+            json={"jsonrpc": "2.0", "method": method, "params": params, "id": 1},
+            timeout=30,
+        )
+        result = response.json()
+        if "error" in result:
+            error = result["error"]
+            if allow_not_found and (
+                error.get("code") == -32001
+                or "not found" in str(error.get("message", "")).lower()
+            ):
+                return None
+&gt;           raise AssertionError(f"RPC error on {method}: {result['error']}")
+E           AssertionError: RPC error on eth_sendRawTransaction: {'code': -32602, 'message': 'InvalidChainId'}
+
+tests/integration/test_deploy_reroute_to.py:199: AssertionError</failure></testcase></testsuite></testsuites>
