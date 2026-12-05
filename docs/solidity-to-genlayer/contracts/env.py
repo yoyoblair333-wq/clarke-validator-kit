@@ -9,11 +9,11 @@ from genlayer import *
 
 # --8<-- [start:p10-event]
 class Transfer(gl.Event):
-    def __init__(self, from_: Address, to: Address, /, amount: u256): ...  # indexed fields in A-Z order
+    def __init__(self, from_: Address, to: Address, /, **blob): ...  # indexed fields in A-Z order, then the rest
 
 
 class TransferUnsorted(gl.Event):
-    def __init__(self, to: Address, from_: Address, /, amount: u256): ...  # same fields, other order
+    def __init__(self, to: Address, from_: Address, /, **blob): ...  # same fields, other order
 # --8<-- [end:p10-event]
 
 

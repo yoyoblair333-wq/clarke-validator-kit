@@ -1,0 +1,487 @@
+{
+ "gltest_version": "0.29.2",
+ "python": "3.13.18",
+ "tests": {
+  "test_ctl_p02_missing_key_read_as_zero": {
+   "duration_s": 0.088,
+   "observed": {},
+   "outcome": "skipped",
+   "xfail": true
+  },
+  "test_ctl_p03_delete_missing_is_noop": {
+   "duration_s": 0.11,
+   "observed": {},
+   "outcome": "skipped",
+   "xfail": true
+  },
+  "test_ctl_p22_floor_division_as_solidity": {
+   "duration_s": 0.104,
+   "observed": {},
+   "outcome": "skipped",
+   "xfail": true
+  },
+  "test_ctl_p23_sha3_as_keccak": {
+   "duration_s": 0.085,
+   "observed": {},
+   "outcome": "skipped",
+   "xfail": true
+  },
+  "test_dm_p07_direct_returns_python_tuple": {
+   "duration_s": 0.113,
+   "observed": {
+    "type": "tuple"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p08_direct_keeps_undeclared_attribute": {
+   "duration_s": 0.089,
+   "observed": {
+    "max_fee_after": 7
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p10_direct_emit": {
+   "duration_s": 0.122,
+   "observed": {
+    "send": {
+     "$list": [
+      null,
+      null
+     ]
+    },
+    "sends_after": 1
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p13_direct_calls_unmarked_method": {
+   "duration_s": 0.126,
+   "observed": {
+    "exception": null
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p14_direct_shows_assert_text": {
+   "duration_s": 0.095,
+   "observed": {
+    "withdraw_with_assert_1000": {
+     "$list": [
+      "AssertionError",
+      "insufficient balance"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p15_direct_keeps_writes_of_failed_call": {
+   "duration_s": 0.099,
+   "observed": {
+    "state_after": "0|drained"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p17_direct_keeps_write_in_view": {
+   "duration_s": 0.083,
+   "observed": {
+    "touches_after": 1
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p18_direct_calls_internal_helper": {
+   "duration_s": 0.125,
+   "observed": {
+    "call": {
+     "$list": [
+      null,
+      30
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p19_direct_accepts_value_on_non_payable": {
+   "duration_s": 0.087,
+   "observed": {
+    "exception": null
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p22_direct_returns_float": {
+   "duration_s": 0.119,
+   "observed": {
+    "value": {
+     "$float": "3.5"
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p24_warp_does_not_move_time_time": {
+   "duration_s": 0.11,
+   "observed": {
+    "stamps": {
+     "$dict": {
+      "iso": "2026-12-05T19:08:08.481247Z",
+      "roll_in_tx": {
+       "$int": "16468493554937592946"
+      },
+      "time": 1796497688,
+      "unix": 1893456000
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p25_direct_random_advances": {
+   "duration_s": 0.138,
+   "observed": {
+    "two_rolls": {
+     "$list": [
+      {
+       "$int": "5705677238979379201"
+      },
+      {
+       "$int": "17332962793500530626"
+      }
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_dm_p30_direct_mock_json_like_reply_becomes_int": {
+   "duration_s": 0.113,
+   "observed": {
+    "ask": {
+     "$list": [
+      "TypeError",
+      "expected string or bytes-like object, got 'int'"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p01_fields_start_at_zero_values": {
+   "duration_s": 0.099,
+   "observed": {
+    "after_increment": 1,
+    "defaults": {
+     "$dict": {
+      "count": 0,
+      "label": "",
+      "paused": false
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p01_plain_int_field_is_refused": {
+   "duration_s": 0.066,
+   "observed": {
+    "exception": "TypeError",
+    "message": "use `bigint` or one of sized integers please, see https://docs.genlayer.com/developers/intelligent-contracts/storage"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p02_missing_key_raises_keyerror": {
+   "duration_s": 0.08,
+   "observed": {
+    "exception": "KeyError",
+    "get_with_default": 0
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p03_iteration_is_sorted_and_delete_of_missing_key_raises": {
+   "duration_s": 0.142,
+   "observed": {
+    "delete_missing_exception": "KeyError",
+    "holder_count": 4,
+    "holders": {
+     "$list": [
+      "0x8A235751600F8e6140656e66d814C90077eCf601",
+      "0x9B2C7096c4107aC6676b3B081A2B24D9De7bB1D7",
+      "0xe669Bab418632ad42D99CfDE3e4e3cBd4479a8F1",
+      "0xEB876b0771AfE1DCb63090355dBBF6BAbbe44CB1"
+     ]
+    },
+    "insertion_order": {
+     "$list": [
+      "0x8A235751600F8e6140656e66d814C90077eCf601",
+      "0xEB876b0771AfE1DCb63090355dBBF6BAbbe44CB1",
+      "0x9B2C7096c4107aC6676b3B081A2B24D9De7bB1D7",
+      "0xe669Bab418632ad42D99CfDE3e4e3cBd4479a8F1"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p04_nested_write_needs_inner_map": {
+   "duration_s": 0.121,
+   "observed": {
+    "allowance": 5,
+    "naive_after_inner_exists": 7,
+    "naive_first_approval": "KeyError"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p05_negative_index_and_empty_pop": {
+   "duration_s": 0.093,
+   "observed": {
+    "empty_pop": {
+     "$list": [
+      "Exception",
+      "can't pop from empty array"
+     ]
+    },
+    "last_on_empty": "IndexError",
+    "last_via_minus_one": 30,
+    "len_after_pop": 2
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p06_storage_reference_and_explicit_copy": {
+   "duration_s": 0.104,
+   "observed": {
+    "after_append_then_local_edit": 0,
+    "after_vote_on_copy": 1,
+    "after_vote_via_reference": 1
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p08_constant_guard": {
+   "duration_s": 0.085,
+   "observed": {
+    "set_fee_501": {
+     "$list": [
+      "UserError",
+      "fee too high"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p09_constructor_args": {
+   "duration_s": 0.101,
+   "observed": {
+    "fee": 30,
+    "owner_is_deployer": true
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p10_indexed_fields_bind_in_sorted_order": {
+   "duration_s": 0.1,
+   "observed": {
+    "event_fields": {
+     "$dict": {
+      "from_": "0xEB876b0771AfE1DCb63090355dBBF6BAbbe44CB1",
+      "signature": "TransferUnsorted(from_,to)",
+      "to": "0xe669Bab418632ad42D99CfDE3e4e3cBd4479a8F1"
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p11_sender_is_an_address_not_a_string": {
+   "duration_s": 0.098,
+   "observed": {
+    "is_owner_as_bob": false,
+    "is_owner_by_string_as_owner": false,
+    "whoami": "0xdC18Aa3db8bc91A6E390A35e7D0811246fF3aB01"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p13_owner_check_uses_usererror": {
+   "duration_s": 0.089,
+   "observed": {
+    "non_owner": {
+     "$list": [
+      "UserError",
+      "caller is not the owner"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p14_usererror_message": {
+   "duration_s": 0.575,
+   "observed": {
+    "withdraw_1000": {
+     "$list": [
+      "UserError",
+      "insufficient balance"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p16_caught_error_keeps_earlier_writes": {
+   "duration_s": 0.105,
+   "observed": {
+    "state_after": "1|caught"
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p18_internal_helper": {
+   "duration_s": 0.084,
+   "observed": {
+    "quote_10000": 9970
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p21_arguments_not_range_checked": {
+   "duration_s": 0.078,
+   "observed": {
+    "echo_u8_300": 300,
+    "echo_u8_minus5": -5
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p21_overflow_unchecked_in_memory_checked_on_store": {
+   "duration_s": 0.086,
+   "observed": {
+    "add_in_memory": {
+     "$int": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    "store_sum": {
+     "$list": [
+      "OverflowError",
+      "int too big to convert"
+     ]
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p22_floor_division_and_modulo": {
+   "duration_s": 0.104,
+   "observed": {
+    "div_floor": -4,
+    "div_like_solidity": -3,
+    "mod_floor": 1
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p23_keccak_is_not_sha3": {
+   "duration_s": 0.104,
+   "observed": {
+    "hashes_empty": {
+     "$dict": {
+      "keccak256": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "sha3_256": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p29_web_fetch_in_strict_eq": {
+   "duration_s": 0.107,
+   "observed": {
+    "state": {
+     "$dict": {
+      "answer": 0,
+      "first_line": "Business Source License 1.1"
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_p30_llm_answer_parsed": {
+   "duration_s": 0.122,
+   "observed": {
+    "state": {
+     "$dict": {
+      "answer": 42,
+      "first_line": ""
+     }
+    }
+   },
+   "outcome": "passed",
+   "xfail": false
+  },
+  "test_sdk_files_are_the_pinned_std": {
+   "duration_s": 0.112,
+   "observed": {
+    "files": {
+     "$dict": {
+      "_genlayer_runner.py": "b30cf2b808b3c3839b68f13697f7ae01a80c5bf4bd686debe1bc44d112ff0adb",
+      "genlayer/__init__.py": "64426c53692cd2532169ffa85830f84b9aa6e06e33d14324fb080ee15832f521",
+      "genlayer/_internal/msg.py": "b843a396c1dd4ed1a1c590e0cb210d9a4b1189270713082ad495c3a35cf075c9",
+      "genlayer/gl/__init__.py": "e1730bf3cdc4b7228fded3b081aba993714c015a97902bec22a7959548bf2c25",
+      "genlayer/gl/_internal/__init__.py": "d7990a28ad2b74c6d2fac4b8e8aa34f869c94b1f3c0555d13319905945dfd3ad",
+      "genlayer/gl/_internal/eth.py": "45878771cf402e3e471f25156b0c459e3eb8ca241746cde9681048b452b2aa52",
+      "genlayer/gl/_internal/gl_call.py": "eeaed7b0276db1f0e9d6b7272e7c184018696117d83f5eb30ef5c3beed746d46",
+      "genlayer/gl/_internal/storage.py": "d519572fc84635549b076128149594800a8e4f5adcf446d7c5e0a401e8831875",
+      "genlayer/gl/advanced.py": "8913bf244a99489647c61571fee7d57ce1c1d50e514dbd9f5b03b68e6792dc93",
+      "genlayer/gl/annotations.py": "08a5f906839566ddf0bffb9c5a146b9536b04191f760b744af4841b5db1ac1c2",
+      "genlayer/gl/eq_principle.py": "9c920b6708ac7479eeafb119b037a492b4389004d412d8fc36c54dee30862fd3",
+      "genlayer/gl/events.py": "748d8683dd47e61ebe330a05748b86002ce451c62d95031e46489bf90a1b341c",
+      "genlayer/gl/genvm_contracts.py": "f1b03eb8222cc9dcb14c7458977ea13e7c716f9822aa66d92428d91f1dfe7c0f",
+      "genlayer/gl/nondet/__init__.py": "8031f03b3ad59cae526e788853ef749aa2ebc283dbfbd5470c5383fb651a4698",
+      "genlayer/gl/nondet/web.py": "9aeefa3135838a42f20ecaf1b97dbe8cf949c4d09f584d94e90856006d186267",
+      "genlayer/gl/vm.py": "97498285cd79a66ffe95ef2c33c4d2c6c0ac93faa03830a138d6b9ccdfbbdd09",
+      "genlayer/py/__init__.py": "c6b32dd1e8e3b668e3ff105b6ea949dd2479cf53dfb7e6e87a7a9e4920144334",
+      "genlayer/py/_internal/__init__.py": "58540ad432226855726b173756d0cc0b6c764f6d6bda7aab433884ef65d9e8bc",
+      "genlayer/py/_internal/event.py": "61d28072ae42f8770c15d7f6ec4012fd3e6908ed40155026ad92b42acf04d03c",
+      "genlayer/py/_internal/reflect.py": "8f7853fae0112485b538b501c9aeb73ddd1dfdefb049cf4cafd4b9b2cbb8f62a",
+      "genlayer/py/calldata.py": "096c1571c4c66820ebbea5de66c7ff0d9935c051ff6e3d7e10f7f934a6ed52e0",
+      "genlayer/py/evm/__init__.py": "f1a79bd29a259035aa088ef726d88d2671d0e27b147108a196458b79dfb56220",
+      "genlayer/py/evm/_internal/builder.py": "84ad6e30d55d47a29f2d0752cba24329e3512fb6f62250fa142b9e6e1f631a53",
+      "genlayer/py/evm/_internal/codecs.py": "36045359ede785788bb92283f30674cbb69d9907412bbfca44be379418a614bc",
+      "genlayer/py/evm/_internal/type_dicts.py": "90bf524ff43dbe25a105be0da30e6697de2b4b8047470febb6619735ce667c95",
+      "genlayer/py/evm/calldata.py": "f92d9487406337dee63c14df11b5afad88badcc3e81e6f8c3e1111dbde1628fa",
+      "genlayer/py/evm/generate.py": "e1ff57da21acb32c8f7b952059675700f7d032a18ffc8fb211555936aa2ff3be",
+      "genlayer/py/evm/support.py": "6e31b5c1a99d97327c8d80b112135fb3a8e394cf49cd4fd20527ba4f845ad18a",
+      "genlayer/py/get_schema.py": "dca55bc0a630394dabd8954b97864222d69a3fbf39e10de696cc93a4b2c6a914",
+      "genlayer/py/keccak.py": "fcb4a75edf27efc1fd3acc07cdd173a2dcd6575725e0187f59cd00bb646c0525",
+      "genlayer/py/public_abi.py": "69ad3fbd7d2a88bb6a12b8b0b0f7091b2b84b70bc80f01120890cf42978b8258",
+      "genlayer/py/storage/__init__.py": "a1485e3c9b4b2afe7123bd3e2db595a181db3da74e72904d2a2d51b2bc7a820f",
+      "genlayer/py/storage/_internal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "genlayer/py/storage/_internal/core.py": "75edb3fb32f10c5b24c3833267b1916970ddfdef269c1f4983629bc73e979001",
+      "genlayer/py/storage/_internal/desc_base_types.py": "7bea336bb26484d1bb227e9b13bbd17ddca948fda40b7390c0cddbfdaed35e02",
+      "genlayer/py/storage/_internal/desc_record.py": "f95fbcd071e3a0a66b23ff929c73f6ad355fa540238d8cc73e5f327d5ef18695",
+      "genlayer/py/storage/_internal/generate.py": "4eb5541f4c9d04e56c1d1f86ae2a7e75d07f7fd55a9da9aa50a35521b69d4572",
+      "genlayer/py/storage/_internal/numpy.py": "cb30cd6488b5793009c0bf4d5c446831a7cae5e833b71b0df1d67b94f5f303d7",
+      "genlayer/py/storage/annotations.py": "aa586350bcaf0d7466d94cc831543f18673190db91451b35d82f45e6dbafbbc2",
+      "genlayer/py/storage/root.py": "721bb1bd16570eb28463e8ac04232e89255c1e81eb27d20ce4eda6d9ea05e4b2",
+      "genlayer/py/storage/tree_map.py": "5a3ed4e295ef1910da410240a6fa5e96658aef3149d9c166fe68c528c3f8fde6",
+      "genlayer/py/storage/vec.py": "beefb73410cffd6142725025949abe437c0466613c4146226146b29572406f36",
+      "genlayer/py/types.py": "15e1d3193d77a88b8d74ecf08c99dd031f33bb1bf91f633cc51882520158ea54"
+     }
+    },
+    "std_dir": "11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v"
+   },
+   "outcome": "passed",
+   "xfail": false
+  }
+ },
+ "written_at": "2026-12-05T19:08:09Z"
+}

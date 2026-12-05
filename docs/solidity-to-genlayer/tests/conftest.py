@@ -4,7 +4,6 @@ Every test can call `observe(name, value)`; at the end of the session the outcom
 each test and everything it observed is written to data/direct_results.json, which
 verify.py re-checks. Contracts are loaded from ../contracts by absolute path.
 """
-import hashlib
 import json
 import os
 import sys
@@ -70,20 +69,10 @@ def pytest_runtest_logreport(report):
 
 def pytest_sessionfinish(session, exitstatus):
     import gltest
-    sdk = sys.modules.get("genlayer")
-    sdk_dir = os.path.dirname(os.path.dirname(sdk.__file__)) if sdk else None
-    files = {}
-    if sdk_dir:
-        for dp, _, fns in os.walk(sdk_dir):
-            for fn in sorted(fns):
-                if fn.endswith(".py"):
-                    p = os.path.join(dp, fn)
-                    files[os.path.relpath(p, sdk_dir)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
     out = {
         "written_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "python": sys.version.split()[0],
         "gltest_version": getattr(gltest, "__version__", None) or _dist_version("genlayer-test"),
-        "sdk_files_sha256": files,
         "tests": {k: dict(v, observed=_OBS.get(k, {})) for k, v in sorted(_RESULTS.items())},
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

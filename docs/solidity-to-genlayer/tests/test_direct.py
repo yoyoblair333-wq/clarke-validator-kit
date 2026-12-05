@@ -17,10 +17,20 @@ from conftest import contract, raised
 U256_MAX = 2 ** 256 - 1
 
 
+class _LazyAddresses(dict):
+    """Addresses are made on first use, after a deploy has put the pinned SDK on sys.path."""
+
+    def __missing__(self, k):
+        from gltest.direct.loader import create_address
+        a = create_address("s2g-" + k)
+        assert type(a).__name__ == "Address"
+        self[k] = a
+        return a
+
+
 @pytest.fixture
 def addrs():
-    from gltest.direct.loader import create_address
-    return {k: create_address("s2g-" + k) for k in ("alice", "bob", "carol", "dave")}
+    return _LazyAddresses()
 
 
 # ---------------------------------------------------------------- P01 state variables
@@ -33,11 +43,15 @@ def test_p01_fields_start_at_zero_values(direct_deploy, observe):
 
 
 def test_p01_plain_int_field_is_refused(direct_deploy, observe):
-    exc, msg = raised(direct_deploy, contract("bad_int_field.py"))
-    observe("exception", exc)
-    observe("message", msg)
-    assert exc == "TypeError"
-    assert "use `bigint` or one of sized integers" in msg
+    try:
+        direct_deploy(contract("bad_int_field.py"))
+        cause = None
+    except ImportError as e:  # genlayer-test wraps errors raised while the contract module loads
+        cause = e.__cause__
+    observe("exception", type(cause).__name__)
+    observe("message", str(cause))
+    assert type(cause).__name__ == "TypeError"
+    assert "use `bigint` or one of sized integers" in str(cause)
 
 
 # ---------------------------------------------------------------- P02 mapping reads
@@ -354,3 +368,22 @@ def test_dm_p30_direct_mock_json_like_reply_becomes_int(direct_deploy, direct_vm
     exc, msg = raised(c.ask)
     observe("ask", [exc, msg])
     assert exc == "TypeError"  # re.findall got an int: exec_prompt is typed str and returns str on GenVM
+
+
+# ---------------------------------------------------------------- provenance
+def test_sdk_files_are_the_pinned_std(direct_deploy, observe):
+    """Record sha256 of every std file Direct Mode actually loaded (verify.py compares them with genvm v0.2.16)."""
+    import hashlib
+    import os
+    import sys
+    direct_deploy(contract("numbers.py"))
+    std_root = os.path.dirname(os.path.dirname(sys.modules["genlayer"].__file__))
+    files = {}
+    for dp, _, fns in os.walk(std_root):
+        for fn in fns:
+            if fn.endswith(".py"):
+                p = os.path.join(dp, fn)
+                files[os.path.relpath(p, std_root)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    observe("std_dir", os.path.basename(std_root))
+    observe("files", dict(sorted(files.items())))
+    assert os.path.basename(std_root) == "11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v"
