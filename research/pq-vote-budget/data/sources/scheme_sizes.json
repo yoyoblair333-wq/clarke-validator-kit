@@ -1,0 +1,9 @@
+{
+  "_note": "Sizes in bytes, read from the cited primary sources on 2026-12-04. 'sig' is the signature, 'pk' the public key that a verifier needs.",
+  "ECDSA-secp256k1": {"sig": 65, "pk": 0, "pk_note": "recovered from the signature, never sent", "source": "Ethereum transaction format (r, s, yParity); measured in research/pq-verify-cost"},
+  "ML-DSA-44": {"sig": 2420, "pk": 1312, "source": "NIST FIPS 204 (Aug 13, 2024), Table 2", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf"},
+  "FN-DSA-512 (Falcon-512)": {"sig": 666, "pk": 897, "sig_note": "maximum (padded) length; Falcon signatures are variable length and usually a little shorter, so 666 is an upper bound", "source": "FIPS 206 is not yet published; sizes from IETF draft-ietf-cose-falcon-05 Table 1, which states they equal the original Falcon specification and that FIPS 206 is expected late 2026 / early 2027", "url": "https://www.ietf.org/archive/id/draft-ietf-cose-falcon-05.html"},
+  "SLH-DSA-SHA2-128s": {"sig": 7856, "pk": 32, "source": "NIST FIPS 205 (Aug 13, 2024), Table 2", "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf"},
+  "leanSig/XMSS": {"sig": 3112, "pk": 52, "source": "ethresear.ch topic 25040 (Coratger, Wambsgans, Ladislaus, Thiery, Drake, June 1, 2026): 3,112-byte signature, 52-byte key (32-byte root + 20-byte parameter), 2^32 leaves", "url": "https://ethresear.ch/t/exploring-the-design-space-for-a-post-quantum-public-key-registry-for-ethereum-validators/25040",
+                    "sensitivity_range_sig": [1034, 5151], "sensitivity_source": "IACR eprint 2025/055 'Hash-Based Multi-Signatures for Post-Quantum Ethereum', Section 8, Tables 2-3: 1.01 to 5.03 KiB across encodings, w = 1..8, lifetimes 2^18 and 2^20, SHA-3 and Poseidon2", "sensitivity_url": "https://eprint.iacr.org/2025/055.pdf"}
+}

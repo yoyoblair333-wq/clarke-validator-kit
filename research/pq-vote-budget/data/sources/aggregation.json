@@ -1,0 +1,11 @@
+{
+  "_note": "Hash-based aggregation benchmarks reported by the leanMultisig repository README (read 2026-12-04). The README says the parameter sets are not definitive. pq.ethereum.org links this repository and eprint 2025/055 and says post-quantum signatures 'lack BLS's native aggregation properties'; it gives no sizes itself.",
+  "url": "https://github.com/leanEthereum/leanMultisig",
+  "context_url": "https://pq.ethereum.org",
+  "runs": [
+    {"what": "aggregate 1,400 leanXMSS signatures", "proof_kib": 359.5, "prove_s": 1.15, "verify_ms": 7.449},
+    {"what": "aggregate 975 leanSPHINCS signatures", "proof_kib": 330.5, "prove_s": 1.102, "verify_ms": 7.658},
+    {"what": "recursion 2->1 over leaves of 900 leanXMSS signatures", "proof_kib": 216.9, "prove_s": 0.309, "verify_ms": 9.176}
+  ],
+  "assumption": "Proof size is treated as independent of the number of signatures aggregated (succinct proofs grow roughly polylogarithmically). Proofs over 5-50 signatures were not benchmarked by the source; they could be somewhat smaller, which would lower N*."
+}
