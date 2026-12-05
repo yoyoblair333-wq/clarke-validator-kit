@@ -24,6 +24,7 @@ ARMS = {
     "A1_kept_x1": (1, False),
     "A2_kept_x2": (2, False),
     "A3_flipped": (1, True),
+    "P_pilot": (1, False),       # pilot (PREREG section 4), never scored
 }
 ORDER = ["A0_no_appeal", "A1_kept_x1", "A3_flipped", "A2_kept_x2"]
 N_TARGET = 8
@@ -40,12 +41,11 @@ def checksum(a):
 
 
 def deploy(runs, c):
-    from genlayer_py.types import TransactionStatus  # noqa: F401  (import check only)
     out = runs.setdefault("contracts", {})
-    for name in ("sink", "emitter"):
+    for name in ("sink", "emitter") + (("emitter_b",) if "emitter_b" in sys.argv else ()):
         if name in out:
             continue
-        src = open(os.path.join(ROOT, "contracts", f"{name}.py")).read()
+        src = open(os.path.join(ROOT, "contracts", f"{name.split('_')[0]}.py")).read()
         fees = sdk(lambda: c.estimate_transaction_fees())
         h = sdk(lambda: c.deploy_contract(code=src, args=[], fees=fees))
         h = h if isinstance(h, str) else h.hex()
@@ -58,27 +58,17 @@ def deploy(runs, c):
                      "source_sha256": hashlib.sha256(src.encode()).hexdigest()}
         save_runs(runs)
         print(name, out[name]["address"], st, flush=True)
+        if name == "emitter_b":
+            runs["active_emitter"] = "emitter_b"
+            save_runs(runs)
 
 
 def fees_for(runs, c, arm, switch, appeals):
-    cache = runs.setdefault("fees", {})
-    if arm in cache:
-        return cache[arm]["fees"]
-    em, sk = runs["contracts"]["emitter"]["address"], runs["contracts"]["sink"]["address"]
-    opts = {"appealRounds": appeals} if appeals else None
-    try:
-        f = sdk(lambda: c.estimate_transaction_fees_for_write(address=em, function_name="act", args=[sk, switch],
-                                                              options=opts), tries=3)
-        src = "estimate_transaction_fees_for_write"
-    except Exception as e:  # recorded, not hidden
-        print("  targeted estimate failed, using static:", str(e)[:200], flush=True)
-        f = sdk(lambda: c.estimate_transaction_fees(opts))
-        src = "estimate_transaction_fees (targeted estimate failed: " + str(e)[:120] + ")"
-    f = json.loads(json.dumps(f, default=str))
-    f.pop("simulation", None)
-    cache[arm] = {"fees": f, "source": src, "at": now()}
-    save_runs(runs)
-    return f
+    """Amendment 1: every scored parent reuses ONE targeted estimate (the pilot's, which carries
+    message allocations). No static fallback: a parent without a message budget hangs."""
+    f = runs["fees"]["P_pilot"]
+    assert f["source"] == "estimate_transaction_fees_for_write" and f["fees"].get("messageAllocations"), f["source"]
+    return f["fees"]
 
 
 def appeal(c, h, guess):
@@ -116,10 +106,10 @@ def watch_appeal(h, window=40):
 
 def run_parent(runs, c, arm, appeals, flip, cap=False):
     from eth_account import Account
-    em, sk = runs["contracts"]["emitter"]["address"], runs["contracts"]["sink"]["address"]
+    em, sk = runs["contracts"][runs.get("active_emitter", "emitter")]["address"], runs["contracts"]["sink"]["address"]
     switch = Account.create().address
     fund(switch, 1)                                   # fresh address: 0 -> 1 wei, parity odd
-    rec = {"arm": arm, "switch": switch, "flip": flip, "appeals_wanted": appeals, "started": now(),
+    rec = {"arm": arm, "emitter": em, "switch": switch, "flip": flip, "appeals_wanted": appeals, "started": now(),
            "events": [["switch_odd", now()]]}
     fees = fees_for(runs, c, arm, switch, appeals)
     h = sdk(lambda: c.write_contract(address=em, function_name="act", args=[sk, switch], fees=fees))
@@ -215,6 +205,10 @@ def collect(runs, c):
     os.makedirs(os.path.join(RAW, "children"), exist_ok=True)
     for p in runs.get("parents", []):
         if "final_status" not in p:
+            t = get_tx(p["tx"])
+            p["unfinished_status_at_collect"] = [t.get("status"), now()]
+            json.dump(t, open(os.path.join(RAW, f"unfinished_{p['tx']}.json"), "w"), indent=1, sort_keys=True)
+            save_runs(runs)
             continue
         tx = json.load(open(os.path.join(RAW, f"parent_{p['tx']}.json")))
         for ch in tx.get("triggered_transactions") or []:
@@ -224,10 +218,15 @@ def collect(runs, c):
                 if old.get("status") in ("FINALIZED", "CANCELED"):
                     continue
             json.dump(get_tx(ch), open(fp, "w"), indent=1, sort_keys=True)
-    for name in ("sink", "emitter"):
-        addr = runs["contracts"][name]["address"]
-        r = sdk(lambda: c.read_contract(address=addr, function_name="dump", args=[]))
-        json.dump(json.loads(r), open(os.path.join(RAW, f"{name}_state.json"), "w"), indent=1, sort_keys=True)
+    addr = runs["contracts"]["sink"]["address"]
+    r = sdk(lambda: c.read_contract(address=addr, function_name="dump", args=[]))
+    json.dump(json.loads(r), open(os.path.join(RAW, "sink_state.json"), "w"), indent=1, sort_keys=True)
+    ems = {}
+    for name in sorted(runs["contracts"]):
+        if name.startswith("emitter"):
+            a = runs["contracts"][name]["address"]
+            ems[a] = json.loads(sdk(lambda: c.read_contract(address=a, function_name="dump", args=[])))
+    json.dump(ems, open(os.path.join(RAW, "emitter_state.json"), "w"), indent=1, sort_keys=True)
     runs["collected_at"] = now()
     save_runs(runs)
     print("collected; rpc_calls =", lab.CALLS["n"], flush=True)
