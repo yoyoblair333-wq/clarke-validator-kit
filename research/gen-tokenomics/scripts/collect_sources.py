@@ -101,6 +101,7 @@ SOURCES = [
     ("C5", "clarke-readme", "epoch length", CR, "| Epoch 0 | started 2026-11-26 13:05:24 UTC; cannot end before 2026-12-10 13:05:24 UTC (14 days) |", ["14 days"]),
     ("C6", "clarke-readme", "issuance delivery", CR, "| Inflation | Sepolia GEN (`0x424242424b68330CcFb022881d25a6acC29852ea`) over the real bridge, escrow above; epochs 0 to 14 delivered |", ["epochs 0 to 14"]),
     ("K1", "kit", "inflation split", SE, "Flat part = 16.5–16.9% of the validator pool (15/90 = 16.7%)", ["16.5–16.9%", "15/90"]),
+    ("K3", "kit", "slashing", SE, "Validator pays 0.8% of self-stake, delegators 0.2% of delegated stake, to the cent", ["0.8%", "0.2%"]),
     ("K2", "kit", "issuance delivery", SE, "The staking contract received 99.7M GEN up front for 100 \"inflation epochs\".", ["99.7M", "100"]),
 ]
 

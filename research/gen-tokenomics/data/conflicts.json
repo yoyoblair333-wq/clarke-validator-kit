@@ -1,0 +1,595 @@
+{
+ "rows": [
+  {
+   "topic": "Genesis supply / issuance base",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G1",
+     "value": "4.2B"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W1",
+     "value": "specified in"
+    }
+   ],
+   "docs": [],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_BASE",
+     "value": "4200000000000000000000000000"
+    }
+   ],
+   "note": "Only the guide states a supply. The whitepaper defers supply to the forthcoming paper; the docs give no figure. The contract's 4.2B is the base issuance is multiplied by, not a supply cap."
+  },
+  {
+   "topic": "Issuance at launch",
+   "status": "conflict",
+   "guide": [
+    {
+     "ref": "G4",
+     "value": "9% a year at launch"
+    },
+    {
+     "ref": "G2",
+     "value": "9%"
+    }
+   ],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D15",
+     "value": "configured bootstrap rate"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_INITIAL",
+     "value": "90000000000000000"
+    },
+    {
+     "ref": "facts:rate_at_epoch1",
+     "value": 0.08934178828587258
+    },
+    {
+     "ref": "facts:year1_issuance_pct_genesis_E365",
+     "value": 0.08628785641315553
+    }
+   ],
+   "note": "The guide says 9% a year at launch (as a ceiling). In the bytecode 9% is the logistic's upper asymptote: the annual rate at the first epoch is 8.934%, and 365 one-day epochs mint 8.63% of 4.2B in year one (8.51% for 360 epochs)."
+  },
+  {
+   "topic": "Issuance floor",
+   "status": "wording",
+   "guide": [
+    {
+     "ref": "G2",
+     "value": "4%"
+    },
+    {
+     "ref": "G4",
+     "value": "4%"
+    }
+   ],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D15",
+     "value": "configured floor"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_FINAL",
+     "value": "40000000000000000"
+    },
+    {
+     "ref": "facts:annualised_floor_E365",
+     "value": 0.03976761151061714
+    }
+   ],
+   "note": "Both say 4%. In the contract it is a 4% annual rate on the fixed 4.2B base, converted per epoch as (1.04)^(1/360) - 1: 167.0M GEN per 365 one-day epochs (3.98% of 4.2B). As a share of supply it is lower: 2.67% of supply in year 10 of the baseline."
+  },
+  {
+   "topic": "Curve shape between 9% and 4%",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G3",
+     "value": "on a fixed curve"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W5",
+     "value": "inflation schedule"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D15",
+     "value": "declines toward"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_MID",
+     "value": "1440000000000000000000"
+    },
+    {
+     "ref": "bytecode:INFLATION_STEEPNESS",
+     "value": "-3000000000000000"
+    }
+   ],
+   "note": "No text source gives the shape. The bytecode is a logistic in epochs, midpoint 1,440 epochs, steepness 0.003/epoch; the rate is within 0.1 point of the floor from epoch 2,737."
+  },
+  {
+   "topic": "Epochs per year",
+   "status": "gap",
+   "guide": [],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D25",
+     "value": "at least 1 day"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "C4",
+     "value": "1 day"
+    },
+    {
+     "ref": "facts:year1_issuance_pct_genesis_E360",
+     "value": 0.08511504774239895
+    }
+   ],
+   "note": "epochInflation converts the annual rate with ln(1+r)/360 (constant 2777777777777777 in the bytecode), while Clarke epochs last 1 day (365 a year), and the docs allow longer epochs. Calendar-year issuance therefore depends on epoch length, which no source ties to the rate."
+  },
+  {
+   "topic": "Inflation split (stake / owners / developers / DAO)",
+   "status": "wording",
+   "guide": [
+    {
+     "ref": "G5",
+     "value": "fees alone"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W5",
+     "value": "staker/validator/developer/DAO"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D11",
+     "value": "75%"
+    },
+    {
+     "ref": "D12",
+     "value": "15%"
+    },
+    {
+     "ref": "D13",
+     "value": "10%"
+    },
+    {
+     "ref": "D14",
+     "value": "0%"
+    },
+    {
+     "ref": "D29",
+     "value": "the DAO"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_STAKER_BPS",
+     "value": "7500"
+    },
+    {
+     "ref": "bytecode:INFLATION_VALIDATOR_BPS",
+     "value": "1500"
+    },
+    {
+     "ref": "bytecode:INFLATION_DEVELOPER_BPS",
+     "value": "1000"
+    },
+    {
+     "ref": "bytecode:INFLATION_DEEPTHOUGHT_BPS",
+     "value": "0"
+    },
+    {
+     "ref": "K1",
+     "value": "15/90"
+    }
+   ],
+   "note": "The numbers agree: 75/15/10/0 in the docs and the bytecode, and 0% to the DAO matches the guide. The whitepaper lists a DAO split in the epoch-level distribution and the keeper page says the epoch's fees and inflation go to validators, developers and the DAO; both read as if the DAO receives inflation, which the numbers say it does not."
+  },
+  {
+   "topic": "Fee split (stake / developer / DAO)",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G5",
+     "value": "fees alone"
+    }
+   ],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D7",
+     "value": "85%"
+    },
+    {
+     "ref": "D8",
+     "value": "10%"
+    },
+    {
+     "ref": "D9",
+     "value": "5%"
+    },
+    {
+     "ref": "D10",
+     "value": "10%/5%"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "abi:daoFeeBps",
+     "value": null
+    },
+    {
+     "ref": "abi:developerFeeBps",
+     "value": null
+    }
+   ],
+   "note": "Only the docs give 85/10/5. The contract getters (daoFeeBps, developerFeeBps) read storage, so their values are not in any public source this study used. The docs say storage, receipt and message buckets sit outside the split."
+  },
+  {
+   "topic": "Same rate for every staked GEN",
+   "status": "wording",
+   "guide": [
+    {
+     "ref": "G8",
+     "value": "the same rate"
+    }
+   ],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D12",
+     "value": "15%"
+    },
+    {
+     "ref": "D4",
+     "value": "0.6"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_VALIDATOR_BPS",
+     "value": "1500"
+    }
+   ],
+   "note": "True of the 75% stake-pool share. Validator owners also receive the 15% operations allocation, so per GEN they earn more (baseline year 1: 19.1% owner vs 11.1% delegator, nominal)."
+  },
+  {
+   "topic": "Validator and delegator minimums",
+   "status": "consistent",
+   "guide": [
+    {
+     "ref": "G7",
+     "value": "42,000"
+    },
+    {
+     "ref": "G7",
+     "value": "42 GEN"
+    },
+    {
+     "ref": "G8",
+     "value": "42 GEN"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W3",
+     "value": "42,000"
+    },
+    {
+     "ref": "W9",
+     "value": "42,000"
+    },
+    {
+     "ref": "W10",
+     "value": "42 GEN"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D1",
+     "value": "42,000"
+    },
+    {
+     "ref": "D2",
+     "value": "42 GEN"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:DEFAULT_VALIDATOR_MIN_STAKE",
+     "value": "42000000000000000000000"
+    },
+    {
+     "ref": "bytecode:DEFAULT_DELEGATOR_MIN_STAKE",
+     "value": "42000000000000000000"
+    },
+    {
+     "ref": "C1",
+     "value": "42,000"
+    },
+    {
+     "ref": "C2",
+     "value": "42 GEN"
+    }
+   ],
+   "note": "All four families agree. The live minimums (validatorMinStake, delegatorMinStake) read storage."
+  },
+  {
+   "topic": "Unbonding",
+   "status": "consistent",
+   "guide": [
+    {
+     "ref": "G7",
+     "value": "7-epoch"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W11",
+     "value": "7 epochs"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D6",
+     "value": "7 epochs"
+    },
+    {
+     "ref": "D24",
+     "value": "seven epochs"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "abi:VALIDATOR_UNBONDING_PERIOD",
+     "value": null
+    }
+   ],
+   "note": "Text sources agree; the contract getter reads storage. In calendar time, 7 epochs is at least 7 days after epoch 0."
+  },
+  {
+   "topic": "Idleness slash",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G6",
+     "value": "1%"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W4",
+     "value": "1%"
+    },
+    {
+     "ref": "W6",
+     "value": "1%"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D16",
+     "value": "1%"
+    },
+    {
+     "ref": "D20",
+     "value": "80%"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "K3",
+     "value": "0.8%"
+    },
+    {
+     "ref": "K3",
+     "value": "0.2%"
+    }
+   ],
+   "note": "All say 1%. Only the docs add that 80% comes from self-stake and 20% from delegated stake (on chain: 0.8% of self-stake and 0.2% of delegated stake, stake-economics README:34)."
+  },
+  {
+   "topic": "Deterministic-violation (fraud) slash",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G6",
+     "value": "5%"
+    },
+    {
+     "ref": "G7",
+     "value": "5%"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W2",
+     "value": "1% validator / 5%"
+    },
+    {
+     "ref": "W7",
+     "value": "1% validator / 5% leader"
+    },
+    {
+     "ref": "W8",
+     "value": "10%"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D17",
+     "value": "5%"
+    },
+    {
+     "ref": "D18",
+     "value": "1%"
+    },
+    {
+     "ref": "D19",
+     "value": "10%"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "abi:slashPercentages",
+     "value": null
+    },
+    {
+     "ref": "abi:maxSlashPercentagePerEpoch",
+     "value": null
+    }
+   ],
+   "note": "The guide gives the leader's 5% only. The whitepaper and docs add 1% for other responsible validators and a 10% per-epoch cap. Contract values read storage."
+  },
+  {
+   "topic": "Validator capacity",
+   "status": "wording",
+   "guide": [],
+   "whitepaper": [
+    {
+     "ref": "W12",
+     "value": "1543"
+    }
+   ],
+   "docs": [
+    {
+     "ref": "D3",
+     "value": "1,000"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:MAX_SAFE_VALIDATORS",
+     "value": "1543"
+    }
+   ],
+   "note": "The docs give 1,000 maximum active validators; the bytecode constant MAX_SAFE_VALIDATORS and the whitepaper's capacity example use 1,543. No source says whether these bound the same set."
+  },
+  {
+   "topic": "Developer share of inflation",
+   "status": "consistent",
+   "guide": [
+    {
+     "ref": "G3",
+     "value": "burns can only lower it"
+    }
+   ],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D26",
+     "value": "10%"
+    },
+    {
+     "ref": "D27",
+     "value": "1×"
+    },
+    {
+     "ref": "D28",
+     "value": "burned"
+    },
+    {
+     "ref": "D30",
+     "value": "unclaimed inflation"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:INFLATION_DEVELOPER_BPS",
+     "value": "1000"
+    }
+   ],
+   "note": "Consistent. Implication: with no fees, a tenth of the curve is burned, so net issuance is 90% of the curve."
+  },
+  {
+   "topic": "Slash caller incentive",
+   "status": "consistent",
+   "guide": [],
+   "whitepaper": [],
+   "docs": [
+    {
+     "ref": "D22",
+     "value": "1%"
+    }
+   ],
+   "contract": [
+    {
+     "ref": "bytecode:SLASH_CALLER_INCENTIVE_BPS",
+     "value": "100"
+    }
+   ],
+   "note": "Consistent."
+  },
+  {
+   "topic": "Bradbury delivery check",
+   "status": "consistent",
+   "guide": [],
+   "whitepaper": [],
+   "docs": [],
+   "contract": [
+    {
+     "ref": "K2",
+     "value": "99.7M"
+    },
+    {
+     "ref": "facts:bradbury_100_epochs_GEN",
+     "value": 99733697.67015566
+    }
+   ],
+   "note": "The first 100 epochs of the bytecode curve sum to 99.73M GEN; stake-economics recorded 99.7M received up front for 100 inflation epochs."
+  },
+  {
+   "topic": "Status of the tokenomics paper",
+   "status": "gap",
+   "guide": [
+    {
+     "ref": "G9",
+     "value": "COMING SOON"
+    },
+    {
+     "ref": "G1",
+     "value": "4.2B"
+    }
+   ],
+   "whitepaper": [
+    {
+     "ref": "W1",
+     "value": "specified in"
+    }
+   ],
+   "docs": [],
+   "contract": [],
+   "note": "The guide lists 4.2B and 9% to 4% under 'What the paper specifies', but the published whitepaper contains neither; both point to a companion paper that is not yet out."
+  }
+ ],
+ "counts": {
+  "gap": 7,
+  "conflict": 1,
+  "wording": 4,
+  "consistent": 5
+ }
+}
