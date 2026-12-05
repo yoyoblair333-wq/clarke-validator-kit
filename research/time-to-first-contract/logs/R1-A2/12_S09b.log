@@ -1,0 +1,163 @@
+### run=R1-A2 step=S09b attempt=1 kind=sh
+### cmd=genlayer deploy --contract contracts/football_bets.py
+### cwd=work/myProject source=dw:122
+### start=2026-12-05T13:32:37.324Z
+? Enter password to decrypt keystore:? Enter password to decrypt keystore: *? Enter password to decrypt keystore: **? Enter password to decrypt keystore: ***? Enter password to decrypt keystore: ****? Enter password to decrypt keystore: *****? Enter password to decrypt keystore: ******? Enter password to decrypt keystore: *******? Enter password to decrypt keystore: ********? Enter password to decrypt keystore: *********? Enter password to decrypt keystore: **********? Enter password to decrypt keystore: ***********? Enter password to decrypt keystore: ************? Enter password to decrypt keystore: *************? Enter password to decrypt keystore: **************? Enter password to decrypt keystore: ***************? Enter password to decrypt keystore: ****************? Enter password to decrypt keystore: ****************✔ Enter password to decrypt keystore: ****************
+⠋ Setting up the deployment environment...[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.
+⠙ Reading contract code...⠹ Reading contract code...
+Fee deposit: 100000000000010352 wei (~0.100000000000010352 GEN)
+
+Deployment Parameters:
+{
+  code: '# { "Depends": "py-genlayer:test" }\n' +
+    '\n' +
+    'import json\n' +
+    'from dataclasses import dataclass\n' +
+    'from genlayer import *\n' +
+    '\n' +
+    '\n' +
+    '@allow_storage\n' +
+    '@dataclass\n' +
+    'class Bet:\n' +
+    '    id: str\n' +
+    '    has_resolved: bool\n' +
+    '    game_date: str\n' +
+    '    resolution_url: str\n' +
+    '    team1: str\n' +
+    '    team2: str\n' +
+    '    predicted_winner: str\n' +
+    '    real_winner: str\n' +
+    '    real_score: str\n' +
+    '\n' +
+    '\n' +
+    'class FootballBets(gl.Contract):\n' +
+    '    bets: TreeMap[Address, TreeMap[str, Bet]]\n' +
+    '    points: TreeMap[Address, u256]\n' +
+    '\n' +
+    '    def __init__(self):\n' +
+    '        pass\n' +
+    '\n' +
+    '    def _check_match(self, resolution_url: str, team1: str, team2: str) -> dict:\n' +
+    '        def get_match_result() -> str:\n' +
+    '            web_data = gl.get_webpage(resolution_url, mode="text")\n' +
+    '\n' +
+    '            task = f"""\n' +
+    'Extract the match result for:\n' +
+    'Team 1: {team1}\n' +
+    'Team 2: {team2}\n' +
+    '\n' +
+    'Web content:\n' +
+    '{web_data}\n' +
+    '\n' +
+    'Respond in JSON:\n' +
+    '{{\n' +
+    '    "score": str, // e.g., "1:2" or "-" if unresolved\n' +
+    '    "winner": int // 0 for draw, -1 if unresolved\n' +
+    '}}\n' +
+    'It is mandatory that you respond only using the JSON format above,\n' +
+    "nothing else. Don't include any other words or characters,\n" +
+    'your output must be only JSON without any formatting prefix or suffix.\n' +
+    'This result should be perfectly parsable by a JSON parser without errors.\n' +
+    '        """\n' +
+    '            result = gl.exec_prompt(task).replace("```json", "").replace("```", "")\n' +
+    '            return json.dumps(json.loads(result), sort_keys=True)\n' +
+    '\n' +
+    '        result_json = json.loads(gl.eq_principle_strict_eq(get_match_result))\n' +
+    '        return result_json\n' +
+    '\n' +
+    '    @gl.public.write\n' +
+    '    def create_bet(\n' +
+    '        self, game_date: str, team1: str, team2: str, predicted_winner: str\n' +
+    '    ) -> None:\n' +
+    '        match_resolution_url = (\n' +
+    '            "https://www.bbc.com/sport/football/scores-fixtures/" + game_date\n' +
+    '        )\n' +
+    '        # commented to allow to test matches in the past.\n' +
+    '        # match_status = await self._check_match(match_resolution_url, team1, team2)\n' +
+    '\n' +
+    '        # if int(match_status["winner"]) > -1:\n' +
+    '        #    raise Exception("Game already finished")\n' +
+    '\n' +
+    '        sender_address = gl.message.sender_address\n' +
+    '\n' +
+    '        bet_id = f"{game_date}_{team1}_{team2}".lower()\n' +
+    '        if sender_address in self.bets and bet_id in self.bets[sender_address]:\n' +
+    '            raise Exception("Bet already created")\n' +
+    '\n' +
+    '        bet = Bet(\n' +
+    '            id=bet_id,\n' +
+    '            has_resolved=False,\n' +
+    '            game_date=game_date,\n' +
+    '            resolution_url=match_resolution_url,\n' +
+    '            team1=team1,\n' +
+    '            team2=team2,\n' +
+    '            predicted_winner=predicted_winner,\n' +
+    '            real_winner="",\n' +
+    '            real_score="",\n' +
+    '        )\n' +
+    '        self.bets.get_or_insert_default(sender_address)[bet_id] = bet\n' +
+    '\n' +
+    '    @gl.public.write\n' +
+    '    def resolve_bet(self, bet_id: str) -> None:\n' +
+    '        if self.bets[gl.message.sender_address][bet_id].has_resolved:\n' +
+    '            raise Exception("Bet already resolved")\n' +
+    '\n' +
+    '        bet = self.bets[gl.message.sender_address][bet_id]\n' +
+    '        bet_status = self._check_match(bet.resolution_url, bet.team1, bet.team2)\n' +
+    '\n' +
+    '        if int(bet_status["winner"]) < 0:\n' +
+    '            raise Exception("Game not finished")\n' +
+    '\n' +
+    '        bet.has_resolved = True\n' +
+    '        bet.real_winner = str(bet_status["winner"])\n' +
+    '        bet.real_score = bet_status["score"]\n' +
+    '\n' +
+    '        if bet.real_winner == bet.predicted_winner:\n' +
+    '            if gl.message.sender_address not in self.points:\n' +
+    '                self.points[gl.message.sender_address] = 0\n' +
+    '            self.points[gl.message.sender_address] += 1\n' +
+    '\n' +
+    '    @gl.public.view\n' +
+    '    def get_bets(self) -> dict:\n' +
+    '        return {k.as_hex: v for k, v in self.bets.items()}\n' +
+    '\n' +
+    '    @gl.public.view\n' +
+    '    def get_points(self) -> dict:\n' +
+    '        return {k.as_hex: v for k, v in self.points.items()}\n' +
+    '\n' +
+    '    @gl.public.view\n' +
+    '    def get_player_points(self, player_address: str) -> int:\n' +
+    '        return self.points.get(Address(player_address), 0)',
+  args: [],
+  leaderOnly: false,
+  fees: {
+    distribution: {
+      leaderTimeunitsAllocation: 100n,
+      validatorTimeunitsAllocation: 200n,
+      appealRounds: 0n,
+      executionBudgetPerRound: 25000000000000000n,
+      executionConsumed: 0n,
+      totalMessageFees: 0n,
+      rotations: [ 3n ],
+      maxPriceGenPerTimeUnit: 2n,
+      storageFeeMaxGasPrice: 300000000n,
+      receiptFeeMaxGasPrice: 300000000n
+    },
+    feeValue: 100000000000010352n
+  }
+}
+⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...
+Deployment Transaction Hash:
+0x1122b17773265ba195e1c81ec27b4b063656166e96dacb97af2b05e3e8dbe205
+⠏ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...⠇ Starting contract deployment...⠏ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...⠏ Starting contract deployment...⠋ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...⠏ Starting contract deployment...⠋ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...⠏ Starting contract deployment...⠏ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...⠧ Starting contract deployment...⠇ Starting contract deployment...⠇ Starting contract deployment...⠏ Starting contract deployment...⠋ Starting contract deployment...⠙ Starting contract deployment...⠹ Starting contract deployment...⠸ Starting contract deployment...⠼ Starting contract deployment...⠴ Starting contract deployment...⠦ Starting contract deployment...
+Error:
+Error: Deployment 0x1122b17773265ba195e1c81ec27b4b063656166e96dacb97af2b05e3e8dbe205 transaction was decided as ACCEPTED; leader execution result: FINISHED_WITH_ERROR.
+    at assertSuccessfulExecution (file:///tmp/ttfc/R1-A2/npm-global/lib/node_modules/genlayer/dist/index.js:62832:9)
+    at DeployAction.deploy (file:///tmp/ttfc/R1-A2/npm-global/lib/node_modules/genlayer/dist/index.js:62976:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Command.<anonymous> (file:///tmp/ttfc/R1-A2/npm-global/lib/node_modules/genlayer/dist/index.js:63365:7)
+
+✖ Error deploying contract
+### prompt {"t": 1.22, "prompt": "? Enter password to decrypt keystore:", "answered": "password"}
+### confirm {"confirm_wait_s": 0.2, "exec": "FINISHED_WITH_ERROR", "from": "0xb926Df020778E1564821B2f13dD1CD65486EC033", "hash": "0x1122b17773265ba195e1c81ec27b4b063656166e96dacb97af2b05e3e8dbe205", "result_name": "MAJORITY_AGREE", "status": "ACCEPTED", "to": "0xCaF4752445852CA7363CAd48B233AFFa300561FB", "type": 1}
+### end=2026-12-05T13:32:45.449Z exit=1 dur_s=8.12

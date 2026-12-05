@@ -1,0 +1,96 @@
+[
+ {
+  "id": "F1",
+  "blocker": "B1",
+  "apply_at": "S09",
+  "op": "insert_before",
+  "why": "deploy script imports genlayer-js, which genlayer new does not install (templates/default/package.json:5 lists it as a devDependency)",
+  "step": {
+   "id": "F1",
+   "kind": "sh",
+   "cmd": "npm install",
+   "source": "fix",
+   "expect": {
+    "exit": 0
+   }
+  },
+  "result": "insufficient: the CLI runs the transpiled script from a temporary directory, so genlayer-js still does not resolve"
+ },
+ {
+  "id": "F2",
+  "blocker": "B2",
+  "apply_at": "S09",
+  "op": "replace",
+  "why": "genlayer deploy (no --contract) transpiles deploy/*.ts into os.tmpdir() and imports it from there (genlayer-cli src/commands/contracts/deploy.ts:50-81, bundle:false), so no package import can resolve; deploy the contract directly instead, as documented at dw:122 and cli:243",
+  "step": {
+   "id": "S09b",
+   "kind": "sh",
+   "cmd": "genlayer deploy --contract contracts/football_bets.py",
+   "source": "dw:122",
+   "stage": "deployed",
+   "live": true,
+   "confirm_required": true,
+   "capture": {
+    "ADDR": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   },
+   "expect": {
+    "exit": 0,
+    "regex": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   }
+  }
+ },
+ {
+  "id": "F3",
+  "blocker": "B3",
+  "apply_at": "S09b",
+  "op": "insert_before",
+  "why": "the scaffold's contract declares the py-genlayer:test runner (templates/default/contracts/football_bets.py:1); Studionet's leader rejects it with 'invalid_contract runner malformed'. Use the pinned runner from first-contract.mdx:14",
+  "step": {
+   "id": "F3",
+   "kind": "sh",
+   "source": "fc:14",
+   "expect": {
+    "exit": 0
+   },
+   "cmd": "sed -i '1s/.*/# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }/' contracts/football_bets.py && head -1 contracts/football_bets.py"
+  }
+ },
+ {
+  "id": "F4",
+  "blocker": "B4",
+  "apply_at": "S10",
+  "op": "insert_before",
+  "why": "the CLI turns every numeric-looking --args value into an integer, also inside JSON, and has no syntax for the string \"1\" (genlayer-cli src/commands/contracts/index.ts:24-71: parseScalar, coerceValue re-parses JSON strings, parseArg ignores a JSON string). create_bet(predicted_winner: str) then fails in GenVM with AttributeError: 'int' object has no attribute 'encode'. Fix: a JSON-quoted value stays a string (patches/genlayer-cli-json-string-args.patch); applied here to the installed CLI to stand in for a patched release",
+  "step": {
+   "id": "F4",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "patched"
+   },
+   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched"
+  }
+ },
+ {
+  "id": "F5",
+  "blocker": "B4",
+  "apply_at": "S10",
+  "op": "replace",
+  "why": "with the patched CLI, a JSON-quoted '\"1\"' is passed as the string \"1\" (the docs patch documents this)",
+  "step": {
+   "id": "S10b",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy '\"1\"'",
+   "source": "cli:248",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   }
+  }
+ }
+]
