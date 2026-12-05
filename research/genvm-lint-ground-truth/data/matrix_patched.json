@@ -1,0 +1,946 @@
+{
+ "codes_changed": {
+  "E010-neg-strict_eq": [
+   [
+    "E025",
+    "E026"
+   ],
+   []
+  ],
+  "E010-probe-alias": [
+   [],
+   [
+    "E010"
+   ]
+  ],
+  "E010-probe-lambda-var": [
+   [
+    "E010"
+   ],
+   []
+  ],
+  "E018-key-bigint": [
+   [
+    "E018"
+   ],
+   []
+  ],
+  "E018-key-bool": [
+   [
+    "E018"
+   ],
+   []
+  ],
+  "E018-key-u64": [
+   [
+    "E018"
+   ],
+   []
+  ],
+  "E021-kwargs": [
+   [
+    "E021",
+    "E107"
+   ],
+   [
+    "E021",
+    "E106"
+   ]
+  ],
+  "E021-varargs": [
+   [
+    "E021",
+    "E107"
+   ],
+   [
+    "E021",
+    "E106"
+   ]
+  ],
+  "E022-probe-classmethod": [
+   [
+    "E022"
+   ],
+   []
+  ],
+  "E022-probe-staticmethod": [
+   [
+    "E022"
+   ],
+   []
+  ],
+  "E025-neg-sequential": [
+   [
+    "E025",
+    "E026"
+   ],
+   []
+  ],
+  "E026-neg-write-after": [
+   [
+    "E025",
+    "E026"
+   ],
+   []
+  ],
+  "E106-set-param": [
+   [
+    "E107"
+   ],
+   [
+    "E106"
+   ]
+  ],
+  "E107-bad-return-ref": [
+   [
+    "E107"
+   ],
+   [
+    "E106"
+   ]
+  ],
+  "GAP-mmap": [
+   [],
+   [
+    "W001"
+   ]
+  ],
+  "GAP-ssl": [
+   [],
+   [
+    "W001"
+   ]
+  ],
+  "GLS03-neg-bool": [
+   [
+    "E025",
+    "E026"
+   ],
+   []
+  ],
+  "GLS03-probe-fixed-llm": [
+   [
+    "E025",
+    "E026",
+    "GL-S03"
+   ],
+   [
+    "GL-S03"
+   ]
+  ],
+  "GLS03-probe-raw-web": [
+   [
+    "E025",
+    "E026"
+   ],
+   [
+    "GL-S03"
+   ]
+  ],
+  "GLS03-raw-llm": [
+   [
+    "E025",
+    "E026",
+    "GL-S03"
+   ],
+   [
+    "GL-S03"
+   ]
+  ],
+  "W106-float-param": [
+   [
+    "E107"
+   ],
+   [
+    "E106"
+   ]
+  ]
+ },
+ "rules": {
+  "E000": {
+   "family_bad": 0,
+   "family_cases": 0,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_TESTABLE",
+   "why": "output fallback when a finding has no code; every producer sets one"
+  },
+  "E001": {
+   "family_bad": 1,
+   "family_cases": 1,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "CTL-syntax"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E010": {
+   "family_bad": 3,
+   "family_cases": 5,
+   "flagged": 3,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.4385,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.4385,
+    1.0
+   ],
+   "tp": [
+    "E010-direct",
+    "E010-helper",
+    "E010-probe-alias"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E011": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E011-two-contracts"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E012": {
+   "family_bad": 1,
+   "family_cases": 1,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E012-public-init"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E013": {
+   "family_bad": 0,
+   "family_cases": 4,
+   "flagged": 4,
+   "fn": [],
+   "fp": [
+    "E013-dunder",
+    "E013-mangled",
+    "E013-probe-undefined-handler",
+    "E019-receive-write"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.4899
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E014": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E014-no-allow-storage"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E015": {
+   "family_bad": 1,
+   "family_cases": 3,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E015-int"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E016": {
+   "family_bad": 2,
+   "family_cases": 4,
+   "flagged": 2,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.3424,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ],
+   "tp": [
+    "E016-dict",
+    "E016-list"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E017": {
+   "family_bad": 0,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [],
+   "fp": [
+    "E017-zero"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.7935
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E018": {
+   "family_bad": 0,
+   "family_cases": 4,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_EXERCISED"
+  },
+  "E019": {
+   "family_bad": 0,
+   "family_cases": 3,
+   "flagged": 2,
+   "fn": [],
+   "fp": [
+    "E019-receive-payable",
+    "E019-receive-undecorated"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.6576
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E021": {
+   "family_bad": 0,
+   "family_cases": 3,
+   "flagged": 2,
+   "fn": [],
+   "fp": [
+    "E021-kwargs",
+    "E021-varargs"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.6576
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E022": {
+   "family_bad": 0,
+   "family_cases": 3,
+   "flagged": 1,
+   "fn": [],
+   "fp": [
+    "E022-public-no-self"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.7935
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E023": {
+   "family_bad": 2,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [
+    "E023-neg-emit-outside"
+   ],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 0.5,
+   "recall_ci95": [
+    0.0945,
+    0.9055
+   ],
+   "tp": [
+    "E023-emit-in-nondet"
+   ],
+   "verdict": "MISSES"
+  },
+  "E024": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 2,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.3424,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E023-emit-in-nondet",
+    "E024-call-in-nondet"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E025": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E025-nested"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E026": {
+   "family_bad": 2,
+   "family_cases": 3,
+   "flagged": 2,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.3424,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ],
+   "tp": [
+    "E026-append-in-nondet",
+    "E026-assign-in-nondet"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E100": {
+   "family_bad": 0,
+   "family_cases": 0,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_TESTABLE",
+   "why": "file not found (property of the command line, not of a contract)"
+  },
+  "E101": {
+   "family_bad": 0,
+   "family_cases": 0,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_TESTABLE",
+   "why": "SDK bundle could not be loaded (property of the linter's environment)"
+  },
+  "E102": {
+   "family_bad": 1,
+   "family_cases": 1,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "CTL-syntax"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E103": {
+   "family_bad": 1,
+   "family_cases": 1,
+   "flagged": 2,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.3424,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E103-import-missing",
+    "W001-requests"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E104": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 10,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.7225,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E011-two-contracts",
+    "E014-no-allow-storage",
+    "E015-int",
+    "E016-dict",
+    "E016-list",
+    "E016-probe-set",
+    "E016-probe-tuple",
+    "E104-module-raise",
+    "W010-header-line2",
+    "W010-no-header"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E105": {
+   "family_bad": 1,
+   "family_cases": 1,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "E105-no-contract"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "E106": {
+   "family_bad": 0,
+   "family_cases": 1,
+   "flagged": 10,
+   "fn": [],
+   "fp": [
+    "E013-dunder",
+    "E013-probe-undefined-handler",
+    "E019-receive-payable",
+    "E019-receive-write",
+    "E021-kwargs",
+    "E021-varargs",
+    "E106-set-param",
+    "E107-bad-return-ref",
+    "W106-float-param"
+   ],
+   "precision": 0.1,
+   "precision_ci95": [
+    0.0179,
+    0.4042
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [
+    "E012-public-init"
+   ],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "E107": {
+   "family_bad": 0,
+   "family_cases": 1,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_EXERCISED"
+  },
+  "GL-S03": {
+   "family_bad": 2,
+   "family_cases": 4,
+   "flagged": 3,
+   "fn": [],
+   "fp": [
+    "GLS03-probe-fixed-llm"
+   ],
+   "precision": 0.6667,
+   "precision_ci95": [
+    0.2077,
+    0.9385
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ],
+   "tp": [
+    "GLS03-probe-raw-web",
+    "GLS03-raw-llm"
+   ],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "W000": {
+   "family_bad": 0,
+   "family_cases": 0,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_TESTABLE",
+   "why": "output fallback when a finding has no code; every producer sets one"
+  },
+  "W001": {
+   "family_bad": 3,
+   "family_cases": 21,
+   "flagged": 22,
+   "fn": [],
+   "fp": [
+    "W001-builtins",
+    "W001-glob",
+    "W001-http",
+    "W001-io",
+    "W001-multiprocessing",
+    "W001-os",
+    "W001-pathlib",
+    "W001-pickle",
+    "W001-random",
+    "W001-shelve",
+    "W001-shutil",
+    "W001-socket",
+    "W001-subprocess",
+    "W001-sys",
+    "W001-tempfile",
+    "W001-threading"
+   ],
+   "precision": 0.2727,
+   "precision_ci95": [
+    0.1315,
+    0.4815
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.4385,
+    1.0
+   ],
+   "tp": [
+    "E103-import-missing",
+    "GAP-mmap",
+    "GAP-ssl",
+    "W001-asyncio",
+    "W001-requests",
+    "W001-sqlite3"
+   ],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "W002": {
+   "family_bad": 0,
+   "family_cases": 6,
+   "flagged": 5,
+   "fn": [],
+   "fp": [
+    "W002-time_gmtime",
+    "W002-time_localtime",
+    "W002-time_time",
+    "W002-uuid_uuid1",
+    "W002-uuid_uuid4"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.4345
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "W004": {
+   "family_bad": 0,
+   "family_cases": 6,
+   "flagged": 4,
+   "fn": [],
+   "fp": [
+    "CTL-boilerplate",
+    "W004-Exception",
+    "W004-KeyError",
+    "W004-ValueError"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.4899
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "W010": {
+   "family_bad": 2,
+   "family_cases": 2,
+   "flagged": 2,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.3424,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ],
+   "tp": [
+    "W010-header-line2",
+    "W010-no-header"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "W011": {
+   "family_bad": 1,
+   "family_cases": 2,
+   "flagged": 1,
+   "fn": [],
+   "fp": [],
+   "precision": 1.0,
+   "precision_ci95": [
+    0.2065,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci95": [
+    0.2065,
+    1.0
+   ],
+   "tp": [
+    "W011-std-only"
+   ],
+   "verdict": "CONFORMS"
+  },
+  "W020": {
+   "family_bad": 0,
+   "family_cases": 1,
+   "flagged": 1,
+   "fn": [],
+   "fp": [
+    "W020-view-no-return"
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.7935
+   ],
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "STRICTER_THAN_RUNTIME"
+  },
+  "W106": {
+   "family_bad": 0,
+   "family_cases": 1,
+   "flagged": 0,
+   "fn": [],
+   "fp": [],
+   "precision": null,
+   "precision_ci95": null,
+   "recall": null,
+   "recall_ci95": null,
+   "tp": [],
+   "verdict": "NOT_EXERCISED"
+  }
+ },
+ "summary": {
+  "cases": 115,
+  "class_counts": {
+   "CALL_FAILED": 10,
+   "DEPLOY_REFUSED": 19,
+   "DIVERGED": 2,
+   "EFFECT_MISSING": 0,
+   "INCONCLUSIVE": 0,
+   "NOT_RUN": 0,
+   "RUNS_OK": 78,
+   "USER_ERROR_OK": 6,
+   "WRONG_ERROR": 0
+  },
+  "gap_runtime_bad": [
+   "E016-probe-set",
+   "E016-probe-tuple",
+   "GAP-mmap",
+   "GAP-ssl"
+  ],
+  "overall_any_finding": {
+   "flagged": 70,
+   "fn": 1,
+   "fp": 40,
+   "precision": 0.4286,
+   "precision_ci95": [
+    0.3194,
+    0.5452
+   ],
+   "recall": 0.9677,
+   "recall_ci95": [
+    0.8381,
+    0.9943
+   ],
+   "tn": 44,
+   "tp": 30
+  },
+  "overall_blocking": {
+   "flagged": 39,
+   "fn": 6,
+   "fp": 14,
+   "precision": 0.641,
+   "precision_ci95": [
+    0.4842,
+    0.7726
+   ],
+   "recall": 0.8065,
+   "recall_ci95": [
+    0.6372,
+    0.9081
+   ],
+   "tn": 70,
+   "tp": 25
+  },
+  "runtime_bad": 31,
+  "scored": 115,
+  "verdict_counts": {
+   "CONFORMS": 16,
+   "MISSES": 1,
+   "NOT_EXERCISED": 3,
+   "NOT_TESTABLE": 4,
+   "STRICTER_AND_MISSES": 0,
+   "STRICTER_THAN_RUNTIME": 11
+  }
+ }
+}

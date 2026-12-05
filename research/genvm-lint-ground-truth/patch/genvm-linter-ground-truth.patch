@@ -1,0 +1,4711 @@
+diff --git a/src/genvm_linter/lint/safety.py b/src/genvm_linter/lint/safety.py
+index b152d6a..69f6cbf 100644
+--- a/src/genvm_linter/lint/safety.py
++++ b/src/genvm_linter/lint/safety.py
+@@ -32,6 +32,16 @@ FORBIDDEN_MODULES = frozenset(
+     }
+ )
+ 
++# Standard-library modules that GenVM's Python does not ship: importing them fails when
++# the contract is deployed (GenLayer Studionet, runner py-genlayer:1jb45aa8..., Dec 2026).
++UNAVAILABLE_MODULES = frozenset(
++    {
++        "sqlite3",
++        "ssl",
++        "mmap",
++    }
++)
++
+ # Modules that look forbidden but are actually safe
+ ALLOWED_MODULES = frozenset(
+     {
+@@ -52,8 +62,9 @@ FORBIDDEN_CALLS = frozenset(
+ )
+ 
+ # Built-in Python exception types that should not be raised in contracts.
+-# These crash the GenVM WASM runtime (generic exit_code 1), lose the error
+-# message, break consensus, and break downstream error parsing.
++# GenVM reports them as a VM error whose result is the generic "exit_code 1": the
++# message reaches only the node's stderr, not the transaction result, so callers and
++# downstream error parsing cannot see it. (Validators still agree on the failure.)
+ # Use gl.vm.UserError("message") instead.
+ BUILTIN_EXCEPTIONS = frozenset(
+     {
+@@ -145,7 +156,7 @@ class SafetyChecker(ast.NodeVisitor):
+                 self.warnings.append(
+                     SafetyWarning(
+                         code="W004",
+-                        msg=f"Bare Python exception '{exc_name}' in contract; use gl.vm.UserError(\"message\") instead",
++                        msg=f"Bare Python exception '{exc_name}' in contract: the transaction result will be 'exit_code 1' without the message; use gl.vm.UserError(\"message\") instead",
+                         line=node.lineno,
+                         col=node.col_offset,
+                     )
+@@ -158,7 +169,16 @@ class SafetyChecker(ast.NodeVisitor):
+             if alias.name in ALLOWED_MODULES:
+                 continue
+             module_name = alias.name.split(".")[0]
+-            if module_name in FORBIDDEN_MODULES:
++            if module_name in UNAVAILABLE_MODULES:
++                self.warnings.append(
++                    SafetyWarning(
++                        code="W001",
++                        msg=f"Import '{alias.name}' is not available in GenVM; deployment will fail",
++                        line=node.lineno,
++                        col=node.col_offset,
++                    )
++                )
++            elif module_name in FORBIDDEN_MODULES:
+                 self.warnings.append(
+                     SafetyWarning(
+                         code="W001",
+@@ -176,7 +196,16 @@ class SafetyChecker(ast.NodeVisitor):
+                 self.generic_visit(node)
+                 return
+             module_name = node.module.split(".")[0]
+-            if module_name in FORBIDDEN_MODULES:
++            if module_name in UNAVAILABLE_MODULES:
++                self.warnings.append(
++                    SafetyWarning(
++                        code="W001",
++                        msg=f"Import from '{node.module}' is not available in GenVM; deployment will fail",
++                        line=node.lineno,
++                        col=node.col_offset,
++                    )
++                )
++            elif module_name in FORBIDDEN_MODULES:
+                 self.warnings.append(
+                     SafetyWarning(
+                         code="W001",
+@@ -230,6 +259,33 @@ class SafetyChecker(ast.NodeVisitor):
+         return ""
+ 
+ 
++def _lambda_scope(node: ast.Lambda) -> str:
++    """Synthetic scope name shared by every visitor for a lambda."""
++    return f"<lambda:{node.lineno}:{node.col_offset}>"
++
++
++def _nondet_aliases(tree: ast.Module) -> set[str]:
++    """Simple names bound to the nondet namespace, e.g. `nd = gl.nondet` or `web = gl.nondet.web`."""
++    aliases: set[str] = set()
++    for node in ast.walk(tree):
++        if (
++            isinstance(node, ast.Assign)
++            and len(node.targets) == 1
++            and isinstance(node.targets[0], ast.Name)
++        ):
++            parts = []
++            current = node.value
++            while isinstance(current, ast.Attribute):
++                parts.append(current.attr)
++                current = current.value
++            if isinstance(current, ast.Name):
++                parts.append(current.id)
++                dotted = ".".join(reversed(parts))
++                if dotted == "gl.nondet" or dotted.startswith("gl.nondet."):
++                    aliases.add(node.targets[0].id)
++    return aliases
++
++
+ class CallGraphBuilder(ast.NodeVisitor):
+     """Build a call graph mapping functions to the functions they call."""
+ 
+@@ -283,7 +339,26 @@ class CallGraphBuilder(ast.NodeVisitor):
+         self.function_stack.pop()
+ 
+     def visit_Lambda(self, node: ast.Lambda):
+-        # Lambdas are part of their containing function's scope
++        # A lambda is its own scope (same synthetic name as NondetCallFinder and
++        # SafeEntryPointFinder use). Its enclosing scope may call it.
++        lambda_scope = _lambda_scope(node)
++        self.calls.setdefault(lambda_scope, set())
++        if self.function_stack:
++            self.calls[self.function_stack[-1]].add(lambda_scope)
++        self.function_stack.append(lambda_scope)
++        self.generic_visit(node)
++        self.function_stack.pop()
++
++    def visit_Assign(self, node: ast.Assign):
++        # `leader = lambda: ...` makes the name `leader` an alias of the lambda scope,
++        # so run_nondet(leader, ...) marks the lambda body as a nondet entry point.
++        if (
++            len(node.targets) == 1
++            and isinstance(node.targets[0], ast.Name)
++            and isinstance(node.value, ast.Lambda)
++        ):
++            alias = self._get_qualified_name(node.targets[0].id)
++            self.calls.setdefault(alias, set()).add(_lambda_scope(node.value))
+         self.generic_visit(node)
+ 
+     def visit_Call(self, node: ast.Call):
+@@ -328,7 +403,8 @@ class CallGraphBuilder(ast.NodeVisitor):
+ class NondetCallFinder(ast.NodeVisitor):
+     """Find all gl.nondet.* calls and their containing function."""
+ 
+-    def __init__(self):
++    def __init__(self, aliases: set[str] | None = None):
++        self.aliases = aliases or set()
+         self.nondet_calls: list[tuple[str | None, int, int]] = []  # (func_name, line, col)
+         self.current_class: str | None = None
+         self.function_stack: list[str] = []
+@@ -371,7 +447,9 @@ class NondetCallFinder(ast.NodeVisitor):
+     def visit_Call(self, node: ast.Call):
+         # Check if this is a gl.nondet.* call
+         call_name = self._get_full_call_name(node)
+-        if call_name and call_name.startswith("gl.nondet."):
++        if call_name and (
++            call_name.startswith("gl.nondet.") or call_name.split(".")[0] in self.aliases
++        ) and "." in call_name:
+             self.nondet_calls.append(
+                 (
+                     self._get_current_scope(),
+@@ -514,10 +592,9 @@ class SafeEntryPointFinder(ast.NodeVisitor):
+             # Lambda passed directly: eq_principle.strict_eq(lambda: ...)
+             # Register the lambda's own synthetic scope so NondetCallFinder
+             # can match it regardless of whether there's a containing function.
+-            self.safe_functions.add(f"<lambda:{arg.lineno}:{arg.col_offset}>")
+-            scope = self._get_current_scope()
+-            if scope:
+-                self.lambda_scopes.add(scope)
++            # Only the lambda body runs in the nondet block. Its enclosing function
++            # (which usually writes storage with the result) does not.
++            self.safe_functions.add(_lambda_scope(arg))
+ 
+ 
+ def is_reachable(call_graph: dict[str, set[str]], sources: set[str], target: str) -> bool:
+@@ -650,6 +727,11 @@ class ForbiddenInNondetFinder(ast.NodeVisitor):
+         self.generic_visit(node)
+         self.function_stack.pop()
+ 
++    def visit_Lambda(self, node: ast.Lambda):
++        self.function_stack.append(_lambda_scope(node))
++        self.generic_visit(node)
++        self.function_stack.pop()
++
+     def visit_Call(self, node: ast.Call):
+         # E023: .emit()
+         if isinstance(node.func, ast.Attribute) and node.func.attr == "emit":
+@@ -785,7 +867,7 @@ def check_nondet_outside_eq_principle(source: str) -> list[SafetyWarning]:
+     call_graph = cg_builder.calls
+ 
+     # Find all nondet calls
+-    nondet_finder = NondetCallFinder()
++    nondet_finder = NondetCallFinder(_nondet_aliases(tree))
+     nondet_finder.visit(tree)
+     nondet_calls = nondet_finder.nondet_calls
+ 
+@@ -909,6 +991,40 @@ _S03_NONDET_CALLS = frozenset(
+     }
+ )
+ 
++# Raw HTTP calls: their response body is as nondeterministic as a rendered page.
++_S03_WEB_RESPONSE_CALLS = frozenset(
++    {
++        "gl.nondet.web.get",
++        "gl.nondet.web.post",
++        "gl.nondet.web.request",
++        "genlayer.gl.nondet.web.get",
++        "genlayer.gl.nondet.web.post",
++        "genlayer.gl.nondet.web.request",
++    }
++)
++# Value-preserving accessors: `resp.body`, `.decode()`, `.strip()` do not make output deterministic.
++_S03_PASSTHROUGH_ATTRS = frozenset({"body", "text", "decode", "strip", "lstrip", "rstrip"})
++
++
++def _s03_raw_web(node: ast.expr) -> tuple[str, int] | None:
++    """Return (call_name, line) if node is a raw web response body, e.g. web.get(u).body.decode()."""
++    current = node
++    saw_body = False
++    while True:
++        if isinstance(current, ast.Call) and isinstance(current.func, ast.Attribute):
++            name = _full_call_name(current)
++            if name in _S03_WEB_RESPONSE_CALLS:
++                return (name, current.lineno) if saw_body else None
++            if current.func.attr in _S03_PASSTHROUGH_ATTRS and not current.args:
++                current = current.func.value
++                continue
++            return None
++        if isinstance(current, ast.Attribute) and current.attr in _S03_PASSTHROUGH_ATTRS:
++            saw_body = saw_body or current.attr in ("body", "text")
++            current = current.value
++            continue
++        return None
++
+ # strict_eq patterns — v0.1.0, v0.1.3+, and aliased import forms
+ _STRICT_EQ_CALLS = frozenset(
+     {
+@@ -1033,7 +1149,7 @@ def _raw_nondet_in_lambda(node: ast.Lambda) -> tuple[str, int] | None:
+         name = _full_call_name(node.body)
+         if name in _S03_NONDET_CALLS:
+             return name, node.body.lineno
+-    return None
++    return _s03_raw_web(node.body)
+ 
+ 
+ def _raw_nondet_in_func(
+@@ -1057,8 +1173,8 @@ def _raw_nondet_in_func(
+         if ret.value is None:
+             continue
+ 
+-        # Direct return of a nondet call (including await)
+-        hit = _s03_nondet_call(ret.value)
++        # Direct return of a nondet call (including await) or of a raw web response body
++        hit = _s03_nondet_call(ret.value) or _s03_raw_web(ret.value)
+         if hit:
+             return hit
+ 
+diff --git a/src/genvm_linter/lint/structure.py b/src/genvm_linter/lint/structure.py
+index f690030..56655da 100644
+--- a/src/genvm_linter/lint/structure.py
++++ b/src/genvm_linter/lint/structure.py
+@@ -141,8 +141,10 @@ class ContractStructureChecker(ast.NodeVisitor):
+                     )
+                 )
+ 
+-        # E022: First param must be self
+-        if len(node.args.args) == 0 or node.args.args[0].arg != "self":
++        # E022: First param must be self (static and class methods are plain helpers)
++        if "staticmethod" in decorators or "classmethod" in decorators:
++            pass
++        elif len(node.args.args) == 0 or node.args.args[0].arg != "self":
+             self.warnings.append(
+                 StructureWarning(
+                     code="E022",
+@@ -258,7 +260,9 @@ class ContractStructureChecker(ast.NodeVisitor):
+         """Check that TreeMap key type is Comparable (str, Address, u32, u256, etc.)."""
+         # TreeMap[K: Comparable, V] - key must be a Comparable type
+         # Valid types: str, Address, u32, u256, i32, i256, bytes
+-        valid_key_types = {"str", "Address", "u32", "u256", "i32", "i256", "bytes"}
++        # Every sized integer, bigint and bool are accepted by GenVM's TreeMap (studionet, Dec 2026).
++        sized_ints = {f"{p}{n}" for p in ("u", "i") for n in range(8, 257, 8)}
++        valid_key_types = {"str", "Address", "bytes", "bigint", "bool"} | sized_ints
+         if isinstance(annotation.slice, ast.Tuple) and len(annotation.slice.elts) >= 1:
+             key_type = annotation.slice.elts[0]
+             if isinstance(key_type, ast.Name) and key_type.id not in valid_key_types:
+diff --git a/src/genvm_linter/validate/validator.py b/src/genvm_linter/validate/validator.py
+index 4054291..670f531 100644
+--- a/src/genvm_linter/validate/validator.py
++++ b/src/genvm_linter/validate/validator.py
+@@ -138,6 +138,19 @@ def validate_contract(
+ 
+         return ValidationResult(ok=False, errors=[error])
+     except Exception as e:
++        # The SDK wraps per-method TypeErrors in a plain Exception ("couldn't get schema
++        # for method ..."); report the underlying type error as E106 like class-level ones.
++        inner = _find_type_error(e)
++        if inner is not None:
++            error_msg = f"{inner} ({e})"
++            if soften_sdk_warnings and _is_soft_sdk_warning(str(inner)):
++                warning = {"code": "W106", "msg": f"Type warning: {error_msg}"}
++                return ValidationResult(
++                    ok=True,
++                    contract_name=contract_class.__name__,
++                    warnings=[warning] + [{"code": "I200", "msg": note} for note in upgrade_notes],
++                )
++            return ValidationResult(ok=False, errors=[{"code": "E106", "msg": f"Type error: {error_msg}"}])
+         return ValidationResult(
+             ok=False,
+             errors=[{"code": "E107", "msg": f"Schema extraction failed: {e}"}],
+@@ -172,6 +185,18 @@ def extract_schema(
+     return result.schema if result.ok else None
+ 
+ 
++def _find_type_error(exc: BaseException) -> TypeError | None:
++    """Return the first TypeError in an exception's cause/context chain, if any."""
++    seen = set()
++    current: BaseException | None = exc
++    while current is not None and id(current) not in seen:
++        seen.add(id(current))
++        if isinstance(current, TypeError):
++            return current
++        current = current.__cause__ or current.__context__
++    return None
++
++
+ def _is_soft_sdk_warning(error_msg: str) -> bool:
+     """Classify known advisory SDK type errors that should not block `check`."""
+     msg = error_msg.lower()
+diff --git a/tests/conformance/__init__.py b/tests/conformance/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/conformance/cases/CTL-boilerplate.py b/tests/conformance/cases/CTL-boilerplate.py
+new file mode 100644
+index 0000000..65f1c8e
+--- /dev/null
++++ b/tests/conformance/cases/CTL-boilerplate.py
+@@ -0,0 +1,119 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import json
++from dataclasses import dataclass
++from genlayer import *
++
++
++@allow_storage
++@dataclass
++class Bet:
++    id: str
++    has_resolved: bool
++    game_date: str
++    resolution_url: str
++    team1: str
++    team2: str
++    predicted_winner: str
++    real_winner: str
++    real_score: str
++
++
++class FootballBets(gl.Contract):
++    bets: TreeMap[Address, TreeMap[str, Bet]]
++    points: TreeMap[Address, u256]
++
++    def __init__(self):
++        pass
++
++    def _check_match(self, resolution_url: str, team1: str, team2: str) -> dict:
++        def get_match_result() -> str:
++            web_data = gl.nondet.web.render(resolution_url, mode="text")
++
++            task = f"""
++Extract the match result for:
++Team 1: {team1}
++Team 2: {team2}
++
++Web content:
++{web_data}
++
++Respond in JSON:
++{{
++    "score": str, // e.g., "1:2" or "-" if unresolved
++    "winner": int // 0 for draw, -1 if unresolved
++}}
++It is mandatory that you respond only using the JSON format above,
++nothing else. Don't include any other words or characters,
++your output must be only JSON without any formatting prefix or suffix.
++This result should be perfectly parsable by a JSON parser without errors.
++        """
++            result = gl.nondet.exec_prompt(task, response_format="json")
++            return json.dumps(result, sort_keys=True)
++
++        result_json = json.loads(gl.eq_principle.strict_eq(get_match_result))
++        return result_json
++
++    @gl.public.write
++    def create_bet(
++        self, game_date: str, team1: str, team2: str, predicted_winner: str
++    ) -> None:
++        match_resolution_url = (
++            "https://www.bbc.com/sport/football/scores-fixtures/" + game_date
++        )
++        # commented to allow to test matches in the past.
++        # match_status = await self._check_match(match_resolution_url, team1, team2)
++
++        # if int(match_status["winner"]) > -1:
++        #    raise Exception("Game already finished")
++
++        sender_address = gl.message.sender_address
++
++        bet_id = f"{game_date}_{team1}_{team2}".lower()
++        if sender_address in self.bets and bet_id in self.bets[sender_address]:
++            raise Exception("Bet already created")
++
++        bet = Bet(
++            id=bet_id,
++            has_resolved=False,
++            game_date=game_date,
++            resolution_url=match_resolution_url,
++            team1=team1,
++            team2=team2,
++            predicted_winner=predicted_winner,
++            real_winner="",
++            real_score="",
++        )
++        self.bets.get_or_insert_default(sender_address)[bet_id] = bet
++
++    @gl.public.write
++    def resolve_bet(self, bet_id: str) -> None:
++        if self.bets[gl.message.sender_address][bet_id].has_resolved:
++            raise Exception("Bet already resolved")
++
++        bet = self.bets[gl.message.sender_address][bet_id]
++        bet_status = self._check_match(bet.resolution_url, bet.team1, bet.team2)
++
++        if int(bet_status["winner"]) < 0:
++            raise Exception("Game not finished")
++
++        bet.has_resolved = True
++        bet.real_winner = str(bet_status["winner"])
++        bet.real_score = bet_status["score"]
++
++        if bet.real_winner == bet.predicted_winner:
++            if gl.message.sender_address not in self.points:
++                self.points[gl.message.sender_address] = 0
++            self.points[gl.message.sender_address] += 1
++
++    @gl.public.view
++    def get_bets(self) -> dict:
++        return {k.as_hex: v for k, v in self.bets.items()}
++
++    @gl.public.view
++    def get_points(self) -> dict:
++        return {k.as_hex: v for k, v in self.points.items()}
++
++    @gl.public.view
++    def get_player_points(self, player_address: str) -> int:
++        return self.points.get(Address(player_address), 0)
+diff --git a/tests/conformance/cases/CTL-clean.py b/tests/conformance/cases/CTL-clean.py
+new file mode 100644
+index 0000000..c3eb8ca
+--- /dev/null
++++ b/tests/conformance/cases/CTL-clean.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E010-direct.py b/tests/conformance/cases/E010-direct.py
+new file mode 100644
+index 0000000..100f2e3
+--- /dev/null
++++ b/tests/conformance/cases/E010-direct.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = gl.nondet.exec_prompt("Reply with the single word: apple")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E010-helper.py b/tests/conformance/cases/E010-helper.py
+new file mode 100644
+index 0000000..9ee95e4
+--- /dev/null
++++ b/tests/conformance/cases/E010-helper.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = self._ask()
++
++    def _ask(self) -> str:
++        return gl.nondet.exec_prompt("Reply with the single word: apple")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E010-neg-strict_eq.py b/tests/conformance/cases/E010-neg-strict_eq.py
+new file mode 100644
+index 0000000..5c0b868
+--- /dev/null
++++ b/tests/conformance/cases/E010-neg-strict_eq.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(gl.eq_principle.strict_eq(lambda: "apple" in gl.nondet.exec_prompt("Reply with the single word: apple").lower()))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E010-probe-alias.py b/tests/conformance/cases/E010-probe-alias.py
+new file mode 100644
+index 0000000..25f8a66
+--- /dev/null
++++ b/tests/conformance/cases/E010-probe-alias.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        nd = gl.nondet
++        self.state = nd.exec_prompt("Reply with the single word: apple")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E010-probe-lambda-var.py b/tests/conformance/cases/E010-probe-lambda-var.py
+new file mode 100644
+index 0000000..7e21c55
+--- /dev/null
++++ b/tests/conformance/cases/E010-probe-lambda-var.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        leader = lambda: "apple" in gl.nondet.exec_prompt("Reply with the single word: apple").lower()
++        def validator(res) -> bool:
++            return isinstance(res, gl.vm.Return) and isinstance(res.calldata, bool)
++        self.state = str(gl.vm.run_nondet(leader, validator))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E011-neg-helper-class.py b/tests/conformance/cases/E011-neg-helper-class.py
+new file mode 100644
+index 0000000..34602c4
+--- /dev/null
++++ b/tests/conformance/cases/E011-neg-helper-class.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
++
++
++class Helper:
++    pass
+diff --git a/tests/conformance/cases/E011-two-contracts.py b/tests/conformance/cases/E011-two-contracts.py
+new file mode 100644
+index 0000000..e2d118b
+--- /dev/null
++++ b/tests/conformance/cases/E011-two-contracts.py
+@@ -0,0 +1,23 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
++
++
++class D(gl.Contract):
++    def __init__(self):
++        pass
+diff --git a/tests/conformance/cases/E012-public-init.py b/tests/conformance/cases/E012-public-init.py
+new file mode 100644
+index 0000000..bc55960
+--- /dev/null
++++ b/tests/conformance/cases/E012-public-init.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    @gl.public.write
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E013-dunder.py b/tests/conformance/cases/E013-dunder.py
+new file mode 100644
+index 0000000..a5408e4
+--- /dev/null
++++ b/tests/conformance/cases/E013-dunder.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def __ping__(self) -> None:
++        pass
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E013-mangled.py b/tests/conformance/cases/E013-mangled.py
+new file mode 100644
+index 0000000..4e38711
+--- /dev/null
++++ b/tests/conformance/cases/E013-mangled.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def __ping(self) -> None:
++        pass
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E013-neg-single-underscore.py b/tests/conformance/cases/E013-neg-single-underscore.py
+new file mode 100644
+index 0000000..5b69b51
+--- /dev/null
++++ b/tests/conformance/cases/E013-neg-single-underscore.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def _ping(self) -> None:
++        pass
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E013-probe-undefined-handler.py b/tests/conformance/cases/E013-probe-undefined-handler.py
+new file mode 100644
+index 0000000..0017e76
+--- /dev/null
++++ b/tests/conformance/cases/E013-probe-undefined-handler.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def __handle_undefined_method__(self, method_name: str, args: list, kwargs: dict) -> None:
++        self.state = "fallback:" + method_name
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E014-neg-allow-storage.py b/tests/conformance/cases/E014-neg-allow-storage.py
+new file mode 100644
+index 0000000..fd7f200
+--- /dev/null
++++ b/tests/conformance/cases/E014-neg-allow-storage.py
+@@ -0,0 +1,26 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from dataclasses import dataclass
++from genlayer import *
++
++
++@allow_storage
++@dataclass
++class P:
++    x: u256
++
++
++class C(gl.Contract):
++    state: str
++    p: P
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E014-no-allow-storage.py b/tests/conformance/cases/E014-no-allow-storage.py
+new file mode 100644
+index 0000000..9de5afb
+--- /dev/null
++++ b/tests/conformance/cases/E014-no-allow-storage.py
+@@ -0,0 +1,25 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from dataclasses import dataclass
++from genlayer import *
++
++
++@dataclass
++class P:
++    x: u256
++
++
++class C(gl.Contract):
++    state: str
++    p: P
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E015-int.py b/tests/conformance/cases/E015-int.py
+new file mode 100644
+index 0000000..88db917
+--- /dev/null
++++ b/tests/conformance/cases/E015-int.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    n: int
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.n = self.n + 1
++        self.state = str(self.n)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E015-neg-bigint.py b/tests/conformance/cases/E015-neg-bigint.py
+new file mode 100644
+index 0000000..ce557d3
+--- /dev/null
++++ b/tests/conformance/cases/E015-neg-bigint.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    n: bigint
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.n = bigint(self.n + 1)
++        self.state = str(self.n)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E015-neg-u256.py b/tests/conformance/cases/E015-neg-u256.py
+new file mode 100644
+index 0000000..90e7a2c
+--- /dev/null
++++ b/tests/conformance/cases/E015-neg-u256.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    n: u256
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.n = u256(self.n + 1)
++        self.state = str(self.n)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-dict.py b/tests/conformance/cases/E016-dict.py
+new file mode 100644
+index 0000000..2ac15e5
+--- /dev/null
++++ b/tests/conformance/cases/E016-dict.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: dict[str, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-list.py b/tests/conformance/cases/E016-list.py
+new file mode 100644
+index 0000000..91a57f4
+--- /dev/null
++++ b/tests/conformance/cases/E016-list.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    xs: list[str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-neg-dynarray.py b/tests/conformance/cases/E016-neg-dynarray.py
+new file mode 100644
+index 0000000..40ebc36
+--- /dev/null
++++ b/tests/conformance/cases/E016-neg-dynarray.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    xs: DynArray[str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.xs.append("a")
++        self.state = str(len(self.xs))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-neg-treemap.py b/tests/conformance/cases/E016-neg-treemap.py
+new file mode 100644
+index 0000000..c618b69
+--- /dev/null
++++ b/tests/conformance/cases/E016-neg-treemap.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: TreeMap[str, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.m["k" + str(len(self.m))] = "v"
++        self.state = str(len(self.m))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-probe-set.py b/tests/conformance/cases/E016-probe-set.py
+new file mode 100644
+index 0000000..29e94b4
+--- /dev/null
++++ b/tests/conformance/cases/E016-probe-set.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    s: set[str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E016-probe-tuple.py b/tests/conformance/cases/E016-probe-tuple.py
+new file mode 100644
+index 0000000..2ad4bcb
+--- /dev/null
++++ b/tests/conformance/cases/E016-probe-tuple.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    t: tuple[str, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E017-neg-four.py b/tests/conformance/cases/E017-neg-four.py
+new file mode 100644
+index 0000000..79b76f2
+--- /dev/null
++++ b/tests/conformance/cases/E017-neg-four.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from typing import Literal
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    a: Array[u8, Literal[4]]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.a[1] = u8(7)
++        self.state = str(self.a[1])
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E017-zero.py b/tests/conformance/cases/E017-zero.py
+new file mode 100644
+index 0000000..0bf31e6
+--- /dev/null
++++ b/tests/conformance/cases/E017-zero.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from typing import Literal
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    a: Array[u8, Literal[0]]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E018-key-bigint.py b/tests/conformance/cases/E018-key-bigint.py
+new file mode 100644
+index 0000000..318ec31
+--- /dev/null
++++ b/tests/conformance/cases/E018-key-bigint.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: TreeMap[bigint, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.m[bigint(1)] = "v"
++        self.state = str(len(self.m))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E018-key-bool.py b/tests/conformance/cases/E018-key-bool.py
+new file mode 100644
+index 0000000..2526f27
+--- /dev/null
++++ b/tests/conformance/cases/E018-key-bool.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: TreeMap[bool, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.m[bool(1)] = "v"
++        self.state = str(len(self.m))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E018-key-u64.py b/tests/conformance/cases/E018-key-u64.py
+new file mode 100644
+index 0000000..b035808
+--- /dev/null
++++ b/tests/conformance/cases/E018-key-u64.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: TreeMap[u64, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.m[u64(1)] = "v"
++        self.state = str(len(self.m))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E018-neg-u256.py b/tests/conformance/cases/E018-neg-u256.py
+new file mode 100644
+index 0000000..0d38cfa
+--- /dev/null
++++ b/tests/conformance/cases/E018-neg-u256.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    m: TreeMap[u256, str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.m[u256(1)] = "v"
++        self.state = str(len(self.m))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E019-receive-payable.py b/tests/conformance/cases/E019-receive-payable.py
+new file mode 100644
+index 0000000..cad25d7
+--- /dev/null
++++ b/tests/conformance/cases/E019-receive-payable.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write.payable
++    def __receive__(self):
++        self.state = "received"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E019-receive-undecorated.py b/tests/conformance/cases/E019-receive-undecorated.py
+new file mode 100644
+index 0000000..4f51328
+--- /dev/null
++++ b/tests/conformance/cases/E019-receive-undecorated.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    def __receive__(self):
++        self.state = "received"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E019-receive-write.py b/tests/conformance/cases/E019-receive-write.py
+new file mode 100644
+index 0000000..8ca2eec
+--- /dev/null
++++ b/tests/conformance/cases/E019-receive-write.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def __receive__(self):
++        self.state = "received"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E021-kwargs.py b/tests/conformance/cases/E021-kwargs.py
+new file mode 100644
+index 0000000..2882b8f
+--- /dev/null
++++ b/tests/conformance/cases/E021-kwargs.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self, **kwargs) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E021-neg-default.py b/tests/conformance/cases/E021-neg-default.py
+new file mode 100644
+index 0000000..f4981fc
+--- /dev/null
++++ b/tests/conformance/cases/E021-neg-default.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self, tag: str = "ok") -> None:
++        self.state = tag
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E021-varargs.py b/tests/conformance/cases/E021-varargs.py
+new file mode 100644
+index 0000000..b1f9648
+--- /dev/null
++++ b/tests/conformance/cases/E021-varargs.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self, *args) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E022-probe-classmethod.py b/tests/conformance/cases/E022-probe-classmethod.py
+new file mode 100644
+index 0000000..9103468
+--- /dev/null
++++ b/tests/conformance/cases/E022-probe-classmethod.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = C._name()
++
++    @classmethod
++    def _name(cls) -> str:
++        return "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E022-probe-staticmethod.py b/tests/conformance/cases/E022-probe-staticmethod.py
+new file mode 100644
+index 0000000..1531003
+--- /dev/null
++++ b/tests/conformance/cases/E022-probe-staticmethod.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = C._same("ok")
++
++    @staticmethod
++    def _same(s: str) -> str:
++        return s
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E022-public-no-self.py b/tests/conformance/cases/E022-public-no-self.py
+new file mode 100644
+index 0000000..9102cb5
+--- /dev/null
++++ b/tests/conformance/cases/E022-public-no-self.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.write
++    def ping() -> None:
++        pass
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E023-emit-in-nondet.py b/tests/conformance/cases/E023-emit-in-nondet.py
+new file mode 100644
+index 0000000..bb90c75
+--- /dev/null
++++ b/tests/conformance/cases/E023-emit-in-nondet.py
+@@ -0,0 +1,25 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        def f() -> bool:
++            gl.get_contract_at(gl.message.contract_address).emit(on="accepted").ping()
++            return True
++        self.state = str(gl.eq_principle.strict_eq(f))
++
++    @gl.public.write
++    def ping(self) -> None:
++        self.state = "pinged"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E023-neg-emit-outside.py b/tests/conformance/cases/E023-neg-emit-outside.py
+new file mode 100644
+index 0000000..cadbef6
+--- /dev/null
++++ b/tests/conformance/cases/E023-neg-emit-outside.py
+@@ -0,0 +1,23 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        gl.get_contract_at(gl.message.contract_address).emit(on="accepted").ping()
++        self.state = "emitted"
++
++    @gl.public.write
++    def ping(self) -> None:
++        self.state = "pinged"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E024-call-in-nondet.py b/tests/conformance/cases/E024-call-in-nondet.py
+new file mode 100644
+index 0000000..18dcfc7
+--- /dev/null
++++ b/tests/conformance/cases/E024-call-in-nondet.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        def f() -> str:
++            return gl.get_contract_at(gl.message.contract_address).view().get()
++        self.state = "seen:" + gl.eq_principle.strict_eq(f)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E024-neg-call-outside.py b/tests/conformance/cases/E024-neg-call-outside.py
+new file mode 100644
+index 0000000..23fbf46
+--- /dev/null
++++ b/tests/conformance/cases/E024-neg-call-outside.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "seen:" + gl.get_contract_at(gl.message.contract_address).view().get()
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E025-neg-sequential.py b/tests/conformance/cases/E025-neg-sequential.py
+new file mode 100644
+index 0000000..236babf
+--- /dev/null
++++ b/tests/conformance/cases/E025-neg-sequential.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        a = gl.eq_principle.strict_eq(lambda: 1)
++        b = gl.eq_principle.strict_eq(lambda: 2)
++        self.state = str(a + b)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E025-nested.py b/tests/conformance/cases/E025-nested.py
+new file mode 100644
+index 0000000..3a5270f
+--- /dev/null
++++ b/tests/conformance/cases/E025-nested.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        def inner() -> int:
++            return 1
++        def outer() -> int:
++            return gl.eq_principle.strict_eq(inner) + 1
++        self.state = str(gl.eq_principle.strict_eq(outer))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E026-append-in-nondet.py b/tests/conformance/cases/E026-append-in-nondet.py
+new file mode 100644
+index 0000000..1f9c22f
+--- /dev/null
++++ b/tests/conformance/cases/E026-append-in-nondet.py
+@@ -0,0 +1,23 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++    xs: DynArray[str]
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        def f() -> bool:
++            self.xs.append("a")
++            return True
++        gl.eq_principle.strict_eq(f)
++        self.state = str(len(self.xs))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E026-assign-in-nondet.py b/tests/conformance/cases/E026-assign-in-nondet.py
+new file mode 100644
+index 0000000..fe0466e
+--- /dev/null
++++ b/tests/conformance/cases/E026-assign-in-nondet.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        def f() -> bool:
++            self.state = "written-in-nondet"
++            return True
++        gl.eq_principle.strict_eq(f)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E026-neg-write-after.py b/tests/conformance/cases/E026-neg-write-after.py
+new file mode 100644
+index 0000000..f0b1579
+--- /dev/null
++++ b/tests/conformance/cases/E026-neg-write-after.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        v = gl.eq_principle.strict_eq(lambda: "computed")
++        self.state = v
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E103-import-missing.py b/tests/conformance/cases/E103-import-missing.py
+new file mode 100644
+index 0000000..47f2213
+--- /dev/null
++++ b/tests/conformance/cases/E103-import-missing.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import requests
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E104-module-raise.py b/tests/conformance/cases/E104-module-raise.py
+new file mode 100644
+index 0000000..9b7a0ab
+--- /dev/null
++++ b/tests/conformance/cases/E104-module-raise.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++_X = 1 // 0
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E104-neg-module-ok.py b/tests/conformance/cases/E104-neg-module-ok.py
+new file mode 100644
+index 0000000..e81e45c
+--- /dev/null
++++ b/tests/conformance/cases/E104-neg-module-ok.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++_X = 1 // 1
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E105-no-contract.py b/tests/conformance/cases/E105-no-contract.py
+new file mode 100644
+index 0000000..eefa8e2
+--- /dev/null
++++ b/tests/conformance/cases/E105-no-contract.py
+@@ -0,0 +1,8 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C:
++    def run(self) -> None:
++        pass
+diff --git a/tests/conformance/cases/E106-set-param.py b/tests/conformance/cases/E106-set-param.py
+new file mode 100644
+index 0000000..172552c
+--- /dev/null
++++ b/tests/conformance/cases/E106-set-param.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self, xs: set[int] = set()) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/E107-bad-return-ref.py b/tests/conformance/cases/E107-bad-return-ref.py
+new file mode 100644
+index 0000000..dd7ac04
+--- /dev/null
++++ b/tests/conformance/cases/E107-bad-return-ref.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> "Nope":
++        return self.state
+diff --git a/tests/conformance/cases/GAP-concurrent.py b/tests/conformance/cases/GAP-concurrent.py
+new file mode 100644
+index 0000000..aad0d1e
+--- /dev/null
++++ b/tests/conformance/cases/GAP-concurrent.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import concurrent.futures
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-ctypes.py b/tests/conformance/cases/GAP-ctypes.py
+new file mode 100644
+index 0000000..4ec92e8
+--- /dev/null
++++ b/tests/conformance/cases/GAP-ctypes.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import ctypes
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-dunder-import-harmless.py b/tests/conformance/cases/GAP-dunder-import-harmless.py
+new file mode 100644
+index 0000000..e1b8aab
+--- /dev/null
++++ b/tests/conformance/cases/GAP-dunder-import-harmless.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = __import__("base64").b16encode(bytes(4)).decode()
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-dunder-import.py b/tests/conformance/cases/GAP-dunder-import.py
+new file mode 100644
+index 0000000..a6268fa
+--- /dev/null
++++ b/tests/conformance/cases/GAP-dunder-import.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = __import__("os").sep
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-hash.py b/tests/conformance/cases/GAP-hash.py
+new file mode 100644
+index 0000000..545373d
+--- /dev/null
++++ b/tests/conformance/cases/GAP-hash.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(hash("hello"))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-id.py b/tests/conformance/cases/GAP-id.py
+new file mode 100644
+index 0000000..a5838b3
+--- /dev/null
++++ b/tests/conformance/cases/GAP-id.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(id(object()))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-importlib.py b/tests/conformance/cases/GAP-importlib.py
+new file mode 100644
+index 0000000..cfaed12
+--- /dev/null
++++ b/tests/conformance/cases/GAP-importlib.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import importlib
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(importlib.import_module("random").random())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-mmap.py b/tests/conformance/cases/GAP-mmap.py
+new file mode 100644
+index 0000000..af49a90
+--- /dev/null
++++ b/tests/conformance/cases/GAP-mmap.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import mmap
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-secrets.py b/tests/conformance/cases/GAP-secrets.py
+new file mode 100644
+index 0000000..9b63a49
+--- /dev/null
++++ b/tests/conformance/cases/GAP-secrets.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import secrets
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = secrets.token_hex(8)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-select.py b/tests/conformance/cases/GAP-select.py
+new file mode 100644
+index 0000000..a7c7633
+--- /dev/null
++++ b/tests/conformance/cases/GAP-select.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import select
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-set-order.py b/tests/conformance/cases/GAP-set-order.py
+new file mode 100644
+index 0000000..d2fa463
+--- /dev/null
++++ b/tests/conformance/cases/GAP-set-order.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = ",".join({"a", "b", "c", "d", "e"})
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-signal.py b/tests/conformance/cases/GAP-signal.py
+new file mode 100644
+index 0000000..4b31cf2
+--- /dev/null
++++ b/tests/conformance/cases/GAP-signal.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import signal
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-ssl.py b/tests/conformance/cases/GAP-ssl.py
+new file mode 100644
+index 0000000..9ec0d81
+--- /dev/null
++++ b/tests/conformance/cases/GAP-ssl.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import ssl
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-time-alias.py b/tests/conformance/cases/GAP-time-alias.py
+new file mode 100644
+index 0000000..03f5952
+--- /dev/null
++++ b/tests/conformance/cases/GAP-time-alias.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from time import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-time-monotonic.py b/tests/conformance/cases/GAP-time-monotonic.py
+new file mode 100644
+index 0000000..74aa812
+--- /dev/null
++++ b/tests/conformance/cases/GAP-time-monotonic.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time.monotonic())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GAP-time-perf_counter.py b/tests/conformance/cases/GAP-time-perf_counter.py
+new file mode 100644
+index 0000000..6d171aa
+--- /dev/null
++++ b/tests/conformance/cases/GAP-time-perf_counter.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time.perf_counter())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GLS03-neg-bool.py b/tests/conformance/cases/GLS03-neg-bool.py
+new file mode 100644
+index 0000000..5c0b868
+--- /dev/null
++++ b/tests/conformance/cases/GLS03-neg-bool.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(gl.eq_principle.strict_eq(lambda: "apple" in gl.nondet.exec_prompt("Reply with the single word: apple").lower()))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GLS03-probe-fixed-llm.py b/tests/conformance/cases/GLS03-probe-fixed-llm.py
+new file mode 100644
+index 0000000..9d9c7f3
+--- /dev/null
++++ b/tests/conformance/cases/GLS03-probe-fixed-llm.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = gl.eq_principle.strict_eq(lambda: gl.nondet.exec_prompt("Reply with exactly the two letters OK and nothing else."))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GLS03-probe-raw-web.py b/tests/conformance/cases/GLS03-probe-raw-web.py
+new file mode 100644
+index 0000000..5e0e99d
+--- /dev/null
++++ b/tests/conformance/cases/GLS03-probe-raw-web.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = gl.eq_principle.strict_eq(lambda: gl.nondet.web.get("https://www.random.org/integers/?num=1&min=1&max=1000000000&col=1&base=10&format=plain&rnd=new").body.decode().strip())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/GLS03-raw-llm.py b/tests/conformance/cases/GLS03-raw-llm.py
+new file mode 100644
+index 0000000..5dfb354
+--- /dev/null
++++ b/tests/conformance/cases/GLS03-raw-llm.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = gl.eq_principle.strict_eq(lambda: gl.nondet.exec_prompt("Write one original sentence of about fifteen words about the sea."))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-asyncio.py b/tests/conformance/cases/W001-asyncio.py
+new file mode 100644
+index 0000000..b140d4b
+--- /dev/null
++++ b/tests/conformance/cases/W001-asyncio.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import asyncio
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        async def f():
++            return 7
++        self.state = str(asyncio.run(f()))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-builtins.py b/tests/conformance/cases/W001-builtins.py
+new file mode 100644
+index 0000000..e7f4cec
+--- /dev/null
++++ b/tests/conformance/cases/W001-builtins.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import builtins
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(builtins.len("abc"))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-glob.py b/tests/conformance/cases/W001-glob.py
+new file mode 100644
+index 0000000..f70fb9b
+--- /dev/null
++++ b/tests/conformance/cases/W001-glob.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import glob
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = glob.escape("a*")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-http.py b/tests/conformance/cases/W001-http.py
+new file mode 100644
+index 0000000..e8e37dc
+--- /dev/null
++++ b/tests/conformance/cases/W001-http.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import http
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(int(http.HTTPStatus.OK))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-io.py b/tests/conformance/cases/W001-io.py
+new file mode 100644
+index 0000000..3623cac
+--- /dev/null
++++ b/tests/conformance/cases/W001-io.py
+@@ -0,0 +1,21 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import io
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        buf = io.StringIO()
++        buf.write("x")
++        self.state = buf.getvalue()
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-multiprocessing.py b/tests/conformance/cases/W001-multiprocessing.py
+new file mode 100644
+index 0000000..8b05561
+--- /dev/null
++++ b/tests/conformance/cases/W001-multiprocessing.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import multiprocessing
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-neg-json.py b/tests/conformance/cases/W001-neg-json.py
+new file mode 100644
+index 0000000..8561f54
+--- /dev/null
++++ b/tests/conformance/cases/W001-neg-json.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import json
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = json.dumps([1])
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-neg-urllibparse.py b/tests/conformance/cases/W001-neg-urllibparse.py
+new file mode 100644
+index 0000000..2c8019c
+--- /dev/null
++++ b/tests/conformance/cases/W001-neg-urllibparse.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import urllib.parse
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = urllib.parse.quote("a b")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-os.py b/tests/conformance/cases/W001-os.py
+new file mode 100644
+index 0000000..3419785
+--- /dev/null
++++ b/tests/conformance/cases/W001-os.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import os
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = os.path.join("a", "b")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-pathlib.py b/tests/conformance/cases/W001-pathlib.py
+new file mode 100644
+index 0000000..fa6931d
+--- /dev/null
++++ b/tests/conformance/cases/W001-pathlib.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import pathlib
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(pathlib.PurePosixPath("a") / "b")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-pickle.py b/tests/conformance/cases/W001-pickle.py
+new file mode 100644
+index 0000000..2f832cf
+--- /dev/null
++++ b/tests/conformance/cases/W001-pickle.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import pickle
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(pickle.loads(pickle.dumps([1, 2])))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-random.py b/tests/conformance/cases/W001-random.py
+new file mode 100644
+index 0000000..45bd8cb
+--- /dev/null
++++ b/tests/conformance/cases/W001-random.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import random
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(random.randint(0, 10**9))
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-requests.py b/tests/conformance/cases/W001-requests.py
+new file mode 100644
+index 0000000..47f2213
+--- /dev/null
++++ b/tests/conformance/cases/W001-requests.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import requests
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-shelve.py b/tests/conformance/cases/W001-shelve.py
+new file mode 100644
+index 0000000..622f376
+--- /dev/null
++++ b/tests/conformance/cases/W001-shelve.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import shelve
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-shutil.py b/tests/conformance/cases/W001-shutil.py
+new file mode 100644
+index 0000000..3d372f4
+--- /dev/null
++++ b/tests/conformance/cases/W001-shutil.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import shutil
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-socket.py b/tests/conformance/cases/W001-socket.py
+new file mode 100644
+index 0000000..e37b441
+--- /dev/null
++++ b/tests/conformance/cases/W001-socket.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import socket
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-sqlite3.py b/tests/conformance/cases/W001-sqlite3.py
+new file mode 100644
+index 0000000..1550159
+--- /dev/null
++++ b/tests/conformance/cases/W001-sqlite3.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import sqlite3
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-subprocess.py b/tests/conformance/cases/W001-subprocess.py
+new file mode 100644
+index 0000000..1ecd1f3
+--- /dev/null
++++ b/tests/conformance/cases/W001-subprocess.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import subprocess
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-sys.py b/tests/conformance/cases/W001-sys.py
+new file mode 100644
+index 0000000..c35b493
+--- /dev/null
++++ b/tests/conformance/cases/W001-sys.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import sys
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(sys.maxsize > 0)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-tempfile.py b/tests/conformance/cases/W001-tempfile.py
+new file mode 100644
+index 0000000..2ded754
+--- /dev/null
++++ b/tests/conformance/cases/W001-tempfile.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import tempfile
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W001-threading.py b/tests/conformance/cases/W001-threading.py
+new file mode 100644
+index 0000000..02957a4
+--- /dev/null
++++ b/tests/conformance/cases/W001-threading.py
+@@ -0,0 +1,20 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import threading
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        threading.Lock()
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-neg-datetime.py b/tests/conformance/cases/W002-neg-datetime.py
+new file mode 100644
+index 0000000..02c9cbf
+--- /dev/null
++++ b/tests/conformance/cases/W002-neg-datetime.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import datetime
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = datetime.datetime.now(datetime.timezone.utc).isoformat()
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-time_gmtime.py b/tests/conformance/cases/W002-time_gmtime.py
+new file mode 100644
+index 0000000..0ba76c3
+--- /dev/null
++++ b/tests/conformance/cases/W002-time_gmtime.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time.gmtime().tm_year)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-time_localtime.py b/tests/conformance/cases/W002-time_localtime.py
+new file mode 100644
+index 0000000..4158ea9
+--- /dev/null
++++ b/tests/conformance/cases/W002-time_localtime.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time.localtime().tm_year)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-time_time.py b/tests/conformance/cases/W002-time_time.py
+new file mode 100644
+index 0000000..2fdd6c7
+--- /dev/null
++++ b/tests/conformance/cases/W002-time_time.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import time
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(time.time())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-uuid_uuid1.py b/tests/conformance/cases/W002-uuid_uuid1.py
+new file mode 100644
+index 0000000..483078b
+--- /dev/null
++++ b/tests/conformance/cases/W002-uuid_uuid1.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import uuid
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(uuid.uuid1())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W002-uuid_uuid4.py b/tests/conformance/cases/W002-uuid_uuid4.py
+new file mode 100644
+index 0000000..c0346d2
+--- /dev/null
++++ b/tests/conformance/cases/W002-uuid_uuid4.py
+@@ -0,0 +1,19 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++import uuid
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = str(uuid.uuid4())
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-Exception.py b/tests/conformance/cases/W004-Exception.py
+new file mode 100644
+index 0000000..65f074c
+--- /dev/null
++++ b/tests/conformance/cases/W004-Exception.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        raise Exception("boom-Exception")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-KeyError.py b/tests/conformance/cases/W004-KeyError.py
+new file mode 100644
+index 0000000..dc02b81
+--- /dev/null
++++ b/tests/conformance/cases/W004-KeyError.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        raise KeyError("boom-KeyError")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-ValueError.py b/tests/conformance/cases/W004-ValueError.py
+new file mode 100644
+index 0000000..13a5b70
+--- /dev/null
++++ b/tests/conformance/cases/W004-ValueError.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        raise ValueError("boom-ValueError")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-neg-UserError.py b/tests/conformance/cases/W004-neg-UserError.py
+new file mode 100644
+index 0000000..4bb32dd
+--- /dev/null
++++ b/tests/conformance/cases/W004-neg-UserError.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        raise gl.vm.UserError("boom-UserError")
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-probe-assert.py b/tests/conformance/cases/W004-probe-assert.py
+new file mode 100644
+index 0000000..bc6dc7f
+--- /dev/null
++++ b/tests/conformance/cases/W004-probe-assert.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        assert False, "boom-assert"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W004-probe-helper.py b/tests/conformance/cases/W004-probe-helper.py
+new file mode 100644
+index 0000000..5d8bdba
+--- /dev/null
++++ b/tests/conformance/cases/W004-probe-helper.py
+@@ -0,0 +1,22 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++def _fail():
++    raise ValueError("boom-helper")
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        _fail()
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W010-header-line2.py b/tests/conformance/cases/W010-header-line2.py
+new file mode 100644
+index 0000000..9a27fcd
+--- /dev/null
++++ b/tests/conformance/cases/W010-header-line2.py
+@@ -0,0 +1,19 @@
++
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W010-no-header.py b/tests/conformance/cases/W010-no-header.py
+new file mode 100644
+index 0000000..27d1a36
+--- /dev/null
++++ b/tests/conformance/cases/W010-no-header.py
+@@ -0,0 +1,17 @@
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W011-neg-seq.py b/tests/conformance/cases/W011-neg-seq.py
+new file mode 100644
+index 0000000..c9c5b6d
+--- /dev/null
++++ b/tests/conformance/cases/W011-neg-seq.py
+@@ -0,0 +1,22 @@
++# {
++#   "Seq": [
++#     { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++#   ]
++# }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W011-std-only.py b/tests/conformance/cases/W011-std-only.py
+new file mode 100644
+index 0000000..aba4cb1
+--- /dev/null
++++ b/tests/conformance/cases/W011-std-only.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-lib-genlayer-std:11rhn002yfajawsz7fai6mykznbxkxs6l91iskj5cm82c92qhy3v" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/cases/W020-view-no-return.py b/tests/conformance/cases/W020-view-no-return.py
+new file mode 100644
+index 0000000..553b727
+--- /dev/null
++++ b/tests/conformance/cases/W020-view-no-return.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self) -> None:
++        self.state = "ok"
++
++    @gl.public.view
++    def get(self):
++        return self.state
+diff --git a/tests/conformance/cases/W106-float-param.py b/tests/conformance/cases/W106-float-param.py
+new file mode 100644
+index 0000000..d3f90e3
+--- /dev/null
++++ b/tests/conformance/cases/W106-float-param.py
+@@ -0,0 +1,18 @@
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++
++from genlayer import *
++
++
++class C(gl.Contract):
++    state: str
++
++    def __init__(self):
++        self.state = "init"
++
++    @gl.public.write
++    def run(self, x: float = 1.5) -> None:
++        self.state = str(x)
++
++    @gl.public.view
++    def get(self) -> str:
++        return self.state
+diff --git a/tests/conformance/lint_codes_snapshot.json b/tests/conformance/lint_codes_snapshot.json
+new file mode 100644
+index 0000000..97a3529
+--- /dev/null
++++ b/tests/conformance/lint_codes_snapshot.json
+@@ -0,0 +1,241 @@
++{
++ "CTL-boilerplate": [
++  "W004"
++ ],
++ "CTL-clean": [],
++ "E010-direct": [
++  "E010"
++ ],
++ "E010-helper": [
++  "E010"
++ ],
++ "E010-neg-strict_eq": [],
++ "E010-probe-alias": [
++  "E010"
++ ],
++ "E010-probe-lambda-var": [],
++ "E011-neg-helper-class": [],
++ "E011-two-contracts": [
++  "E011"
++ ],
++ "E012-public-init": [
++  "E012"
++ ],
++ "E013-dunder": [
++  "E013"
++ ],
++ "E013-mangled": [
++  "E013"
++ ],
++ "E013-neg-single-underscore": [],
++ "E013-probe-undefined-handler": [
++  "E013"
++ ],
++ "E014-neg-allow-storage": [],
++ "E014-no-allow-storage": [
++  "E014"
++ ],
++ "E015-int": [
++  "E015"
++ ],
++ "E015-neg-bigint": [],
++ "E015-neg-u256": [],
++ "E016-dict": [
++  "E016"
++ ],
++ "E016-list": [
++  "E016"
++ ],
++ "E016-neg-dynarray": [],
++ "E016-neg-treemap": [],
++ "E016-probe-set": [],
++ "E016-probe-tuple": [],
++ "E017-neg-four": [],
++ "E017-zero": [
++  "E017"
++ ],
++ "E018-key-bigint": [],
++ "E018-key-bool": [],
++ "E018-key-u64": [],
++ "E018-neg-u256": [],
++ "E019-receive-payable": [
++  "E019"
++ ],
++ "E019-receive-undecorated": [
++  "E019"
++ ],
++ "E019-receive-write": [
++  "E013"
++ ],
++ "E021-kwargs": [
++  "E021"
++ ],
++ "E021-neg-default": [],
++ "E021-varargs": [
++  "E021"
++ ],
++ "E022-probe-classmethod": [],
++ "E022-probe-staticmethod": [],
++ "E022-public-no-self": [
++  "E022"
++ ],
++ "E023-emit-in-nondet": [
++  "E023",
++  "E024"
++ ],
++ "E023-neg-emit-outside": [],
++ "E024-call-in-nondet": [
++  "E024"
++ ],
++ "E024-neg-call-outside": [],
++ "E025-neg-sequential": [],
++ "E025-nested": [
++  "E025"
++ ],
++ "E026-append-in-nondet": [
++  "E026"
++ ],
++ "E026-assign-in-nondet": [
++  "E026"
++ ],
++ "E026-neg-write-after": [],
++ "E103-import-missing": [
++  "W001"
++ ],
++ "E104-module-raise": [],
++ "E104-neg-module-ok": [],
++ "E105-no-contract": [],
++ "E106-set-param": [],
++ "E107-bad-return-ref": [],
++ "GAP-concurrent": [],
++ "GAP-ctypes": [],
++ "GAP-dunder-import": [],
++ "GAP-dunder-import-harmless": [],
++ "GAP-hash": [],
++ "GAP-id": [],
++ "GAP-importlib": [],
++ "GAP-mmap": [
++  "W001"
++ ],
++ "GAP-secrets": [],
++ "GAP-select": [],
++ "GAP-set-order": [],
++ "GAP-signal": [],
++ "GAP-ssl": [
++  "W001"
++ ],
++ "GAP-time-alias": [],
++ "GAP-time-monotonic": [],
++ "GAP-time-perf_counter": [],
++ "GLS03-neg-bool": [],
++ "GLS03-probe-fixed-llm": [
++  "GL-S03"
++ ],
++ "GLS03-probe-raw-web": [
++  "GL-S03"
++ ],
++ "GLS03-raw-llm": [
++  "GL-S03"
++ ],
++ "W001-asyncio": [
++  "W001"
++ ],
++ "W001-builtins": [
++  "W001"
++ ],
++ "W001-glob": [
++  "W001"
++ ],
++ "W001-http": [
++  "W001"
++ ],
++ "W001-io": [
++  "W001"
++ ],
++ "W001-multiprocessing": [
++  "W001"
++ ],
++ "W001-neg-json": [],
++ "W001-neg-urllibparse": [],
++ "W001-os": [
++  "W001"
++ ],
++ "W001-pathlib": [
++  "W001"
++ ],
++ "W001-pickle": [
++  "W001"
++ ],
++ "W001-random": [
++  "W001"
++ ],
++ "W001-requests": [
++  "W001"
++ ],
++ "W001-shelve": [
++  "W001"
++ ],
++ "W001-shutil": [
++  "W001"
++ ],
++ "W001-socket": [
++  "W001"
++ ],
++ "W001-sqlite3": [
++  "W001"
++ ],
++ "W001-subprocess": [
++  "W001"
++ ],
++ "W001-sys": [
++  "W001"
++ ],
++ "W001-tempfile": [
++  "W001"
++ ],
++ "W001-threading": [
++  "W001"
++ ],
++ "W002-neg-datetime": [],
++ "W002-time_gmtime": [
++  "W002"
++ ],
++ "W002-time_localtime": [
++  "W002"
++ ],
++ "W002-time_time": [
++  "W002"
++ ],
++ "W002-uuid_uuid1": [
++  "W002"
++ ],
++ "W002-uuid_uuid4": [
++  "W002"
++ ],
++ "W004-Exception": [
++  "W004"
++ ],
++ "W004-KeyError": [
++  "W004"
++ ],
++ "W004-ValueError": [
++  "W004"
++ ],
++ "W004-neg-UserError": [],
++ "W004-probe-assert": [],
++ "W004-probe-helper": [],
++ "W010-header-line2": [
++  "W010"
++ ],
++ "W010-no-header": [
++  "W010"
++ ],
++ "W011-neg-seq": [],
++ "W011-std-only": [
++  "W011"
++ ],
++ "W020-view-no-return": [
++  "W020"
++ ],
++ "W106-float-param": []
++}
+diff --git a/tests/conformance/studionet_outcomes.json b/tests/conformance/studionet_outcomes.json
+new file mode 100644
+index 0000000..88454e9
+--- /dev/null
++++ b/tests/conformance/studionet_outcomes.json
+@@ -0,0 +1,995 @@
++{
++ "cases": {
++  "CTL-boilerplate": {
++   "family": "CONTROL",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x612c418213d83126ea1a45a4f99d4ad8b593dc9799d57916a8926b711a1a5fcf",
++    "0xed94aa0553fe361e5c26dd38d74ea68fcd8e62788e4e1e996b21896ccb9599d3",
++    "0x0ccfa8d1558e29f35e9a5e26307c15b24ed41fc8acd9a01ea621c020851072a9"
++   ]
++  },
++  "CTL-clean": {
++   "family": "CONTROL",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xf5abb02768dbc4a953cd48fb09e492b0b24aecce82d0c4a26da9bb073a22e929",
++    "0x0695413c28b4ca156c91e1e6ce9d88509bff3d232c9064e4b3446616ccbb2aa8",
++    "0x2e3b51646542d957e463eb33436896b9d52f49f55bc01e5de5c1a64e7292e251"
++   ]
++  },
++  "E010-direct": {
++   "family": "E010",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0x052de1a578e4a974a13c13ffbfdbe6f446282db85c45b709b2470709d69373a1",
++    "0xe8a6a49ea60f8efd526d78f4169a5d92d6f48944512646ea059baadd775033b8",
++    "0x589b1e3715d97a0a6fb6079a95721ea150dde90abdacff991dcf527e3b906f16"
++   ]
++  },
++  "E010-helper": {
++   "family": "E010",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0xd9654a59f8155f255869d7f04c967847d3ccf1265ce14d6a4bdccef37ef5fd7b",
++    "0x4d71e7fd2a3e753fd30ec2119d3877e4a9875a42b173609c843bb0b1b76eb9fa",
++    "0x6d6456a75545da77a7c37ca72f5f6c7f325f646a15b2debb57ba5d868223cfb5"
++   ]
++  },
++  "E010-neg-strict_eq": {
++   "family": "E010",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xfd0fe3856561db0b3c6b7dedff0518f527efa6602c6cf315ba42c92bd90c6a72",
++    "0xccc2d7a0bd9a106ff263a6fc8c6e36f9cc49c4b5669763a4eaeed66154bbe29c",
++    "0xa4e1903965de9056f3c89358a998c7d8dc385e9a851a1fa2d663f6d749f33a2b"
++   ]
++  },
++  "E010-probe-alias": {
++   "family": "E010",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0xbfad76416ff5931dfc31e9827231c1bcfcfdbfe437a47dff4212765895271361",
++    "0x36fcc9c4faa0f4c880d7c889150c5183a5d49dffd086ae9a0c6cbaa8ba3c16b5",
++    "0xaa01a2de3e7e96245e84c9bea8cd41cfaa9ed7babf999e651d5ae45067855b05"
++   ]
++  },
++  "E010-probe-lambda-var": {
++   "family": "E010",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xf90a7303ba14f851840dfe8206c65625e0016afc5f245404de3fd8fb35aea63e",
++    "0x04ca9c1cb4f49393d559a543cbd642d89793134801b82965c00c6b01c406078e",
++    "0x53433c592b248874c1f0b03803f1486144f7fa8f1397d953e78cda44b14edd76"
++   ]
++  },
++  "E011-neg-helper-class": {
++   "family": "E011",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x6154d2298a1fc72cb40bccc2269edd7cff02d8e67201828c824a8cdc3a951f40",
++    "0x6304081672e48fbff8acde0f183721a59c529b4b1498cedb22537500ce94a51d",
++    "0xbd0b10b39b5308e4e4c44e57909d48e14b51a3153805e3d186a855a00a66a890"
++   ]
++  },
++  "E011-two-contracts": {
++   "family": "E011",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x7db7c1a38307a8bf9f470399b7e558a8fad6117c2129347e747c84da37c5149d"
++   ]
++  },
++  "E012-public-init": {
++   "family": "E012",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x4e10696426fdf97c0d743e65f5981312a84044223778e6fc1b6f2b6d6f65845f"
++   ]
++  },
++  "E013-dunder": {
++   "family": "E013",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xef4a976269b1e6e8a3750b866184c76c13ff1ac3473102e86a5f5f6ee7dd206e",
++    "0x9f7943a2ff4770ef5c3d8826e6f2c2d45054f8078bad378a18ec92d920edf49a",
++    "0x6525dc3cf0b83ff6378bc11185135e0b02b12eb9adc386f8dd0f0ad1d8c42d58"
++   ]
++  },
++  "E013-mangled": {
++   "family": "E013",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x1846905790d1964e4714b984601133dcdad930ca6e0afeee798ce90e8ffffc63",
++    "0x9cf25773cd1aaec3634b08e07d714a116c43fc6b252105652581ce542621eb0a",
++    "0x66613352b72337ad1254926cdd04d130fd3aea7d372b32e003bc38e8168c64a2"
++   ]
++  },
++  "E013-neg-single-underscore": {
++   "family": "E013",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x9a1a11f5a4db1bec85f7dcb7fa2ff49e81fb50553add8eb9759b7643b098c2a6",
++    "0x64bc845cd2683058dbf5e23c35329d736329cfa8ebf7712694f1708142ed7363",
++    "0xa926d779681b7be39d5ce9413cacf7dd5e1ea5d9778e243582998dbb03d2630c"
++   ]
++  },
++  "E013-probe-undefined-handler": {
++   "family": "E013",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xb73d214bb8cf4ef0e97a6e3d8f78dd6984f8f8cf2d978bec866a402ce0063d82",
++    "0xae9e72d6a75f86a944d243ce33e4e4b836e01112a98ef35d55bf838ca5547900",
++    "0xe096263675f7b90ffe76ebcbe5faca5d4799de54ffc1e9f2e4940b521daff5c4"
++   ]
++  },
++  "E014-neg-allow-storage": {
++   "family": "E014",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xe59c2f70e2a567b1be3c42225b5268a6d5dffc643f47f211b56ed87a020821e4",
++    "0xcf29666dfbe6dcfb0343cf856c48e66be061ce5420c2364f1834adb9d0c8b724",
++    "0x6115d3283ad9e826c2a438a55b10642451dea6f85c925a76497ef323dd7e4fe3"
++   ]
++  },
++  "E014-no-allow-storage": {
++   "family": "E014",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xa03ca2750308aee87539bc0c68694d5375b530c40caba17f1d3463bb901147bb"
++   ]
++  },
++  "E015-int": {
++   "family": "E015",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x065887108623758528c852c01566edba89472108d872b8192b2395388feda688"
++   ]
++  },
++  "E015-neg-bigint": {
++   "family": "E015",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x3794fc7895c36d1c748f91a04907f845cef0783d2895f7421517b76af5919a07",
++    "0x43965ad6a795c9b04dc897f4aca26af2645560f062978727cdcb89492791f1a0",
++    "0x213d4e2d5314b79f5c555b062040ec2b3ed7d5a9416aae10982c6a159e0aa3d4"
++   ]
++  },
++  "E015-neg-u256": {
++   "family": "E015",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xbbf596e10ec064e0ce3e72cb061721067f2dd5684928cfc560f259db9993e48b",
++    "0xe34b06e51f2f216f8e8b6e25608cca5247fb91d424f34c75de99a95675b90190",
++    "0x2e45f945c9840e96d75824f527c7cfac027633bf13ef2f1cb83f9270f9f901e1"
++   ]
++  },
++  "E016-dict": {
++   "family": "E016",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xb410e3c6c41733c186575e4dcc31f53b5e9dec048f1ec51ba473b7af5da07b29"
++   ]
++  },
++  "E016-list": {
++   "family": "E016",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x5142942ff65d91e2044009ec554db52adc11f4881f509e19a58d5bfc7c789090"
++   ]
++  },
++  "E016-neg-dynarray": {
++   "family": "E016",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xcb5bef9b708dd4ed8bf21c69e45d6df037eb08ae992a2f64bd5ec5b9b940a1e4",
++    "0x2be7f6192adaeb5e1edb8cea1dc43537b6eaf11eb9498e0d4cea1f1c0f8a5ebe",
++    "0x3624c71a984190d00b1f306290ecc46b07e490b83719edeccd084e96405d0876"
++   ]
++  },
++  "E016-neg-treemap": {
++   "family": "E016",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x37143ba68ff9f11225adf714338ed0db9080851602dd4db1a58785768e49c1c7",
++    "0x53bed0dcdb59bdaee5d42fe576d6f6ee54bff672e5c69e93006b9a962b0b6f29",
++    "0xffe674544f5dc00f10c84835007892a75e58137795179b628ced25ff34565406"
++   ]
++  },
++  "E016-probe-set": {
++   "family": "GAP",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xf238466e7e8eeced8bee256f095f9ddd1af5957698e629b1b891343828790ca9"
++   ]
++  },
++  "E016-probe-tuple": {
++   "family": "GAP",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x03a68701c4e2ccb863e79f2c86edceacfe77b47f4327c8213042c68e2110561a"
++   ]
++  },
++  "E017-neg-four": {
++   "family": "E017",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xe4278cc59834f8bb1c1bf1bf529b36ad0f3fab3005d4a72b440e45f769ef5be9",
++    "0xe64baf8cf9c0d91c30bea27405f0d193e1d6043d9a901a74d2aaf562b78379b3",
++    "0x6d88e7f15b262e8500f14bcb779f0198f5b5814223c9f482d7515c2e3d938166"
++   ]
++  },
++  "E017-zero": {
++   "family": "E017",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xee2109db6cb6d2956205d0e1cc9953a62d1dda54482bf3032df8216cd8d9306f",
++    "0x32b2ada67e526657245ef4beea6e789828ee3a07fb17215e46dd6d02ed781a3e",
++    "0xf43e5dfddf7098a3bcfa3f8a3f0658e9c882a909e6acaf2c6efb16563ceabe64"
++   ]
++  },
++  "E018-key-bigint": {
++   "family": "E018",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xbf8c058dd7bd3d2a66dee4b4324473d21398e97cbabae72af2695793b77cbbc5",
++    "0x52822f5ee462a3479c33f89e10f69d902d9c26cd1b8f12aabbd415dd857bccf4",
++    "0x29adea81cf19322a234a8e070e08883a76017a2a333d3e67d6e7495f568f1122"
++   ]
++  },
++  "E018-key-bool": {
++   "family": "E018",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x658b0911a15ae1c1c6b1e176cea5751f497c239b1d747bf3babc3ede6dfa2dd1",
++    "0x10aa3eb27463693668e1b190bae0c87aaa4531c8a2859680c08515bf7ea1a560",
++    "0x7316141a888aee87c5e9b967ab18306a2adfbc06b668e646716b9a223e0fa9fd"
++   ]
++  },
++  "E018-key-u64": {
++   "family": "E018",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x5f8d60fe22fdec126ab1a1652843eb0f560c2c23106cd7b9f7831c7a4b422f98",
++    "0x1140c1f319ee5f5bee1e9cdfe843d582a9b56207c132bd6f51062e4993b9d1f9",
++    "0x0c5aabf0b8af9084c6a4608d2ca217b6c100a215b556ed53ab26a388d51bc8a6"
++   ]
++  },
++  "E018-neg-u256": {
++   "family": "E018",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x772f473a2735e0ae664f443863f8cc5144e9e4ce153cb2b0d176606d96eb3a40",
++    "0x756938bcffe1309a6ef03676a6ead65c4b72e3b970a0220e7aa36a95c098c6e3",
++    "0x5f9f0ea339de93dd4e0441334d8c54346486bb22e7288a14d38e4c4b88a6664c"
++   ]
++  },
++  "E019-receive-payable": {
++   "family": "E019",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x0556650ee335a740c213f0203609299191979a80a46542973288987155868d2b",
++    "0xcb9111a0ac703321df4c5db1189c4b7cc17ed5b6f0972650ab542a37888543a7",
++    "0x8107670b882441e4b9335e9dce3f11d4e63d9a858cb672ec421505fe100f639c"
++   ]
++  },
++  "E019-receive-undecorated": {
++   "family": "E019",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x876f725c406c7c8026fd558802c76ac0a2b4d2e382b80f94ba512e99200f8169",
++    "0x7e831b139bd2b48ae274eb1e1b98a0af165dc03ecbbe82095b26ee8030cef1c0",
++    "0x011692cd467f75849d2f987d539a53c88c34fd30faed72db3af1e1fa3e5b7fd8"
++   ]
++  },
++  "E019-receive-write": {
++   "family": "E019",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xdaf5b3219785989dde8f2a6c36e85d2fc7197616f3f3074bed0a0b4e5c5c1390",
++    "0x95b0dc5c7571025e3239890fbd0fc12fa37c9247300e8411d695dcaaca57cd55",
++    "0xdd9d9ac86cd2b824055d09a01691897e43751dd02b2ddce50e1e4cc152121f17"
++   ]
++  },
++  "E021-kwargs": {
++   "family": "E021",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x8b878313a5ccb48b0e1e0cb98a2a3a0138c4ec397026e2db148e25cbc05de07f",
++    "0x31d3498289c343122edb3351225b7d8098ac7f8d340a1b568adc1f4f9ef4d368",
++    "0x95d699eb6dab3b7b69c1a0ac0487ae7c5bf0aeebeb81e40cef2a2fce30a23ed0"
++   ]
++  },
++  "E021-neg-default": {
++   "family": "E021",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x32aa88b484c37357872e142b74d9df4a33173cfc71eb7d28c498f02a37cfd656",
++    "0x829b1a94f40638bc012c006e7cc238c8ff1935c4bd91a70c55bdf444f19be0e8",
++    "0x7af23e56f139bba3c7fe67016ad483cd3dc09cdccaa7d4e9bbcb85b424b8b48b"
++   ]
++  },
++  "E021-varargs": {
++   "family": "E021",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x2e846d003bcb8930134cb70a4ecef026eb10138e1a669a38e79b307465c97bb0",
++    "0x7cf17430d3e2081937a8dfddcb3cecbe5712feca5cf6b50629adbce88e12f71b",
++    "0x92bc449fb6111825a5ea80c69aac5f3e4a1b692a07fa28df32c4e773aad41389"
++   ]
++  },
++  "E022-probe-classmethod": {
++   "family": "E022",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x8a1d158d8870ccef830cd2c15b76a0915674d4d14fd0f16114b385387aa68474",
++    "0x6417d7dbacd124eb427335b4aab39e67a869fd8e36b47900eef488a20e6f949e",
++    "0xe6c8d88aed98512c600d8c406e78687885e1a207f8eb7c35b969cbff34d47e46"
++   ]
++  },
++  "E022-probe-staticmethod": {
++   "family": "E022",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x0e6a4da71701f54bea6d7b93bd8cefbb2903b5c1b8bea26fa868b3cead2f5fbd",
++    "0x48ba57dce64dc43fa5a18baed4ef0dceee5a8f20edbe91a30c640d3855501641",
++    "0x63aa610546bc60a7b0acb2b19129118ab9c0675a0fe50bee90500cf508157a1f"
++   ]
++  },
++  "E022-public-no-self": {
++   "family": "E022",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x64be588404b9502ffd468dd105dd99e40979f2166a06676d7295124380a0e294",
++    "0x52eb9c3443ba1743c466b727570b66bd7d87357da4253c4518c42d91af24dcdb",
++    "0xf6b868b2bd0faf21b31a2bda38580ca7a4b6abd31559fc6adcede71331407c5f"
++   ]
++  },
++  "E023-emit-in-nondet": {
++   "family": "E023",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0x43d2391e3cf9031d0827194bb33f22d16ceccb7184ee411a711ad2e41bcdae7b",
++    "0x16bb800568ce6e594caafd68b962f0d5d9c6c800a90a0d63d0cd18eba06a3689",
++    "0x1e314e25d77caf27d81ca0ebe87ad30fe3db553f5e6a5f2ba4111d93bdeba0bb"
++   ]
++  },
++  "E023-neg-emit-outside": {
++   "family": "E023",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0x99ce4eebead855876494f5b7c345ebc3b4f3fbffa0314664498185ea40ffb6f7",
++    "0xc482a87bf4e4ee4b2658629132dfcb90502265fe1e5b8dee8a4e6f7af4530c4d",
++    "0x740cf5fb53acc6533dc0e383e31d69d856399813f5c2ab10ac1262a999466e2c"
++   ]
++  },
++  "E024-call-in-nondet": {
++   "family": "E024",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0x61023680356fd6350fe6af67b5c0f51894b5fb8c25e38b6985fa5a6215f9a157",
++    "0xc237dfb8e10f7aafa249032a70d3efa013adbd3e01d4e77fc780e8e78b0c4c2b",
++    "0xcd3750aa2d46ab593c76b5abb5937272e3b8f6bb507e230e9b2514cc95ff81ee"
++   ]
++  },
++  "E024-neg-call-outside": {
++   "family": "E024",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xbe73457fac70f0747a2491fd89696db680a7f4b91258d21dec0f4943ec51462f",
++    "0xc026351530aebe4036f341f70bcd551c8004e934eea932810730f41e7e532aed",
++    "0x446dd054b63033175c674c77b0de9e39243c7f7e1067fa0863b89c26390a1b42"
++   ]
++  },
++  "E025-neg-sequential": {
++   "family": "E025",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x959a943a9e697e95464f1c233bdc010b5ccd20b99262355a63a734c902b8189b",
++    "0xe1d228dc3808d0750cb90fb683486e167ea029d33705fdd6a6ff43a37442163e",
++    "0xa82e8b1033ec040f7aafbc001283c5ff30847be140de6a25cb415cc70542e15f"
++   ]
++  },
++  "E025-nested": {
++   "family": "E025",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0xabfdbf0552ff4f170381a2effb5f3e62b989fd52df03a4fef1f5000c1819cb7b",
++    "0xce861a70855460fc074f082b3f6b633b3860acd81f05e9920616bb4a089eeb2a",
++    "0x7f7c3d1c6ccc60c89150108564448633d66f95e317715caf653cbaf1323407bc"
++   ]
++  },
++  "E026-append-in-nondet": {
++   "family": "E026",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0x9e70e53abde70ed6a94afb78142bd5addbc984f0c4a5a52713f12a83744b250e",
++    "0xe1afb5a8afc5fb9b38597febd4962ff781f65376f246dd8486c0037117d3ea60",
++    "0x8cdf7a72a63c8abba128ebeb1161e66f6a05344e5a85fed40900fba5c3abd41b"
++   ]
++  },
++  "E026-assign-in-nondet": {
++   "family": "E026",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0xbcb2b54a3e970863887d0d4aae407286c43f0ea377d99b0b3afa8e232f9969fc",
++    "0x7c34305dad163dec2667753746b4e90c519f3b8b58c0e4631701b7c0aba5f72c",
++    "0xf93b16bd8ff0bd4c7af1025b152f0bd9a9826e582f429b33c949d89e103aebbb"
++   ]
++  },
++  "E026-neg-write-after": {
++   "family": "E026",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x5289fd3dcb8f888400520d058a6e4498fc2302de2f0b01b41300756723f8d5dd",
++    "0x8a7f150ce833120dc23e7d0d6121f7ed1a563eeedc2447b334acaf2253818afe",
++    "0x952c42050c3f5c2e5e56bbd47561096130c6be556dfd1a487ccd70bfaa54b73d"
++   ]
++  },
++  "E103-import-missing": {
++   "family": "E103",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xa54ac76a4756300b4a2a01c83bbc14c6f7ca6e7788448473d2cd065cf1046264"
++   ]
++  },
++  "E104-module-raise": {
++   "family": "E104",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xfb24ac53fa0eb658283412424f2a670d82619653078bde5f441187ff57699269"
++   ]
++  },
++  "E104-neg-module-ok": {
++   "family": "E104",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x68d9d0af33ce74f42c97ba6334a0933099b20a271f37b0ea7bc1c528af5eb6e5",
++    "0xa0ce2d798824283dd063c75259f37547b2ef023ca7287c2f16e8e784a14549a3",
++    "0xe5be29b53682075ff90cdbdc8c60560211b46e24c1bdffdd3afce3fbf1d9aaf6"
++   ]
++  },
++  "E105-no-contract": {
++   "family": "E105",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xd6f2a2bdd5c907c8e97fb4555c0890ae37e92582a0c4346b6bef293dbe1d3860"
++   ]
++  },
++  "E106-set-param": {
++   "family": "E106",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x1bad7fc0e0bd3e9d4ef8538dd7e5e2a789873fc872a68739f421273a0f9aa08f",
++    "0x78ace388e4e5a574b9aec592bb6bb17b23b1c7fc439c81db6761a09060cd4a13",
++    "0x8fff47d4fde4b3ed5c56ef13b90a260b7721cee107ed2f39cf10c5d912a3a341"
++   ]
++  },
++  "E107-bad-return-ref": {
++   "family": "E107",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x0f7e3fe444342937a9f5b4c5156296447b5e578e57ffb6114ef7e5db479fe537",
++    "0xd2cc40412d48acecc9a588bfffe9eb1e4b755fff80767c384c73cbabf26acf8c",
++    "0x335612da567074933e2d10abd3f96900ef03b656d38776b8837f7b83b189dd78"
++   ]
++  },
++  "GAP-concurrent": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xa045f673ba90b500a51c607e6ddc7eb29f3e13b44fb762e9ad4be6da3a483083",
++    "0x24149ff473af3ecfd9d8f4b0f49780a00a576648dd93097d4696319b15fb3202",
++    "0x2c065e4f20d02c67a43a84b694b7cb4d572ce96956969aa824ddced5e7eb2e17"
++   ]
++  },
++  "GAP-ctypes": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x8f47e04d27234b6ed491d18b968f6094680e1f0163ace5f985439939a6b8c6ff",
++    "0x89a7244e702b3e4ebc99cefb149c95f27984c6b105ea6dc4e096960249fff253",
++    "0x816613a91dbd37a9f0f9ce036e451349cdc3e3cfc380eb5fe2b57b562758efa1"
++   ]
++  },
++  "GAP-dunder-import": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x43a007b7a94f1d90205cd636afb543930350879a6ad588994088886e3fcc9dd7",
++    "0x04766571626c957b491caa324756173cd696923dca0c68cd6d373b3d08422c63",
++    "0xb93c2a3a3b445549e846c6d251e756d8c37b4860931aba55afea22bb53ff8932"
++   ]
++  },
++  "GAP-dunder-import-harmless": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xbec536200fd51956869288394ad1dbf6de9e655a2652887b7820c0ed80f5c35a",
++    "0xe01d83d7fe2c78520e2415e582e84cdbd4babb19459d9c43c9d03d390bb35dff",
++    "0xd682c0d8271702cd0ad2535c03586e6015d0095507164d9aaa82a4d169b60785"
++   ]
++  },
++  "GAP-hash": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x7b94739cb81e0d073cf846afe213a8607c454dcdc381cc0c0f6d2d330bc9b93e",
++    "0xc0fef9940e4fec7b12e90ad8f41a8084a75e973055817f81bc47f29cfd1619b6",
++    "0xb15b5546fefba3aa05aeb8b01e282dbad03fbf4217a335b57e9b877182b191b7"
++   ]
++  },
++  "GAP-id": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x2375c6f72a5a8840fe3db67e6e1901718a30184239bb343911329ca2ce7a1a17",
++    "0x89227cee9cc47b021a2bc0e05768eb808c9f8617d3c3dd486e00cfe3a7f4f68d",
++    "0x57132d664b54b9e11524ce35099ef63872b5cf079cf80dca05775be1b3e8a711"
++   ]
++  },
++  "GAP-importlib": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xd86e0371c96b94c8a0e79c222e1b6a202b1378f4d17e6c947797f9505d270832",
++    "0xe0be96a90bee6cda192db2ea7db7f68eac7b1e6e5f3db354446c47a5b19f56b5",
++    "0xb15105d7d1b9d65aac4bd2e70242476d030b979eda0b7835646d84bd4e6e19f7"
++   ]
++  },
++  "GAP-mmap": {
++   "family": "GAP",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xd41ce46a7d1c0ae71394365bfa0926d437c850fbdce516d7f2043ef8a6379db6"
++   ]
++  },
++  "GAP-secrets": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xb481dfc6ed19f91cb7b44633bfb6411fa85d2db22eb91e6840768eea8cd6b33a",
++    "0x99f30c0ebb56ea38a2b0b3054ba591ba98117df4cf78a58dbdcf020bbefa2585",
++    "0xe6b0708d485159b0d10a60999ab633bb85a05ecffec213f2f41a891b8a117a33"
++   ]
++  },
++  "GAP-select": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x5f26b1acd6a24943bb05b19b55cddf40a61acbc42a87706a5ac2c87fbf8174af",
++    "0x89d1711b98f999fef402dc80fe4af3b805eeb36bcf44851541bdd94e35eed4e4",
++    "0x4b07f1a10342f695b6a8f5557b791b63d49663a5dd6df168c56029c4584e64a5"
++   ]
++  },
++  "GAP-set-order": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x24ebe0da4a4399bfbcb14e92d1e909975302282418e599f4052aff1becc0a35d",
++    "0x55a50cdfb79fc4d50d5786ed50222ee98bcd9b28b0818595c2d14f7c92050a62",
++    "0x8459d5bc3d9dc77fd812e3f3e234f6c6331b58df63110cb6bd4d647763462c0b"
++   ]
++  },
++  "GAP-signal": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xd5857f77ddd2df63a6ed4bebb69d0b9ab1f5ff315ed5c75e139b46ba9f073bdb",
++    "0x0fe19c479de30218ba94abe6cbabf408a5b7751c90e2f54b9f014e3a5f0d6965",
++    "0xd33f4389275c1ee12f93ff66a5dd5389a97335353622ec635184aa750b4a5105"
++   ]
++  },
++  "GAP-ssl": {
++   "family": "GAP",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xed4ebcb0541628ed0ac4b21701985d457aebd7614d96dd0c91a8524ca73ea4f9"
++   ]
++  },
++  "GAP-time-alias": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xd68b70345d30d909d84869e74d19f6750644a0eb0ce32147fc2c9fd6940483d8",
++    "0x0212ee23b335cf5c9a0cfc77309c85127bf59e6e85007d3b0500fb27956a544a",
++    "0xaaaf4a341660a92f98e84310c15fcd10a2f10d4409628e0a67914b36a2ccdf3b"
++   ]
++  },
++  "GAP-time-monotonic": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xf00ad48a983a2a75823dd3893b2acc15796c71fdcb55d7c38e9b32e3de9ba1f5",
++    "0xd5b4914454b0d41962251d9c23625bf50d839d132e6beed961e6970dd1c16aba",
++    "0xb1cf56c80e182f089246045ac24906e474da27e6f42c2ed35fa80837d72d7343"
++   ]
++  },
++  "GAP-time-perf_counter": {
++   "family": "GAP",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x68464e539e0c624007e3b2effcecd068d46eb0c06e1ccd205b22045d0a824ddd",
++    "0x0db1bed87ae5dd623ca77d16dcf81b2728b1abc7b06c660854fc38b838b4b014",
++    "0x2494d1ba15f5f11a690e68afd877734a6c8f90746273a3355e3673adcbd1b38f"
++   ]
++  },
++  "GLS03-neg-bool": {
++   "family": "GL-S03",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x8e2e95320611708509febb4bf23c55657bd3471fd2467fb30dfb3b4625c7eda7",
++    "0x8c5f447d6dfbe36c9202ca0c9f47658581ecd41dc9008bed717c73b23ae04eac",
++    "0x2a21e2fcd5fd453480631cce4875333f415dd8c29a1bfa0fe8ae9245b1265c5b"
++   ]
++  },
++  "GLS03-probe-fixed-llm": {
++   "family": "GL-S03",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xa651b5d51bdd98602c11c9c781e0af6bab5630e8018d7153f0dcdbe1208f252e",
++    "0x8d8f08b16ae14fe14257d892e7ac8a185364d7bcafa95af436afa6d476f52e13",
++    "0x47ff131873b138acfe82e82fd9a3c2569f8db7c77dfaa516056b2f85077df119"
++   ]
++  },
++  "GLS03-probe-raw-web": {
++   "family": "GL-S03",
++   "studionet_outcome": "DIVERGED",
++   "studionet_txs": [
++    "0x07c43d750bf8c7e6fb8953269cb4694f0ffd3cfb5fc210308163b237045ffa22",
++    "0xbc714a9a2c4dc2d2c0ec30781ade8edf4581ed0615d1a794d03d6c4d87d5e7df",
++    "0x20926342ef6e3426516fcaac3470383be85a623cd780e3a3bed43113cbaaadeb"
++   ]
++  },
++  "GLS03-raw-llm": {
++   "family": "GL-S03",
++   "studionet_outcome": "DIVERGED",
++   "studionet_txs": [
++    "0xe3d5e29a8a8e3bf71e735eb4db8014a2e9d6851e685f11d635ae285278c75965",
++    "0x50b65e8edc68aef1fc7728f6711c3c0329c5acc52b76b6df9b4a497861efc7ed",
++    "0x685e21717238c7507e76d1686e13726b86b12c8ba6e3286c8f69be5f364347b6"
++   ]
++  },
++  "W001-asyncio": {
++   "family": "W001",
++   "studionet_outcome": "CALL_FAILED",
++   "studionet_txs": [
++    "0xc9a0b9631941f30cd929d5e1dd1b079e515474e2ea287c61b7823b9e274e9ec9",
++    "0x7add77644f1a06fc47d516cc4b929fae42b09158f61001b6ca4568e9c0c181c9",
++    "0x8a81fdfbb17080edaa3b0e7cba68a67ed8545d9b401a2aa04a7737ba2c9c1f06"
++   ]
++  },
++  "W001-builtins": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x599b9c8f1f6c89ffa4ffb7da68d44295d739161d7353e65834aced5e7929c08a",
++    "0x6e8f675067d6cb1f6d5cfbe40a7acecac8ba23c8369182c1ba712b130b003739",
++    "0x6189b5476c3a3db558cfc46adb2c2c4ff4bd8901938b4cdaba044145b706d7f1"
++   ]
++  },
++  "W001-glob": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xf2f524d9c42a57510bfb95957e0a4fbf4fdb8c243d0641aa2f55c4ee90f5022d",
++    "0x3f80ae9744f7489cb299492587733f0a85346c61d88a34cc220d849c330ebb83",
++    "0x62c964ad0a8491de6f8ad11527e39ed7c1d170ec451e0cd90dcdd428ec29d7e5"
++   ]
++  },
++  "W001-http": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x2061854127df26ca341d6d03f8a240e3e88667e84db68fe9e8f164ab2c9a135e",
++    "0x7609be32cc08ca13ffea0e56b65a0d4b109daf8df67527dc8ef26b7434e68898",
++    "0xbdd9855a107e06ea957360d8c64bd3c69a58aa96febcaa2883d0bb40c82617bf"
++   ]
++  },
++  "W001-io": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x3f058f08b2349013843e62f4bdc3c3a3160b5a7438ca97f6afb8ce2f18e23381",
++    "0x59995b731806092abb4a0bff5e610b6e075d306e0d415ba3b58ee9d6c575f00f",
++    "0x43b28050c53dff3c51f30483f6df48d022878072c37656d9f3dac6c1789e2dd4"
++   ]
++  },
++  "W001-multiprocessing": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xc52d80ad3bbc365f397b4c5deb4c61180fd5d9efec60cef1457cbc3802c9f590",
++    "0xf65925a9682baf56e9e845d5298f7d3f338fa81c03c64657f9bf99311e5d9c2c",
++    "0x4067cd9165b8bd07b51411d5174e0019e7b4b2ff53781874c09074f4c714a910"
++   ]
++  },
++  "W001-neg-json": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x06266d971839742423c330e36e2f145a8243d2f603e833f81b3061e404ca965e",
++    "0xc761b7c19c4dc3a1c2e7ca287696f274922e6a7476e2ec46614980894d5b4a03",
++    "0x8197c059a6a93e2ce26abb9b1e1d57ce48a9402123ea94554332cbf25430fccf"
++   ]
++  },
++  "W001-neg-urllibparse": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x6a559277124737a8e183a584c1f359b1f6f1c389050993a7c307c8e514dd0b4e",
++    "0x63b7ea5102b1d55dcef23753aadbc6f337573250b5c237e6ecac45c85ed3b160",
++    "0x7fc486272f8fa5aa97a16571c90c3df384bceb28f6a82ed55b3d9bbd1f58fbd3"
++   ]
++  },
++  "W001-os": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x27268264566fd50858007c13197b94fecaf42fdb39e74868525f688caf46bae6",
++    "0xe5fbec6828a2611d4a9354dcc5e9d22fa62f85b1d9d309b64c9e0836f4c7f957",
++    "0x6c18a2b064f04efaa8132ad952c397b04bc8bbaed992b29a4d6ce1ff44bfbdda"
++   ]
++  },
++  "W001-pathlib": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x24ac1e0551996be1a93ee732ac04cccf29958195e1edba3f2a9072606c1fbd7c",
++    "0x369c62506d2fddf858bf76321018cee8bee6a27975db473a85a30f9e5dd8ca43",
++    "0x0f06748a4b6932ba2750463c9b83d131824faae58062d388f4bf3e1ae2d6483d"
++   ]
++  },
++  "W001-pickle": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x01fb4ab47d7364268edd529a9416a3eb1907d058d297fee72743bcfa0812df2b",
++    "0x6b80a5b5ab1be1a48b9cc56d7c68013cea5940b28f62931b16fd9378e425799f",
++    "0x7f578de774ec043bfcb19f144d1041825b51eb4bc8576e8c91560785e38bcb88"
++   ]
++  },
++  "W001-random": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x47c2fdb6e4b4c9eed66448829bdc3abdbc4a73efe18bd6e8125cdb92567b5ac9",
++    "0x95db69420876f97ffa2d5dbc7948c342e66fa6b5f7b58fad8e84cac62f07ffb6",
++    "0x9cb78655d99821f0889054ba3f20995252ecd1b35cbad25cac4f1f9ead018eaa"
++   ]
++  },
++  "W001-requests": {
++   "family": "W001",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xa54ac76a4756300b4a2a01c83bbc14c6f7ca6e7788448473d2cd065cf1046264"
++   ]
++  },
++  "W001-shelve": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xfded90bc73d75c0dc8ceb50c0a773e304b0aa9516fa1d3da903ac36b7c4d09ad",
++    "0xcdd0eced3d1697a6c3b8beb76e9e12327e07445d1d0c8c944460a9b031a01eaa",
++    "0x520d86527dd2f278849367148f45b7af2de8a369984c92592f1e0db1971b5197"
++   ]
++  },
++  "W001-shutil": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x5e10a2c3afe95b575e837c0b29184c1052bbf699dbe6efda9696ba45f7547f1c",
++    "0xc53dab8db25fb4d94ac264d6665fd8c023919dc4cb0bad81ca0c781634e13408",
++    "0x18b90dff087007c0f2ed601c9a8d45d739c2a893304ff96d9200b1ea2426afb1"
++   ]
++  },
++  "W001-socket": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xe852194f8bd07884c16d8a45bebae9635db5f9b9848c35bb3e48507c3368e642",
++    "0x5b28ff23fe43fdd89660d678dc9fc0ea1d07159c078bbc08855d5bf2406a7cb5",
++    "0x627a0d4554f7c6048a74559c79b8655c04edc46f5086dc18a01e7a19ce9555c1"
++   ]
++  },
++  "W001-sqlite3": {
++   "family": "W001",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xc21a7b9cd03942bed1ac50a72bc02c34d5d841739550f19bfa52363416a39b3b"
++   ]
++  },
++  "W001-subprocess": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x43176e7ee6c1fc6fbe858ed98414cc67e65be2a852a2fe8ff458346874179a91",
++    "0xfa2879a53452a0a06708038f6dc4fcd2a0a1cad07cf70cbb4acfde71b9c7d9bc",
++    "0x88a3a184741f41160f85c2e2e96f1162c7729a2aa45758f8a553c1a3a0fe6904"
++   ]
++  },
++  "W001-sys": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xced1b948ae8704b38596334824efe8a9422f0c78b92582213a550d6911e3ba48",
++    "0x46da084d626a30587fdec36299e7d72f564ec43ff5280e5b8abde74241cd7a7c",
++    "0x12a9de89647cb17b3a506569c5009b04e617636a7adbe3bd3fdcc9b962cbd733"
++   ]
++  },
++  "W001-tempfile": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x66d23a323b8f9ae3e25fc42455c286874d1e1ced2507db4550c7e846183f9644",
++    "0x7e383750dd355d611716512c09e6903164f79dd549df212667eb324b41499e91",
++    "0xb528a3e988664bce30cc1fe23925805d9540d86da87696b4c099a266132916c9"
++   ]
++  },
++  "W001-threading": {
++   "family": "W001",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x4c7872460c084eb28328ceadc4310a9310357b63866df781c7412c0fc4636d0c",
++    "0x0ffda1d18b48a01872fd0c24fdaec20416d040b7ab2de040a3851a732f8082cc",
++    "0xc70b90917d084e8e48d6c46b7aeb19586cdbf8ba70cfb2d58a1c8383a833aeac"
++   ]
++  },
++  "W002-neg-datetime": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x3da17be60867c90df393b3d3347f4fd448f46f553ad5e650436c730ba54919fa",
++    "0xc13f8f05a6fc4d6e70fba32e624405c45798f39b36670f56ea448b9a183877e7",
++    "0x10b38626fe11e0a46a06bc47c65a9163171db0e45965bd9ae1e26d1a37b7e3d2"
++   ]
++  },
++  "W002-time_gmtime": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x007db92806bef0c9c8141751fadce690f00d1eb1dab2fd57342e807d0071dda7",
++    "0x608a85d1f1c07371a7d7bf65470d4c94167bc6c12bd53d7b1b339d505deecf05",
++    "0xd79db33e26522df427bc5178bd548514b52975898c0cd7345b23c045cf17fa54"
++   ]
++  },
++  "W002-time_localtime": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xf2e988863a0fb8c9ab6a3a0758b44827169e5cfb9703d42c856d4e8762b4e716",
++    "0x3dec29834a891b68f3572cef9651c9847afe79609409c9d397ade565de2dc45b",
++    "0xf3d9814f263ed2a448e5acb79d42a3dfb9cf16d794ecb4dcf11d879943841bf7"
++   ]
++  },
++  "W002-time_time": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xfb1060f845dec9bda1d7be9949f46df5df5276247b5f048f5f320e7a0e151e1b",
++    "0x9fb82e679089bbad295c640f8285b5dc2877c5887ed776c81e87fdf877dcb50b",
++    "0xe360cd11bd90abe6563db818b2863a465818e4195805b0cd4b043c5e9ea402b4"
++   ]
++  },
++  "W002-uuid_uuid1": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0xb91b007f30b781e2097a9690068d2f06436b10ee4bb048924afa59dac84dd6b6",
++    "0xcb73f878c8b50b2b1eb7b9a2c26e841098592bb9b8ac9a18bb1c321b65d6ddf0",
++    "0x57b7c036c18bb00218c9670ff903be2392e388a452a740ab504c6adbfd138176"
++   ]
++  },
++  "W002-uuid_uuid4": {
++   "family": "W002",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x793c062595cb4fb0b3b561f9462272615ef68e6b679794ca1dc10e1e4848f247",
++    "0xc064dd5dc098062880f4a71d325eecf31e77fb49d40e30a79eda12462d9169dd",
++    "0x7fbcf5bd9621d72e27fe212e1b3e09e136d68772d3e2cb422cb2e57dac20d99c"
++   ]
++  },
++  "W004-Exception": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0x5a4b0d9154890feb6cff649ae1063cc78392173a44cc9cdcd3521c4752f9bcd1",
++    "0x92c8bbd6b1f0fac6dd9a3c2f9b663cc03ce2188c9087a88372fbfc9234b740ed",
++    "0x5d322b4f2889ea70e2e2e62648d052de99775a44043472154c4450be97f51e9d"
++   ]
++  },
++  "W004-KeyError": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0x0d48f5719f45e569706fb76313a673b0ba88503b77d31e14d09b08a4ca2b706e",
++    "0x1a5634ebc75b7ce04b9732d4c7589882c1e5a7074a735f6a5125a8b81fbe1443",
++    "0x7642ad57783f40832c92e5b2989a9db15fbba582706f7d95d8b942affcf6fc8a"
++   ]
++  },
++  "W004-ValueError": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0xd5230548d236f6fb8ce2cd3ba5e4de59d996a150d20916845e26c9f2af72c491",
++    "0xd8b35c5b92d3c4352e3b479f4c6931e740cab94840af204e02d9ed2d3ead0ca1",
++    "0x0dd33996cd26cae8f211fefb95a5d88b62111f869e9ec80afcc4c5ca598b79d6"
++   ]
++  },
++  "W004-neg-UserError": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0x24b02e1dbf27f241f6dbda22176c3feecdd20000ce24fa7444572485b4d97cd5",
++    "0xd759cb97dbe3313b97751c967435a3beba018fbc3add56fd5bb1cc3eace25507",
++    "0xac9089924d67b79d45b7e4142caf8badc04b105cc451d26d03a432c4306133ab"
++   ]
++  },
++  "W004-probe-assert": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0x2671328d63e80e56469c080766dfecd54e97c272b548ab6da3dbabcd7e55d047",
++    "0xb3712657f5830b4a05787776559812651edc26f74fc29fb11c72aff80080db7b",
++    "0x81a4941f75a105889df8dc1aaed4a77e25fb7f3eb5733fd77a001a7a0a534c12"
++   ]
++  },
++  "W004-probe-helper": {
++   "family": "W004",
++   "studionet_outcome": "USER_ERROR_OK",
++   "studionet_txs": [
++    "0x0375831a53a5c0de6bf690f5e7700fdb5ba6aca90f5c50772a31dc92700ce14c",
++    "0x742da5b0c45947b591be52e2d8029194c2c1b6086ade670e204fb9a69c5eeaf4",
++    "0x6dbb78e491bc2bdd6c59f1b4c9ca68f975cf9f56702eef485ad1d8072d199571"
++   ]
++  },
++  "W010-header-line2": {
++   "family": "W010",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x8e83327385c65bea3e56f244724350add9e63ea8ca8f2e4ec237928544164391"
++   ]
++  },
++  "W010-no-header": {
++   "family": "W010",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0x31f531ac40c475794f40a79aa21a577ef396a98f9d289c581d4e7815d7e11b39"
++   ]
++  },
++  "W011-neg-seq": {
++   "family": "W011",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x4ad07d2806504a6e8d839396a05fe33f7de77156244c651afc5c32edb0de1561",
++    "0xbd602dd4356f8d9acdc0469bb8dce8092b9627ecf4eff6958f91e5a6afff3b98",
++    "0x0b3320313077666919e801517a4d8cc2c73f110cfbf439f229d6138e2406dffa"
++   ]
++  },
++  "W011-std-only": {
++   "family": "W011",
++   "studionet_outcome": "DEPLOY_REFUSED",
++   "studionet_txs": [
++    "0xacb20cbfd682558270c7370bd37cea9cd6c64250501818ed7a0d0dcf9d0f8ee5"
++   ]
++  },
++  "W020-view-no-return": {
++   "family": "W020",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x7c9e89e8903d849628fd2efc71fd828c877b8bc14d24292b15302ce0160daad8",
++    "0x360dd8155ed60d47a004de207111ee060ee127fc39fda2cba9bc802e8ce5d477",
++    "0x6e5de6003f50618575651678e52b5cb94e70685a4f686e313eaa49ad60b84610"
++   ]
++  },
++  "W106-float-param": {
++   "family": "W106",
++   "studionet_outcome": "RUNS_OK",
++   "studionet_txs": [
++    "0x80be04b84d04109d71ccbfc1a9855d495d604b8141a7c8dfdec1aa3166d5a2cd",
++    "0xca1d955c3e0e5d5b3af101f9861f9a9f6deaf1412b78db0ad403e4d03ead1a67",
++    "0x0b6337a9e92bc6fc486f78bbe2f109e4930d2709486d2788bb76e39565ee6ee8"
++   ]
++  }
++ },
++ "source": "genvm-lint ground-truth study, GenLayer Studionet, 5 Dec 2026, runner py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
++}
+\ No newline at end of file
+diff --git a/tests/conformance/test_ground_truth.py b/tests/conformance/test_ground_truth.py
+new file mode 100644
+index 0000000..470b4af
+--- /dev/null
++++ b/tests/conformance/test_ground_truth.py
+@@ -0,0 +1,115 @@
++"""Conformance of the AST rules with what GenVM did on GenLayer Studionet.
++
++Each file in cases/ is a minimal contract (the clean template plus one construct). Its Studionet outcome
++and transaction hashes are in studionet_outcomes.json. These tests pin the rule behaviour that the
++runtime evidence supports; the snapshot test makes any change to AST findings on the corpus visible.
++"""
++
++import json
++from pathlib import Path
++
++import pytest
++
++from genvm_linter.lint.safety import check_safety
++from genvm_linter.lint.structure import check_structure
++from genvm_linter.validate.validator import _find_type_error
++
++HERE = Path(__file__).parent
++OUTCOMES = json.loads((HERE / "studionet_outcomes.json").read_text())["cases"]
++SNAPSHOT = json.loads((HERE / "lint_codes_snapshot.json").read_text())
++
++
++def codes(case_id: str) -> set[str]:
++    src = (HERE / "cases" / f"{case_id}.py").read_text()
++    return {w.code for w in check_safety(src)} | {w.code for w in check_structure(src)}
++
++
++def messages(case_id: str) -> list[str]:
++    src = (HERE / "cases" / f"{case_id}.py").read_text()
++    return [w.msg for w in check_safety(src)] + [w.msg for w in check_structure(src)]
++
++
++# A strict_eq/run_nondet lambda inside a method made the whole method a nondet block,
++# so the method's own storage write (E026) and the eq call itself (E025) were flagged.
++# All of these ran on Studionet with validators agreeing.
++@pytest.mark.parametrize(
++    "case_id",
++    ["E010-neg-strict_eq", "E025-neg-sequential", "E026-neg-write-after", "GLS03-neg-bool"],
++)
++def test_lambda_does_not_make_enclosing_method_nondet(case_id):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "RUNS_OK"
++    assert not codes(case_id) & {"E025", "E026"}
++
++
++@pytest.mark.parametrize(
++    "case_id,code",
++    [
++        ("E025-nested", "E025"),
++        ("E026-assign-in-nondet", "E026"),
++        ("E026-append-in-nondet", "E026"),
++        ("E024-call-in-nondet", "E024"),
++        ("E023-emit-in-nondet", "E023"),
++        ("E010-direct", "E010"),
++        ("E010-helper", "E010"),
++        ("E010-probe-alias", "E010"),
++    ],
++)
++def test_nondet_violations_still_flagged(case_id, code):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "CALL_FAILED"
++    assert code in codes(case_id)
++
++
++def test_leader_lambda_bound_to_a_name_is_an_entry_point():
++    assert OUTCOMES["E010-probe-lambda-var"]["studionet_outcome"] == "RUNS_OK"
++    assert "E010" not in codes("E010-probe-lambda-var")
++
++
++@pytest.mark.parametrize("case_id", ["GLS03-raw-llm", "GLS03-probe-raw-web"])
++def test_strict_eq_over_raw_nondet_output(case_id):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "DIVERGED"
++    assert "GL-S03" in codes(case_id)
++
++
++@pytest.mark.parametrize("case_id", ["E022-probe-staticmethod", "E022-probe-classmethod"])
++def test_static_and_class_helpers_need_no_self(case_id):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "RUNS_OK"
++    assert "E022" not in codes(case_id)
++
++
++def test_public_method_without_self_still_flagged():
++    assert "E022" in codes("E022-public-no-self")
++
++
++@pytest.mark.parametrize("case_id", ["E018-key-u64", "E018-key-bool", "E018-key-bigint"])
++def test_treemap_accepts_sized_int_bigint_bool_keys(case_id):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "RUNS_OK"
++    assert "E018" not in codes(case_id)
++
++
++@pytest.mark.parametrize("case_id", ["GAP-ssl", "GAP-mmap", "W001-sqlite3"])
++def test_modules_missing_from_genvm(case_id):
++    assert OUTCOMES[case_id]["studionet_outcome"] == "DEPLOY_REFUSED"
++    assert any("not available in GenVM" in m for m in messages(case_id))
++
++
++def test_w004_message_matches_runtime():
++    # Studionet: validators agree on the failure; the result is "exit_code 1" without the message.
++    assert OUTCOMES["W004-ValueError"]["studionet_outcome"] == "USER_ERROR_OK"
++    msg = next(m for m in messages("W004-ValueError"))
++    assert "exit_code 1" in msg and "consensus" not in msg
++
++
++def test_schema_type_error_is_unwrapped():
++    try:
++        try:
++            raise TypeError("type is not supported")
++        except TypeError as inner:
++            raise Exception("couldn't get schema for method") from inner
++    except Exception as outer:
++        assert isinstance(_find_type_error(outer), TypeError)
++    assert _find_type_error(Exception("no type error")) is None
++
++
++def test_ast_findings_snapshot():
++    got = {cid: sorted(codes(cid)) for cid in OUTCOMES}
++    assert got == SNAPSHOT
