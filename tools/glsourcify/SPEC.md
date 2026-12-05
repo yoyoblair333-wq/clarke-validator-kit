@@ -140,3 +140,11 @@ Known, accepted false negatives (the tool says `NO_MATCH` though Python would tr
 ## 10. Consensus use
 
 The Intelligent Contract version (`contracts/source_registry.py`) runs sections 3–5 and 8 inside a non-deterministic block. Each validator fetches `gen_getContractCode` itself over `gl.nondet.web.post` and computes the result tuple `(source_match, onchain sha256, onchain canon_sha256, claimed canon_sha256, reasons)`. Validators agree by `gl.eq_principle.strict_eq` on that tuple. The canonicalisation code in the contract is a byte-for-byte copy of `glsourcify/canon.py` (checked by `verify.py`).
+
+## Amendments after pre-registration
+
+Each is also listed under "Deviations" in the README.
+
+- **A1 (before the first run, commit `6e403aa`).** The `INTROSPECTION` rule also looks at every word inside an f-string literal, so Python 3.11 (one token per f-string) and 3.12+ (split f-strings) refuse the same files.
+- **A2 (after live run 1).** Addresses are converted to EIP-55 checksum form before `gen_getContractCode` is called (the CLI with its own Keccak-256 in `glsourcify/keccak.py`; the contracts with `Address(x).as_hex`). Studio matches the address case-sensitively and reports a lower-case address as "not found". The verdict still records the address in lower case.
+- **A3 (gap in section 7, filled in the code).** If `deploy_tx` is not a deploy (`type != 1`) of this address, `deploy_code` is `NOT_A_DEPLOY_OF_THIS_ADDRESS` and a claimed constructor is `NO_MATCH`.
