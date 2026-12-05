@@ -12,6 +12,7 @@ Checks:
   * each claim about something that can change has "as of 5 December 2026" in the same block
     (or in the block just before it, e.g. the heading or caption above a table)
   * each row of every data table in README.md matches the snapshot
+  * the first-hand observation section (section 14) is present and labelled as observation
   * no number in README.md is left unchecked
   * MANIFEST.sha256 matches the files
 Prints "N/N checks passed". Exit code 0 only if everything passes.
@@ -327,11 +328,23 @@ seen = table_check("working groups", "### Working groups", "| Working group |", 
 record("working groups table complete", sorted(seen) == sorted(WG), "")
 
 
+# ---------------------------------------------------------------- observed section
+OBS_HEAD = "## 14. From a validator's own experience (observed 2–5 December 2026)"
+OBS_LABEL = "> **First-hand observation, not documentation.**"
+oa, ob = section(OBS_HEAD)
+obs = README[oa:ob] if oa is not None else ""
+record("observed section present and labelled",
+       oa is not None and obs.split("\n\n")[1].startswith(OBS_LABEL)
+       and all(k in obs for k in ("**Manage wallets.**", "**Evidence URLs.**", "**Appeals.**",
+                                  "**The \"Running node not confirmed\" banner.**", "**Support tickets.**"))
+       and README.find(OBS_HEAD) < README.find("## 15. What this guide doesn't cover yet"), "")
+
+
 # ---------------------------------------------------------------- number sweep
 def masked_spans(text):
     spans = []
     for pat in (r"```.*?```", r"`[^`\n]*`", r"\]\([^)]*\)", r"<https?://[^>]*>", r"https?://[^\s)>\]]+",
-                r"(?i)5 December 2026", r"(?m)^#+ \d+\.", r"(?m)^\d+\. ", r"(?i)sections? \d+", r"\d+\. \[",
+                r"(?i)5 December 2026", r"2–5 December 2026", r"between 2 and 5 December 2026", r"(?m)^#+ \d+\.", r"(?m)^\d+\. ", r"(?i)sections? \d+", r"\d+\. \[",
                 r"N/N"):
         for m in re.finditer(pat, text, flags=re.S):
             spans.append((m.start(), m.end()))

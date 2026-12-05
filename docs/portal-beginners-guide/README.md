@@ -21,9 +21,10 @@ The Portal lives at [portal.genlayer.foundation](https://portal.genlayer.foundat
 11. [The validator journey on Clarke](#11-the-validator-journey-on-clarke)
 12. [Stewards and working groups](#12-stewards-and-working-groups)
 13. [FAQ: the questions people actually ask](#13-faq-the-questions-people-actually-ask)
-14. [What this guide doesn't cover yet](#14-what-this-guide-doesnt-cover-yet)
-15. [Sources](#15-sources)
-16. [Checking this guide yourself](#16-checking-this-guide-yourself)
+14. [From a validator's own experience (observed 2–5 December 2026)](#14-from-a-validators-own-experience-observed-25-december-2026)
+15. [What this guide doesn't cover yet](#15-what-this-guide-doesnt-cover-yet)
+16. [Sources](#16-sources)
+17. [Checking this guide yourself](#17-checking-this-guide-yourself)
 
 ---
 
@@ -355,11 +356,25 @@ No. The terms say points carry no monetary value and there's no guarantee they c
 **Where do I get help?**
 The [GenLayer Discord](https://discord.gg/genlayerlabs). For validator setup, the official [Run a Validator](https://docs.genlayer.com/validators/setup-guide) guide first.
 
-## 14. What this guide doesn't cover yet
+## 14. From a validator's own experience (observed 2–5 December 2026)
 
-I only wrote down what I could confirm from a public source on 5 December 2026. These topics are left out for now because I couldn't confirm them: managing several wallets on one account, an appeal option for rejected submissions, rules about reusing the same evidence link, the validator status banners on the profile page, how a working-group Discord role is granted, and how support tickets work. If you know where these are documented publicly, tell me in Discord and I'll add them.
+> **First-hand observation, not documentation.** Everything in this section is what I saw myself while running a Clarke validator and using the Portal between 2 and 5 December 2026. None of it comes from official docs, the screens may change, and `verify.py` only checks that this section is present and labelled. If the Portal or the team says something different, go with them.
 
-## 15. Sources
+**Manage wallets.** Your primary wallet is the one you sign in with. Under **Manage wallets → Add wallet** you can link more wallets, for example a validator owner wallet. Each wallet you add has to sign in a browser wallet such as MetaMask. So a wallet whose key exists only on a server has to be imported into a browser wallet before it can be linked.
+
+**Evidence URLs.** The submit form rejects an evidence URL that has already been used, with the message "already submitted url". Each submission needs its own link.
+
+**Appeals.** A submission record carries appeal fields: `can_appeal`, `appeal_due_at`, `has_appeal` and `appeal_reason`. I saw these in the signed-in my-submissions API response. That suggests a rejected submission may be appealable until its due date, so check your submission page before you give up on one.
+
+**The "Running node not confirmed" banner.** On the Validator Journey page, a Clarke validator card can show "Running node not confirmed" until GenLayer's monitoring receives metrics and logs from the node (the Alloy monitoring profile). A common cause is a firewall rule that blocks the node's metrics port from the monitoring container. For general node checks, see the kit's [troubleshooting doc](../TROUBLESHOOTING.md).
+
+**Support tickets.** In the GenLayer Discord, the `#support` channel has an "Open Ticket" message with buttons for Team Assistance, Partnership and Dev-support. Each account can have one ticket open at a time; clicking again links you to the ticket you already have. Ticket channels don't accept file attachments, and the server's filter blocks some links, so describe things in text.
+
+## 15. What this guide doesn't cover yet
+
+I only wrote down what I could confirm from a public source or see for myself by 5 December 2026. One topic is left out for now: how a working-group Discord role is granted. If you know where that's documented publicly, tell me in Discord and I'll add it.
+
+## 16. Sources
 
 Portal API (public, read-only, no login), captured 5 December 2026. The snapshots are in [`data/`](data/):
 
@@ -397,7 +412,7 @@ GenLayer documentation:
 
 The exact sentences each claim rests on, with their source, are in [`data/sources-2026-12-05.json`](data/sources-2026-12-05.json).
 
-## 16. Checking this guide yourself
+## 17. Checking this guide yourself
 
 ```
 python3 verify.py
