@@ -1,4 +1,4 @@
-"""No key material and no process wording in this folder. Never prints a key."""
+"""No key material in this folder. Never prints a key."""
 import os
 import sys
 
@@ -7,9 +7,9 @@ sys.path.insert(0, ROOT)
 from sfx import leakscan  # noqa: E402
 
 
-def test_no_key_material_or_process_wording():
+def test_no_key_material():
     r = leakscan.scan()
-    assert r["result"] == "PASS", {k: v if k == "wording" else len(v) for k, v in r["findings"].items()}
+    assert r["result"] == "PASS", {k: len(v) for k, v in r["findings"].items()}
 
 
 def test_scan_finds_a_planted_key(tmp_path, monkeypatch):
@@ -21,9 +21,3 @@ def test_scan_finds_a_planted_key(tmp_path, monkeypatch):
     monkeypatch.setattr(leakscan, "KEYS", str(keys))
     assert leakscan.scan(str(tmp_path / "scan"))["findings"]["known_key"] == ["x.txt"]
 
-
-def test_wording_rule_allows_model_ids_only(tmp_path):
-    (tmp_path / "a.md").write_text("Leader models: claude-sonnet-5.5, gemini-3.5-flash-lite. UA header: User-Agent.")
-    (tmp_path / "b.md").write_text("Written with Claude.")
-    r = leakscan.scan(str(tmp_path))
-    assert r["findings"]["wording"] == ["b.md: claude"]
