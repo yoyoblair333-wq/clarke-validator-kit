@@ -1,0 +1,143 @@
+---
+description: "How to read a failed GenLayer transaction: where the leader's error is stored, what each GenVM result and Studio error code means, and the fix for each common cause."
+---
+
+import { Callout } from 'nextra-theme-docs'
+
+# Why Did My Transaction Fail?
+
+A GenLayer transaction can be **accepted by consensus and still have failed**. The leader runs your contract,
+the validators vote on the leader's result, and if they agree that the result was an error, the transaction is
+`ACCEPTED` (and later `FINALIZED`) with an error as its outcome. Your state changes are rolled back, but the
+status alone does not tell you so. This page shows where to find the error, how to read it, and how to fix the
+common causes.
+
+## Where the Error Is
+
+Read the transaction (for example with `gen_getTransactionByHash`, or the Studio explorer's transaction page) and
+open the leader's receipt: the entry with `"mode": "leader"` in `consensus_data.leader_receipt`.
+
+| Field | What it tells you |
+|---|---|
+| `execution_result` | `SUCCESS` or `ERROR`. This is the field to check first. |
+| `result` | Base64. The **first byte** is the result kind: `0` return, `1` user error (your contract raised `gl.vm.UserError`), `2` VM error. The rest is the message, as UTF-8 text. |
+| `genvm_result.stderr` | The Python traceback, when the contract crashed. The last exception line is the cause. |
+| `genvm_result.error_code` | A Studio classification code (table below). It is **empty for most contract failures**; do not rely on it alone. |
+| `genvm_result.raw_error` | For model and web failures: the provider's error structure (`causes`, `fatal`, `ctx`). |
+
+```python
+import base64
+receipt = next(r for r in tx["consensus_data"]["leader_receipt"] if r["mode"] == "leader")
+raw = base64.b64decode(receipt["result"])
+kind, message = raw[0], raw[1:].decode("utf-8", "replace")
+# kind 1 -> your UserError message; kind 2 -> a VM error such as "exit_code 1" (read stderr)
+```
+
+## Step 1: Is It a Deliberate Refusal?
+
+**Result kind `1` (user error)** means the contract itself raised `gl.vm.UserError(...)`. The message is the one
+the contract author wrote, such as `"[EXPECTED] amount must be positive"`. Nothing is broken: the contract refused
+this input.
+
+- **Fix (caller):** send valid input. Read the contract's view methods first to check the condition it enforces.
+- **Exception:** a message that starts with `vm error: ` is not a refusal. A non-deterministic block failed and
+  the SDK re-raised its VM error as a user error. Read the rest of the message with Step 2.
+
+<Callout type="info">
+On Studionet, most failed leader executions are of this kind: contracts refusing input on purpose. If you are
+counting failures to judge a contract's health, count these separately from crashes.
+</Callout>
+
+### Error-message prefixes
+
+The docs recommend prefixing `UserError` messages so callers and validators can tell failures apart. Use one set of
+definitions everywhere:
+
+| Prefix | Meaning | Same on every node? | Caller should |
+|---|---|---|---|
+| `[EXPECTED]` | A business rule refused the input. | Yes | fix the input; do not retry as is |
+| `[EXTERNAL]` | An external source answered, but with an error or unusable data (for example "no price for this pair"). | Yes, if every node saw the same answer | retry later, or use another source |
+| `[TRANSIENT]` | A temporary failure: a timeout or a 5xx response. | No | retry |
+| `[LLM_ERROR]` | The model call failed or returned nothing usable. | No | retry; validators should not agree on it |
+
+Raise these with `gl.vm.UserError`, not `ValueError`. A `ValueError` (or any other Python exception) is a
+**crash**: the result becomes the VM error `exit_code 1`, your message survives only in `stderr`, and inside
+`gl.vm.run_nondet` it is compared as a VM error (`compare_vm_errors`), not by your message.
+
+```python
+# Do this
+raise gl.vm.UserError("[EXPECTED] Only bounty owner can validate")
+# Not this: the transaction fails with "exit_code 1" instead of your message
+raise ValueError("[EXPECTED] Only bounty owner can validate")
+```
+
+## Step 2: Read the VM Error
+
+**Result kind `2` (VM error).** The message is one of GenVM's fixed strings:
+
+| VM message | Cause | Fix |
+|---|---|---|
+| `exit_code 1` | An uncaught Python exception. The traceback is in `stderr`. | See Step 3. |
+| `invalid_contract runner absent` (or `runner malformed`) | The first line of the deployed code is not a valid runner header. | Make `# { "Depends": "py-genlayer:<hash>" }` the very first line, with nothing above it. |
+| `invalid_contract not_utf8_text`, `invalid_contract major_mismatch` | The code is not UTF-8 text, or targets another GenVM major version. | Save as UTF-8; use the runner hash for the network's GenVM version. |
+| `forbidden` | A non-deterministic operation ran where it is not allowed. | Move model calls, web requests, message emission and contract calls to where the docs allow them (see "Non-deterministic blocks" below). |
+| `timeout` | The execution ran past its time limit. `error_code` says whether a model call was involved (`LLM_TIMEOUT`) or not (`GENVM_TIMEOUT`). | Shorten prompts and fetched pages; avoid unbounded loops; retry if it was the provider. |
+| `out_of memory`, `out_of storage`, `out_of nondet_blocks`, other `out_of …`, `wasm_trap out_of_fuel` | A resource limit was hit. | Process data in smaller pieces; reduce non-deterministic blocks per transaction. |
+| `out_of message_fee …`, `fee no_matching_allocation`, `fee below_minimum` | The transaction's message fees do not cover what the contract tried to send. | Allocate message fees for every message the method emits. |
+| `malformed_entry` | The calldata could not be read. | Encode calldata with the SDK. |
+| `evm reverted` | A call to an EVM contract reverted. | Check the EVM call's arguments and state. |
+
+## Step 3: Read the Traceback (`exit_code 1`)
+
+Take the **last exception line** of `stderr` (ignore blocks that begin `Exception ignored in`). Then:
+
+| Exception line, or note after it | Cause | Fix |
+|---|---|---|
+| `SystemError: 6: forbidden` | A non-deterministic call (model, web, message, contract call) outside a non-deterministic block, or a storage write inside one. | Put the call inside `gl.eq_principle.*` or `gl.vm.run_nondet(...)`; write storage only outside it. |
+| `JSONDecodeError` (also when raised inside an equivalence-principle block) | The contract parsed a model answer as JSON and the answer was not JSON. | Call `gl.nondet.exec_prompt(..., response_format="json")` and read fields with `.get()`, or catch the error. |
+| `TypeError: … takes N positional arguments but M were given`, `missing … required argument`, `unexpected keyword argument` | The caller sent arguments that do not match the method's signature. | Check the contract schema (`gen_getContractSchema`) and send the arguments it lists. |
+| `ValueError: call to private method …`, `called non-payable method … with non-zero value`, `calls to methods that start with __ is forbidden` | The method is not callable that way. | Mark it `@gl.public.write` / `@gl.public.view`; use `@gl.public.write.payable` to accept value; do not call dunder methods. |
+| a note `key 'Return'` after `TypeError: not calldata encodable …` or `key is not string` | The method returned a value calldata cannot encode (a `float`, a `set`, a dict with non-string keys, a custom object). | Return `int`, `str`, `bool`, `bytes`, `list`, `dict[str, …]` or a dataclass; turn floats into strings or scaled integers. |
+| notes `during processing type …` / `during generating field …`, often with `AssertionError: use TreeMap` | A storage field uses a type storage does not support (`dict`, `list`, `set`, plain `int`, `tuple`). | Use `TreeMap`, `DynArray`, sized integers such as `u256`, and `@allow_storage` dataclasses. |
+| `TypeError: __init__ must be private`, `Exception: no contract defined`, `only one contract is allowed` | The contract file's shape is wrong. | One `gl.Contract` class per file, with a private (undecorated) `__init__`. |
+| `ModuleNotFoundError`, `OSError … Not supported`, `RuntimeError: can't start new thread` | The sandbox has no network sockets, threads or host files, and only a subset of the standard library. | Use `gl.nondet.web.*` for HTTP and keep to pure-Python code. |
+| `genlayer.nondet.NondetException: WEBPAGE_LOAD_FAILED …` | A web request failed. | Catch it inside the block and return an `[EXTERNAL]`/`[TRANSIENT]` user error, or retry. |
+| `KeyError`, `IndexError`, `ZeroDivisionError`, `AttributeError`, other exceptions | A bug in the contract's own logic, for example reading a missing `TreeMap` key with `m[key]`. | Read with `m.get(key, default)`; validate inputs and raise `gl.vm.UserError` with a clear message instead of crashing. |
+
+## Studio Error Codes (`genvm_result.error_code`)
+
+Studio sets this field from the VM's error structure, and for plain-text VM errors from a keyword search over the
+message **and the contract's stderr**. It is empty for most contract failures.
+
+| Code | Meaning | Typical fix |
+|---|---|---|
+| `LLM_RATE_LIMITED` | The model provider answered HTTP 429, 503 or 529, or the text `rate limit` / `429` appeared in the message or stderr. | Retry later. If your own traceback contains `429` (for example a line number), the code is a false label: read the traceback. |
+| `LLM_NO_PROVIDER` | No configured provider could serve the prompt, or every leader replacement failed. | Retry; check that the prompt and its options (images, JSON mode) are supported. |
+| `LLM_PROVIDER_ERROR` | The provider returned a non-OK status. | Retry. |
+| `LLM_INVALID_API_KEY` | Provider authentication failed, or the word `authentication` appeared in the message or stderr. | Node configuration, not your contract — unless the word is in your own traceback. |
+| `LLM_INVALID_PROMPT` | The prompt was empty. | Check the prompt string before calling `exec_prompt`. |
+| `LLM_TIMEOUT` | A timeout while a model call was involved. | Shorter prompts; retry. |
+| `WEB_REQUEST_FAILED` | A web page failed to load. | Handle the failure in the block; retry. |
+| `WEB_TLD_FORBIDDEN` | The URL's host is not an allowed public domain (for example a bare IP or `localhost`). | Use a public hostname. |
+| `GENVM_TIMEOUT` | A timeout without a model call, or the word `timeout` appeared in the message or stderr. | Reduce work per transaction. |
+| `INTERNAL_ERROR` | An unrecognised internal failure. | Retry; report it if it repeats. |
+| `CONTRACT_ERROR` | Defined, but not set by Studio `v0.123.6`. Contract crashes show an empty code instead. | Read `result` and `stderr`. |
+
+A fee-accounting failure detected by Studio before execution sets `error_code` to the failing check's name (for
+example `InsufficientFees` or `MessageBudgetExceeded`) and `raw_error.ctx.source` to `studio_fee_accounting`.
+
+## Non-deterministic Blocks
+
+Model calls (`gl.nondet.exec_prompt`), web requests (`gl.nondet.web.*`), message emission and calls to other
+contracts are refused with `forbidden` when they run in the wrong place. Wrap model and web calls in an
+equivalence-principle function, and keep storage writes outside it:
+
+```python
+@gl.public.write
+def ask(self) -> str:
+    def leader() -> str:
+        answer = gl.nondet.exec_prompt("Reply with exactly the word ok.")
+        return "ok" if "ok" in answer.lower() else "other"
+    self.note = gl.eq_principle.strict_eq(leader)   # storage write outside the block
+    return self.note
+```
