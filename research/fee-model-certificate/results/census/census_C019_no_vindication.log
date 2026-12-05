@@ -1,0 +1,100 @@
+# run census_C019_no_vindication
+# exit 12
+# seconds 2.34
+# cfg EndogenousEvaluatorAttraction_no_vindication_expected_red.cfg
+# top EndogenousEvaluatorAttraction.tla
+# cfg| \* EXPECTED RED: mutation of the generated kernel. Correction opportunities
+# cfg| \* occur, but original dissenters receive zero rather than 200.
+# cfg| 
+# cfg| SPECIFICATION Spec
+# cfg| 
+# cfg| CONSTANTS
+# cfg|     Population = 5
+# cfg|     BootstrapThreshold = 3
+# cfg|     InitialCompetent = 3
+# cfg|     EpochLength = 2
+# cfg|     MaxEpochs = 2
+# cfg|     MinPreservationTasks = 0
+# cfg|     MinCorrectionTasks = 2
+# cfg|     CostSavingPerTask = 25
+# cfg|     CapabilityCostPerEpoch = 50
+# cfg|     TurnoverBound = 1
+# cfg|     StrictPayoffResponse = TRUE
+# cfg|     PreservationSpread = 400
+# cfg|     CorrectionSpread = 0
+# cfg|     NoMajorityPreservation = 0
+# cfg|     NoMajorityCorrection = 0
+# cfg| 
+# cfg| INVARIANT TypeOK
+# cfg| INVARIANT GoodBasin
+# cfg| 
+# cfg| CHECK_DEADLOCK FALSE
+TLC2 Version 2026.12.03.193208 (rev: 5073dc5)
+Running breadth-first search Model-Checking with fp 16 and seed -6761349849843854389 with 1 worker on 1 cores with 683MB heap and 64MB offheap memory [pid: 9002] (Linux 6.18.44-fc-v1252 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <tmp>/model/EndogenousEvaluatorAttraction.tla
+Parsing file <tmp>/tlc-12578034792056475171/Integers.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>/model/PaperFeeKernel.tla
+Parsing file <tmp>/tlc-12578034792056475171/_TLCTrace.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>/tlc-12578034792056475171/Naturals.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>/tlc-12578034792056475171/TLC.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>/tlc-12578034792056475171/TLCExt.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>/tlc-12578034792056475171/Sequences.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>/tlc-12578034792056475171/FiniteSets.tla (jar:file:<tla2tools.jar>!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module PaperFeeKernel
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module EndogenousEvaluatorAttraction
+Linting of module PaperFeeKernel
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module EndogenousEvaluatorAttraction
+Starting... (2026-12-05 08:50:52)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-05 08:50:53.
+Error: Invariant GoodBasin is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ epoch = 0
+/\ zeroSpreadTasks = 0
+/\ slot = 0
+/\ correctionTasks = 0
+/\ epochAdvantage = 0
+/\ preservationTasks = 0
+/\ competent = 3
+
+State 2: <DoTask("correction") line 95, col 5 to line 124, col 37 of module EndogenousEvaluatorAttraction>
+/\ epoch = 0
+/\ zeroSpreadTasks = 0
+/\ slot = 1
+/\ correctionTasks = 1
+/\ epochAdvantage = -25
+/\ preservationTasks = 0
+/\ competent = 3
+
+State 3: <DoTask("correction") line 95, col 5 to line 124, col 37 of module EndogenousEvaluatorAttraction>
+/\ epoch = 0
+/\ zeroSpreadTasks = 0
+/\ slot = 2
+/\ correctionTasks = 2
+/\ epochAdvantage = -50
+/\ preservationTasks = 0
+/\ competent = 3
+
+State 4: <AdvanceEpoch line 152, col 5 to line 164, col 26 of module EndogenousEvaluatorAttraction>
+/\ epoch = 1
+/\ zeroSpreadTasks = 0
+/\ slot = 0
+/\ correctionTasks = 0
+/\ epochAdvantage = 0
+/\ preservationTasks = 0
+/\ competent = 2
+
+4 states generated, 4 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 01s at (2026-12-05 08:50:53)
+Trace exploration spec path: ./EndogenousEvaluatorAttraction_TTrace_1796489451.tla
