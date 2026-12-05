@@ -41,9 +41,12 @@ def _limits():
     resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
 
 
+CONTRACTS_ROOT = [os.path.join(ROOT, "contracts")]
+
+
 def run_one(arm, case, prereg, run_no):
     a = ARMS[arm]
-    path = os.path.join(ROOT, "contracts", a["contracts"], case["id"] + ".py")
+    path = os.path.join(CONTRACTS_ROOT[0], a["contracts"], case["id"] + ".py")
     if not os.path.exists(path):
         return {"case": case["id"], "arm": arm, "run": run_no, "outcome": "not_applicable",
                 "note": "case has no translation for this SDK layout"}
@@ -67,7 +70,8 @@ def run_one(arm, case, prereg, run_no):
     except subprocess.TimeoutExpired:
         r = {"case": case["id"], "outcome": "host_timeout"}
     r.update(arm=arm, run=run_no, wall_s=round(time.time() - t0, 2), gltest=a["label"],
-             runner=prereg[a["runner_key"]], contract=f"contracts/{a['contracts']}/{case['id']}.py")
+             runner=prereg[a["runner_key"]],
+             contract=os.path.relpath(path, ROOT))
     r.pop("gltest_file", None)
     return r
 
@@ -79,7 +83,9 @@ def main():
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--out")
     ap.add_argument("--prereg", default=os.path.join(ROOT, "prereg.json"))
+    ap.add_argument("--contracts-root", default=os.path.join(ROOT, "contracts"))
     a = ap.parse_args()
+    CONTRACTS_ROOT[0] = os.path.abspath(a.contracts_root)
     prereg = json.load(open(a.prereg))
     want = set(a.cases.split(",")) if a.cases else None
     out = a.out or os.path.join(ROOT, "data", f"direct_{a.arm}.jsonl")

@@ -33,6 +33,7 @@ ROLE = "dmf-runner"
 UA = "glkit-dmf/1.0 (GenLayer validator kit research; direct-mode-fidelity)"
 MIN_GAP = 0.4
 _last, _lock, _real_post = [0.0], threading.Lock(), requests.post
+NREQ = [0]
 
 
 def _throttled_post(url, json=None, headers=None, **kw):
@@ -41,6 +42,7 @@ def _throttled_post(url, json=None, headers=None, **kw):
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()
+        NREQ[0] += 1
     h = dict(headers or {})
     h["User-Agent"] = UA
     kw.pop("timeout", None)
@@ -130,6 +132,7 @@ def main():
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--contracts", default="v02")
+    ap.add_argument("--contracts-root", default=os.path.join(ROOT, "contracts"))
     ap.add_argument("--prereg", default=os.path.join(ROOT, "prereg.json"))
     a = ap.parse_args()
     prereg = json.load(open(a.prereg))
@@ -167,21 +170,21 @@ def main():
 
     def wait(h):
         return dict(retry(lambda: client.wait_for_transaction_receipt(
-            transaction_hash=h, wait_until="decided", interval=12000, retries=100), tries=3))
+            transaction_hash=h, wait_until="decided", interval=25000, retries=60), tries=3))
 
     def one(job):
         jid, c = job
         st = log.get(jid, {})
         if "dump" in st:
             return
-        src_path = os.path.join(ROOT, "contracts", a.contracts, c["id"] + ".py")
+        src_path = os.path.join(a.contracts_root, a.contracts, c["id"] + ".py")
         src = open(src_path).read()
         if "deploy_sent" not in st:
             with slock:
                 h = retry(lambda: client.deploy_contract(code=src, args=[], fees=fees), tries=2)
                 time.sleep(1.0)
             h = h if isinstance(h, str) else h.hex()
-            emit({"job": jid, "case": c["id"], "event": "deploy_sent", "tx": h, "contract": f"contracts/{a.contracts}/{c['id']}.py"})
+            emit({"job": jid, "case": c["id"], "event": "deploy_sent", "tx": h, "contract": os.path.relpath(src_path, ROOT)})
         st = log[jid]
         if "deployed" not in st:
             r = wait(st["deploy_sent"]["tx"])
@@ -190,7 +193,8 @@ def main():
         st = log[jid]
         dep = st["deployed"]["receipt"]
         addr = dep.get("contract_address") or dep.get("to_address")
-        dep_ok = (dep.get("leader_result") or {}).get("status") == "return"
+        dlr = dep.get("leader_result") or {}
+        dep_ok = (dlr.get("status") == "return") if isinstance(dlr, dict) else str(dlr).startswith("A")  # base64 of code byte 0
         call = c.get("call")
         if call and dep_ok and "called" not in st:
             if call["mode"] == "read":
@@ -224,8 +228,9 @@ def main():
                 dump = {"ok": False, "error": str(e)[:1000]}
         emit({"job": jid, "case": c["id"], "event": "dump", "address": addr, "dump": dump})
         cl = log[jid].get("called", {})
-        res = ((cl.get("receipt") or {}).get("leader_result") or {}).get("status") if cl else None
-        print(f"{jid}: deploy={'ok' if dep_ok else 'FAIL'} call={res or cl.get('ok')} dump={str((dump or {}).get('value'))[:40]!r}",
+        lres = (cl.get("receipt") or {}).get("leader_result") if cl else None
+        res = (lres.get("status") if isinstance(lres, dict) else "raw") if lres else None
+        print(f"{jid}: deploy={'ok' if dep_ok else 'FAIL'} call={res or cl.get('ok')} dump={str((dump or {}).get('value'))[:40]!r} requests_so_far={NREQ[0]}",
               flush=True)
 
     with ThreadPoolExecutor(a.workers) as ex:
