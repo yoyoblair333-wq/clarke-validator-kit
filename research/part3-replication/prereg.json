@@ -1,0 +1,86 @@
+{
+  "title": "Part 3 replicated from the text: independent TLA+ model of the voided-appeal path",
+  "written_utc": "2026-12-05T09:50Z",
+  "status": "Pre-registration. Written and committed before any specification was model-checked. No TLC or Python model-checking run has been made when this file is committed.",
+  "source": {
+    "paper": "Layered Formal Verification of the Optimistic Democracy Protocol (Lago, Castellana, Nemse; GenLayerLabs Research, August 2026), Part 3 of the research series",
+    "repository": "github.com/genlayerlabs/research",
+    "commit": "9ffae92cf4d102a8527a074eafbbd830af2ea721",
+    "pdf_sha256": "231f9096a5daf074542ac6e9a5124789ed60fe485de2c22bc3b49ebd86014c3c",
+    "txt_sha256": "02c822b611df1c408b4703d746fd25472485c4194f7b0ceb76461d45a16eef03",
+    "sections_used": ["2.1", "2.2", "2.3", "4.1", "4.3", "5.2", "5.3", "5.4", "6.3", "Appendix A", "Appendix B"],
+    "note": "The consensus contracts and the authors' specification repository are not public. The paper text is the only specification used. No code, graph or TLA+ file from GenLayer Labs is used."
+  },
+  "tools": {
+    "tlc": "tla2tools.jar, TLC Version 2026.12.03.193208, sha256 05d7411488abe0abaa2a9f6c8cbb2a1cfa5003e25775b3b8e4c80999bb32f63e",
+    "cross_check": "A second explicit-state breadth-first model checker written in Python from the same modelling choices below, sharing no code, parser or data file with the TLA+ module."
+  },
+  "claims_under_test": {
+    "F5.1": "Handler race (Finding 5.1): from one hanging AppealCommitting state both handlers are enabled. Idleness sweep (post-hotfix): slashes non-committed jurors, restores previousStatus, reduced appeal window. Inline path (pre-hotfix): Undetermined, nobody slashed. The pre-appeal decision survives in one branch and is discarded in the other.",
+    "F5.2": "CR2 (commit-reveal integrity) is falsified by the hotfix revert: a transaction in Revealing whose current round has zero commits, or partial commits that do not include a leader commit.",
+    "F5.3": "S3 (leader-reveals-first) is falsified by the hotfix revert: a transaction in Revealing with no leader reveal in its current round.",
+    "F5.4": "S5 (quorum-outcome consistency) is falsified by the hotfix revert: Accepted with a majority-agree result while the current-round agree counter is below quorum.",
+    "REPAIR": "Section 5.4: with exemptions keyed on the restored-after-appeal flag (which the revert now also sets), CR2, S3 and S5 hold again, and the rest of the catalogue still holds.",
+    "S6": "Appendix A, marked Pending: successor rounds reset ballots and may reuse validator identities. First outside check of the current formulation."
+  },
+  "modelling_choices_left_open_by_the_text": {
+    "M1": "The 14 stored statuses are taken as: Pending, Activated, Proposing, Committing, LeaderRevealing, Revealing, Accepted, Undetermined, LeaderTimeout, ValidatorsTimeout, AppealCommitting, AppealRevealing, Finalized, Canceled. The text names 13 and says 'through activation'; the 14th is taken as Activated. ReadyToFinalize is virtual and not modelled as a status.",
+    "M2": "One transaction. Validators V = {v1..vN}. Round 0 and every normal successor draw a committee of NormalSize from all of V (identity reuse allowed, per Section 2.2 and F.4 of Part 4). Each appeal round draws a jury of AppealSize from validators never seated in any earlier round of this transaction ('available unconsumed validator count', Section 2.2). A validator appeal is enabled only if enough unconsumed validators remain and round < MaxRound.",
+    "M3": "The leader is a committee member. Proposing -> Committing records the leader's commit. Leader rotation and idle-validator replacement are not modelled. Leader idle in Proposing or LeaderRevealing -> LeaderTimeout.",
+    "M4": "Committing -> LeaderRevealing may fire at any time once the leader has committed (models the commit deadline); non-committers count as timeouts. LeaderRevealing -> Revealing records the leader's reveal as agree.",
+    "M5": "Revealing: committed validators other than the leader reveal agree, disagree or deterministic-violation, only when the current round is a normal round (reveals against a voided appeal round are rejected; Section 5.3 leaves this open). The decision may fire at any time (models the reveal deadline). Non-revealers count as timeout. Quorum q(n) = floor(n/2)+1 over the realized committee size n. agree >= q -> Accepted (result MajorityAgree); timeout >= q -> ValidatorsTimeout (result Timeout); otherwise Undetermined (result NoMajority).",
+    "M6": "A deterministic-violation reveal opens a tribunal that runs in parallel and resolves later; resolution touches only tribunal state. Finalization requires no open tribunal.",
+    "M7": "Validator appeals from Accepted and ValidatorsTimeout; from Revealing only in the current-revision configurations. previousStatus is recorded. Leader appeals from Undetermined and LeaderTimeout start a new normal round in Proposing.",
+    "M8": "Appeal round: jurors commit in AppealCommitting; when all have committed -> AppealRevealing; jurors reveal agree or disagree; the appeal decision may fire at any time. Appeal fails iff agree >= q(jury size): restore previousStatus and set the restored-after-appeal flag (the pre-existing appeal-failure restore path). Otherwise the appeal succeeds: new normal successor round in Proposing with fresh ballots.",
+    "M9": "Hanging condition: status = AppealCommitting and at least one juror has not committed (the deadline is modelled as nondeterministic). Inline handler: Undetermined, result NoMajority, nobody slashed. Sweep handler (hotfix): slash jurors who did not commit, restore previousStatus, reduced appeal window, set the restored-after-appeal flag; the current round stays the voided appeal round.",
+    "M10": "Decided statuses (Accepted, Undetermined, LeaderTimeout, ValidatorsTimeout) may finalize at any time (appeal window expiry). Pending may be canceled. Finalized and Canceled are terminal.",
+    "M11": "Slashed validators stay eligible for later normal committees (the text is silent).",
+    "M12": "Ghost variables used only by properties: restoredBy (none/fail/sweep, reset when a new round starts), voidedBy (none/inline/sweep, history), finals (set of finalized results), reducedWindow and the restored flag (reset when a new round starts).",
+    "M13": "Unsuccessful appeal from Revealing restores Revealing over the appeal round (uniform restore). The text does not say what happens here; this is reported separately (configuration CurrentInline) and does not count toward the four findings."
+  },
+  "properties": {
+    "TypeOK": "all variables in their domains",
+    "CR1": "for every round, revealers are a subset of committers (so reveals never exceed commits)",
+    "CR2": "status in {Committing, LeaderRevealing, Revealing} => the current round's leader is in the current round's commits",
+    "CR2x": "CR2 with Revealing exempt when the restored-after-appeal flag is set",
+    "CR3": "for every normal round, a nonempty reveal set contains the leader",
+    "S1": "Finalized => result defined",
+    "S2": "at most one finalized result",
+    "S3": "status = Revealing => the current round's leader has revealed in the current round",
+    "S3x": "S3 exempt when the restored flag is set",
+    "S4": "every started round's committee has NormalSize (normal) or AppealSize (appeal) members",
+    "S5": "status = Accepted and result = MajorityAgree => agree count in the current round >= q(size of current committee)",
+    "S5x": "S5 exempt when the restored flag is set",
+    "S6": "state part: for every round, commits are by committee members and reveals by committers; action part: when a new round starts its ballots are empty and every earlier round's ballots are unchanged. Identity reuse is allowed. Non-vacuity witness required: a reachable normal successor whose committee shares a validator with an earlier round.",
+    "S6old": "older fresh-identity formulation: a normal successor shares no validator with any earlier round (expected to fail, because reuse is permitted)",
+    "Tribunal": "action property: a step that changes tribunal state leaves status unchanged",
+    "L1": "<> status in {Finalized, Canceled} under weak fairness of Next",
+    "L2": "an open appeal round or an open tribunal eventually closes",
+    "L3": "queues drain: NOT MODELLED (no queue in this module); reported as not checked"
+  },
+  "configurations": {
+    "PreHotfix": "inline handler only, no appeal from Revealing (February revision as described). Check full catalogue with unexempted CR2, S3, S5, plus S6, L1, L2.",
+    "Hotfix": "sweep handler only, appeal from Revealing enabled. Check CR2, S3, S5 one at a time, attributed to the sweep revert (invariant: restoredBy = sweep => property).",
+    "Race": "both handlers as nondeterministic alternatives, appeal from Revealing enabled. Check the race witness invariant (every hanging state has both handlers enabled) and find one trace to each outcome.",
+    "Repaired": "same transition system as Race; check full catalogue with CR2x, S3x, S5x, plus S6, L1, L2.",
+    "CurrentInline": "inline handler only, appeal from Revealing enabled. Exploratory: does plain CR2/S3 fail through the appeal-failure restore alone (M13)? Not graded."
+  },
+  "bounds": {
+    "primary_scope_A": {"N": 5, "NormalSize": 3, "AppealSize": 2, "MaxRound": 2},
+    "secondary_scope_B": {"N": 6, "NormalSize": 3, "AppealSize": 3, "MaxRound": 2},
+    "time_budget": "45 minutes wall time per TLC run. A run that does not finish is reported as partial with its state count, never as a pass.",
+    "symmetry": "No symmetry reduction, so TLC and the Python checker count the same states."
+  },
+  "pass_fail_criteria": {
+    "F5.1_reproduced_if": "at least one hanging state is reachable; in every reachable hanging state both handlers are enabled; the sweep successor has status = the recorded pre-appeal status and a nonempty slashed set equal to the jurors who did not commit; the inline successor has status Undetermined and an unchanged (empty) slashed set; after either handler fires the other is disabled.",
+    "F5.2_reproduced_if": "PreHotfix: CR2 holds. Hotfix: a counterexample to (restoredBy = sweep => CR2) is found whose final state is Revealing over an appeal round with zero or partial commits and no leader commit.",
+    "F5.3_reproduced_if": "PreHotfix: S3 holds. Hotfix: a counterexample to (restoredBy = sweep => S3) is found whose final state is Revealing with no leader reveal in an appeal round.",
+    "F5.4_reproduced_if": "PreHotfix: S5 holds. Hotfix: a counterexample to (restoredBy = sweep => S5) is found whose final state is Accepted, result MajorityAgree, current round = the voided appeal round with agree count below quorum.",
+    "REPAIR_reproduced_if": "Repaired: no violation of any checked property in the scope, run to completion.",
+    "S6_verdict": "Repaired and PreHotfix: S6 holds AND the identity-reuse witness is reachable. Reported as 'holds in scope' or 'fails' with trace. S6old is expected to fail.",
+    "agreement_score": "number of F5.1-F5.4 reproduced, out of 4; REPAIR and S6 reported separately.",
+    "cross_check": "For every configuration and property, TLC and the Python checker must agree on the verdict (holds/violated), on the number of distinct reachable states and on the BFS diameter. Any disagreement is reported and the affected verdict is marked unconfirmed.",
+    "mismatch_policy": "A finding that does not reappear is reported as a question about the paper text (which modelling choice above it depends on), not as a statement about the protocol."
+  },
+  "deviation_policy": "Any change to the specification after the first TLC run is logged in README (Deviations) with the reason, and the commit history keeps the pre-run version."
+}
