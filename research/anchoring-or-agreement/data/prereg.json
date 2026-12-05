@@ -1,0 +1,112 @@
+{
+ "study": "anchoring-or-agreement",
+ "written_utc": "2026-12-05T00:44:05Z",
+ "author": "3books / ForeignRiches Capital, Clarke validator operator",
+ "written_before": "any same-family odds ratio split by equivalence mode, any control, any cross-check and any gold-label tabulation by leader family was computed",
+ "what_had_been_seen_before_writing": [
+  "the published receipts-atlas result (pooled OR 0.39 over all modes)",
+  "during the data inventory, one table printed per contract (all modes pooled, before mode labels existed): seats with a known leader family, how many had a same-family leader, how many disagreed, and how many same-family seats disagreed",
+  "the power analysis (data/power.json), which uses per-stratum seat counts and per-stratum pooled disagree rates only",
+  "the count of gold-labelled blind seats with a wrong leader and a known family pair (21 same-family, 202 other), without their votes"
+ ],
+ "inputs": {
+  "kit_commit": "92f0506ed489bc73127e63284cc44b127a968b2b",
+  "SOURCES.json_sha256": "3baf2fe9e3a2f24fa6f910a370c983ce34910f4028d28ae9208948403bebb7d3",
+  "modes_csv_sha256": "bb5a29fada61827b3ad3b8d9b05351412c1264352252e6d8642234a49fe68905",
+  "power_json_sha256": "489373ecc929e989ea727a24663d89fa34fedd89af5c2ab159df4e9c5c717c59"
+ },
+ "definitions": {
+  "unit": "one validator seat (role validator, not the leader's own check) that voted agree or disagree in a round whose leader's model family is known",
+  "exposure": "the round's leader runs the same configured model family as the seat",
+  "outcome": "the seat voted disagree",
+  "modes": "anchor/modes.py: comparative = prompt_comparative (validator model sees leader output and its own); noncomparative = prompt_non_comparative (validator model sees leader output and the input); blind = strict_eq or code comparison (no model reads the leader output); controlled_leader = comparator-greyboxing (leader returns a supplied text; placebo); scripted and unclassified are excluded",
+  "primary_stratum": "contract x mode x validator family (the atlas's contract x family, split by mode)",
+  "effect": "Mantel-Haenszel odds ratio; 95% CI Robins-Breslow-Greenland; test Cochran-Mantel-Haenszel with continuity correction, two-sided",
+  "holm_family": [
+   "comparative",
+   "noncomparative",
+   "blind"
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "C1",
+   "what": "same-family affinity exists where the validator's model sees the leader's output",
+   "test": "MH OR within comparative mode",
+   "pass": "OR < 1 and Holm-adjusted CMH p < 0.05"
+  },
+  {
+   "id": "B1",
+   "what": "same-family affinity exists where no model sees the leader's output (shared outputs alone)",
+   "test": "MH OR within blind mode",
+   "pass": "OR < 1 and Holm-adjusted CMH p < 0.05",
+   "note": "added to C1 and C2 because the power analysis shows it is the only well-powered cell (97% at OR 0.39)"
+  },
+  {
+   "id": "C2",
+   "what": "anchoring adds to shared outputs: affinity is stronger when the model sees the leader's output",
+   "test": "ratio OR_blind / OR_comparative, z test on the log scale with RGB variances",
+   "pass": "ratio >= 1.5 and two-sided p < 0.05",
+   "if_fails": "reported as evidence for shared errors only to the extent B1 passes and the ratio's CI excludes large anchoring; with the stated power, failure alone is not evidence of absence"
+  },
+  {
+   "id": "C2s",
+   "what": "secondary: same as C2 with comparative and noncomparative pooled as 'sighted'",
+   "pass": "ratio >= 1.5 and p < 0.05",
+   "role": "secondary, not used for the verdict"
+  },
+  {
+   "id": "C3",
+   "what": "live top-up: on gold-labelled items, comparative mode shows >= 10 percentage points more agreement with WRONG same-family leaders than blind mode",
+   "budget": "<= 100 studionet transactions, throw-away key role 'anchoring'",
+   "gate": "run only if (a) offline is inconclusive, i.e. C2 fails AND the C2 ratio's 95% CI upper bound is >= 1.5, AND (b) a simulation from the offline gold-labelled rates (wrong-leader rate per mode, same-family seat share, votes per transaction after early quorum) gives power >= 0.8 for a 10 pp difference at alpha 0.05 within 100 transactions. If (b) fails, C3 is not run and is reported as 'not run: underpowered by the pre-set gate'"
+  }
+ ],
+ "controls": [
+  {
+   "id": "K1",
+   "what": "leader-family label shuffle",
+   "test": "within each primary stratum, permute the same-family flag across seats; 10,000 permutations, seeded; MH OR each time; blind mode and all classified modes pooled",
+   "pass": "median null OR within [0.9, 1.1]; the observed OR reported with its permutation p (one-sided, OR <= observed)"
+  },
+  {
+   "id": "K2",
+   "what": "controlled-leader placebo",
+   "test": "MH OR in controlled_leader mode (the leader's model cannot shape the text)",
+   "pass": "95% CI includes 1"
+  },
+  {
+   "id": "K3",
+   "what": "deterministic transactions",
+   "test": "MH OR in blind mode, tasks that call no model (web, chain or arithmetic only)",
+   "pass": "95% CI includes 1, or no disagree votes (not estimable)"
+  }
+ ],
+ "cross_checks": [
+  {
+   "id": "X1",
+   "what": "by-design subset: equivalence-benchmark and greybox-league, where the same inputs ran under every mode",
+   "test": "MH OR by mode with item x mode x family strata; ratio blind / comparative",
+   "pass": "same direction as the primary estimates (descriptive)"
+  },
+  {
+   "id": "X2",
+   "what": "direct shared-error check on gold labels",
+   "test": "blind gold-labelled seats (decorrelated-consensus seats_gold.csv) and greybox-league items with a truth label: share of seats that AGREE with a WRONG leader, same-family vs other-family leader, by mode",
+   "pass": "descriptive with Wilson/Newcombe 95% CIs"
+  },
+  {
+   "id": "X3",
+   "what": "independent re-derivation",
+   "test": "verify.py re-reads raw receipts at the pinned kit commit for the by-design studies, re-labels modes from the study logs with its own code, and recomputes every headline number with statsmodels",
+   "pass": "all checks agree to 1e-6 (counts exactly)"
+  }
+ ],
+ "reporting": "every hypothesis, control and cross-check is reported with its pre-set threshold and verdict, including failures; thresholds will not be changed after results",
+ "amendments": [
+  {
+   "utc": "2026-12-05T00:49:28Z",
+   "change": "wording of the B1 note only (it named the planning document); no definition, threshold, test or input hash changed"
+  }
+ ]
+}
