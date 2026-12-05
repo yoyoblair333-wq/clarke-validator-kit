@@ -1,0 +1,99 @@
+{
+ "byte_identical_pairs_among_all_precheck_outputs": 1,
+ "cache_present": false,
+ "evidence_second_unsalted_vs_first": [
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "validator",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 8429,
+   "round": 0,
+   "tokens_out": 466,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "validator",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 8082,
+   "round": 1,
+   "tokens_out": 492,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "validator",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 7762,
+   "round": 1,
+   "tokens_out": 468,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "leader",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 7741,
+   "round": 2,
+   "tokens_out": 462,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "validator",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 8007,
+   "round": 2,
+   "tokens_out": 460,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "leader",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 8219,
+   "round": 3,
+   "tokens_out": 499,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "leader_recheck",
+   "model": "claude-sonnet-5.5",
+   "processing_ms": 9525,
+   "round": 3,
+   "tokens_out": 455,
+   "tx0_median_ms": 13482.0
+  },
+  {
+   "cache_signal": false,
+   "identical_to_tx0": false,
+   "kind": "validator",
+   "model": "gpt-oss-120b",
+   "processing_ms": 3582,
+   "round": 3,
+   "tokens_out": 416,
+   "tx0_median_ms": 3716.5
+  }
+ ],
+ "median_processing_ms": {
+  "salted": 6360.5,
+  "unsalted_0": 6863.5,
+  "unsalted_1": 7751.5
+ },
+ "pairs_among_all_precheck_outputs": 1128,
+ "rule": "Send L1 twice unsalted, back to back, then once with a nonce line. A response cache is judged PRESENT if any model has a seat in the second unsalted transaction whose output is byte-identical to an output of the same model in the first AND (that seat's processing time is under 25% of the median processing time of the same model's seats in the first transaction OR its token bill shows 0 output tokens). Present -> every main transaction carries its own nonce line (salt_main=true), and the README says so. Absent -> main runs unsalted (salt_main=false). Identical long outputs without the speed/bill signal are reported as determinism, not cache.",
+ "seats_with_output": {
+  "salted": 16,
+  "unsalted_0": 16,
+  "unsalted_1": 16
+ },
+ "zero_output_token_bills": 0
+}
