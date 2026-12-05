@@ -1,0 +1,15 @@
+# Example scheduled job for genlayer-docs (or genlayer-cli with cli_template_smoke.sh).
+name: time-to-first-contract smoke
+on:
+  schedule: [{cron: "17 6 * * *"}]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  docs-path:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4   # pin to a commit SHA in real use
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: DOCS=$GITHUB_WORKSPACE NETWORK=studionet bash ci/docs_smoke.sh

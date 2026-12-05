@@ -1,0 +1,203 @@
+### run=R4-B2 step=S08 attempt=1 kind=sh
+### cmd=gltest tests/integration/ -v -s
+### cwd=work/genlayer-project-boilerplate source=ts:253
+### start=2026-12-05T15:13:50.426Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R4-B2/work/genlayer-project-boilerplate/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R4-B2/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, genlayer-test-0.29.2
+collected 14 items                                                                                                                                                                                     
+
+tests/integration/test_football_bets.py::test_football_bets_success_win FAILED
+tests/integration/test_football_bets.py::test_football_bets_draw_success FAILED
+tests/integration/test_football_bets.py::test_football_bets_unsuccess FAILED
+tests/integration/test_new_features.py::test_run_validator_exists PASSED
+tests/integration/test_new_features.py::test_run_validator_raises_without_captured PASSED
+tests/integration/test_new_features.py::test_run_validator_false_when_mocks_differ PASSED
+tests/integration/test_new_features.py::test_run_validator_true_when_mocks_agree PASSED
+tests/integration/test_new_features.py::test_run_validator_respects_leader_result_override PASSED
+tests/integration/test_new_features.py::test_run_validator_with_football_bets_skips_gracefully XFAIL (strict_eq validator uses spawn_sandbox which is unsupported in direct mode (wasi_mock))
+tests/integration/test_new_features.py::test_mock_web_intercepts_render_screenshot_call PASSED
+tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error FAILED
+tests/integration/test_new_features.py::test_exec_prompt_accepts_raw_image_bytes PASSED
+tests/integration/test_new_features.py::test_web_render_text_mode_works PASSED
+tests/integration/test_new_features.py::test_image_object_structure FAILED
+
+=============================================================================================== FAILURES ===============================================================================================
+____________________________________________________________________________________ test_football_bets_success_win ____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_success_win():
+        contract = load_fixture(deploy_contract)
+    
+        create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "1"]).transact()
+        assert tx_execution_succeeded(create_bet_result)
+    
+        get_bet_result = contract.get_bets(args=[]).call()
+        assert get_bet_result == {
+            default_account.address: football_bets_win_unresolved
+        }
+    
+        resolve_successful_bet_result = contract.resolve_bet(
+            args=["2024-06-20_spain_italy"],
+>       ).transact(wait_interval=10000, wait_retries=15)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/contracts/contract_functions.py:41: in transact
+    return self.transact_method(
+.venv/lib/python3.13/site-packages/gltest/contracts/contract.py:104: in transact_method
+    tx_hash = client.write_contract(
+.venv/lib/python3.13/site-packages/genlayer_py/client/genlayer_client.py:159: in write_contract
+    return write_contract(
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:157: in write_contract
+    return _send_transaction(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <genlayer_py.client.genlayer_client.GenLayerClient object at 0x7f5cb132dbe0>
+encoded_data = '0x27241a9900000000000000000000000039226db79a0ea81c86b2162cfef28b4b28531a1c000000000000000000000000368e6cbdcc916ad4649...7267730db401323032342d30362d32305f737061696e5f6974616c79066d6574686f645c7265736f6c76655f626574800000000000000000000000'
+sender_account = <eth_account.signers.local.LocalAccount object at 0x7f5cb1382060>, value = 0, sim_config = None
+
+    def _send_transaction(
+        self: GenLayerClient,
+        encoded_data: HexStr,
+        sender_account: Optional[LocalAccount] = None,
+        value: int = 0,
+        sim_config: Optional[SimConfig] = None,
+    ):
+        if sender_account is None:
+            raise GenLayerError(
+                "No account set. Configure the client with an account or pass an account to this function."
+            )
+    
+        if self.chain.consensus_main_contract is None:
+            raise GenLayerError(
+                f"Consensus main contract address not found in chain config for \"{self.chain.name}\".",
+            )
+    
+        transaction = _prepare_transaction(
+            self=self,
+            sender=sender_account.address,
+            recipient=self.chain.consensus_main_contract["address"],
+            data=encoded_data,
+            value=value,
+        )
+        signed_transaction = sender_account.sign_transaction(transaction)
+        serialized_transaction = self.w3.to_hex(signed_transaction.raw_transaction)
+        params = [serialized_transaction]
+        if sim_config is not None:
+            params.append(sim_config)
+        tx_hash = self.provider.make_request(
+            method="eth_sendRawTransaction", params=params
+        )["result"]
+        tx_receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash)
+    
+        if tx_receipt.status != 1:
+>           raise GenLayerError(
+                f"Transaction reverted: EVM tx {tx_hash} to consensus contract "
+                f"{self.chain.consensus_main_contract['address']} was reverted."
+            )
+E           genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x1c221837b56109ff8dfee4878fe19c1b6130b9e5cc5885b0a3741861fa55bc61 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted.
+
+.venv/lib/python3.13/site-packages/genlayer_py/contracts/actions.py:980: GenLayerError
+___________________________________________________________________________________ test_football_bets_draw_success ____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_draw_success():
+        contract = load_fixture(deploy_contract)
+    
+        create_bet_result = contract.create_bet(
+            args=["2024-06-20", "Denmark", "England", "0"]
+        ).transact()
+        assert tx_execution_succeeded(create_bet_result)
+    
+        get_bet_result = contract.get_bets(args=[]).call()
+>       assert get_bet_result == {
+            default_account.address: football_bets_draw_unresolved
+        }
+E       AssertionError: assert {'0x39226Db79...': '1', ...}}} == {'0x39226Db79...': '0', ...}}}
+E         
+E         Differing items:
+E         {'0x39226Db79A0EA81C86b2162CfEF28b4B28531A1c': {'2024-06-20_denmark_england': {'game_date': '2024-06-20', 'has_resolve...ly': {'game_date': '2024-06-20', 'has_resolved': [...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/integration/test_football_bets.py:74: AssertionError
+_____________________________________________________________________________________ test_football_bets_unsuccess _____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_unsuccess():
+        contract = load_fixture(deploy_contract)
+    
+        create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "2"]).transact()
+>       assert tx_execution_succeeded(create_bet_result)
+E       AssertionError: assert False
+E        +  where False = tx_execution_succeeded({'hash': '0x0000000000000000000000000000000000000000000000000000000000000002', 'status': 7, 'from_address': '0x39226db79a0ea81c86b2162cfef28b4b28531a1c', 'to_address': '0x368e6cbdcc916ad46497322a7d8ca195d268fd86', ...})
+
+tests/integration/test_football_bets.py:100: AssertionError
+_______________________________________________________________________ test_web_render_screenshot_empty_bytes_causes_pil_error ________________________________________________________________________
+
+direct_vm = VMContext(_sender=b'\xdc\x18\xaa=\xb8\xbc\x91\xa6\xe3\x90\xa3^}\x08\x11$o\xf3\xab\x01', _origin=None, _contract_addres...m_mocks_hit=set(), _live_web_handler=None, _live_llm_handler=None, _gl_call_hook=None, _traces=[], _trace_enabled=True)
+direct_deploy = <function direct_deploy.<locals>._deploy at 0x7f5cb0f67e20>, visual_contract_path = '/tmp/ttfc/R4-B2/tmp/pytest-of-root/pytest-0/test_web_render_screenshot_emp0/VisualContract.py'
+
+    def test_web_render_screenshot_empty_bytes_causes_pil_error(direct_vm, direct_deploy, visual_contract_path):
+        """
+        Document wasi_mock bug: mock_web screenshot handler always returns b"" as
+        image bytes regardless of what body was provided. SDK then calls
+        PIL.Image.open(BytesIO(b"")) which raises PIL.UnidentifiedImageError.
+        This is a bug/limitation in genlayer-test 0.25.0.
+        """
+        direct_vm.mock_web(r".*", {"status": 200, "body": "anything"})
+        direct_vm.mock_llm(r".*", "described")
+        contract = direct_deploy(visual_contract_path)
+    
+        with pytest.raises(Exception) as exc_info:
+            contract.describe_screenshot("https://example.com/page")
+    
+>       assert "cannot identify image file" in str(exc_info.value), (
+            f"Expected PIL UnidentifiedImageError, got: {exc_info.value}"
+        )
+E       AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+E       assert 'cannot identify image file' in "No module named 'PIL'"
+E        +  where "No module named 'PIL'" = str(ModuleNotFoundError("No module named 'PIL'"))
+E        +    where ModuleNotFoundError("No module named 'PIL'") = <ExceptionInfo ModuleNotFoundError("No module named 'PIL'") tblen=8>.value
+
+tests/integration/test_new_features.py:274: AssertionError
+_____________________________________________________________________________________ test_image_object_structure ______________________________________________________________________________________
+
+    def test_image_object_structure():
+        """
+        Confirm that gl.nondet.Image has .raw (bytes) and .pil (PIL.Image.Image) attributes.
+        This test loads the Image class directly from the cached SDK (no contract needed).
+        """
+        import io, sys, importlib.util
+        from pathlib import Path
+>       from PIL import Image as PILImage
+E       ModuleNotFoundError: No module named 'PIL'
+
+tests/integration/test_new_features.py:323: ModuleNotFoundError
+======================================================================================= short test summary info ========================================================================================
+FAILED tests/integration/test_football_bets.py::test_football_bets_success_win - genlayer_py.exceptions.GenLayerError: Transaction reverted: EVM tx 0x1c221837b56109ff8dfee4878fe19c1b6130b9e5cc5885b0a3741861fa55bc61 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE...
+FAILED tests/integration/test_football_bets.py::test_football_bets_draw_success - AssertionError: assert {'0x39226Db79...': '1', ...}}} == {'0x39226Db79...': '0', ...}}}
+FAILED tests/integration/test_football_bets.py::test_football_bets_unsuccess - AssertionError: assert False
+FAILED tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error - AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+FAILED tests/integration/test_new_features.py::test_image_object_structure - ModuleNotFoundError: No module named 'PIL'
+========================================================================== 5 failed, 8 passed, 1 xfailed in 68.95s (0:01:08) ===========================================================================
+### loadavg start=3.14 end=2.47 cpus=2
+### end=2026-12-05T15:15:01.551Z exit=1 dur_s=71.12

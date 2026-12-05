@@ -1,0 +1,184 @@
+diff -ruN a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -84,17 +84,22 @@
+ 
+ ### 4. Deploy the contract
+ 
+-1. Choose your network: `genlayer network`
+-2. Deploy: `genlayer deploy` (runs the script in `/deploy/deployScript.ts`)
++1. Choose your network: `genlayer network set studionet` (or `localnet` for a local Studio)
++2. Create an account when asked (or first run `genlayer account create --name default`)
++3. Deploy: `genlayer deploy --contract contracts/football_bets.py`
++   (`genlayer deploy` without `--contract` runs `deploy/deployScript.ts`, which needs `npm install` first)
+ 
+ ### 5. Run integration tests
+ 
+ Integration tests deploy the contract to GenLayer Studio and test with real consensus:
+ 
+ ```shell
+-gltest tests/integration/ -v -s
++gltest tests/integration/ -v -s                      # local Studio (localnet)
++gltest tests/integration/ -v -s --network studionet  # hosted Studio
+ ```
+ 
++Hosted Studio charges fees: deploys and writes in tests need `fees=` (see the docs' Development Setup page).
++
+ These require GenLayer Studio running (local or hosted).
+ 
+ ### 6. Set up the frontend
+diff -ruN a/requirements.txt b/requirements.txt
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,5 +1,5 @@
+-genlayer-py @ git+https://github.com/genlayerlabs/genlayer-py@v0.18
+-genlayer-test @ git+https://github.com/genlayerlabs/genlayer-testing-suite@v0.29
++genlayer-py>=0.19.2
++genlayer-test>=0.30.2
+ genvm-linter @ git+https://github.com/genlayerlabs/genvm-linter@main
+ requests>=2.31.0
+ python-dotenv>=1.0.1
+diff -ruN a/tests/integration/test_football_bets.py b/tests/integration/test_football_bets.py
+--- a/tests/integration/test_football_bets.py
++++ b/tests/integration/test_football_bets.py
+@@ -4,7 +4,7 @@
+ """
+ 
+ import pytest
+-from gltest import get_contract_factory, default_account
++from gltest import get_contract_factory, get_default_account
+ from gltest.helpers import load_fixture
+ from gltest.assertions import tx_execution_succeeded
+ 
+@@ -17,16 +17,18 @@
+     football_bets_unsuccess_resolved,
+ )
+ 
++default_account = get_default_account()
++
+ 
+ @pytest.mark.integration
+ def deploy_contract():
+     factory = get_contract_factory("FootballBets")
+     contract = factory.deploy()
+ 
+-    contract_all_points_state = contract.get_points(args=[])
++    contract_all_points_state = contract.get_points(args=[]).call()
+     assert contract_all_points_state == {}
+ 
+-    contract_all_bets_state = contract.get_bets(args=[])
++    contract_all_bets_state = contract.get_bets(args=[]).call()
+     assert contract_all_bets_state == {}
+     return contract
+ 
+@@ -35,30 +37,28 @@
+ def test_football_bets_success_win():
+     contract = load_fixture(deploy_contract)
+ 
+-    create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "1"])
++    create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "1"]).transact()
+     assert tx_execution_succeeded(create_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {
+         default_account.address: football_bets_win_unresolved
+     }
+ 
+     resolve_successful_bet_result = contract.resolve_bet(
+         args=["2024-06-20_spain_italy"],
+-        wait_interval=10000,
+-        wait_retries=15,
+-    )
++    ).transact(wait_interval=10000, wait_retries=15)
+     assert tx_execution_succeeded(resolve_successful_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {default_account.address: football_bets_win_resolved}
+ 
+-    get_points_result = contract.get_points(args=[])
++    get_points_result = contract.get_points(args=[]).call()
+     assert get_points_result == {default_account.address: 1}
+ 
+     get_player_points_result = contract.get_player_points(
+         args=[default_account.address]
+-    )
++    ).call()
+     assert get_player_points_result == 1
+ 
+ 
+@@ -68,30 +68,28 @@
+ 
+     create_bet_result = contract.create_bet(
+         args=["2024-06-20", "Denmark", "England", "0"]
+-    )
++    ).transact()
+     assert tx_execution_succeeded(create_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {
+         default_account.address: football_bets_draw_unresolved
+     }
+ 
+     resolve_successful_bet_result = contract.resolve_bet(
+         args=["2024-06-20_denmark_england"],
+-        wait_interval=10000,
+-        wait_retries=15,
+-    )
++    ).transact(wait_interval=10000, wait_retries=15)
+     assert tx_execution_succeeded(resolve_successful_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {default_account.address: football_bets_draw_resolved}
+ 
+-    get_points_result = contract.get_points(args=[])
++    get_points_result = contract.get_points(args=[]).call()
+     assert get_points_result == {default_account.address: 1}
+ 
+     get_player_points_result = contract.get_player_points(
+         args=[default_account.address]
+-    )
++    ).call()
+     assert get_player_points_result == 1
+ 
+ 
+@@ -99,30 +97,28 @@
+ def test_football_bets_unsuccess():
+     contract = load_fixture(deploy_contract)
+ 
+-    create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "2"])
++    create_bet_result = contract.create_bet(args=["2024-06-20", "Spain", "Italy", "2"]).transact()
+     assert tx_execution_succeeded(create_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {
+         default_account.address: football_bets_unsuccess_unresolved
+     }
+ 
+     resolve_successful_bet_result = contract.resolve_bet(
+         args=["2024-06-20_spain_italy"],
+-        wait_interval=10000,
+-        wait_retries=15,
+-    )
++    ).transact(wait_interval=10000, wait_retries=15)
+     assert tx_execution_succeeded(resolve_successful_bet_result)
+ 
+-    get_bet_result = contract.get_bets(args=[])
++    get_bet_result = contract.get_bets(args=[]).call()
+     assert get_bet_result == {
+         default_account.address: football_bets_unsuccess_resolved
+     }
+ 
+-    get_points_result = contract.get_points(args=[])
++    get_points_result = contract.get_points(args=[]).call()
+     assert get_points_result == {}
+ 
+     get_player_points_result = contract.get_player_points(
+         args=[default_account.address]
+-    )
++    ).call()
+     assert get_player_points_result == 0

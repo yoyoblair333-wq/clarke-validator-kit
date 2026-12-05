@@ -1,0 +1,93 @@
+diff -ruN a/pages/developers/decentralized-applications/dapp-development-workflow.mdx b/pages/developers/decentralized-applications/dapp-development-workflow.mdx
+--- a/pages/developers/decentralized-applications/dapp-development-workflow.mdx
++++ b/pages/developers/decentralized-applications/dapp-development-workflow.mdx
+@@ -33,9 +33,9 @@
+ <Callout type="warning">
+ Environments running **Studio v0.123 or later** charge protocol fees on deploys and writes. Earlier Studio versions do not. The fee-specific steps below apply only to environments on v0.123 or later.
+ 
+-**Current status:** Studio-dev runs v0.123; Studionet and a Localnet started with `genlayer init` run earlier versions.
++**Current status:** Studio-dev and Studionet charge fees (Studionet's `sim_getFeeConfig` reports `"enabled": true`). A Localnet started with `genlayer init` may run an earlier version.
+ 
+-For Studio v0.123 or later, use GenLayer CLI **v0.40.0 or later**, the first release that sends fee options. v0.40.0 is currently published only as a release candidate (`genlayer@rc`, for example 0.40.0-rc.6), so install it explicitly. `npm install -g genlayer@latest` still installs the pre-fee 0.39 line, which matches earlier Studio versions.
++For Studio v0.123 or later, use GenLayer CLI **v0.40.0 or later**, the first release that sends fee options. `npm install -g genlayer` (the `latest` tag, 0.40.3 or later) installs it. Do not use the `rc` tag: it still points at 0.40.0-rc.6, which is older than `latest`.
+ </Callout>
+ 
+ ### Step 1: Connect to the environment
+@@ -47,11 +47,7 @@
+ 3. To work with the same environment from a terminal, install the CLI and select the matching alias:
+ 
+ ```bash
+-# Environment on Studio before v0.123: current stable CLI
+-npm install -g genlayer@latest
+-
+-# Environment on Studio v0.123 or later: CLI v0.40.0 or later, currently the release candidate
+-npm install -g genlayer@rc       # for example 0.40.0-rc.6
++npm install -g genlayer          # 0.40.3 or later; sends fees on fee-charging environments
+ 
+ genlayer network set studionet   # or: genlayer network set studio-dev
+ 
+diff -ruN a/pages/developers/intelligent-contracts/tooling-setup.mdx b/pages/developers/intelligent-contracts/tooling-setup.mdx
+--- a/pages/developers/intelligent-contracts/tooling-setup.mdx
++++ b/pages/developers/intelligent-contracts/tooling-setup.mdx
+@@ -102,6 +102,7 @@
+ Create or edit a contract in `contracts/`:
+ 
+ ```python
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+ from genlayer import *
+ 
+ class MyContract(gl.Contract):
+@@ -157,8 +158,10 @@
+     # Call write methods directly
+     contract.set_data("hello")
+ 
+-    # Call view methods
+-    result = contract.get_data(direct_alice)
++    # Call view methods. Address parameters take an Address, not raw bytes;
++    # genlayer is importable once a contract has been loaded.
++    from genlayer import Address
++    result = contract.get_data(Address(direct_alice))
+     assert result == "hello"
+ ```
+ 
+@@ -214,19 +217,24 @@
+ Integration tests use the `genlayer-test` SDK to deploy and interact with contracts through the JSON-RPC API:
+ 
+ ```python
+-from gltest import get_contract_factory
++from gltest import get_contract_factory, get_default_account
+ from gltest.assertions import tx_execution_succeeded
++from gltest.clients import get_gl_client
++from genlayer_py.types import CalldataAddress
+ 
+ def test_full_flow():
++    # Studionet and the testnets charge fees: pass an estimate with every deploy and write
+     factory = get_contract_factory("MyContract")
+-    contract = factory.deploy(args=[])
++    contract = factory.deploy(args=[], fees=get_gl_client().estimate_transaction_fees())
+ 
+     # Write methods return transaction receipts
+-    tx_receipt = contract.set_data(args=["hello"]).transact()
++    tx_receipt = contract.set_data(args=["hello"]).transact(fees=get_gl_client().estimate_transaction_fees())
+     assert tx_execution_succeeded(tx_receipt)
+ 
+-    # Read methods return values directly
+-    result = contract.get_data(args=[contract.address]).call()
++    # Read methods return values directly. set_data stored the value under the sender,
++    # and an Address parameter needs an address value, not a hex string
++    sender = CalldataAddress(get_default_account().address)
++    result = contract.get_data(args=[sender]).call()
+     assert result == "hello"
+ ```
+ 
+@@ -298,6 +306,10 @@
+ gltest tests/integration/ -v -s --network studionet
+ ```
+ 
++Studionet and the testnets charge fees on deploys and writes, and sending them from tests needs **genlayer-test 0.30.2 or later** (`pip install -U "genlayer-test>=0.30.2"`). genlayer-test 0.30.x direct mode cannot load the `py-genlayer:1jb45aa8…` runner used above, so keep direct-mode tests on the boilerplate's 0.29.x (for example in a second virtual environment) until one release supports both.
++
++To run only your own test file, name it: `gltest tests/integration/test_my_contract.py -v -s --network studionet`.
++
+ ### Testnet Clarke
+ 
+ **Setup:** account with private keys, genlayer-test 0.30.2 or later

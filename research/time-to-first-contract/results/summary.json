@@ -1,0 +1,997 @@
+{
+ "controls": {
+  "NC1": {
+   "ids": [
+    "NC1-k1",
+    "NC1-k2",
+    "NC1-k3"
+   ],
+   "passed": 3,
+   "runs": 3
+  },
+  "NC2": {
+   "blocked_at": "S03",
+   "steps_after_block": 0
+  },
+  "NC3": {
+   "runs": 3,
+   "success": 3
+  },
+  "P1_docs_smoke": {
+   "direct_ok": true,
+   "lint_ok": true,
+   "passed": true
+  }
+ },
+ "routes": {
+  "R1": {
+   "A": {
+    "blockers": 3,
+    "distinct_failing_steps": 3,
+    "first_blocker_step": "S09",
+    "fix_steps": 6,
+    "furthest_as_documented": "scaffolded",
+    "furthest_with_fixes": "read",
+    "success_with_fixes": true,
+    "t_to_first_blocker_s": 58.3
+   },
+   "B": {
+    "commands_typed": [
+     11
+    ],
+    "furthest": [
+     "read"
+    ],
+    "glsim_deploy_write_read": 0,
+    "median_t_first_write_s": 168.7,
+    "median_t_read_s": 172.4,
+    "median_t_total_s": 172.4,
+    "range_t_total_s": [
+     99.8,
+     172.5
+    ],
+    "runs": 3,
+    "success": 3
+   }
+  },
+  "R2": {
+   "A": {
+    "blockers": 6,
+    "distinct_failing_steps": 5,
+    "first_blocker_step": "S09",
+    "fix_steps": 6,
+    "furthest_as_documented": "tested_direct",
+    "furthest_with_fixes": "read",
+    "success_with_fixes": true,
+    "t_to_first_blocker_s": 674.8
+   },
+   "B": {
+    "commands_typed": [
+     12
+    ],
+    "furthest": [
+     "read"
+    ],
+    "glsim_deploy_write_read": 0,
+    "median_t_first_write_s": 442.4,
+    "median_t_read_s": 444.4,
+    "median_t_total_s": 444.4,
+    "range_t_total_s": [
+     355.7,
+     540.4
+    ],
+    "runs": 3,
+    "success": 3
+   }
+  },
+  "R3": {
+   "A": {
+    "blockers": 5,
+    "distinct_failing_steps": 4,
+    "first_blocker_step": "S05",
+    "fix_steps": 8,
+    "furthest_as_documented": "installed",
+    "furthest_with_fixes": "read",
+    "success_with_fixes": true,
+    "t_to_first_blocker_s": 291.1
+   },
+   "B": {
+    "commands_typed": [
+     14
+    ],
+    "furthest": [
+     "read"
+    ],
+    "glsim_deploy_write_read": 0,
+    "median_t_first_write_s": 331.3,
+    "median_t_read_s": 331.3,
+    "median_t_total_s": 331.3,
+    "range_t_total_s": [
+     314.4,
+     487.9
+    ],
+    "runs": 3,
+    "success": 3
+   }
+  },
+  "R4": {
+   "A": {
+    "blockers": 3,
+    "distinct_failing_steps": 2,
+    "first_blocker_step": "S08",
+    "fix_steps": 2,
+    "furthest_as_documented": "glsim_up",
+    "furthest_with_fixes": "glsim_up",
+    "success_with_fixes": false,
+    "t_to_first_blocker_s": 117.4
+   },
+   "B": {
+    "commands_typed": [
+     10
+    ],
+    "furthest": [
+     "glsim_up"
+    ],
+    "glsim_deploy_write_read": 3,
+    "median_t_first_write_s": null,
+    "median_t_read_s": null,
+    "median_t_total_s": 105.8,
+    "range_t_total_s": [
+     100.4,
+     162.9
+    ],
+    "runs": 3,
+    "success": 0
+   }
+  }
+ },
+ "runs": {
+  "NC2": {
+   "commands_typed": 3,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/NC2/03_S03.log",
+     "reasons": [
+      "exit 1"
+     ],
+     "step": "S03"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/NC2/03_S03.log",
+    "stages_before": [
+     "installed"
+    ],
+    "step": "S03",
+    "t_s": 74.2
+   },
+   "fix_steps": 0,
+   "fixes": "routes/R1.fixes.B.json",
+   "furthest": "installed",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "NC",
+   "prompts_answered": 0,
+   "route": "routes/NC2.json",
+   "stages": [
+    "installed"
+   ],
+   "steps_logged": 3,
+   "success": false,
+   "t_first_write_s": null,
+   "t_read_s": null,
+   "t_total_s": 74.2
+  },
+  "R1-A": {
+   "steps_logged": 2,
+   "void": "amendment 1: harness pseudo-terminal had no window size"
+  },
+  "R1-A2": {
+   "commands_typed": 17,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R1-A2/09_S09.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S09"
+    },
+    {
+     "attempt": 2,
+     "log": "logs/R1-A2/11_S09.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S09"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R1-A2/12_S09b.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing",
+      "transaction not decided with FINISHED_WITH_RETURN"
+     ],
+     "step": "S09b"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R1-A2/15_S10.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S10"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R1-A2/09_S09.log",
+    "stages_before": [
+     "installed",
+     "scaffolded"
+    ],
+    "step": "S09",
+    "t_s": 58.3
+   },
+   "fix_steps": 6,
+   "fixes": "routes/R1.fixes.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x1122b17773265ba195e1c81ec27b4b063656166e96dacb97af2b05e3e8dbe205",
+    "0x146addc1f7059b9693447376f79bd6f77b03c83d3dddcda8d898713e8b878be2",
+    "0x345b2971359008ab95f01dfd52f7d87af85e8fdb581b1d3c049273e7f30e0a69"
+   ],
+   "genlayer_tx_status": {
+    "0x1122b17773265ba195e1c81ec27b4b063656166e96dacb97af2b05e3e8dbe205": [
+     "ACCEPTED",
+     "FINISHED_WITH_ERROR"
+    ],
+    "0x146addc1f7059b9693447376f79bd6f77b03c83d3dddcda8d898713e8b878be2": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0x345b2971359008ab95f01dfd52f7d87af85e8fdb581b1d3c049273e7f30e0a69": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "A",
+   "prompts_answered": 6,
+   "route": "routes/R1.json",
+   "stages": [
+    "installed",
+    "scaffolded",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 18,
+   "success": true,
+   "t_first_write_s": 103.8,
+   "t_read_s": 108.3,
+   "t_total_s": 108.3
+  },
+  "R1-B1": {
+   "steps_logged": 9,
+   "void": "amendment 3: harness did not answer a password prompt under a running spinner"
+  },
+  "R1-B1r": {
+   "commands_typed": 11,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 3,
+   "fixes": "routes/R1.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x07428e14a9ef785999c24b3d99d5ea8fafd83ec04b3e8dfa3b3eb2f1ec963c52",
+    "0x65870ab25dae54c305d67704878a205d24727cd26f06c1ea554bd8eee89ebd7d"
+   ],
+   "genlayer_tx_status": {
+    "0x07428e14a9ef785999c24b3d99d5ea8fafd83ec04b3e8dfa3b3eb2f1ec963c52": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0x65870ab25dae54c305d67704878a205d24727cd26f06c1ea554bd8eee89ebd7d": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 7,
+   "route": "routes/R1.json",
+   "stages": [
+    "installed",
+    "scaffolded",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 13,
+   "success": true,
+   "t_first_write_s": 168.7,
+   "t_read_s": 172.5,
+   "t_total_s": 172.5
+  },
+  "R1-B2": {
+   "commands_typed": 11,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 3,
+   "fixes": "routes/R1.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x995e0a212e4269312bd572e05b22dbda6241a64a975e41bddc517dab89f7c1d1",
+    "0xd897fc0b6d8843a4e52497ab1114f723d48462af80e442f5f90023245c269ff8"
+   ],
+   "genlayer_tx_status": {
+    "0x995e0a212e4269312bd572e05b22dbda6241a64a975e41bddc517dab89f7c1d1": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0xd897fc0b6d8843a4e52497ab1114f723d48462af80e442f5f90023245c269ff8": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 7,
+   "route": "routes/R1.json",
+   "stages": [
+    "installed",
+    "scaffolded",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 13,
+   "success": true,
+   "t_first_write_s": 168.9,
+   "t_read_s": 172.4,
+   "t_total_s": 172.4
+  },
+  "R1-B3": {
+   "commands_typed": 11,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 3,
+   "fixes": "routes/R1.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x5f47ce282a08b31ce91cac2682c07c0f981b6deba2a722ec6a2a8c0ba84273e9",
+    "0xccb3005a5cb679adf264c310f7f05277d485794aa559d24484b2dadac08c584b"
+   ],
+   "genlayer_tx_status": {
+    "0x5f47ce282a08b31ce91cac2682c07c0f981b6deba2a722ec6a2a8c0ba84273e9": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0xccb3005a5cb679adf264c310f7f05277d485794aa559d24484b2dadac08c584b": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 7,
+   "route": "routes/R1.json",
+   "stages": [
+    "installed",
+    "scaffolded",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 13,
+   "success": true,
+   "t_first_write_s": 97.2,
+   "t_read_s": 99.8,
+   "t_total_s": 99.8
+  },
+  "R2-A": {
+   "commands_typed": 19,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R2-A/12_S09.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S09"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R2-A/14_S10.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S10"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R2-A/16_S11.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S11"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R2-A/20_S13.log",
+     "reasons": [
+      "exit 2",
+      "expected output missing",
+      "error output present"
+     ],
+     "step": "S13"
+    },
+    {
+     "attempt": 2,
+     "log": "logs/R2-A/22_S13.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S13"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R2-A/23_S13b.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S13b"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R2-A/12_S09.log",
+    "stages_before": [
+     "installed",
+     "linted",
+     "tested_direct"
+    ],
+    "step": "S09",
+    "t_s": 674.8
+   },
+   "fix_steps": 6,
+   "fixes": "routes/R2.fixes.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0xa4e532e002fd25afe462416907849110426160e579a5406764f7e808f97f09fd",
+    "0xed2adc91f412caea235318eb69047912be7d63e18e9850370eeb54ee833baaa8"
+   ],
+   "genlayer_tx_status": {
+    "0xa4e532e002fd25afe462416907849110426160e579a5406764f7e808f97f09fd": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0xed2adc91f412caea235318eb69047912be7d63e18e9850370eeb54ee833baaa8": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "A",
+   "prompts_answered": 5,
+   "route": "routes/R2.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 23,
+   "success": true,
+   "t_first_write_s": 719.9,
+   "t_read_s": 721.9,
+   "t_total_s": 735.0
+  },
+  "R2-B1": {
+   "commands_typed": 12,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 4,
+   "fixes": "routes/R2.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x8e7631cad65b7c9ec287dfaa9d8e8ef6d45ef199d4c4ed2a36db1b03faf91335",
+    "0xd9a6ea9d93b2a6e186a248c5245b9758c60450b1643a52600e0af37397fc57a0"
+   ],
+   "genlayer_tx_status": {
+    "0x8e7631cad65b7c9ec287dfaa9d8e8ef6d45ef199d4c4ed2a36db1b03faf91335": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0xd9a6ea9d93b2a6e186a248c5245b9758c60450b1643a52600e0af37397fc57a0": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 6,
+   "route": "routes/R2.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 14,
+   "success": true,
+   "t_first_write_s": 537.9,
+   "t_read_s": 540.4,
+   "t_total_s": 540.4
+  },
+  "R2-B2": {
+   "commands_typed": 12,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 4,
+   "fixes": "routes/R2.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x13fb60595b50f3f27ff4ba28c4c473fae4e058d6d598143060475e8c4b4f2ab1",
+    "0xa1b385d98fe5a91aa7ae53f0550bb69a57b8a991f2bfada49917227b386ef4fb"
+   ],
+   "genlayer_tx_status": {
+    "0x13fb60595b50f3f27ff4ba28c4c473fae4e058d6d598143060475e8c4b4f2ab1": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0xa1b385d98fe5a91aa7ae53f0550bb69a57b8a991f2bfada49917227b386ef4fb": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 6,
+   "route": "routes/R2.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 14,
+   "success": true,
+   "t_first_write_s": 354.4,
+   "t_read_s": 355.7,
+   "t_total_s": 355.7
+  },
+  "R2-B3": {
+   "commands_typed": 12,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 4,
+   "fixes": "routes/R2.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [
+    "0x58a5a357f96692a9b6e5594e73b108376406fe48ca47371ddbe9fb4851605355",
+    "0x6687e5a285c776566972878f47ec47069829c116e110fe8092aec1b042cd5e3e"
+   ],
+   "genlayer_tx_status": {
+    "0x58a5a357f96692a9b6e5594e73b108376406fe48ca47371ddbe9fb4851605355": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ],
+    "0x6687e5a285c776566972878f47ec47069829c116e110fe8092aec1b042cd5e3e": [
+     "ACCEPTED",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 6,
+   "route": "routes/R2.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 14,
+   "success": true,
+   "t_first_write_s": 442.4,
+   "t_read_s": 444.4,
+   "t_total_s": 444.4
+  },
+  "R3-A": {
+   "commands_typed": 19,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R3-A/06_S05.log",
+     "reasons": [
+      "exit 1"
+     ],
+     "step": "S05"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R3-A/10_S07.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S07"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R3-A/14_S09.log",
+     "reasons": [
+      "exit 2",
+      "expected output missing"
+     ],
+     "step": "S09"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R3-A/15_S09b.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S09b"
+    },
+    {
+     "attempt": 2,
+     "log": "logs/R3-A/18_S09b.log",
+     "reasons": [
+      "exit 1",
+      "expected output missing"
+     ],
+     "step": "S09b"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R3-A/06_S05.log",
+    "stages_before": [
+     "installed"
+    ],
+    "step": "S05",
+    "t_s": 291.1
+   },
+   "fix_steps": 8,
+   "fixes": "routes/R3.fixes.json",
+   "furthest": "read",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 4,
+   "mode": "A",
+   "prompts_answered": 0,
+   "route": "routes/R3.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 20,
+   "success": true,
+   "t_first_write_s": 1158.6,
+   "t_read_s": 1158.6,
+   "t_total_s": 1158.6
+  },
+  "R3-B1": {
+   "commands_typed": 14,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 6,
+   "fixes": "routes/R3.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 2,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R3.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 15,
+   "success": true,
+   "t_first_write_s": 487.9,
+   "t_read_s": 487.9,
+   "t_total_s": 487.9
+  },
+  "R3-B2": {
+   "commands_typed": 14,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 6,
+   "fixes": "routes/R3.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 2,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R3.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 15,
+   "success": true,
+   "t_first_write_s": 331.3,
+   "t_read_s": 331.3,
+   "t_total_s": 331.3
+  },
+  "R3-B3": {
+   "commands_typed": 14,
+   "failures": [],
+   "first_blocker": null,
+   "fix_steps": 6,
+   "fixes": "routes/R3.fixes.B.json",
+   "furthest": "read",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": false,
+   "gltest_tx_inferred": 2,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R3.json",
+   "stages": [
+    "installed",
+    "linted",
+    "tested_direct",
+    "deployed",
+    "written",
+    "read"
+   ],
+   "steps_logged": 15,
+   "success": true,
+   "t_first_write_s": 314.4,
+   "t_read_s": 314.4,
+   "t_total_s": 314.4
+  },
+  "R4-A": {
+   "commands_typed": 15,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R4-A/09_S08.log",
+     "reasons": [
+      "exit 2",
+      "expected output missing",
+      "error output present"
+     ],
+     "step": "S08"
+    },
+    {
+     "attempt": 1,
+     "log": "logs/R4-A/10_S09.log",
+     "reasons": [
+      "exit 2",
+      "expected output missing",
+      "error output present"
+     ],
+     "step": "S09"
+    },
+    {
+     "attempt": 2,
+     "log": "logs/R4-A/13_S08.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S08"
+    },
+    {
+     "attempt": 3,
+     "log": "logs/R4-A/16_S08.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S08"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R4-A/09_S08.log",
+    "stages_before": [
+     "installed",
+     "glsim_up"
+    ],
+    "step": "S08",
+    "t_s": 117.4
+   },
+   "fix_steps": 2,
+   "fixes": "routes/R4.fixes.json",
+   "furthest": "glsim_up",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": true,
+   "gltest_tx_inferred": 0,
+   "mode": "A",
+   "prompts_answered": 0,
+   "route": "routes/R4.json",
+   "stages": [
+    "installed",
+    "glsim_up"
+   ],
+   "steps_logged": 16,
+   "success": false,
+   "t_first_write_s": null,
+   "t_read_s": null,
+   "t_total_s": 442.2
+  },
+  "R4-B1": {
+   "commands_typed": 10,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R4-B1/11_S08.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S08"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R4-B1/11_S08.log",
+    "stages_before": [
+     "installed",
+     "glsim_up"
+    ],
+    "step": "S08",
+    "t_s": 162.9
+   },
+   "fix_steps": 2,
+   "fixes": "routes/R4.fixes.B.json",
+   "furthest": "glsim_up",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": true,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R4.json",
+   "stages": [
+    "installed",
+    "glsim_up"
+   ],
+   "steps_logged": 11,
+   "success": false,
+   "t_first_write_s": null,
+   "t_read_s": null,
+   "t_total_s": 162.9
+  },
+  "R4-B2": {
+   "commands_typed": 10,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R4-B2/11_S08.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S08"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R4-B2/11_S08.log",
+    "stages_before": [
+     "installed",
+     "glsim_up"
+    ],
+    "step": "S08",
+    "t_s": 100.4
+   },
+   "fix_steps": 2,
+   "fixes": "routes/R4.fixes.B.json",
+   "furthest": "glsim_up",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": true,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R4.json",
+   "stages": [
+    "installed",
+    "glsim_up"
+   ],
+   "steps_logged": 11,
+   "success": false,
+   "t_first_write_s": null,
+   "t_read_s": null,
+   "t_total_s": 100.4
+  },
+  "R4-B3": {
+   "commands_typed": 10,
+   "failures": [
+    {
+     "attempt": 1,
+     "log": "logs/R4-B3/11_S08.log",
+     "reasons": [
+      "exit 1",
+      "error output present"
+     ],
+     "step": "S08"
+    }
+   ],
+   "first_blocker": {
+    "log": "logs/R4-B3/11_S08.log",
+    "stages_before": [
+     "installed",
+     "glsim_up"
+    ],
+    "step": "S08",
+    "t_s": 105.8
+   },
+   "fix_steps": 2,
+   "fixes": "routes/R4.fixes.B.json",
+   "furthest": "glsim_up",
+   "genlayer_tx": [],
+   "genlayer_tx_status": {},
+   "glsim_deploy_write_read": true,
+   "gltest_tx_inferred": 0,
+   "mode": "B",
+   "prompts_answered": 0,
+   "route": "routes/R4.json",
+   "stages": [
+    "installed",
+    "glsim_up"
+   ],
+   "steps_logged": 11,
+   "success": false,
+   "t_first_write_s": null,
+   "t_read_s": null,
+   "t_total_s": 105.8
+  }
+ },
+ "tx": {
+  "genlayer_tx_controls": 6,
+  "genlayer_tx_gltest_inferred": 12,
+  "genlayer_tx_routes": 17,
+  "reverted_sends": 4,
+  "total_sent": 39
+ }
+}

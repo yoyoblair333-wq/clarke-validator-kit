@@ -1,0 +1,73 @@
+### run=R3-B1 step=S07 attempt=1 kind=sh
+### cmd=pytest tests/direct/ -v
+### cwd=work/genlayer-project-boilerplate source=ts:143
+### start=2026-12-05T14:55:00.302Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R3-B1/py/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R3-B1/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: genlayer-test-0.29.2
+collected 44 items                                                                                                                                                                                     
+
+tests/direct/test_create_bet.py::test_create_bet PASSED                                                                                                                                          [  2%]
+tests/direct/test_create_bet.py::test_create_multiple_bets PASSED                                                                                                                                [  4%]
+tests/direct/test_create_bet.py::test_create_duplicate_bet_fails PASSED                                                                                                                          [  6%]
+tests/direct/test_create_bet.py::test_different_users_can_bet_same_match PASSED                                                                                                                  [  9%]
+tests/direct/test_create_bet.py::test_bet_id_is_lowercase PASSED                                                                                                                                 [ 11%]
+tests/direct/test_my_contract.py::test_create_and_read PASSED                                                                                                                                    [ 13%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_raw_dict_passthrough PASSED                                                                                                                [ 15%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_plain_json_string PASSED                                                                                                                   [ 18%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_backtick_fences PASSED                                                                                                           [ 20%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_plain_backtick_fences PASSED                                                                                                     [ 22%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_leading_trailing_whitespace PASSED                                                                                                         [ 25%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_json_with_preamble_text PASSED                                                                                                             [ 27%]
+tests/direct/test_patterns.py::TestParseLlmJson::test_invalid_json_raises PASSED                                                                                                                 [ 29%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_stable_across_two_calls PASSED                                                                                                             [ 31%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_sort_keys_orders_alphabetically PASSED                                                                                                     [ 34%]
+tests/direct/test_patterns.py::TestJsonSortKeys::test_insertion_order_dict_same_output PASSED                                                                                                    [ 36%]
+tests/direct/test_patterns.py::TestGlVmReturn::test_isinstance_return_on_success PASSED                                                                                                          [ 38%]
+tests/direct/test_patterns.py::TestGlVmReturn::test_validator_distinguishes_return_from_error PASSED                                                                                             [ 40%]
+tests/direct/test_patterns.py::TestPartialFieldMatching::test_partial_match_ignores_analysis_field PASSED                                                                                        [ 43%]
+tests/direct/test_patterns.py::TestPartialFieldMatching::test_partial_match_team2_wins PASSED                                                                                                    [ 45%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_increment_from_zero PASSED                                                                                                               [ 47%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_increment_multiple_times PASSED                                                                                                          [ 50%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_u256_round_trip PASSED                                                                                                                   [ 52%]
+tests/direct/test_patterns.py::TestU256Arithmetic::test_u256_zero_initial PASSED                                                                                                                 [ 54%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_address_from_hex_str PASSED                                                                                                          [ 56%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_address_from_raw_bytes PASSED                                                                                                        [ 59%]
+tests/direct/test_patterns.py::TestAddressConstructor::test_str_of_bytes_fails PASSED                                                                                                            [ 61%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_add_single_item PASSED                                                                                                          [ 63%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_add_multiple_items_same_key PASSED                                                                                              [ 65%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_different_keys_are_independent PASSED                                                                                           [ 68%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_empty_key_returns_empty_list PASSED                                                                                             [ 70%]
+tests/direct/test_patterns.py::TestNestedTreeMapWorkaround::test_json_string_stored_and_retrieved PASSED                                                                                         [ 72%]
+tests/direct/test_patterns.py::TestContractStableJson::test_stable_json_same_output_twice PASSED                                                                                                 [ 75%]
+tests/direct/test_patterns.py::TestContractStableJson::test_stable_json_sorts_keys PASSED                                                                                                        [ 77%]
+tests/direct/test_resolve_bet.py::test_resolve_winning_bet PASSED                                                                                                                                [ 79%]
+tests/direct/test_resolve_bet.py::test_resolve_losing_bet_no_points PASSED                                                                                                                       [ 81%]
+tests/direct/test_resolve_bet.py::test_resolve_draw_bet PASSED                                                                                                                                   [ 84%]
+tests/direct/test_resolve_bet.py::test_resolve_already_resolved_fails PASSED                                                                                                                     [ 86%]
+tests/direct/test_resolve_bet.py::test_resolve_unfinished_game_fails PASSED                                                                                                                      [ 88%]
+tests/direct/test_resolve_bet.py::test_multiple_users_resolve_independently PASSED                                                                                                               [ 90%]
+tests/direct/test_views.py::test_empty_bets PASSED                                                                                                                                               [ 93%]
+tests/direct/test_views.py::test_empty_points PASSED                                                                                                                                             [ 95%]
+tests/direct/test_views.py::test_get_player_points_default_zero PASSED                                                                                                                           [ 97%]
+tests/direct/test_views.py::test_points_accumulate PASSED                                                                                                                                        [100%]
+
+==================================================================================== 44 passed in 144.19s (0:02:24) ====================================================================================
+### loadavg start=7.36 end=6.16 cpus=2
+### end=2026-12-05T14:57:32.951Z exit=0 dur_s=152.65
