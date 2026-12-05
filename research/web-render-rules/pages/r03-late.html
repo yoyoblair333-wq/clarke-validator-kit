@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rule 3 probe</title></head>
+<body>
+<h1>Rule 3: when the page counts as loaded</h1>
+<p id="early"></p>
+<p id="late"></p>
+<p class="note">Test page for my web-render study (clarke-validator-kit, research/web-render-rules). It collects nothing and loads nothing from other sites.</p>
+<script>
+document.getElementById('early').textContent = 'R3-EARLY written before DOMContentLoaded';
+setTimeout(function () { document.getElementById('late').textContent = 'R3-LATE written 3 seconds after load'; }, 3000);
+</script>
+</body></html>

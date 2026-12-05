@@ -1,0 +1,57 @@
+{
+ "_doc": "Frozen before any studionet transaction. 'obs' indexes the leader's record for that rule's transaction: 0 and 1 are the control page (text, html); 2 onward are the rule's own specs in plan.json order. A rule is HELD when every check passes, DIFFERS when any check fails, NOT_PROVOKED when it is pre-declared as not provoked (its checks are recorded, never scored as held).",
+ "rules": {
+  "R01": {"title": "Text mode is the body's innerText with whitespace collapsed", "source": "webdriver src/index.ts:50-56, 116-123", "score": "provoke",
+   "checks": [
+    {"obs": 2, "ok": true},
+    {"obs": 2, "contains": ["R1-PRE two spaces and tabs", "R1-LEADING three spaces before this", "R1-TRAILING three spaces after this\n\nR1-AFTER four blank lines above", "R1-NBSP three no-break spaces"]},
+    {"obs": 2, "lines_trimmed": true, "no_inner_runs": true, "max_newline_run": 2}
+   ]},
+  "R02": {"title": "HTML mode is the body only: no title, meta tags or JSON-LD", "source": "webdriver src/index.ts:125-129", "score": "provoke",
+   "checks": [
+    {"obs": 2, "ok": true},
+    {"obs": 2, "contains": ["R2-BODY-MARKER", "<h1>"], "absent": ["R2-TITLE-MARKER", "R2-META-MARKER", "R2-OG-MARKER", "R2-JSONLD-MARKER", "<title", "<head", "<body", "<html", "<!doctype"]},
+    {"obs": 3, "contains": ["R2-BODY-MARKER"], "absent": ["R2-TITLE-MARKER", "R2-META-MARKER", "R2-OG-MARKER", "R2-JSONLD-MARKER"]}
+   ]},
+  "R03": {"title": "The page counts as loaded at DOMContentLoaded; later content needs wait_after_loaded", "source": "webdriver src/index.ts:93, 232-234, 258-269", "score": "provoke",
+   "checks": [
+    {"obs": 2, "contains": ["R3-EARLY"], "absent": ["R3-LATE"]},
+    {"obs": 3, "contains": ["R3-EARLY", "R3-LATE"]}
+   ]},
+  "R04": {"title": "wait_after_loaded is capped at 60 s, by the host and again by the webdriver", "source": "genvm modules/implementation/src/web/handler.rs:60-70, config.rs:10-12; webdriver src/index.ts:35-38, 258-269", "score": "provoke",
+   "checks": [
+    {"obs": 2, "ok": true},
+    {"obs": 2, "regex": "R4-ELAPSED-MS=(\\d+)", "range": [58000, 63000]}
+   ]},
+  "R05": {"title": "The page load times out at 30 s and comes back as status 408", "source": "webdriver src/index.ts:58-60, 93, 232", "score": "provoke",
+   "checks": [
+    {"obs": 2, "error_cause": "WEBPAGE_LOAD_FAILED", "status": 408}
+   ]},
+  "R06": {"title": "The viewport is 960 x 540, so responsive pages show their tablet layout", "source": "webdriver src/index.ts:241", "score": "provoke",
+   "checks": [
+    {"obs": 2, "contains": ["R6-VIEWPORT=960x540", "R6-LAYOUT=tablet"]},
+    {"obs": 3, "png": [960, 540]}
+   ]},
+  "R07": {"title": "Any status outside 2xx and 304 raises WEBPAGE_LOAD_FAILED", "source": "genvm-web-default.lua:4-6, 33-45", "score": "provoke",
+   "checks": [
+    {"obs": 2, "error_cause": "WEBPAGE_LOAD_FAILED", "status": 404}
+   ]},
+  "R08": {"title": "A navigation that fails without a classified network error, or gets no response, comes back as 418", "source": "webdriver src/index.ts:31, 58-71, 101-106", "score": "provoke",
+   "checks": [
+    {"obs": 2, "error_cause": "WEBPAGE_LOAD_FAILED", "status": 418}
+   ]},
+  "R09": {"title": "A page whose JavaScript heap passes 1,024 MB comes back as 507", "source": "webdriver src/index.ts:33, 141-200, 289-294; browser/chrome.ts (--max-old-space-size=1024)", "score": "not_provoked",
+   "record": [{"obs": 2, "regex": "limit-MB=(\\d+)"}]},
+  "R10": {"title": "Only http and https URLs are rendered", "source": "lib-web.lua:27-32, 62-71", "score": "provoke",
+   "checks": [
+    {"obs": 2, "error_cause": "SCHEMA_FORBIDDEN"},
+    {"obs": 3, "error_cause": "SCHEMA_FORBIDDEN"},
+    {"obs": 4, "ok": true},
+    {"obs": 4, "contains": ["CONTROL-MARKER"]}
+   ]},
+  "R11": {"title": "The body is read up to size_limit (3/4 of the contract's remaining memory, at least 96 MiB); a larger body fails with READING_BODY instead of being cut", "source": "executor/src/wasi/genlayer_sdk.rs:1063-1087; genvm-web-default.lua:24; modules/implementation/src/scripting/mod.rs:271-286, 309-318", "score": "not_provoked",
+   "record": [{"obs": 2, "ok": true}, {"obs": 2, "equals_arm_L": "sha256"}]}
+ },
+ "control": {"obs": [0, 1], "rule": "NC1: the control page's text record (obs 0) has the same sha256 in all 11 studionet transactions, and so does its html record (obs 1). Any difference is noise and is reported. NC2: obs 0 equals arm L's control text. NC3: R10 obs 4 (the control over http) equals obs 0."},
+ "hypothesis": {"H1": "At least 9 of the 11 rules are HELD on studionet. R09 and R11 are NOT_PROVOKED by design, so H1 is supported only if all of R01-R08 and R10 are HELD.", "pass_if_held_at_least": 9}
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rule 9 probe</title></head>
+<body>
+<h1>Rule 9: the page memory limit</h1>
+<p id="m">R9-HEAP=unknown</p>
+<p class="note">Test page for my web-render study (clarke-validator-kit, research/web-render-rules). It collects nothing and loads nothing from other sites.</p>
+<script>
+// Reads the numbers the webdriver's memory monitor reads, after holding 64 MB. It does not try to reach the limit.
+var keep = [];
+for (var k = 0; k < 2; k++) { var a = new Array(4 * 1024 * 1024); for (var i = 0; i < a.length; i++) a[i] = i + 0.5; keep.push(a); }
+var pm = performance.memory || {};
+function mb(x) { return (typeof x === 'number') ? Math.round(x / 1048576) : -1; }
+document.getElementById('m').textContent = 'R9-HEAP total-MB=' + mb(pm.totalJSHeapSize) + ' used-MB=' + mb(pm.usedJSHeapSize) + ' limit-MB=' + mb(pm.jsHeapSizeLimit) + ' held-arrays=' + keep.length;
+</script>
+</body></html>

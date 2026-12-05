@@ -1,0 +1,15 @@
+Pilot P1 (local, source build only; nothing sent to studionet), 2026-12-05.
+Webdriver: genvm abb71bf modules/webdriver (node dist/index.js -p 4455), /usr/bin/chromium (Chrome for Testing 158.0.8127.88).
+Page: an earlier r09-heap.html that grew the JavaScript heap in 32 MB steps up to 1,300 MB, rendered with waitAfterLoaded=20.
+
+Result:
+  wall time 200.2 s
+  HTTP 500 from the webdriver (no Resulting-Status header)
+  body: {"error":"Internal server error","message":"Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."}
+
+So with abb71bf's renderer flag --js-flags=--max-old-space-size=1024 (browser/chrome.ts) the page did not reach the
+507 branch (index.ts:289-294): the renderer stalled near its own heap limit and the webdriver answered 500.
+The GenVM host reads a non-200 webdriver answer as STATUS_NOT_OK, a fatal error (error_on_status = true in
+genvm-web-default.lua:23; scripting/mod.rs:338-341), which a contract cannot catch.
+Because this ties up a shared renderer for minutes, rule 9 is not provoked on studionet. r09-heap.html was
+replaced by a page that holds 64 MB and prints the numbers the memory monitor reads.

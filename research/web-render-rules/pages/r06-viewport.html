@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rule 6 probe</title></head>
+<body>
+<h1>Rule 6: the viewport</h1>
+<p id="v">R6-VIEWPORT=unknown</p>
+<p id="l">R6-LAYOUT=unknown</p>
+<p class="note">Test page for my web-render study (clarke-validator-kit, research/web-render-rules). It collects nothing and loads nothing from other sites.</p>
+<script>
+document.getElementById('v').textContent = 'R6-VIEWPORT=' + window.innerWidth + 'x' + window.innerHeight + ' DPR=' + window.devicePixelRatio;
+var layout = window.matchMedia('(min-width: 1024px)').matches ? 'desktop' : (window.matchMedia('(min-width: 600px)').matches ? 'tablet' : 'phone');
+document.getElementById('l').textContent = 'R6-LAYOUT=' + layout + ' (phone under 600px, tablet 600-1023px, desktop 1024px and up)';
+</script>
+</body></html>
