@@ -1,0 +1,1709 @@
+{
+ "schema": "should-i-appeal vectors v1",
+ "paper": {
+  "file": "part-4-multi-agent-appeal-games.pdf",
+  "sha256": "68f7f4dae2e666da50624006ad4f77c003bae4c18a95c1a5706f7a4ac554f78a"
+ },
+ "docs_pin": "genlayer-docs 264e880c4b432e29166db62d8d6d6266b65ebfd5",
+ "vectors": [
+  {
+   "id": "P01",
+   "fn": "threshold",
+   "input": {
+    "B": 1,
+    "zeta": 0.5
+   },
+   "expect": {
+    "q_star": 0.6666666666666666
+   },
+   "kind": "paper_exact",
+   "source": "Cor C.3 p.13; \u00a74.1 p.7; \u00a7F.2 p.19: 1.5B gross return -> q_private = 2/3",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "printed 2/3"
+  },
+  {
+   "id": "P02a",
+   "fn": "threshold",
+   "input": {
+    "B": 1,
+    "zeta": 0.5,
+    "m0": 0.3
+   },
+   "expect": {
+    "q_star": 0.8666666666666667
+   },
+   "kind": "paper_exact",
+   "source": "Cor C.3 p.13; \u00a74.1 p.7: threshold 2/3 + 2m/(3B)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "printed formula 2/3 + 2m/(3B)"
+  },
+  {
+   "id": "P02b",
+   "fn": "threshold",
+   "input": {
+    "B": 100,
+    "zeta": 0.5,
+    "m0": 5.0
+   },
+   "expect": {
+    "q_star": 0.7
+   },
+   "kind": "paper_exact",
+   "source": "Cor C.3 p.13; \u00a74.1 p.7: threshold 2/3 + 2m/(3B)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "printed formula 2/3 + 2m/(3B)"
+  },
+  {
+   "id": "P02c",
+   "fn": "threshold",
+   "input": {
+    "B": 769,
+    "zeta": 0.5,
+    "m0": 40.0
+   },
+   "expect": {
+    "q_star": 0.7013437364542696
+   },
+   "kind": "paper_exact",
+   "source": "Cor C.3 p.13; \u00a74.1 p.7: threshold 2/3 + 2m/(3B)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "printed formula 2/3 + 2m/(3B)"
+  },
+  {
+   "id": "P03_B7",
+   "fn": "threshold",
+   "input": {
+    "B": 7,
+    "zeta": 0.5
+   },
+   "expect": {
+    "q_star": 0.6666666666666666
+   },
+   "kind": "paper_exact",
+   "source": "\u00a7F.2 p.19: 'Because B cancels ... does not change this threshold'; \u00a73.2 p.4",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P03_B769",
+   "fn": "threshold",
+   "input": {
+    "B": 769,
+    "zeta": 0.5
+   },
+   "expect": {
+    "q_star": 0.6666666666666666
+   },
+   "kind": "paper_exact",
+   "source": "\u00a7F.2 p.19: 'Because B cancels ... does not change this threshold'; \u00a73.2 p.4",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P03_B1e+06",
+   "fn": "threshold",
+   "input": {
+    "B": 1000000.0,
+    "zeta": 0.5
+   },
+   "expect": {
+    "q_star": 0.6666666666666666
+   },
+   "kind": "paper_exact",
+   "source": "\u00a7F.2 p.19: 'Because B cancels ... does not change this threshold'; \u00a73.2 p.4",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P04",
+   "fn": "threshold",
+   "input": {
+    "B": 10,
+    "zeta": 0.5,
+    "lam": 0,
+    "m0": 0,
+    "x": 0
+   },
+   "expect": {
+    "q_star": 0.6666666666666666
+   },
+   "kind": "paper_exact",
+   "source": "Prop D.5 p.15: 'For the implemented zeta = 1/2, zero private value, and zero participation cost, this reduces to 2/3'",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P05",
+   "fn": "ladder",
+   "input": {},
+   "expect": {
+    "ladder": [
+     7,
+     13,
+     25,
+     49,
+     97,
+     193,
+     385,
+     769
+    ],
+    "ratio_1dp": 109.9,
+    "ratio_0dp": 110
+   },
+   "kind": "paper_exact",
+   "source": "table p.15; S1.2 p.21; Fig 2 p.6; 'about 109.9 times' p.15; 'roughly a 110-fold increase' p.4",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P06",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.03
+   },
+   "expect": {
+    "regime": "full",
+    "p": 1.0,
+    "redundant": 9.0
+   },
+   "kind": "paper_exact",
+   "source": "Thm D.2 p.14 (g <= s/N); Fig 1 right p.5 with S1.1 p.21 (N=10, v=1, s=0.3): full entry, 'nine redundant transactions' \u00a73.1 p.4",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P07",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 1.3
+   },
+   "expect": {
+    "regime": "none",
+    "p": 0.0,
+    "no_appeal": 1.0
+   },
+   "kind": "paper_exact",
+   "source": "Thm D.2 p.14 (g >= v+s = 1.3); Fig 1 right p.5",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P08",
+   "fn": "availability",
+   "input": {
+    "B": 100,
+    "N": 1,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.5
+   },
+   "kind": "paper_exact",
+   "source": "S1.2 p.21: lognormal median 100W -> N=1 availability 0.5 at B=100W",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P09",
+   "fn": "allpay",
+   "input": {
+    "N": 4,
+    "s": 2
+   },
+   "expect": {
+    "mean_bid": 0.5,
+    "total": 2.0
+   },
+   "kind": "paper_exact",
+   "source": "Prop D.3 p.14: each spends s/N, total expected expenditure equals s",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "P10",
+   "fn": "credibility_counts",
+   "input": {
+    "E": 40,
+    "A": 24,
+    "C": 18
+   },
+   "expect": {
+    "a_hat": 0.6,
+    "c_hat": 0.75,
+    "chi_hat": 0.45
+   },
+   "kind": "paper_exact",
+   "source": "Prop E.7 p.17: a_hat * c_hat = (A/E)(C/A) = C/E = chi_hat",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "F1B_p_g0.1",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.1
+   },
+   "expect": {
+    "p": 0.3608314467953628
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.36 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.36,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_p_g0.2",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.2
+   },
+   "expect": {
+    "p": 0.24112948349049487
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.24 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.24,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_p_g0.4",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.4
+   },
+   "expect": {
+    "p": 0.14749192871763384
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.1497 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.1497,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_p_g0.6",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.6
+   },
+   "expect": {
+    "p": 0.09637232357426573
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.0962 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.0962,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_p_g1.0",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 1.0
+   },
+   "expect": {
+    "p": 0.03281077470610556
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.0324 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.0324,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_no_appeal_g0.2",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.2
+   },
+   "expect": {
+    "no_appeal": 0.06333981641755346
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.0632 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.0632,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_no_appeal_g0.4",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.4
+   },
+   "expect": {
+    "no_appeal": 0.2027612661355618
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.2059 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.2059,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_no_appeal_g0.6",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.6
+   },
+   "expect": {
+    "no_appeal": 0.3629904847413065
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.3627 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.3627,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_no_appeal_g1.0",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 1.0
+   },
+   "expect": {
+    "no_appeal": 0.716332239176088
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.7162 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.7162,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_no_appeal_g1.2",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 1.2
+   },
+   "expect": {
+    "no_appeal": 0.9040284580446708
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.9043 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.9043,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_redundant_over_N_g0.1",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.1
+   },
+   "expect": {
+    "redundant_over_N": 0.2619694775465179
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.2611 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.2611,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_redundant_over_N_g0.2",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.2
+   },
+   "expect": {
+    "redundant_over_N": 0.14746346513225023
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.147 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.147,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_redundant_over_N_g0.4",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.4
+   },
+   "expect": {
+    "redundant_over_N": 0.06776805533119
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.0697 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.0697,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F1B_redundant_over_N_g0.6",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.6
+   },
+   "expect": {
+    "redundant_over_N": 0.03267137204839639
+   },
+   "kind": "paper_figure",
+   "source": "Fig 1 right p.5; S1.1 p.21; Thm D.2 p.14",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": "digitized read 0.0324 (\u00b10.015); exact value from definition",
+   "figure_read": {
+    "value": 0.0324,
+    "abs": 0.015
+   }
+  },
+  {
+   "id": "F2B_N1_B10",
+   "fn": "availability",
+   "input": {
+    "B": 10,
+    "N": 1,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.9893489006582998
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.9867 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.9867,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N1_B30",
+   "fn": "availability",
+   "input": {
+    "B": 30,
+    "N": 1,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.8856999549508485
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.8847 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.8847,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N1_B50",
+   "fn": "availability",
+   "input": {
+    "B": 50,
+    "N": 1,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.7558914042144173
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.7549 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.7549,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N1_B100",
+   "fn": "availability",
+   "input": {
+    "B": 100,
+    "N": 1,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.5
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.4983 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.4983,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N5_B100",
+   "fn": "availability",
+   "input": {
+    "B": 100,
+    "N": 5,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.96875
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.9681 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.9681,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N5_B200",
+   "fn": "availability",
+   "input": {
+    "B": 200,
+    "N": 5,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.7532273450965614
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.7532 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.7532,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N5_B300",
+   "fn": "availability",
+   "input": {
+    "B": 300,
+    "N": 5,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.5184431014933786
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.5168 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.5168,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N5_B500",
+   "fn": "availability",
+   "input": {
+    "B": 500,
+    "N": 5,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.24141229097423533
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.241 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.241,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N20_B300",
+   "fn": "availability",
+   "input": {
+    "B": 300,
+    "N": 20,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.9462237598248938
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.9455 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.9455,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N20_B500",
+   "fn": "availability",
+   "input": {
+    "B": 500,
+    "N": 20,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.6688511835630213
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.6674 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.6674,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "F2B_N20_B1000",
+   "fn": "availability",
+   "input": {
+    "B": 1000,
+    "N": 20,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.19278446646327818
+   },
+   "kind": "paper_figure",
+   "source": "Fig 2 right p.6; S1.2 p.21; Prop D.5 eq. (5) p.15",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-11
+   },
+   "note": "digitized read 0.1947 (\u00b10.02)",
+   "figure_read": {
+    "value": 0.1947,
+    "abs": 0.02
+   }
+  },
+  {
+   "id": "W01",
+   "fn": "decide",
+   "input": {
+    "q": 0.8,
+    "B": 100,
+    "zeta": 0.5,
+    "K": 500
+   },
+   "expect": {
+    "q_star": 0.6666666666666666,
+    "U": 20.000000000000007,
+    "capital_needed": 100.0,
+    "affordable": true,
+    "worthwhile": true,
+    "appeal": true
+   },
+   "kind": "worked",
+   "source": "Part 4 reading (1.5x gross): 80% sure, bond 100",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W02",
+   "fn": "decide",
+   "input": {
+    "q": 0.5,
+    "B": 100,
+    "zeta": 1.5,
+    "K": 500
+   },
+   "expect": {
+    "q_star": 0.4,
+    "U": 25.0,
+    "capital_needed": 100.0,
+    "affordable": true,
+    "worthwhile": true,
+    "appeal": true
+   },
+   "kind": "worked",
+   "source": "docs@264e880 reading (2.5x gross): 50% sure, bond 100",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W03",
+   "fn": "decide",
+   "input": {
+    "q": 0.7,
+    "B": 100,
+    "zeta": 0.5,
+    "m0": 10,
+    "K": 500
+   },
+   "expect": {
+    "q_star": 0.7333333333333333,
+    "U": -5.000000000000007,
+    "capital_needed": 100.0,
+    "affordable": true,
+    "worthwhile": false,
+    "appeal": false
+   },
+   "kind": "worked",
+   "source": "cost 10 on bond 100 lifts 2/3 to 0.7333; 70% sure is below it",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W04",
+   "fn": "decide",
+   "input": {
+    "q": 0.55,
+    "B": 100,
+    "zeta": 1.5,
+    "f": 30,
+    "K": 120
+   },
+   "expect": {
+    "q_star": 0.52,
+    "U": 7.500000000000011,
+    "capital_needed": 130.0,
+    "affordable": false,
+    "worthwhile": true,
+    "appeal": false
+   },
+   "kind": "worked",
+   "source": "docs reading with 30 induced-work funding; capital 120 < 130 needed",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W05",
+   "fn": "decide",
+   "input": {
+    "q": 0.45,
+    "B": 100,
+    "zeta": 0.5,
+    "x": 40,
+    "K": 1000
+   },
+   "expect": {
+    "q_star": 0.4,
+    "U": 7.500000000000002,
+    "capital_needed": 100.0,
+    "affordable": true,
+    "worthwhile": true,
+    "appeal": true
+   },
+   "kind": "worked",
+   "source": "private value 40 from the re-check lowers the threshold to 0.4",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W06",
+   "fn": "decide",
+   "input": {
+    "q": 0.7,
+    "B": 100,
+    "zeta": 0.5,
+    "lam": 0.1,
+    "K": 1000
+   },
+   "expect": {
+    "q_star": 0.7333333333333334,
+    "U": -5.000000000000007,
+    "capital_needed": 100.0,
+    "affordable": true,
+    "worthwhile": false,
+    "appeal": false
+   },
+   "kind": "worked",
+   "source": "10% opportunity cost of locked capital lifts the threshold to 0.7333",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W07",
+   "fn": "decide",
+   "input": {
+    "q": 0.3,
+    "B": 100,
+    "zeta": 1.5,
+    "f": 30,
+    "V": 200,
+    "K": 1000
+   },
+   "expect": {
+    "q_star": 0.28888888888888886,
+    "U": 4.999999999999995,
+    "capital_needed": 130.0,
+    "affordable": true,
+    "worthwhile": true,
+    "appeal": true
+   },
+   "kind": "worked",
+   "source": "value 200 only if overturned (our substitution x = qV into eq. 1)",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W08",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.4
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 0.14749192871763384,
+    "no_appeal": 0.2027612661355618,
+    "redundant": 0.6776805533119,
+    "redundant_over_N": 0.06776805533119,
+    "others_appeal": 0.7621591243933178,
+    "win_if_submit": 0.5405304146443927
+   },
+   "kind": "worked",
+   "source": "Fig 1 right slice at g = 0.4",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W09",
+   "fn": "entry",
+   "input": {
+    "N": 3,
+    "v": 50,
+    "s": 20,
+    "g": 30
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 0.4144440499939222,
+    "no_appeal": 0.2007729475804414,
+    "redundant": 0.44410509756220806,
+    "redundant_over_N": 0.14803503252073602,
+    "others_appeal": 0.6571242294124797,
+    "win_if_submit": 0.6428105735311993
+   },
+   "kind": "worked",
+   "source": "three likely appellants, value 50 each, prize 20, gas-and-effort 30",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W10",
+   "fn": "availability",
+   "input": {
+    "B": 200,
+    "N": 5,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.7532273450965614
+   },
+   "kind": "worked",
+   "source": "Fig 2 right, N=5 at B=200W",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "W11",
+   "fn": "credibility",
+   "input": {
+    "a": 0.6,
+    "c": 0.75
+   },
+   "expect": {
+    "chi": 0.44999999999999996,
+    "fail_no_appeal": 0.4,
+    "fail_not_corrected": 0.15
+   },
+   "kind": "worked",
+   "source": "60% of errors appealed, 75% of those corrected",
+   "tol": {
+    "sig": 4,
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E01",
+   "fn": "decide",
+   "input": {
+    "q": 0.1,
+    "B": 100,
+    "zeta": 0.5,
+    "x": 200,
+    "K": 100
+   },
+   "expect": {
+    "q_star": -0.6666666666666666,
+    "worthwhile": true,
+    "appeal": true,
+    "band": "always"
+   },
+   "kind": "edge",
+   "source": "q* < 0: private value alone pays; appeal whenever affordable (eq. 1 p.11)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E02",
+   "fn": "decide",
+   "input": {
+    "q": 0.99,
+    "B": 100,
+    "zeta": 0.5,
+    "m0": 60,
+    "K": 1000
+   },
+   "expect": {
+    "q_star": 1.0666666666666667,
+    "worthwhile": false,
+    "appeal": false,
+    "band": "never"
+   },
+   "kind": "edge",
+   "source": "q* > 1 (2/3 + 2m/(3B) > 1): no belief makes it pay (Cor C.3 'whenever that quantity is at most one' p.13)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E03",
+   "fn": "decide",
+   "input": {
+    "q": 0.75,
+    "B": 8,
+    "zeta": 0.5,
+    "m0": 1,
+    "K": 8
+   },
+   "expect": {
+    "q_star": 0.75,
+    "U": 0.0,
+    "worthwhile": false,
+    "appeal": false,
+    "affordable": true,
+    "band": "depends"
+   },
+   "kind": "edge",
+   "source": "exactly at threshold (2/3 + 2m/(3B) = 3/4, all binary-exact): indifferent; strict '>' in Prop D.5 (4) p.15 -> no; K = B is affordable (K >= B)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E04",
+   "fn": "decide",
+   "input": {
+    "q": 0.9,
+    "B": 100,
+    "zeta": 0.5,
+    "K": 99.99
+   },
+   "expect": {
+    "affordable": false,
+    "appeal": false,
+    "worthwhile": true
+   },
+   "kind": "edge",
+   "source": "worthwhile but capital-infeasible: K < B (Prop D.5 p.15)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E05",
+   "fn": "entry",
+   "input": {
+    "N": 2,
+    "v": 1,
+    "s": 0,
+    "g": 0.5
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 0.5,
+    "no_appeal": 0.25,
+    "redundant": 0.25,
+    "redundant_over_N": 0.125,
+    "others_appeal": 0.5,
+    "win_if_submit": 0.75
+   },
+   "kind": "edge",
+   "source": "N = 2, s = 0: pure volunteer's dilemma inside Thm D.2; compare \u00a7D p.13 benchmark p = 1 - (k/v)^(1/(N-1)) = 0.5",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E06",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 0,
+    "s": 1,
+    "g": 0.5
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 0.1683426807651433,
+    "no_appeal": 0.15828659617428353,
+    "redundant": 0.8417134038257165,
+    "redundant_over_N": 0.08417134038257165,
+    "others_appeal": 0.8096732963044073,
+    "win_if_submit": 0.5
+   },
+   "kind": "edge",
+   "source": "v = 0: only the prize motivates (Thm D.2 p.14)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E07",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.0300000001
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 0.9999999966666667,
+    "no_appeal": 1.693508724392737e-85,
+    "redundant": 8.999999966666667,
+    "redundant_over_N": 0.8999999966666666,
+    "others_appeal": 1.0,
+    "win_if_submit": 0.10000000033333334
+   },
+   "kind": "edge",
+   "source": "just above the full-entry boundary s/N (Thm D.2 p.14)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E08",
+   "fn": "entry",
+   "input": {
+    "N": 10,
+    "v": 1,
+    "s": 0.3,
+    "g": 1.2999999
+   },
+   "expect": {
+    "regime": "interior",
+    "p": 9.661836105961601e-09,
+    "no_appeal": 0.9999999033816431,
+    "redundant": 4.20079835399771e-15,
+    "redundant_over_N": 4.2007983539977104e-16,
+    "others_appeal": 8.69565215930157e-08,
+    "win_if_submit": 0.9999999565217387
+   },
+   "kind": "edge",
+   "source": "just below the no-entry boundary v+s (Thm D.2 p.14)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E09",
+   "fn": "availability",
+   "input": {
+    "B": 1e-09,
+    "N": 3,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 1.0
+   },
+   "kind": "edge",
+   "source": "tiny bond: everyone can post it (eq. 5 p.15)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E10",
+   "fn": "availability",
+   "input": {
+    "B": 10000000.0,
+    "N": 50,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "A": 0.0
+   },
+   "kind": "edge",
+   "source": "huge bond: nobody can (eq. 5 p.15)",
+   "tol": {
+    "rel": 1e-06,
+    "abs": 1e-15
+   },
+   "note": ""
+  },
+  {
+   "id": "E11",
+   "fn": "credibility",
+   "input": {
+    "a": 0,
+    "c": 0.9
+   },
+   "expect": {
+    "chi": 0.0,
+    "fail_no_appeal": 1.0,
+    "fail_not_corrected": 0.0
+   },
+   "kind": "edge",
+   "source": "no appeals ever: chi = 0 whatever c (Prop E.7 p.17)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E12",
+   "fn": "afford_rung",
+   "input": {
+    "K": 1000,
+    "W": 2,
+    "f": 0
+   },
+   "expect": {
+    "max_rung": 7,
+    "max_jury": 385,
+    "bond": 770.0
+   },
+   "kind": "edge",
+   "source": "ladder p.15: largest validator-appeal jury whose bond n'W fits capital 1000 at W = 2",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E13",
+   "fn": "afford_rung",
+   "input": {
+    "K": 13,
+    "W": 1,
+    "f": 0
+   },
+   "expect": {
+    "max_rung": 2,
+    "max_jury": 13,
+    "bond": 13.0
+   },
+   "kind": "edge",
+   "source": "capital exactly equal to a rung's bond is enough (K >= B, Prop D.5 p.15)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E14",
+   "fn": "afford_rung",
+   "input": {
+    "K": 6.99,
+    "W": 1,
+    "f": 0
+   },
+   "expect": {
+    "max_rung": 0,
+    "max_jury": 0,
+    "bond": 0.0
+   },
+   "kind": "edge",
+   "source": "cannot afford even the first rung (7W)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E15",
+   "fn": "calibrated_reward",
+   "input": {
+    "q_target": 0.4,
+    "B": 100,
+    "m": 0
+   },
+   "expect": {
+    "R": 150.0,
+    "zeta": 1.5
+   },
+   "kind": "edge",
+   "source": "Thm C.2 eq. (3) p.13: the reward that puts the threshold at 0.4 is R = 1.5B (the docs reading)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E16",
+   "fn": "calibrated_reward",
+   "input": {
+    "q_target": 0.6666666666666666,
+    "B": 100,
+    "m": 0
+   },
+   "expect": {
+    "R": 50.0,
+    "zeta": 0.5
+   },
+   "kind": "edge",
+   "source": "Thm C.2 eq. (3) p.13 at q* = 2/3 gives R = B/2 (the Part 4 \u00a7F.2 reading)",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "E17",
+   "fn": "misspec_regret",
+   "input": {
+    "kappa": 2,
+    "t": 0.6666666666666666,
+    "q_star": 0.4
+   },
+   "expect": {
+    "regret": 0.07111111111111111
+   },
+   "kind": "edge",
+   "source": "Prop C.4 p.13 (uniform belief): kappa/2 (t - q*)^2 between the two readings",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X01",
+   "fn": "threshold",
+   "input": {
+    "B": 0,
+    "zeta": 0.5
+   },
+   "expect": {
+    "error": "B_NOT_POSITIVE"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X02",
+   "fn": "decide",
+   "input": {
+    "q": 1.2,
+    "B": 10,
+    "zeta": 0.5,
+    "K": 10
+   },
+   "expect": {
+    "error": "Q_OUT_OF_RANGE"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X03",
+   "fn": "entry",
+   "input": {
+    "N": 1,
+    "v": 1,
+    "s": 0.3,
+    "g": 0.1
+   },
+   "expect": {
+    "error": "N_TOO_SMALL"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X04",
+   "fn": "entry",
+   "input": {
+    "N": 5,
+    "v": 0,
+    "s": 0,
+    "g": 0.1
+   },
+   "expect": {
+    "error": "V_PLUS_S_NOT_POSITIVE"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X05",
+   "fn": "threshold",
+   "input": {
+    "B": 10,
+    "zeta": -0.1
+   },
+   "expect": {
+    "error": "NEGATIVE_INPUT"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X06",
+   "fn": "credibility",
+   "input": {
+    "a": 1.5,
+    "c": 0.5
+   },
+   "expect": {
+    "error": "PROB_OUT_OF_RANGE"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X07",
+   "fn": "credibility_counts",
+   "input": {
+    "E": 0,
+    "A": 0,
+    "C": 0
+   },
+   "expect": {
+    "error": "COUNTS_INVALID"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  },
+  {
+   "id": "X08",
+   "fn": "availability",
+   "input": {
+    "B": 100,
+    "N": 0,
+    "median": 100,
+    "sigma": 1
+   },
+   "expect": {
+    "error": "N_TOO_SMALL"
+   },
+   "kind": "error",
+   "source": "input outside the theorem's hypotheses",
+   "tol": {
+    "rel": 1e-09,
+    "abs": 1e-12
+   },
+   "note": ""
+  }
+ ]
+}
