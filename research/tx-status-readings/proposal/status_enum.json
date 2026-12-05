@@ -1,0 +1,42 @@
+{
+ "$schema": "./genlayer_status.schema.json",
+ "version": "0.1.0-proposal",
+ "source_of_truth": "The v0.6 consensus status ordinals as emitted by Studio's gen_getTransactionLifecycle (_PROTOCOL_TRANSACTION_STATUS_NAMES, genlayer-studio 41c7366) and carried by genlayer-js 2.2.0 and genlayer-py 0.19.2/0.20. Before adoption, Labs should regenerate this file from the consensus contracts' enum (ITransactions.TransactionStatus), which is not in the published ABI.",
+ "statuses": [
+  {"code": 0, "protocol": "Uninitialized", "name": "UNINITIALIZED", "state": "processing", "phase": "uninitialized", "may_change": true},
+  {"code": 1, "protocol": "Pending", "name": "PENDING", "state": "processing", "phase": "pending", "may_change": true},
+  {"code": 2, "protocol": "Proposing", "name": "PROPOSING", "state": "processing", "phase": "proposing", "may_change": true},
+  {"code": 3, "protocol": "Committing", "name": "COMMITTING", "state": "processing", "phase": "committing", "may_change": true},
+  {"code": 4, "protocol": "Revealing", "name": "REVEALING", "state": "processing", "phase": "revealing", "may_change": true},
+  {"code": 5, "protocol": "Accepted", "name": "ACCEPTED", "state": "decided", "outcome": "accepted", "may_change": true},
+  {"code": 6, "protocol": "Undetermined", "name": "UNDETERMINED", "state": "decided", "outcome": "undetermined", "may_change": true},
+  {"code": 7, "protocol": "Finalized", "name": "FINALIZED", "state": "finalized", "may_change": false},
+  {"code": 8, "protocol": "Canceled", "name": "CANCELED", "state": "canceled", "may_change": false},
+  {"code": 9, "protocol": "AppealRevealing", "name": "APPEAL_REVEALING", "state": "processing", "phase": "appeal-revealing", "may_change": true},
+  {"code": 10, "protocol": "AppealCommitting", "name": "APPEAL_COMMITTING", "state": "processing", "phase": "appeal-committing", "may_change": true},
+  {"code": 11, "protocol": "ValidatorsTimeout", "name": "VALIDATORS_TIMEOUT", "state": "decided", "outcome": "validators-timeout", "may_change": true},
+  {"code": 12, "protocol": "LeaderTimeout", "name": "LEADER_TIMEOUT", "state": "decided", "outcome": "leader-timeout", "may_change": true},
+  {"code": 13, "protocol": "LeaderRevealing", "name": "LEADER_REVEALING", "state": "processing", "phase": "leader-revealing", "may_change": true}
+ ],
+ "aliases": {
+  "ACTIVATED": {"code": 2, "producer": "GenLayer Studio (database enum)", "note": "Studio's own TRANSACTION_STATUS_CODES maps ACTIVATED to 2 (Proposing). genlayer-js 1.2.0/2.2.0 and genlayer-py 0.19.2/0.20 read it as PENDING (1). Open question for Labs; this file follows the producer."}
+ },
+ "retired": {
+  "READY_TO_FINALIZE": {"was_code_in": "genlayer-js <= 1.2.0", "was_code": 11, "note": "Not a protocol status. Finalization readiness is resolutionAction == Finalize in the lifecycle RPC."}
+ },
+ "non_protocol": {
+  "FAILED": {"producer": "GLSim (genlayer-testing-suite aa8f27f)", "note": "Rejected by every SDK reader. GLSim should report FINALIZED with an error execution result, or UNDETERMINED, instead."}
+ },
+ "legacy_decoders": {
+  "genlayer-js-1.2.0": {"0": "UNINITIALIZED", "1": "PENDING", "2": "PROPOSING", "3": "COMMITTING", "4": "REVEALING", "5": "ACCEPTED", "6": "UNDETERMINED", "7": "FINALIZED", "8": "CANCELED", "9": "APPEAL_REVEALING", "10": "APPEAL_COMMITTING", "11": "READY_TO_FINALIZE", "12": "VALIDATORS_TIMEOUT", "13": "LEADER_TIMEOUT"}
+ },
+ "finalized_outcome_from_result": {
+  "0": null,
+  "1": "accepted",
+  "2": "undetermined",
+  "3": null,
+  "4": "undetermined",
+  "5": "undetermined",
+  "_note": "Result 3 (TIMEOUT) does not say which side timed out: Studio writes 3 for both leader and validators timeouts (transactions_processor.py:410-416, 1112-1116). A finalized timeout's outcome must come from the decision record (last round), not from the result code."
+ }
+}

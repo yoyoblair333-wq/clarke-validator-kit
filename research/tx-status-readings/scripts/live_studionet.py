@@ -175,13 +175,23 @@ def sdk_reads(h, tag):
 class Tracker(threading.Thread):
     def __init__(self, run):
         super().__init__(daemon=True)
-        self.run = run
+        self.state = run
         self.tx = {}          # hash -> {"label", "last", "since", "fast", "sdk": bool}
         self.stop = False
 
     def add(self, h, label, sdk=True, fast=False):
+        # On a resume, a step whose recorded status already ended is not polled again, and the
+        # sequence numbers continue from the files already written.
+        ended, seq = None, 0
+        if os.path.exists(EVENTS):
+            for line in open(EVENTS):
+                e = json.loads(line)
+                if e.get("kind") == "status" and e.get("label") == label:
+                    seq = max(seq, int(e["file"].split("_")[1]))
+                    if e.get("raw_status") in END:
+                        ended = e["raw_status"]
         with lock:
-            self.tx[h] = {"label": label, "last": None, "since": time.time(), "fast": fast, "sdk": sdk, "seq": 0}
+            self.tx[h] = {"label": label, "last": ended, "since": time.time(), "fast": fast, "sdk": sdk, "seq": seq}
 
     def snapshot(self, h, st, code):
         t = self.tx[h]
@@ -204,7 +214,8 @@ class Tracker(threading.Thread):
             json.dump(snap, f, indent=1, sort_keys=True)
             f.write("\n")
         sdk = None
-        if t["sdk"] and (t["label"], rs) in SDK_POINTS:
+        done_before = any(x.startswith(f"{t['label']}_") and x.endswith(f"_{rs}.sdk_live.json") for x in os.listdir(RAW))
+        if t["sdk"] and (t["label"], rs) in SDK_POINTS and not done_before:
             sdk = sdk_reads(h, t["label"])
             with open(os.path.join(RAW, fn.replace(".json", ".sdk_live.json")), "w") as f:
                 json.dump(sdk, f, indent=1, sort_keys=True)
@@ -216,7 +227,9 @@ class Tracker(threading.Thread):
 
     def interval(self, t):
         if t["last"] in DECIDED:
-            return 6
+            # 6 s while a 30 s finality window could still be open, then 20 s: on studionet a decided
+            # transaction can wait much longer for finalization behind a stalled one on the same contract
+            return 6 if time.time() - t["since"] < 45 else 20
         if t["fast"]:
             return 2
         return 8 if time.time() - t["since"] < 60 else 20
@@ -255,6 +268,8 @@ class Tracker(threading.Thread):
 # ------------------------------------------------------------------ main
 def main():  # noqa: C901
     os.makedirs(LIVE, exist_ok=True)
+    if os.path.exists(RPCLOG):  # budget counts across restarts
+        count["n"] = sum(1 for _ in open(RPCLOG))
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Fwd)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 
@@ -283,11 +298,15 @@ def main():  # noqa: C901
             S["fund"] = {"ok": True, "at": now()}
         except Exception as e:
             S["fund"] = {"ok": False, "error": str(e)[:200], "at": now()}
-    if "consensus_contract" not in run:
+    cc = os.path.join(LIVE, "consensus_contract.json")
+    if not os.path.exists(cc):  # served by the replay server, so py reads take the same path offline
         try:
-            run["consensus_contract"] = rpc("sim_getConsensusContract", ["ConsensusMain"])
+            res = rpc("sim_getConsensusContract", ["ConsensusMain"])
         except Exception as e:
-            run["consensus_contract"] = {"_error": str(e)[:200]}
+            res = {"_error": str(e)[:200]}
+        with open(cc, "w") as f:
+            json.dump(res, f, indent=1, sort_keys=True)
+            f.write("\n")
     save(run)
 
     tr = Tracker(run)
@@ -295,7 +314,7 @@ def main():  # noqa: C901
 
     def fees(appeal_rounds=0):
         return client.estimate_transaction_fees({"leaderTimeunitsAllocation": 100, "validatorTimeunitsAllocation": 200,
-                                                 "rotations": [0], "appealRounds": appeal_rounds})
+                                                 "rotations": [0] * (appeal_rounds + 1), "appealRounds": appeal_rounds})
 
     def send(step, fn, sdk=True, fast=False):
         if step in S and S[step].get("tx"):
