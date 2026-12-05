@@ -370,7 +370,7 @@ C ÷ F is undocumented and probably not small: fee-split found that the whole ti
 
 ## How this was reviewed
 
-I drafted the specification and the model, then had a second Claude instance review the folder as an adversarial reviewer with access to the files, the earlier studies and the web. It did not write the first draft.
+I drafted the specification and the model, then had an independent adversarial reviewer review the folder with access to the files, the earlier studies and the web. It did not write the first draft.
 
 What the reviewer re-ran and recomputed:
 
@@ -400,10 +400,10 @@ Changes made after the review:
 
 Not changed: the detection, false-flag, canaries-needed and cost figures.
 
-ChatGPT and Gemini then each reviewed the text on December 3, 2026 (ChatGPT opened the raw README and returned "major revision"; Gemini was given the full text). I received their points as one consolidated list, which marks some items by reviewer and not others, so the two lines below attribute only what that list attributes and the third covers the rest.
+Two outside reviewers then each reviewed the text on December 3, 2026 (one opened the raw README and returned "major revision"; the other was given the full text). Their points arrived as one consolidated list, which marks some items by reviewer and not others, so the two lines below attribute only what that list attributes and the third covers the rest.
 
-- **ChatGPT.** Applied: its main point, that every canary has the same right vote so passing shows agreement with a known answer and not checking; positive controls are now a requirement (1.6, 5.8), the lone-dissent control is a parameter (5.9), and the lead, limits and recommendations say the model covers the always-agree strategy only. Applied with Gemini: the seven model points in the third line. Not adopted: none.
-- **Gemini.** Applied with ChatGPT: the seven model points in the third line. Not adopted: its correction of the Kleros figure to 19. The post itself writes the condition as a stake above 20 times the fee, so I kept the post's figure with attribution and added that t ÷ (1 − t) is 19.
+- **Reviewer A.** Applied: its main point, that every canary has the same right vote so passing shows agreement with a known answer and not checking; positive controls are now a requirement (1.6, 5.8), the lone-dissent control is a parameter (5.9), and the lead, limits and recommendations say the model covers the always-agree strategy only. Applied with Reviewer B: the seven model points in the third line. Not adopted: none.
+- **Reviewer B.** Applied with Reviewer A: the seven model points in the third line. Not adopted: its correction of the Kleros figure to 19. The post itself writes the condition as a stake above 20 times the fee, so I kept the post's figure with attribution and added that t ÷ (1 − t) is 19.
 - **From the two reviews together.** Model: the fixed-seat-probability and independence assumption is stated beside the binomial and in the limits; a 90-epoch simulation of rolling windows with cleared windows was added (`longitudinal.csv`), with a common-shock sensitivity row; non-random voiding and its blind spot for collective non-checking are stated; 5.3 now says a flag clears misses and scored seats; the constant 112 GEN per miss is called an approximation; the 0.26% and 0.22% figures are reconciled. Specification: 1.5 rewritten with the finalization-delay or distinguishability trade-off named; class N narrowed to templates plus an adjudicator and marked as an open problem (1.1, 1.3, 7.2); 2.4 is a MUST; injector bond, disclosure slash and reporter share are parameters and numbered requirements (7.1, 7.5); two abuse cases added to 8.4; scoring defined for every vote code (4.3); a list of what needs protocol changes (section 9); the penalty gate's limit stated and made advisory (5.6); a sentence on cap timing (8.5). Wording: six over-claims softened (TL;DR 1, 2 and 6, both "leak" sentences, the lead's false-flag sentence, the ceiling sentence). Literature: source-depth notes placed where Luu et al. and Oleson et al. are first described; Lee and Bak marked as a rollup setting; the TrueBit split and the crowdsourcing analogy qualified. Added: "What a fuller treatment would add" and a two-sentence description of a round near the top.
 - **A change the new simulation forced.** At a 10% honest miss rate the 90-epoch chance of at least one false flag is 17.7% at the median seat rate. I lowered the default `CANARY_HONEST_MISS_CEILING_BPS` from 1,000 to 500, where it is 2.1%.
 

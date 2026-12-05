@@ -128,7 +128,7 @@ An independent reviewer, who did not write the study, checked the first draft. T
 
 All were fixed. I then re-read the chain: the admin slot on all 30 proxies, `FacetSet` on all 17 staking contracts, `hasRole` for deployers and owners, and the proxy admins of the controller contracts. The role finding came out of that re-read. The reviewer recounted the final numbers against the data files.
 
-Gemini review (December 3, 2026, given the full text): 9 points applied.
+Reviewer B (December 3, 2026, given the full text): 9 points applied.
 
 - Stated how an upgrade is performed: one call to the admin contract's `upgradeAndCall`, owner-only.
 - Stated that `owner()` read through a proxy is the implementation's `Ownable2Step` owner.
@@ -140,9 +140,9 @@ Gemini review (December 3, 2026, given the full text): 9 points applied.
 - Marked the Stages comparison as an analogy, not a compliance test.
 - Added the list of what an auditor would check next (since extended).
 
-Gemini also asked for the two paper figures to be re-verified. The independent reviewer had already opened both papers; see above.
+Reviewer B also asked for the two paper figures to be re-verified. The independent reviewer had already opened both papers; see above.
 
-ChatGPT review (December 3, 2026): it opened the README and the six data files and asked for a major revision.
+Reviewer A (December 3, 2026): it opened the README and the six data files and asked for a major revision.
 
 Applied:
 
@@ -160,7 +160,7 @@ Applied:
 - Extended the check-next list to 10 items.
 - Added the paper's taxonomy of 37 incidents as a possible structure for a follow-up.
 
-Not adopted: dropping the 5-day figure. ChatGPT could not verify it, but the forum changelog line could be quoted with its date, so it stays beside the 7-day figure with that caveat.
+Not adopted: dropping the 5-day figure. Reviewer A could not verify it, but the forum changelog line could be quoted with its date, so it stays beside the 7-day figure with that caveat.
 
 ## Limits
 

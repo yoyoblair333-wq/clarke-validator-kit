@@ -270,7 +270,7 @@ Changes made because of the review:
 - Defined seat, strike, slash, ban, minimum stake, Nakamoto count and the two senses of "bootstrap".
 - `earnings.py`: added the deposit check, the split of the minimum-stake shortfall, a ban flag in `stake_without_reward.csv`, and a separate class for an unexplained decrease in stake (none occurs).
 
-Gemini review (December 3, 2026, given the full text): applied the following.
+Reviewer B (December 3, 2026, given the full text): applied the following.
 
 - Removed every money figure for GEN: the per-GEN threshold, the pool value in dollars and the assumed monthly costs are gone from the title, lead, summary, section 2f and the data files. The section now gives a unit-free ratio (pool value needed = 51 times the median validator's own cost).
 - Cohorts are presented by first-reward epoch (launch cohort and later cohorts); the name-group comparison moved out of the lead and summary into section 2c as a secondary cut.
@@ -286,7 +286,7 @@ Gemini review (December 3, 2026, given the full text): applied the following.
 
 Not adopted: dropping the resampling range altogether. I kept it, relabelled, because it shows how far the index moves with membership.
 
-ChatGPT review (December 3, 2026, opened the raw README): all six points applied, none rejected.
+Reviewer A (December 3, 2026, opened the raw README): all six points applied, none rejected.
 
 - Stated which stake movements the reward reconstruction reconciles (deposits, slashes, the one exit) and which it cannot (delegation changes, with zero delegated stake observed; other credits, none known).
 - The headline Gini is labelled as covering validators with a reward above zero, in the lead, the summary table and section 2a, beside the all-staked and fixed-set figures.
