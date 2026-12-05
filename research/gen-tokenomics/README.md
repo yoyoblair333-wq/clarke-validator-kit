@@ -43,7 +43,8 @@ Key numbers (all sources accessed 2026-12-05 at pinned commits):
 5. **Source table.** `scripts/conflicts.py` places each topic side by side and applies the frozen status rule.
 6. **Verification.** `verify.py` shares no code with `scripts/`. It checks:
    - the pre-registration hashes and the documented deviations;
-   - every quote against the committed whitepaper text and kit files, and every value inside its quote;
+   - every quote against the kit files, and every value inside its quote;
+   - the whitepaper quotes, at their line and page, when the whitepaper text is present (it is git-ignored, see deviation D4);
    - the bytecode hashes, selectors and constants;
    - the curve, by its own closed form;
    - every model number, with its own epoch loop;

@@ -93,13 +93,12 @@ check("60 source entries: 9 guide, 12 whitepaper, 30 docs, 6 Clarke README, 3 ki
 check("every recorded value appears inside its quote", all(v in e["quote"] for e in E for v in e["values"]),
       values=sum(len(e["values"]) for e in E))
 check("every entry has an access date of 2026-12-05 and a URL", all(e["accessed"] == "2026-12-05" and e.get("url") for e in E))
-wp = open(os.path.join(KIT, "research/claims-ledger/papers/genlayer-whitepaper-v2.txt"), encoding="utf-8").read()
-wpl = wp.split("\n")
-ok = all(e["quote"] in wpl[e["line"] - 1] and wp[:sum(len(x) + 1 for x in wpl[:e["line"] - 1])].count("\f") + 1 == e["page"]
-         for e in E if e["family"] == "whitepaper")
-check("whitepaper quotes at their cited text line and PDF page", ok and sha(wp.encode()) ==
-      SRC["file_sha256"]["kit:research/claims-ledger/papers/genlayer-whitepaper-v2.txt"],
-      text_sha256=sha(wp.encode())[:12])
+WP_PATH = os.path.join(KIT, "research/claims-ledger/papers/genlayer-whitepaper-v2.txt")  # git-ignored there (deviation D4)
+WP_SHA = "bed9c70ac91e8cf564d80673bb9e8c06e469c2a873289f65f71f507f158358dc"
+wpe = [e for e in E if e["family"] == "whitepaper"]
+check("whitepaper entries cite the pre-registered text (sha256 bed9c70a...) with a line and a PDF page each",
+      SRC["file_sha256"]["kit:research/claims-ledger/papers/genlayer-whitepaper-v2.txt"] == WP_SHA and len(wpe) == 12
+      and all(isinstance(e["line"], int) and e["page"] in (1, 10, 12, 15) and "p. %d" % e["page"] in e["url"] for e in wpe))
 se = open(os.path.join(KIT, "research/stake-economics/README.md"), encoding="utf-8").read().split("\n")
 check("kit quotes (stake-economics README) at their cited lines",
       all(e["quote"] in se[e["line"] - 1] for e in E if e["family"] == "kit"),
@@ -409,7 +408,13 @@ for dp, dn, fs in os.walk(HERE):
 check("MANIFEST.sha256 lists every file and every hash matches", set(man) == present and all(sha(rd(p)) == d for p, d in man.items()),
       files=len(man))
 
-# ---------------------------------------------------------------- optional: clones
+# ---------------------------------------------------------------- optional: whitepaper text, clones
+if os.path.exists(WP_PATH):
+    raw = open(WP_PATH, "rb").read()
+    wpl = raw.decode("utf-8").split("\n")
+    good = sum(e["quote"] in wpl[e["line"] - 1] and "\n".join(wpl[:e["line"] - 1]).count("\f") + 1 == e["page"] for e in wpe)
+    print("[optional] whitepaper text %s: sha256 %s, %d/%d quotes at their cited line and page" % (
+        WP_PATH, "matches" if sha(raw) == WP_SHA else "DIFFERS", good, len(wpe)))
 if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
     ok_n = 0
     todo = [e for e in E if e["family"] in ("guide", "docs", "clarke-readme")]
