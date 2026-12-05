@@ -17,6 +17,7 @@
 #   COURSE_GENVM_BIN  check this GenVM binary's interpreter instead of the installed one
 #   COURSE_ROOT       prefix every host path with this folder (a fake host for the tests)
 #   COURSE_DOCTOR     run this program instead of the kit's glv-doctor
+#   COURSE_RETRY_SLEEP  seconds between chain-read retries, times the try number (default 10)
 
 set -u
 export LC_ALL=C
@@ -261,7 +262,11 @@ module1() {
   local saved
   saved="$(read_small "$ROOT/root/.gl-validator" | tr -d '[:space:]')"
   if [ -z "$saved" ]; then
-    res FAIL "/root/.gl-validator is missing (the phone monitor reads the validator address from it)" "install.sh writes it; or: echo <VALIDATOR_WALLET> > /root/.gl-validator"
+    if [ -f "$ROOT/root/gl-monitor.sh" ] && ! grep -q 'gl-validator' "$ROOT/root/gl-monitor.sh" 2>/dev/null; then
+      res WARN "/root/.gl-validator is missing; your phone monitor predates the kit and does not read it" "Optional: echo <VALIDATOR_WALLET> > /root/.gl-validator, so the kit's gameday and chaos tools find your validator."
+    else
+      res FAIL "/root/.gl-validator is missing (the phone monitor reads the validator address from it)" "install.sh writes it; or: echo <VALIDATOR_WALLET> > /root/.gl-validator"
+    fi
   elif [ "$(lower "$saved")" = "$(lower "$V")" ]; then
     res PASS "/root/.gl-validator matches config.yaml"
   else
@@ -376,23 +381,37 @@ module4() {
   fi
   TMP_HOME="$(mktemp -d)" || { res SKIP "could not make a temporary folder for the CLI"; end_module 4; return; }
   local out tsv
-  out="$(HOME="$TMP_HOME" timeout 90 genlayer staking validator-info "$V" --network "$NET" --json 2>/dev/null)"
-  if ! tsv="$(printf '%s' "$out" | python3 -c '
+  local try errf="$TMP_HOME/stderr" errline=""
+  for try in 1 2 3; do
+    out="$(HOME="$TMP_HOME" timeout 90 genlayer staking validator-info "$V" --network "$NET" --json 2>"$errf")"
+    tsv="$(printf '%s' "$out" | python3 -c '
 import json, re, sys
 text = sys.stdin.read()
-start = text.find("{")
-if start < 0:
-    sys.exit(3)
-try:
-    d = json.loads(text[start:])
-except ValueError:
+dec = json.JSONDecoder()
+d = None
+i = text.find("{")
+while i != -1:
+    try:
+        obj, _ = dec.raw_decode(text, i)
+    except ValueError:
+        obj = None
+    if isinstance(obj, dict) and ("validator" in obj or "vStake" in obj):
+        d = obj
+        break
+    i = text.find("{", i + 1)
+if d is None:
     sys.exit(3)
 m = re.search(r"[0-9][0-9,]*(\.[0-9]+)?", str(d.get("vStake", "")))
 stake = m.group(0).replace(",", "") if m else ""
 print("\x1f".join([str(d.get("validator", "")), str(d.get("owner", "")), str(d.get("operator", "")),
                    stake, str(d.get("banned", ""))]))
-')" || [ -z "$tsv" ]; then
-    res FAIL "genlayer staking validator-info did not return your validator" "Check the address with: genlayer staking validator-info <VALIDATOR_WALLET> --network $NET"
+')" && [ -n "$tsv" ] && break
+    tsv=""
+    [ "$try" -lt 3 ] && sleep $((try * ${COURSE_RETRY_SLEEP:-10}))
+  done
+  if [ -z "$tsv" ]; then
+    errline="$(grep -v '^[[:space:]]*$' "$errf" 2>/dev/null | tail -1 | cut -c1-160)"
+    res FAIL "genlayer staking validator-info did not return your validator after 3 tries${errline:+ (last error: $errline)}" "Check the address with: genlayer staking validator-info <VALIDATOR_WALLET> --network $NET; a busy public RPC can also cause this, so run the check again in a minute."
     end_module 4; return
   fi
   local cv co cop cst cban

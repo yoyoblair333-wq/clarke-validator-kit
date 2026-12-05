@@ -34,7 +34,7 @@ SECRET = "THIS-SECRET-VALUE-MUST-NEVER-BE-PRINTED"
 
 REAL_TOOLS = ("bash", "sh", "env", "python3", "grep", "sed", "awk", "head", "tr", "sort", "wc",
               "readlink", "dirname", "basename", "stat", "find", "mktemp", "rm", "timeout", "id",
-              "cat")
+              "cat", "sleep", "tail", "cut")
 
 SYSTEM_PATH = "/usr/local/bin:/usr/bin:/bin"   # real tools come from the system folders first
 
@@ -163,6 +163,14 @@ sys.exit(2 if any(c["status"] == "fail" for c in checks) else 0)
 if args[:2] == ["staking", "validator-info"] and "--json" in args:
     if STATE["chain"] is None:
         sys.stderr.write("Failed to get validator info\n"); sys.exit(1)
+    flaky = STATE.get("chain_flaky", 0)
+    if flaky:
+        cnt = os.path.join(os.environ["COURSE_ROOT"], "..", "chain-tries")
+        n = int(open(cnt).read()) if os.path.exists(cnt) else 0
+        open(cnt, "w").write(str(n + 1))
+        if n < flaky:
+            sys.stderr.write("RPC error: rate limited\n"); sys.exit(1)
+    sys.stdout.write(STATE.get("chain_preamble", ""))
     print(json.dumps(STATE["chain"], indent=2)); sys.exit(0)
 sys.stderr.write("fake genlayer: unsupported %r\n" % args); sys.exit(1)
 ''',
@@ -224,7 +232,10 @@ class Host:
         if s["node_keystore"]:
             self._w(g + "/%s/data/node/keystore/operator.json" % VER, SECRET, 0o600)
         self._w(g + "/node.env", "OPENROUTERKEY=%s\n" % SECRET, 0o600)
-        self._w("root/.gl-validator", VALIDATOR + "\n")
+        if s.get("gl_validator_file", True):
+            self._w("root/.gl-validator", VALIDATOR + "\n")
+        if s.get("monitor_script") is not None:
+            self._w("root/gl-monitor.sh", s["monitor_script"], 0o700)
         ks = os.path.join(self.root, "root/.genlayer/keystores")
         self._w("root/.genlayer/keystores/operator.json", SECRET, 0o600)
         if s["owner_keystore"]:
@@ -272,7 +283,7 @@ class Host:
     def run(self, *args, env=None):
         e = {"PATH": self.fakebin + ":" + self.toolbin, "COURSE_ROOT": self.root,
              "COURSE_DOCTOR": os.path.join(self.fakebin, "glv-doctor"), "HOME": "/nonexistent-home",
-             "TMPDIR": os.path.join(self.base, "tmp")}
+             "TMPDIR": os.path.join(self.base, "tmp"), "COURSE_RETRY_SLEEP": "0"}
         os.makedirs(e["TMPDIR"], exist_ok=True)
         e.update(env or {})
         p = subprocess.run([os.path.join(self.toolbin, "bash"), SCRIPT] + list(args), env=e,

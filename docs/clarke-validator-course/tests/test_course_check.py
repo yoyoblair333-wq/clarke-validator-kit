@@ -171,6 +171,38 @@ class Checks(Base):
         s["chain"]["banned"] = "7"
         self.assertEqual(fh.verdicts(self.check(self.host(s), "--module", "4").stdout), {4: "FAIL"})
 
+    def test_flaky_chain_read_is_retried(self):
+        s = fh.full_state()
+        s["chain_flaky"] = 2
+        p = self.check(self.host(s), "--module", "4")
+        self.assertEqual(fh.verdicts(p.stdout), {4: "PASS"})
+
+    def test_chain_read_failing_three_times_fails_with_the_error(self):
+        s = fh.full_state()
+        s["chain_flaky"] = 3
+        p = self.check(self.host(s), "--module", "4")
+        self.assertIn("after 3 tries (last error: RPC error: rate limited)", p.stdout)
+        self.assertEqual(fh.verdicts(p.stdout), {4: "FAIL"})
+
+    def test_text_before_the_json_is_skipped(self):
+        s = fh.full_state()
+        s["chain_preamble"] = "Fetching validator info {network: testnet-clarke}\n"
+        self.assertEqual(fh.verdicts(self.check(self.host(s), "--module", "4").stdout), {4: "PASS"})
+
+    def test_pre_kit_monitor_without_saved_address_is_a_warning(self):
+        s = fh.full_state()
+        s["gl_validator_file"] = False
+        s["monitor_script"] = "#!/bin/bash\nV=0x%s\n" % ("c" * 40)
+        p = self.check(self.host(s), "--module", "1")
+        self.assertIn("[WARN] /root/.gl-validator is missing; your phone monitor predates the kit", p.stdout)
+        self.assertEqual(fh.verdicts(p.stdout), {1: "PASS"})
+
+    def test_kit_monitor_without_saved_address_fails(self):
+        s = fh.full_state()
+        s["gl_validator_file"] = False
+        s["monitor_script"] = "#!/bin/bash\nV=$(cat /root/.gl-validator)\n"
+        self.assertEqual(fh.verdicts(self.check(self.host(s), "--module", "1").stdout), {1: "FAIL"})
+
     def test_old_cli_fails(self):
         s = fh.full_state()
         s["cli_version"] = "0.39.9"
