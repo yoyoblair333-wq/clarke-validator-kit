@@ -1,0 +1,91 @@
+TLC2 Version 2026.12.03.193208 (rev: 5073dc5)
+Running breadth-first search Model-Checking with fp 22 and seed 2471713081628354014 with 2 workers on 2 cores with 1820MB heap and 64MB offheap memory [pid: 8843] (Linux 6.18.44-fc-v1252 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <study dir>/model/SlotSeed.tla
+Parsing file /tmp/tlc-5476514096591836037/Naturals.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5476514096591836037/Integers.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-5476514096591836037/FiniteSets.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5476514096591836037/_JsonTrace.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file /tmp/tlc-5476514096591836037/Sequences.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5476514096591836037/TLC.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5476514096591836037/TLCExt.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-5476514096591836037/Json.tla (jar:file:<tla2tools dir>/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module SlotSeed
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module SlotSeed
+Starting... (2026-12-05 09:43:25)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Finished computing initial states: 288 distinct states generated at 2026-12-05 09:43:26.
+Error: Invariant P3 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ holder = 0
+/\ val = <<0, 0>>
+/\ rv = <<-1, -1>>
+/\ acted = <<"pending", "pending">>
+/\ nclose = 0
+/\ phase = "reg"
+/\ nsyb = 0
+/\ adv = {2}
+
+State 2: <Close line 66, col 10 to line 69, col 59 of module SlotSeed>
+/\ holder = 0
+/\ val = <<0, 0>>
+/\ rv = <<-1, -1>>
+/\ acted = <<"pending", "pending">>
+/\ nclose = 0
+/\ phase = "reveal"
+/\ nsyb = 0
+/\ adv = {2}
+
+State 3: <Reveal(1) line 71, col 14 to line 75, col 67 of module SlotSeed>
+/\ holder = 0
+/\ val = <<0, 0>>
+/\ rv = <<0, -1>>
+/\ acted = <<"rev", "pending">>
+/\ nclose = 0
+/\ phase = "reveal"
+/\ nsyb = 0
+/\ adv = {2}
+
+State 4: <Withhold(2) line 77, col 16 to line 81, col 73 of module SlotSeed>
+/\ holder = 0
+/\ val = <<0, 0>>
+/\ rv = <<0, -1>>
+/\ acted = <<"rev", "wh">>
+/\ nclose = 0
+/\ phase = "reveal"
+/\ nsyb = 0
+/\ adv = {2}
+
+State 5: <Draw line 92, col 9 to line 96, col 58 of module SlotSeed>
+/\ holder = 1
+/\ val = <<0, 0>>
+/\ rv = <<0, -1>>
+/\ acted = <<"rev", "wh">>
+/\ nclose = 0
+/\ phase = "drawn"
+/\ nsyb = 0
+/\ adv = {2}
+
+"CounterExample written: <study dir>/data/tlc/B03.v1.trace.json"
+6050 states generated, 5186 distinct states found, 3742 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-12-05 09:43:26)
