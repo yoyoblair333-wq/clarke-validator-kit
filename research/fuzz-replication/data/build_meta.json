@@ -1,0 +1,21 @@
+{
+  "genvm_manager_commit": "81ffbf09c33744cd95134f830efe23b7a4cbf790",
+  "genvm_executor_commit": "15d0f1c92c65f7791665fe0dfad1f363b87a9457",
+  "thirdparty_wasmtime_base": "0a4c15b6890cc1aaa28d97e1a560b2dbd21dbd6d",
+  "thirdparty_wasmtime_patches": 5,
+  "thirdparty_wasm_tools_base": "371167389828d984aea88320ba7effa9143c7fa7",
+  "thirdparty_wasm_tools_patches": 1,
+  "cargo_afl_executor_sdk": "0.15.24",
+  "cargo_afl_manager": "0.18.2",
+  "afl_runtime_executor_sdk": "0.15.18",
+  "afl_runtime_manager": "0.18.0",
+  "rustc": "1.97.0",
+  "host_target": "x86_64-unknown-linux-gnu",
+  "cores": 2,
+  "afl_env": ["AFL_AUTORESUME=1","AFL_BENCH_UNTIL_CRASH=1","AFL_FUZZER_LOOPCOUNT=20","AFL_NO_CFG_FUZZING=1","AFL_NO_FASTRESUME=1","AFL_NO_WARN_INSTABILITY=1","AFL_TRY_AFFINITY=1","AFL_NO_STARTUP_CALIBRATION=1"],
+  "afl_env_sandbox_accommodations": ["AFL_SKIP_CPUFREQ=1","AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1","CARGO_BUILD_JOBS=1"],
+  "fuzz_command": "cargo-afl afl fuzz -c - -t 5000+ -S main -i <seeds> -o <out> -V <seconds> <binary>",
+  "baseline_seconds": 30,
+  "long_seconds": 3600,
+  "studionet_transactions": 0
+}

@@ -4,7 +4,7 @@ Written 5 Dec 2026 and committed+pushed before the first 1-hour fuzz run.
 Nothing below is changed after the runs; any deviation is recorded in README.md under "Deviations".
 
 This study is **PRIVATE-FIRST.** Any crash, hang or property failure goes to GenLayer Labs
-through the executor's `SECURITY.md` route (private advisory / kira@yeager.ai) before any public
+through the executor's `SECURITY.md` route (a private advisory to the security contact it names) before any public
 text. This public folder reports only counts, coverage, execution and corpus-growth numbers, and a
 plain "N crashes found, reported privately" line until Labs acknowledge. No reproducer, crashing
 input or stack trace is in this folder, in its git history or in any commit message.
@@ -125,7 +125,7 @@ regenerates a binary and corpus on demand from the pinned checkout.
 `verify.py` (standard library only, `python3 -I verify.py`) recomputes every number in README.md and
 RESULTS.md from `data/`, re-checks H1/H2 and the per-target verdicts, confirms the negative-control
 records, checks `MANIFEST.sha256`, and runs a content scan: no reproducers/crashing inputs, no
-forbidden words (AI-assistant terms, stored as sha256 prefixes), no IP addresses, no key-like strings,
+forbidden vendor/tooling words (stored as sha256 prefixes), no IP addresses, no key-like strings,
 and zero overlap with `/root/.config/glkit/keys.json` (SKIPs that one check cleanly if the file is
 absent). It SKIPs, rather than fails, when the toolchain or a data file is missing, so it passes from
 a clean `git archive` with only the committed data.

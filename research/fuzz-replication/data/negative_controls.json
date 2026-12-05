@@ -1,0 +1,24 @@
+{
+  "NC1_planted_assertion": {
+    "description": "Copy of leader-result harness with one extra always-false assertion on a planted seed, built as fuzz-leader-result-raw-negctl; a 30-second run must surface it.",
+    "harness": "leader-result-raw-negctl",
+    "planted_seed_bytes_len": 18,
+    "run_seconds": 30,
+    "saved_crashes": 1,
+    "crash_signal": 6,
+    "result": "PASS",
+    "note": "Crash input kept in the private workspace only."
+  },
+  "NC2_deterministic_replay": {
+    "description": "The reported crash must reproduce 3 of 3 via afl showmap (afl.py replay command).",
+    "replay_command": "AFL_PRELOAD=<preload> cargo-afl afl showmap -o /dev/null -- <bin> < <input>",
+    "replays": 3,
+    "crash_exit_each": 2,
+    "reproduced": 3,
+    "result": "PASS"
+  },
+  "NC3_same_seeds": {
+    "description": "The 30s and 1h runs of each target start from byte-identical seed sets; the per-target seed_sha256 in <name>.json is used for both runs by construction (one staged seeds dir feeds both).",
+    "result": "PASS_BY_CONSTRUCTION"
+  }
+}
