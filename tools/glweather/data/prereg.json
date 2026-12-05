@@ -1,0 +1,55 @@
+{
+ "study": "tools/glweather",
+ "title": "LLM provider weather for GenLayer: timeouts, early-quorum cancellations and dissent over time, with an anomaly detector and an incident correlator",
+ "registered_at_utc": "2026-12-05T00:45:00Z",
+ "registered_before": "Any timeline, detector output, permutation result or incident overlap was computed. At registration the author had read the receipts-atlas README and summary.json (so the 13 cluster rounds, 1.34 expected, router OR 2.08 and claude-sonnet OR 13.2 were known as published numbers), the atlas CSV column names, and the status-page fetch results listed in data/status/ (which incidents exist on which pages). The times of the 13 cluster rounds and the timeline of timeouts had NOT been looked at.",
+ "inputs": {
+  "atlas": "research/receipts-atlas/data/atlas_{tx,rounds,seats}.csv.gz at kit commit 8fded9a (the atlas's own pinned input commit), read-only; SHA-256 recorded in MANIFEST.json",
+  "status_histories": "data/status/*.json, fetched 2026-12-05 with dates; second fetch by a different route where one was reachable",
+  "studionet_refresh": "data/studionet/*.jsonl written by `python -m glweather refresh` (not used for C1 to C3, which are pinned to the atlas)"
+ },
+ "unit_and_time": {
+  "seat_set": "validator seats with an address and a vote (role == validator), exactly as the atlas's vseats",
+  "cluster_round": "a round (hash + round_idx) with >= 2 seats whose vote is timeout; the atlas reports 13",
+  "seat_time": "the round's pending_ts if present, else the transaction's created_ts; seats with neither are excluded from the timeline (they still count in C3); a cluster round with no time counts as MISSED in C1",
+  "bin": "15 minutes, aligned to the UTC hour"
+ },
+ "detector": {
+  "streams": "primary: all timed validator seats, event = timeout. Secondary (descriptive only, same method): each model family, each gateway (llm-router, openrouter); events timeout, idle (cancelled at early quorum), disagree",
+  "expected": "E_b = sum over seats in bin b of that validator's own all-day event rate (the conditional mean under the within-validator permutation null)",
+  "cusum": "Poisson CUSUM tuned to a doubling of the rate: S_b = max(0, S_(b-1) + O_b*ln(2) - E_b); a bin is in alarm when S_b >= h_c",
+  "scan": "Poisson scan over every window of 1 to 8 consecutive bins: LLR = O*ln(O/E) + (N-O)*ln((N-O)/(N-E)) when O > E, else 0 (N, total events in the stream, is fixed); every window with LLR >= h_s is in alarm",
+  "combined": "a bin is flagged if it is in a CUSUM alarm or inside any scan window in alarm; contiguous flagged bins form one detected cluster (episode)",
+  "calibration": "h_c and h_s are the 97.5th percentiles of max_b S_b and max LLR over 500 within-validator permutations (seed 101) of the primary stream; Bonferroni over the two detectors gives a family-wise alarm rate <= 5% by construction on the calibration set",
+  "permutation": "each validator's event flags are shuffled across the timed seats it held (keeps every validator's rate and every round's seating), as in the atlas's clustering test"
+ },
+ "claims": {
+  "C1": {
+   "statement": "The detector flags >= 80% of the atlas's 13 cluster rounds, with false alarms <= 5% on within-validator permuted data",
+   "detected_rule": "a cluster round is detected if its bin is flagged on the primary stream",
+   "false_alarm_rule": "share of 500 FRESH permutations (seed 202, not the calibration set) in which the primary stream has any flagged bin",
+   "pass": "detected / 13 >= 0.80 AND false-alarm share <= 0.05; both numbers reported with Wilson 95% intervals whatever the outcome"
+  },
+  "C2": {
+   "statement": "Share of detected clusters within +/-15 min of a published provider incident",
+   "rule": "a detected cluster overlaps if [first bin start, last bin end] intersects [incident start - 15 min, incident end + 15 min] for any incident in data/status/ from any reachable provider page; also reported for matched-maker incidents only",
+   "decision": "if the share is < 25%, the clusters are attributed to the GenLayer side (router / gateway / node), and the README says so, together with the coverage gap (pages that could not be read)",
+   "reported_with": "n detected clusters, k overlapping, Wilson 95% interval, list of pages reachable / unreachable"
+  },
+  "C3": {
+   "statement": "The dashboard reproduces the atlas's router cancellation OR 2.08 and claude-sonnet-5.5 timeout OR 13.2 exactly from the atlas's raw-receipt-derived seat table",
+   "rule": "glweather's own Mantel-Haenszel code, stratified by round, on the atlas seat table; exact means: identical 2x2 margins (router 1288/2891 vs 353/1362; claude-sonnet 52/1215 vs 12/2942) and the odds ratio equal to summary.json at 6 significant digits (2.0832, 13.2)",
+   "cross_check": "the atlas's verify.py, run from a scratch copy so the atlas folder is not written to, must report PASS for the router and claude-sonnet checks"
+  }
+ },
+ "controls": {
+  "permuted_timeouts": "C1 false-alarm rate (above), plus detection on each permuted replicate reported as the null distribution of 'cluster rounds flagged'",
+  "quiet_period_baseline": "observed / expected timeouts in unflagged bins (should be near or below 1) against flagged bins; also the same ratio for the first two hours of the day as a fixed quiet window chosen before looking",
+  "second_fetch": "every status page that could be read is read a second time by a different URL (JSON vs RSS/Atom) and the two incident lists for the study window compared"
+ },
+ "no_overclaim_rules": [
+  "Absence of a published incident is not evidence that a provider had no problem; C2 attribution is labelled as 'not explained by any published incident on the pages that could be read'.",
+  "One UTC day of studionet only; no claim about Bradbury, Clarke or other days.",
+  "Secondary streams are descriptive; no p-values are claimed for them beyond the calibrated alarm."
+ ]
+}
