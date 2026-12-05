@@ -1,0 +1,80 @@
+{
+  "study": "finite-population-bounds",
+  "title": "How tight are Part 2's finite-population guarantees on GenLayer's real stake?",
+  "frozen": "2026-12-05, committed before any computation code exists",
+  "sources": {
+    "paper": "papers/part-2-adaptive-economic-disambiguation.pdf, genlayerlabs/research @ 9ffae92cf4d102a8527a074eafbbd830af2ea721, sha256 05650b5890d6b0394f99331728b9e28d1dbc9f73c33fe70490c7a08a69198a6b",
+    "paper_places": ["sec 2.4 eq (5) p.3", "Theorem C.2 p.14", "Theorem C.4 p.15", "Theorem C.6 p.16", "Remark C.7 p.16"],
+    "stake_snapshot": "data/inputs/validators_block811932.csv = research/quantum-exposure/data/validators.csv, chain 4221 block 811,932 (2026-12-04 00:21 UTC), sha256 73496ca843a179718d64b5547309fbe0c60e2606855af10cb0d20deed1013ef5",
+    "stake_snapshot_crosscheck": "research/jury-fairness/data/summary.json stake_table: 48 Bradbury validators, total 9,376,822 GEN, min 53,481, median 156,281, max 453,936 (the snapshot gives 48 / 9,376,830 / 53,481 / 156,281 / 453,936)",
+    "clarke_rpc": "not used: no network access from this build. The most recent stake snapshot already in the kit is used instead."
+  },
+  "weight": "w_i = (0.6*self_i + 0.4*delegated_i)^0.5 (documented selection weight, alpha=0.6, beta=0.5)",
+  "pools": {
+    "CG": {"role": "primary", "desc": "Clarke genesis, idealised: N=42 equal weights (42 airdrops of 42,000 GEN). Uniform design; Theorem C.4 applies exactly; Theorem C.6 does not apply (alpha=1).", "N": 42},
+    "CS": {"role": "primary", "desc": "Clarke snapshot: validators in the snapshot with network=clarke and self+delegated >= 42,000 GEN (the documented minimum). Clarke is in epoch 0 and no validator is selectable yet, so this eligibility rule is an assumption.", "N_expected": 33},
+    "BR": {"role": "primary", "desc": "Bradbury: validators in the snapshot with network=bradbury and selectable=1.", "N_expected": 48},
+    "CA": {"role": "secondary", "desc": "Clarke all-registered sensitivity: all 49 Clarke validators, including 16 below the minimum stake.", "N_expected": 49}
+  },
+  "validator_order": "weight ascending, ties by validator_wallet (lowercase hex) ascending; CG uses index 0..41",
+  "panel_sizes": {
+    "primary": "ladder sizes {5,7,11,13,23,25,47} with n < N",
+    "secondary_curves": "every odd n with 3 <= n < N (figures and sizing penalty only; not scored)"
+  },
+  "profiles": {
+    "means": [0.60, 0.70, 0.80],
+    "mean_definition": "unweighted mean of p_i over the pool, exactly pbar",
+    "HOM": "p_i = pbar",
+    "TWO-A": "k = floor(N/4) validators with the SMALLEST weights at 0.45; the rest at p_H = (N*pbar - 0.45k)/(N-k)",
+    "TWO-D": "same, but the k LARGEST weights are at 0.45",
+    "LIN-A": "p_i = pbar + 0.15*(2 r_i/(N-1) - 1), r_i = rank 0..N-1 in validator_order (largest weight most accurate)",
+    "LIN-D": "same with r_i reversed (largest weight least accurate)"
+  },
+  "error_event": "strict majority wrong: S_C <= (n-1)/2 where S_C is the number of ballots agreeing with D_inf (the agree side, since pbar > 1/2); ballots independent Bernoulli(p_i) given the committee",
+  "designs": {
+    "uniform": "uniform size-n subset without replacement (pool CG)",
+    "successive_ppswor": "successive sampling proportional to w_i without replacement (pools CS, BR, CA), the law of Theorem C.6 / Remark B.1"
+  },
+  "bounds": {
+    "C4opt": "inf over 0<t<gamma of exp(-2n(gamma-t)^2) + exp(-2n t^2/(1-(n-1)/N)), gamma = pbar - 1/2. A theorem on CG only; on CS/BR/CA reported as a labelled uniform reference, not a theorem for that design.",
+    "C4coarse": "2 exp(-n gamma^2/2)",
+    "C6opt": "alpha = min w/max w, Delta = max p - min p, gamma_w = (1/n) sum_i pi_i(n) p_i - 1/2 with exact inclusion probabilities, v = min{4 Delta^2 n, (1+4alpha^2)/(alpha(1-alpha)) Delta^2 N ((N-n)/N)^alpha}; inf over 0<t<gamma_w of exp(-n^2 t^2/(2v)) + exp(-2n(gamma_w-t)^2); if Delta = 0, exp(-2n gamma_w^2). Applies when alpha < 1 and gamma_w > 0 (CS, BR, CA).",
+    "NU": "this study's near-uniform transfer (not in Part 2): alpha^(-n) * C4opt, valid for successive PPSWOR because each ordered draw's likelihood ratio to the uniform design is at most 1/alpha per step. Applies to CS, BR, CA.",
+    "reporting": "reported bound = min(1, raw); ratio R = reported/exact, R_raw = raw/exact; informative = reported < 0.5",
+    "t_optimisation": "dense grid of 20,001 interior points then golden-section refinement around the best grid point"
+  },
+  "exact_method": {
+    "uniform": "generating-function DP over validators, states (committee size, agree count), divided by C(N,n); float64 in the main code, exact rationals (fractions) in verify.py",
+    "ppswor": "exponential-clock representation: P(error) = integral over t>0 of the density that the n-th arrival occurs at t with the error event, computed by a DP over validators with states (size, agree count capped at m+1, marker for the arriving validator); Gauss-Legendre quadrature after mapping t to [0,1]; converged when K and 2K nodes agree to 1e-12 absolute and 1e-9 relative. Inclusion probabilities pi_i(n) by the same representation; check sum_i pi_i(n) = n to 1e-10.",
+    "brute_force_check": "on a 9-validator sub-pool (every 5th BR validator in validator_order plus the largest) and every odd n<=7, exact rational enumeration of all ordered draws must agree with the quadrature to 1e-12"
+  },
+  "monte_carlo": {
+    "draws": 1000000,
+    "seed": 20261205,
+    "method": "per (pool, profile): exponential clocks E_i/w_i give the successive order (uniform for CG); independent ballots U_i < p_i; every n read from the same order (cells correlated across n, each marginally exact)",
+    "interval": "Wilson 95%; Bonferroni interval at family-wise 0.05 over K primary cells"
+  },
+  "gates": {
+    "G0": "Remark C.7 table (N=1543, Delta=1, gamma_w=0.10, n in {95,383,767,1535}, alpha in {0.9,0.5,0.1}, optimised over t, clipped at 1) reproduced to |derived - printed| <= 0.0005 in all 12 cells",
+    "G1": "Monte Carlo vs exact on all primary cells: (i) cells outside the 95% Wilson interval <= the 99th percentile of Binomial(K, 0.05); (ii) no cell outside the Bonferroni interval. Deviation from the backlog wording ('within its 95% interval on every cell'), stated because about 5% of K cells miss a 95% interval by chance.",
+    "G2": "every theorem bound (C4opt and C4coarse on CG; C6opt and NU on CS/BR/CA) >= exact error in every applicable cell. Any violation is minimised and reported neutrally. The C4opt uniform reference on weighted pools is also compared and any cell where it falls below the exact error is reported as a transfer failure, not a theorem failure.",
+    "G3": "brute-force check above passes"
+  },
+  "hypotheses": {
+    "H1": "On CG, C4opt R_raw <= 10 in every cell with n >= 23 (15 profiles x n in {23,25} = 30 cells). Holds iff all 30 cells.",
+    "H2": "On BR, C6opt reported bound >= 1 (vacuous) in every applicable cell with n <= 13. Holds iff all applicable cells; cells with gamma_w <= 0 counted and listed as not applicable."
+  },
+  "score": "share of primary cells in which each bound is informative (reported < 0.5), per pool",
+  "secondary": [
+    "tightness ratio R_raw min / median / max per bound per pool",
+    "sizing penalty: for delta in {0.10, 0.01}, the smallest odd n < N whose exact error <= delta vs the smallest odd n whose bound <= delta (each bound, each pool, each profile)",
+    "uniform-vs-PPSWOR exact error difference on CS (how close Clarke's snapshot is to the uniform design)",
+    "CA sensitivity pool, all of the above"
+  ],
+  "tolerances": {
+    "verify_uniform": "exact rationals vs main code: relative 1e-9",
+    "verify_ppswor": "independent stdlib quadrature (composite Simpson + Richardson on a different substitution) vs main code: relative 1e-7 or absolute 1e-12",
+    "verify_bounds": "relative 1e-9"
+  },
+  "not_reused": "research/parts-2-4-companion (Part 2 Fig. 3 on its 199-validator synthetic population, uniform design) and research/od-by-the-numbers (Appendix A figures) are cited, not imported; no code is shared"
+}
