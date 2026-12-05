@@ -1,0 +1,930 @@
+{
+ "sdk": "genlayer-js",
+ "version": "2.2.0",
+ "label": "js2.2.0",
+ "node": "v22.23.5",
+ "exported": {
+  "transactionsStatusNumberToName": true,
+  "transactionsStatusNameToNumber": true,
+  "isDecidedState": true,
+  "DECIDED_STATES": true,
+  "transactionLifecycleFromStoredStatus": true,
+  "transactionProtocolStatusNumberToName": true,
+  "transactionResultNumberToName": true
+ },
+ "ordinals": {
+  "0": {
+   "numberToName": "UNINITIALIZED",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "Uninitialized",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "uninitialized"
+    }
+   }
+  },
+  "1": {
+   "numberToName": "PENDING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "Pending",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "pending"
+    }
+   }
+  },
+  "2": {
+   "numberToName": "PROPOSING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "Proposing",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "proposing"
+    }
+   }
+  },
+  "3": {
+   "numberToName": "COMMITTING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "Committing",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "committing"
+    }
+   }
+  },
+  "4": {
+   "numberToName": "REVEALING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "Revealing",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "revealing"
+    }
+   }
+  },
+  "5": {
+   "numberToName": "ACCEPTED",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "Accepted",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "accepted"
+    }
+   }
+  },
+  "6": {
+   "numberToName": "UNDETERMINED",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "Undetermined",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "undetermined"
+    }
+   }
+  },
+  "7": {
+   "numberToName": "FINALIZED",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "Finalized",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "finalized"
+    }
+   }
+  },
+  "8": {
+   "numberToName": "CANCELED",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "Canceled",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "canceled"
+    }
+   }
+  },
+  "9": {
+   "numberToName": "APPEAL_REVEALING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "AppealRevealing",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "appeal-revealing"
+    }
+   }
+  },
+  "10": {
+   "numberToName": "APPEAL_COMMITTING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "AppealCommitting",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "appeal-committing"
+    }
+   }
+  },
+  "11": {
+   "numberToName": "VALIDATORS_TIMEOUT",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "ValidatorsTimeout",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "validators-timeout"
+    }
+   }
+  },
+  "12": {
+   "numberToName": "LEADER_TIMEOUT",
+   "isDecidedState": {
+    "ok": true,
+    "value": true
+   },
+   "protocolNumberToName": "LeaderTimeout",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "leader-timeout"
+    }
+   }
+  },
+  "13": {
+   "numberToName": "LEADER_REVEALING",
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": "LeaderRevealing",
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "leader-revealing"
+    }
+   }
+  },
+  "14": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 14"
+   }
+  },
+  "15": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 15"
+   }
+  },
+  "16": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 16"
+   }
+  },
+  "17": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 17"
+   }
+  },
+  "18": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 18"
+   }
+  },
+  "19": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 19"
+   }
+  },
+  "20": {
+   "numberToName": null,
+   "isDecidedState": {
+    "ok": true,
+    "value": false
+   },
+   "protocolNumberToName": null,
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: 20"
+   }
+  }
+ },
+ "names": {
+  "ACCEPTED": {
+   "nameToNumber": "5",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 5
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "accepted"
+    }
+   }
+  },
+  "ACTIVATED": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": 1
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: ACTIVATED"
+   }
+  },
+  "APPEAL_COMMITTING": {
+   "nameToNumber": "10",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 10
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "appeal-committing"
+    }
+   }
+  },
+  "APPEAL_REVEALING": {
+   "nameToNumber": "9",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 9
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "appeal-revealing"
+    }
+   }
+  },
+  "Accepted": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Accepted"
+   }
+  },
+  "AppealCommitting": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: AppealCommitting"
+   }
+  },
+  "AppealRevealing": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: AppealRevealing"
+   }
+  },
+  "CANCELED": {
+   "nameToNumber": "8",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 8
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "canceled"
+    }
+   }
+  },
+  "COMMITTING": {
+   "nameToNumber": "3",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 3
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "committing"
+    }
+   }
+  },
+  "Canceled": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Canceled"
+   }
+  },
+  "Committing": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Committing"
+   }
+  },
+  "FAILED": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: FAILED"
+   }
+  },
+  "FINALIZED": {
+   "nameToNumber": "7",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 7
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "finalized"
+    }
+   }
+  },
+  "Finalized": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Finalized"
+   }
+  },
+  "LEADER_REVEALING": {
+   "nameToNumber": "13",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 13
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "leader-revealing"
+    }
+   }
+  },
+  "LEADER_TIMEOUT": {
+   "nameToNumber": "12",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 12
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "leader-timeout"
+    }
+   }
+  },
+  "LeaderRevealing": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: LeaderRevealing"
+   }
+  },
+  "LeaderTimeout": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: LeaderTimeout"
+   }
+  },
+  "PENDING": {
+   "nameToNumber": "1",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 1
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "pending"
+    }
+   }
+  },
+  "PROPOSING": {
+   "nameToNumber": "2",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 2
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "proposing"
+    }
+   }
+  },
+  "Pending": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Pending"
+   }
+  },
+  "Proposing": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Proposing"
+   }
+  },
+  "READY_TO_FINALIZE": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: READY_TO_FINALIZE"
+   }
+  },
+  "REVEALING": {
+   "nameToNumber": "4",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 4
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "revealing"
+    }
+   }
+  },
+  "Revealing": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Revealing"
+   }
+  },
+  "UNDETERMINED": {
+   "nameToNumber": "6",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 6
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "undetermined"
+    }
+   }
+  },
+  "UNINITIALIZED": {
+   "nameToNumber": "0",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 0
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "processing",
+     "phase": "uninitialized"
+    }
+   }
+  },
+  "Undetermined": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Undetermined"
+   }
+  },
+  "Uninitialized": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: Uninitialized"
+   }
+  },
+  "VALIDATORS_TIMEOUT": {
+   "nameToNumber": "11",
+   "studioPathNumber": {
+    "ok": true,
+    "value": 11
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": true,
+    "value": {
+     "state": "decided",
+     "outcome": "validators-timeout"
+    }
+   }
+  },
+  "ValidatorsTimeout": {
+   "nameToNumber": null,
+   "studioPathNumber": {
+    "ok": true,
+    "value": "NaN"
+   },
+   "isDecidedStateOnName": {
+    "ok": true,
+    "value": false
+   },
+   "lifecycle": {
+    "ok": false,
+    "error": "Unknown stored transaction status: ValidatorsTimeout"
+   }
+  }
+ },
+ "results": {
+  "0": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "1": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "accepted"
+   }
+  },
+  "2": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "3": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "validators-timeout"
+   }
+  },
+  "4": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "5": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "6": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "7": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "AGREE": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "DETERMINISTIC_VIOLATION": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "DISAGREE": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "IDLE": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  },
+  "MAJORITY_AGREE": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "accepted"
+   }
+  },
+  "MAJORITY_DISAGREE": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "MAJORITY_TIMEOUT": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "validators-timeout"
+   }
+  },
+  "NO_MAJORITY": {
+   "ok": true,
+   "value": {
+    "state": "finalized",
+    "outcome": "undetermined"
+   }
+  },
+  "TIMEOUT": {
+   "ok": true,
+   "value": {
+    "state": "finalized"
+   }
+  }
+ }
+}
