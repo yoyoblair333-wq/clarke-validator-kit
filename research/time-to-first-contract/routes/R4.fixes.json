@@ -14,5 +14,21 @@
    },
    "cmd": "sed -i 's/^from gltest import get_contract_factory, default_account$/from gltest import get_contract_factory, get_default_account\\ndefault_account = get_default_account()/' tests/integration/test_football_bets.py && sed -n 7,8p tests/integration/test_football_bets.py"
   }
+ },
+ {
+  "id": "G2",
+  "blocker": "B2",
+  "apply_at": "S08",
+  "op": "insert_before",
+  "why": "the boilerplate's integration tests use the pre-0.29 gltest call style: contract.get_points(args=[]) returns a ContractFunction in genlayer-test 0.29.2 and needs .call(); writes need .transact() (tests/integration/test_football_bets.py:25-28 and every later call). The first assert after deploy fails at line 28. patches/boilerplate-integration-tests.patch adds .call()/.transact()",
+  "step": {
+   "id": "G2",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0
+   },
+   "cmd": "patch -p1 < ${PATCHES}/boilerplate-integration-tests.patch"
+  }
  }
 ]

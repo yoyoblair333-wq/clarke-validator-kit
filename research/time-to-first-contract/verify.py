@@ -14,7 +14,8 @@ What is checked (each prints PASS/FAIL):
   5. Every blocker in results/blockers.json points at a failing attempt whose log contains the quoted excerpt.
   6. Controls: NC1 known-good passes in every run; NC2 is blocked at exactly S03 with nothing after it;
      NC3 (R1 B runs with the proposed template) succeed 3/3.
-  7. Studionet budget: at most 40 transactions sent in total (GenLayer transactions plus reverted sends).
+  7. Studionet budget: at most 40 transactions sent in total (GenLayer transactions plus reverted sends);
+     the docs smoke test (ci/docs_smoke.sh on the patched page) passes.
   8. Negative controls of this script: a tampered log, a wrong expectation and a wrong blocker excerpt must
      each be caught.
 """
@@ -141,7 +142,8 @@ def summarize(allruns):
         if ent.get("void"):
             S["runs"][rid] = {"void": ent["void"], "steps_logged": len(recs)}
             continue
-        user = [r for r in recs if not r["def"].get("harness") and not r["def"].get("operator_repair")]
+        opf = set(ent.get("operator_failures", []))
+        user = [r for r in recs if not r["def"].get("harness") and not r["def"].get("operator_repair") and r["log"] not in opf]
         stages, t, t_write, t_read, first_block, blocked_stage = [], 0.0, None, None, None, None
         failures = []
         for r in user:
@@ -165,6 +167,16 @@ def summarize(allruns):
                 if first_block is None:
                     first_block = {"step": r["step"], "t_s": round(t, 1), "log": r["log"],
                                    "stages_before": list(stages)}
+        glsim_dwr = any(r["step"] == "S08" and "glsim" not in r["cmd"] and r["def"].get("stage") == "glsim_tested"
+                        and re.search(r"test_football_bets_success_win[\s\S]*?tests/integration/test_football_bets\.py:49: ", r["body"])
+                        for r in user)
+        # gltest prints no transaction hashes: infer the reader's test's deploy + write from how far it got
+        gltest_tx = 0
+        for r in user:
+            if r["def"].get("live") and "test_my_contract.py" in r["cmd"]:
+                if re.search(r"test_my_contract\.py::test_full_flow PASSED", r["body"]) or \
+                        re.search(r"tests/integration/test_my_contract\.py:1[3-9]: ", r["body"]):
+                    gltest_tx += 2
         typed = [r for r in user if not r["def"].get("stand_in")]
         live = [c for r in recs for c in r["confirms"] if c.get("status")]
         S["runs"][rid] = {
@@ -178,10 +190,12 @@ def summarize(allruns):
             "genlayer_tx": sorted({c["hash"] for c in live}),
             "genlayer_tx_status": {c["hash"]: [c.get("status"), c.get("exec")] for c in live},
             "prompts_answered": sum(len(r["prompts"]) for r in recs),
+            "glsim_deploy_write_read": glsim_dwr,
+            "gltest_tx_inferred": gltest_tx,
         }
     for R in ("R1", "R2", "R3", "R4"):
         A = [S["runs"][k] for k in S["runs"] if k.startswith(R + "-A") and "void" not in S["runs"][k]]
-        B = [S["runs"][k] for k in sorted(S["runs"]) if k.startswith(R + "-B")]
+        B = [S["runs"][k] for k in sorted(S["runs"]) if k.startswith(R + "-B") and "void" not in S["runs"][k]]
         e = {}
         if A:
             a = A[-1]
@@ -191,17 +205,19 @@ def summarize(allruns):
                       "furthest_with_fixes": a["furthest"], "success_with_fixes": a["success"],
                       "distinct_failing_steps": len({f["step"] for f in a["failures"]}), "fix_steps": a["fix_steps"]}
         if B:
-            ok = [b for b in B if b["success"]] if R != "R4" else [b for b in B if "glsim_tested" in b["stages"] or b["furthest"] == "glsim_up"]
             tw = [b["t_first_write_s"] for b in B if b["t_first_write_s"] is not None]
             tr = [b["t_read_s"] for b in B if b["t_read_s"] is not None]
             tt = [b["t_total_s"] for b in B]
             e["B"] = {"runs": len(B), "success": sum(1 for b in B if b["success"]),
+                      "glsim_deploy_write_read": sum(1 for b in B if b["glsim_deploy_write_read"]),
                       "median_t_first_write_s": round(statistics.median(tw), 1) if tw else None,
                       "median_t_read_s": round(statistics.median(tr), 1) if tr else None,
                       "median_t_total_s": round(statistics.median(tt), 1) if tt else None,
                       "range_t_total_s": [min(tt), max(tt)] if tt else None,
                       "commands_typed": sorted({b["commands_typed"] for b in B}),
                       "furthest": sorted({b["furthest"] for b in B if b["furthest"]})}
+        if "A" in e and os.path.exists(rel("results/blockers.json")):
+            e["A"]["blockers"] = sum(1 for b in load("results/blockers.json") if b["route"] == R and not b["id"].endswith("b"))
         S["routes"][R] = e
     # transactions
     gl = sorted({h for k, v in S["runs"].items() if "void" not in v for h in v["genlayer_tx"]})
@@ -214,8 +230,17 @@ def summarize(allruns):
     rev = []
     for p in sorted(glob.glob(rel("results/evidence/*reverted*.json"))):
         rev += list(json.load(open(p))["evm_tx"].keys())
-    S["tx"] = {"genlayer_tx_routes": len(gl), "genlayer_tx_controls": len(nc1_tx), "reverted_sends": len(set(rev)),
-               "total_sent": len(gl) + len(nc1_tx) + len(set(rev))}
+    inferred = sum(v.get("gltest_tx_inferred", 0) for v in S["runs"].values() if "void" not in v)
+    smoke = rel("logs/P1-docs-smoke/smoke.log")
+    if os.path.exists(smoke):
+        st = open(smoke, encoding="utf-8", errors="replace").read()
+        S["controls"]["P1_docs_smoke"] = {"passed": "test_my_contract.py::test_full_flow PASSED" in st and "### exit=0" in st,
+                                          "lint_ok": "Validation passed" in st,
+                                          "direct_ok": bool(re.search(r"test_my_contract\.py::test_create_and_read PASSED", st))}
+        if "test_my_contract.py::test_full_flow PASSED" in st:
+            inferred += 2
+    S["tx"] = {"genlayer_tx_routes": len(gl), "genlayer_tx_gltest_inferred": inferred, "genlayer_tx_controls": len(nc1_tx),
+               "reverted_sends": len(set(rev)), "total_sent": len(gl) + inferred + len(nc1_tx) + len(set(rev))}
     S["controls"]["NC1"] = {"runs": len(ctl), "passed": sum(1 for r in ctl if r["ok"]),
                             "ids": [r["run_id"] for r in ctl]}
     if "NC2" in allruns:
@@ -239,17 +264,17 @@ def fmt_s(x):
 def table(S):
     names = {"R1": "R1 CLI scaffold (`genlayer new`)", "R2": "R2 Boilerplate Quick Start",
              "R3": "R3 Docs: Development Setup + First Contract", "R4": "R4 GLSim"}
-    rows = ["| Route | As documented: stops at | Time to that stop | Furthest stage, as documented | Failing steps (A run) | With fixes: success (B runs) | Median time to first decided write (B) | Median time to read back (B) | Typed commands (B) |",
+    rows = ["| Route | As documented: stops at | Time to that stop | Furthest stage, as documented | Blockers found (distinct causes) | With fixes: success (B runs) | Median time to first decided write (B) | Median time to read back (B) | Typed commands (B) |",
             "|:--|:--|--:|:--|--:|:--|--:|--:|--:|"]
     for R in ("R1", "R2", "R3", "R4"):
         e = S["routes"].get(R, {})
         A, B = e.get("A", {}), e.get("B", {})
         succ = f"{B['success']} / {B['runs']}" if B else "–"
         if R == "R4" and B:
-            succ = f"GLSim stage only: {B['furthest']}"
+            succ = f"on GLSim: deploy, write, read {B['glsim_deploy_write_read']} / {B['runs']} (Studionet not run)"
         rows.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
             names[R], A.get("first_blocker_step") or "none", fmt_s(A.get("t_to_first_blocker_s")),
-            A.get("furthest_as_documented") or "none", A.get("distinct_failing_steps", "–"), succ,
+            A.get("furthest_as_documented") or "none", A.get("blockers", "–"), succ,
             fmt_s(B.get("median_t_first_write_s")) if B else "–", fmt_s(B.get("median_t_read_s")) if B else "–",
             ", ".join(map(str, B.get("commands_typed", []))) if B else "–"))
     return "\n".join(rows) + "\n"
@@ -282,10 +307,10 @@ def check_sources():
     bad = []
     n = 0
     for R in ("R1", "R2", "R3", "R4"):
-        defs = {s["id"]: s for s in load(f"routes/{R}.json")["steps"]}
+        defs = {s["id"]: dict(s, _fix=False) for s in load(f"routes/{R}.json")["steps"]}
         for fxn in glob.glob(rel(f"routes/{R}.fixes*.json")):
             for f in json.load(open(fxn)):
-                defs[f["step"]["id"]] = f["step"]
+                defs[f["step"]["id"]] = dict(f["step"], _fix=True)
         for s in defs.values():
             m = re.match(r"(\w+):(\d+)$", s.get("source", ""))
             if not m or s["kind"] not in ("sh",):
@@ -294,8 +319,14 @@ def check_sources():
             line = src[m.group(1)].get(int(m.group(2)), "")
             cmd = s["cmd"]
             if s.get("form"):
-                cmd = " ".join(cmd.split()[:2])
-            if cmd not in line:
+                ok = " ".join(cmd.split()[:2]) in line
+            elif s["_fix"]:
+                # a fix cites the documented form it follows: the command's first three words, or the runner pin
+                pin = re.search(r"py-genlayer:[0-9a-z]+", cmd)
+                ok = " ".join(cmd.split()[:3]) in line or (pin is not None and pin.group(0) in line)
+            else:
+                ok = cmd in line
+            if not ok:
                 bad.append((R, s["id"], cmd, line))
         for s in defs.values():
             if s["kind"] == "write_file":
@@ -406,6 +437,9 @@ def main():
     else:
         check("NC3 runs present", False)
     check(f"Studionet budget: {S['tx']['total_sent']} sends <= 40", S["tx"]["total_sent"] <= 40)
+    p1 = c.get("P1_docs_smoke")
+    check("docs smoke test on the patched page: lint, direct test and Studionet test all pass",
+          bool(p1) and p1["passed"] and p1["lint_ok"] and p1["direct_ok"])
     for rid, v in S["runs"].items():
         if "void" in v:
             continue

@@ -1,0 +1,23 @@
+### run=R3-B1 step=F6 attempt=1 kind=sh
+### cmd=sed -i -e 's/^from gltest.clients import get_gl_client$/from gltest.clients import get_gl_client\nfrom gltest import get_default_account\nfrom genlayer_py.types import CalldataAddress/' -e 's/get_data(args=\[contract.address\])/get_data(args=[CalldataAddress(get_default_account().address)])/' tests/integration/test_my_contract.py && cat tests/integration/test_my_contract.py
+### cwd=work/genlayer-project-boilerplate source=fix
+### start=2026-12-05T14:57:35.984Z
+from gltest import get_contract_factory
+from gltest.clients import get_gl_client
+from gltest import get_default_account
+from genlayer_py.types import CalldataAddress
+from gltest.assertions import tx_execution_succeeded
+
+def test_full_flow():
+    factory = get_contract_factory("MyContract")
+    contract = factory.deploy(args=[], fees=get_gl_client().estimate_transaction_fees())
+
+    # Write methods return transaction receipts
+    tx_receipt = contract.set_data(args=["hello"]).transact(fees=get_gl_client().estimate_transaction_fees())
+    assert tx_execution_succeeded(tx_receipt)
+
+    # Read methods return values directly
+    result = contract.get_data(args=[CalldataAddress(get_default_account().address)]).call()
+    assert result == "hello"
+### loadavg start=6.07 end=6.07 cpus=2
+### end=2026-12-05T14:57:36.000Z exit=0 dur_s=0.02

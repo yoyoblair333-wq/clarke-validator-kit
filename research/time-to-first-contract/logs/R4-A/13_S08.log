@@ -1,0 +1,164 @@
+### run=R4-A step=S08 attempt=2 kind=sh
+### cmd=gltest tests/integration/ -v -s
+### cwd=work/genlayer-project-boilerplate source=ts:253
+### start=2026-12-05T14:40:06.172Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R4-A/work/genlayer-project-boilerplate/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R4-A/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: anyio-4.16.0, genlayer-test-0.29.2
+collected 14 items                                                                                                                                                                                     
+
+tests/integration/test_football_bets.py::test_football_bets_success_win FAILED
+tests/integration/test_football_bets.py::test_football_bets_draw_success FAILED
+tests/integration/test_football_bets.py::test_football_bets_unsuccess FAILED
+tests/integration/test_new_features.py::test_run_validator_exists PASSED
+tests/integration/test_new_features.py::test_run_validator_raises_without_captured PASSED
+tests/integration/test_new_features.py::test_run_validator_false_when_mocks_differ PASSED
+tests/integration/test_new_features.py::test_run_validator_true_when_mocks_agree PASSED
+tests/integration/test_new_features.py::test_run_validator_respects_leader_result_override PASSED
+tests/integration/test_new_features.py::test_run_validator_with_football_bets_skips_gracefully XFAIL (strict_eq validator uses spawn_sandbox which is unsupported in direct mode (wasi_mock))
+tests/integration/test_new_features.py::test_mock_web_intercepts_render_screenshot_call PASSED
+tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error FAILED
+tests/integration/test_new_features.py::test_exec_prompt_accepts_raw_image_bytes PASSED
+tests/integration/test_new_features.py::test_web_render_text_mode_works PASSED
+tests/integration/test_new_features.py::test_image_object_structure FAILED
+
+=============================================================================================== FAILURES ===============================================================================================
+____________________________________________________________________________________ test_football_bets_success_win ____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_success_win():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:60: in load_fixture
+    data = fixture()
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @pytest.mark.integration
+    def deploy_contract():
+        factory = get_contract_factory("FootballBets")
+        contract = factory.deploy()
+    
+        contract_all_points_state = contract.get_points(args=[])
+>       assert contract_all_points_state == {}
+E       AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e2e0860>, analyze_method=None, transact_method=None) == {}
+
+tests/integration/test_football_bets.py:28: AssertionError
+___________________________________________________________________________________ test_football_bets_draw_success ____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_draw_success():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:60: in load_fixture
+    data = fixture()
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @pytest.mark.integration
+    def deploy_contract():
+        factory = get_contract_factory("FootballBets")
+        contract = factory.deploy()
+    
+        contract_all_points_state = contract.get_points(args=[])
+>       assert contract_all_points_state == {}
+E       AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e1bd940>, analyze_method=None, transact_method=None) == {}
+
+tests/integration/test_football_bets.py:28: AssertionError
+_____________________________________________________________________________________ test_football_bets_unsuccess _____________________________________________________________________________________
+
+    @pytest.mark.integration
+    def test_football_bets_unsuccess():
+>       contract = load_fixture(deploy_contract)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_football_bets.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/gltest/helpers/fixture_snapshot.py:60: in load_fixture
+    data = fixture()
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @pytest.mark.integration
+    def deploy_contract():
+        factory = get_contract_factory("FootballBets")
+        contract = factory.deploy()
+    
+        contract_all_points_state = contract.get_points(args=[])
+>       assert contract_all_points_state == {}
+E       AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e1bda80>, analyze_method=None, transact_method=None) == {}
+
+tests/integration/test_football_bets.py:28: AssertionError
+_______________________________________________________________________ test_web_render_screenshot_empty_bytes_causes_pil_error ________________________________________________________________________
+
+direct_vm = VMContext(_sender=b'\xdc\x18\xaa=\xb8\xbc\x91\xa6\xe3\x90\xa3^}\x08\x11$o\xf3\xab\x01', _origin=None, _contract_addres...m_mocks_hit=set(), _live_web_handler=None, _live_llm_handler=None, _gl_call_hook=None, _traces=[], _trace_enabled=True)
+direct_deploy = <function direct_deploy.<locals>._deploy at 0x7f5c5dd0c9a0>, visual_contract_path = '/tmp/ttfc/R4-A/tmp/pytest-of-root/pytest-0/test_web_render_screenshot_emp0/VisualContract.py'
+
+    def test_web_render_screenshot_empty_bytes_causes_pil_error(direct_vm, direct_deploy, visual_contract_path):
+        """
+        Document wasi_mock bug: mock_web screenshot handler always returns b"" as
+        image bytes regardless of what body was provided. SDK then calls
+        PIL.Image.open(BytesIO(b"")) which raises PIL.UnidentifiedImageError.
+        This is a bug/limitation in genlayer-test 0.25.0.
+        """
+        direct_vm.mock_web(r".*", {"status": 200, "body": "anything"})
+        direct_vm.mock_llm(r".*", "described")
+        contract = direct_deploy(visual_contract_path)
+    
+        with pytest.raises(Exception) as exc_info:
+            contract.describe_screenshot("https://example.com/page")
+    
+>       assert "cannot identify image file" in str(exc_info.value), (
+            f"Expected PIL UnidentifiedImageError, got: {exc_info.value}"
+        )
+E       AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+E       assert 'cannot identify image file' in "No module named 'PIL'"
+E        +  where "No module named 'PIL'" = str(ModuleNotFoundError("No module named 'PIL'"))
+E        +    where ModuleNotFoundError("No module named 'PIL'") = <ExceptionInfo ModuleNotFoundError("No module named 'PIL'") tblen=8>.value
+
+tests/integration/test_new_features.py:274: AssertionError
+_____________________________________________________________________________________ test_image_object_structure ______________________________________________________________________________________
+
+    def test_image_object_structure():
+        """
+        Confirm that gl.nondet.Image has .raw (bytes) and .pil (PIL.Image.Image) attributes.
+        This test loads the Image class directly from the cached SDK (no contract needed).
+        """
+        import io, sys, importlib.util
+        from pathlib import Path
+>       from PIL import Image as PILImage
+E       ModuleNotFoundError: No module named 'PIL'
+
+tests/integration/test_new_features.py:323: ModuleNotFoundError
+======================================================================================= short test summary info ========================================================================================
+FAILED tests/integration/test_football_bets.py::test_football_bets_success_win - AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e2e0860>, analyze_method=None, transac...
+FAILED tests/integration/test_football_bets.py::test_football_bets_draw_success - AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e1bd940>, analyze_method=None, transac...
+FAILED tests/integration/test_football_bets.py::test_football_bets_unsuccess - AssertionError: assert ContractFunction(method_name='get_points', read_only=True, call_method=<function read_contract_wrapper.<locals>.call_method at 0x7f5c5e1bda80>, analyze_method=None, transac...
+FAILED tests/integration/test_new_features.py::test_web_render_screenshot_empty_bytes_causes_pil_error - AssertionError: Expected PIL UnidentifiedImageError, got: No module named 'PIL'
+FAILED tests/integration/test_new_features.py::test_image_object_structure - ModuleNotFoundError: No module named 'PIL'
+========================================================================== 5 failed, 8 passed, 1 xfailed in 282.33s (0:04:42) ==========================================================================
+### loadavg start=26.96 end=28.64 cpus=2
+### end=2026-12-05T14:44:55.736Z exit=1 dur_s=289.56
