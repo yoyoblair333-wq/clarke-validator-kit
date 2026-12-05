@@ -6,7 +6,7 @@ python3 -I scripts/run_studionet.py [--dry-run]
 2. Loads the study key (role "studio-tests" in ~/.config/glkit/keys.json; created if missing, never printed)
    and writes a gltest.config.yaml into the Studio checkout (outside this repository; deleted at the end).
 3. Funds the study key once with sim_fundAccount through the proxy (counted as 1 transaction).
-4. Runs each test of prereg/studionet_plan.json alone, in order, with the CI gltest flags, sequentially:
+4. Runs each test of prereg/studionet_plan.A3.json (the frozen plan with class-qualified node ids, amendment A3) alone, in order, with the CI gltest flags, sequentially:
    gltest --contracts-dir . --network studionet --rpc-url PROXY --default-wait-retries 140 ID -svv --junitxml ...
    TEST_JSONRPC_URL=PROXY, TEST_WITH_MOCK_LLMS=false. A test is skipped (recorded "not_run_budget") when the
    transactions already sent plus its projected writes would exceed 40.
@@ -21,7 +21,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.environ.get("W71", "/tmp/w71")
-STUDIO = os.environ.get("STUDIO", W + "/src")
+STUDIO = os.environ.get("STUDIO", W + "/genlayer-studio")
 VINTEG = os.environ.get("VINTEG", W + "/venv-integ")
 KEYS = os.environ.get("GLKIT_KEYS") or os.path.expanduser("~/.config/glkit/keys.json")
 ROLE = "studio-tests"
@@ -58,12 +58,12 @@ def stats():
 
 def main():
     dry = "--dry-run" in sys.argv
-    plan = json.load(open(os.path.join(HERE, "prereg", "studionet_plan.json")))
-    os.makedirs(OUT, exist_ok=True)
+    plan = json.load(open(os.path.join(HERE, "prereg", "studionet_plan.A3.json")))
     if dry:
         for t in plan["tests"]:
             print(t["projected_writes"], t["id"])
         return
+    os.makedirs(OUT, exist_ok=True)
     proxy = subprocess.Popen([sys.executable, "-I", os.path.join(HERE, "scripts", "txproxy.py"), "--upstream", UPSTREAM,
                               "--port", str(PORT), "--log", os.path.join(OUT, "proxy.jsonl"), "--tx-cap", str(CAP)])
     cfg = os.path.join(STUDIO, "gltest.config.yaml")

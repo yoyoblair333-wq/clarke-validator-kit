@@ -1,0 +1,61 @@
+ tests/unit/test_types.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.0.2, pluggy-1.7.0
+rootdir: /tmp/w71/genlayer-studio/tests/unit
+configfile: pytest.ini
+plugins: typeguard-4.4.4, xdist-3.8.0, asyncio-1.3.0, anyio-4.16.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+tests/unit/test_types.py F                                               [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_validator_to_dict ____________________________
+
+    def test_validator_to_dict():
+        validator = Validator(
+            address="0x1234",
+            stake=100,
+            llmprovider=LLMProvider(
+                provider="provider",
+                model="model",
+                config={"config": "config"},
+                plugin="plugin",
+                plugin_config={"plugin_config": "plugin_config"},
+            ),
+        )
+    
+        result = validator.to_dict()
+    
+>       assert result == {
+            "address": "0x1234",
+            "stake": 101,
+            "provider": "provider",
+            "model": "model",
+            "config": {"config": "config"},
+            "plugin": "plugin",
+            "plugin_config": {"plugin_config": "plugin_config"},
+            "private_key": None,
+            "fallback_validator": None,
+        }
+E       AssertionError: assert {'address': '... 'model', ...} == {'address': '... 'model', ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'stake': 100} != {'stake': 101}
+E         Use -v to get more diff
+
+tests/unit/test_types.py:19: AssertionError
+=============================== warnings summary ===============================
+../venv-unit/lib/python3.12/site-packages/_pytest/config/__init__.py:1428
+  /tmp/w71/venv-unit/lib/python3.12/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: timeout
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <folder>/data/negative_controls/nc1_broken.xml -
+=========================== short test summary info ============================
+FAILED tests/unit/test_types.py::test_validator_to_dict - AssertionError: ass...
+========================= 1 failed, 1 warning in 0.38s =========================
+exit 1

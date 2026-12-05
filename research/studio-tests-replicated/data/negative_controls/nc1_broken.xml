@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.376" timestamp="2026-12-05T12:26:20.353594-08:00" hostname="vm"><testcase classname="test_types" name="test_validator_to_dict" time="0.001"><failure message="AssertionError: assert {'address': '... 'model', ...} == {'address': '... 'model', ...}&#10;  &#10;  Omitting 8 identical items, use -vv to show&#10;  Differing items:&#10;  {'stake': 100} != {'stake': 101}&#10;  Use -v to get more diff">def test_validator_to_dict():
+        validator = Validator(
+            address="0x1234",
+            stake=100,
+            llmprovider=LLMProvider(
+                provider="provider",
+                model="model",
+                config={"config": "config"},
+                plugin="plugin",
+                plugin_config={"plugin_config": "plugin_config"},
+            ),
+        )
+    
+        result = validator.to_dict()
+    
+&gt;       assert result == {
+            "address": "0x1234",
+            "stake": 101,
+            "provider": "provider",
+            "model": "model",
+            "config": {"config": "config"},
+            "plugin": "plugin",
+            "plugin_config": {"plugin_config": "plugin_config"},
+            "private_key": None,
+            "fallback_validator": None,
+        }
+E       AssertionError: assert {'address': '... 'model', ...} == {'address': '... 'model', ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'stake': 100} != {'stake': 101}
+E         Use -v to get more diff
+
+tests/unit/test_types.py:19: AssertionError</failure></testcase></testsuite></testsuites>

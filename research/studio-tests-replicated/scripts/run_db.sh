@@ -13,7 +13,7 @@ if ! su postgres -c "$PGBIN/pg_ctl -D $PGDATA_DIR status" >/dev/null 2>&1; then
     echo postgres > /tmp/w71/pgpw; chown postgres /tmp/w71/pgpw
     su postgres -c "$PGBIN/initdb -D $PGDATA_DIR -U postgres --pwfile=/tmp/w71/pgpw -A md5" > /dev/null
   fi
-  su postgres -c "$PGBIN/pg_ctl -D $PGDATA_DIR -o '-p $PGPORT -k /tmp -c listen_addresses=127.0.0.1' -l $W/pg.log start -w" > /dev/null
+  su postgres -c "$PGBIN/pg_ctl -D $PGDATA_DIR -o '-p $PGPORT -k /tmp -c listen_addresses=127.0.0.1' -l $PGDATA_DIR/server.log start -w" > /dev/null
 fi
 cd "$STUDIO"
 POSTGRES_URL="postgresql+psycopg2://postgres:postgres@127.0.0.1:$PGPORT/postgres" PYTHONPATH="$STUDIO" \

@@ -74,6 +74,11 @@ def main(root, out):
                            for n in ast.walk(tree))
         autouse = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
                    and any("autouse=True" in ast.unparse(d) for d in n.decorator_list)]
+        owner = {}
+        for c in ast.walk(tree):
+            if isinstance(c, ast.ClassDef):
+                for b in c.body:
+                    owner[id(b)] = c.name
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 inf = scan_fn(node)
@@ -95,7 +100,7 @@ def main(root, out):
                     args = [a.arg for a in node.args.args]
                     tests.append(dict(file=rel, name=node.name, marks=sorted(marks), fixtures=args + autouse,
                                       info=inf, mod_inproc=mod_inproc, mod_localnet=mod_localnet,
-                                      in_class=False))
+                                      in_class=owner.get(id(node))))
     rows = []
     for t in tests:
         inf = t["info"]
@@ -132,7 +137,8 @@ def main(root, out):
             cat = "R4_read_only"
         else:
             cat = "R5_writes"
-        rows.append(dict(id=f"{t['file']}::{t['name']}", file=t["file"], test=t["name"], marks=t["marks"],
+        node_id = "::".join([t["file"]] + ([t["in_class"]] if t["in_class"] else []) + [t["name"]])
+        rows.append(dict(id=node_id, file=t["file"], test=t["name"], marks=t["marks"],
                          methods=sorted(methods), admin=admin, conditional_admin=cond_admin,
                          static_write_sites=writes, in_process=inproc,
                          signs_with_localnet_chain=t["mod_localnet"], category=cat))
