@@ -1,0 +1,83 @@
+[write_noop]
+  GLSIM: set('x') -> FINALIZED, execution_result SUCCESS, stderr ''; get() = 'x'
+  STUDIO: T03: set('x') ACCEPTED, FINISHED_WITH_RETURN; get() = 'x' (tx 0xcaf33da7...aa62)
+  -> same
+[schema_first]
+  GLSIM: schema then deploy -> FINALIZED, to_address 0xfd6d4791099b90f68e8b8806efe53f49afb8a9b7, stderr ''
+  STUDIO: X02: schema then deploy -> contract deployed
+  -> same
+[schema_other]
+  GLSIM: deploy ok (True); schema of other code; deploy again -> to_address 0xa3a6bdc4dc2f111e9bd3eb4a44f8007c824cd1dd, stderr ''
+  STUDIO: studionet: schema calls do not affect deploys (X02)
+  -> same
+[strict_eq]
+  GLSIM: strict_eq(lambda: 'nd-same') with 5 validators: genlayer-py raised GenLayerError: Transaction reverted: EVM tx 0x2c9a43dd83a19101394c153fbd8235be857b51b; get() = 'nd-same' (needs writes to work: see write_noop)
+  STUDIO: T07: FINALIZED, MAJORITY_AGREE, get() = 'nd-same' (tx 0xc745bb33...b6be)
+  -> DIVERGES
+[rollback]
+  GLSIM: set('y'); fail_user (writes 'dirty', raises UserError); get() = 'dirty'
+  STUDIO: T04: FINISHED_WITH_ERROR, storage rolled back, get() = 'y'
+  -> DIVERGES
+[plain_fee_message]
+  GLSIM: message-emitting write with a plain fee estimate -> FINALIZED; get() = 'msg'
+  STUDIO: T08: CANCELED / NO_MAJORITY, message never delivered, value unchanged
+  -> DIVERGES
+[triggered]
+  GLSIM: message-emitting write: triggered_transactions = []
+  STUDIO: T09: triggered_transactions lists the child transaction (0x8e162eca...6b09)
+  -> DIVERGES
+[fund_account]
+  GLSIM: genlayer-py raised GenLayerError: Cannot convert {'balance': 1000000000000000000} of type <class 'dict'> to bytes
+  STUDIO: T00: sim_fundAccount returns a transaction hash; genlayer-py returns it
+  -> DIVERGES
+[not_found]
+  GLSIM: eth_getTransactionByHash(unknown) -> result None
+  STUDIO: eth_getTransactionByHash(unknown) -> error -32001
+  -> DIVERGES
+  GLSIM: eth_getTransactionReceipt(unknown) -> result None
+  STUDIO: eth_getTransactionReceipt(unknown) -> no 'result' member at all
+  -> DIVERGES
+  GLSIM: gen_getTransactionStatus(unknown) -> error -32000
+  STUDIO: gen_getTransactionStatus(unknown) -> error -32001
+  -> DIVERGES
+  GLSIM: gen_getContractSchema(unknown) -> error -32000
+  STUDIO: gen_getContractSchema(unknown) -> error -32001
+  -> DIVERGES
+[missing_methods]
+  GLSIM: gen_getContractCode -> error -32601
+  STUDIO: gen_getContractCode -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: gen_getTransactionLifecycle -> error -32601
+  STUDIO: gen_getTransactionLifecycle -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: gen_estimateLatestAppealCharge -> error -32601
+  STUDIO: gen_estimateLatestAppealCharge -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: sim_getTransactionsForAddress -> error -32601
+  STUDIO: sim_getTransactionsForAddress -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: sim_getConsensusContract -> error -32601
+  STUDIO: sim_getConsensusContract -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: sim_cancelTransaction -> error -32601
+  STUDIO: sim_cancelTransaction -> served (R22-R28)
+  -> DIVERGES
+  GLSIM: eth_call -> error -32601
+  STUDIO: eth_call -> served (R22-R28)
+  -> DIVERGES
+[empty_batch]
+  GLSIM: [] -> HTTP 200 []
+  STUDIO: R14: HTTP 400 {'error': {'code': -32600, 'message': 'Invalid Request'}}
+  -> DIVERGES
+[parse_error]
+  GLSIM: '{' -> HTTP 200 code -32700
+  STUDIO: R11: HTTP 400 code -32700
+  -> DIVERGES
+[created_at]
+  GLSIM: created_at read twice: 2026-12-05T16:53:30.726733+00:00 / 2026-12-05T16:53:31.928970+00:00
+  STUDIO: R30: created_at stable
+  -> DIVERGES
+[failed_deploy_fields]
+  GLSIM: constructor raises -> FINALIZED, to_address 0x0000000000000000000000000000000000000000, txExecutionResultName None, result_name None
+  STUDIO: T06: FINALIZED, txExecutionResultName FINISHED_WITH_ERROR, result_name MAJORITY_AGREE (tx 0x4eff2a82...0613)
+  -> DIVERGES

@@ -44,6 +44,15 @@ def main():
         h2 = R.sdk("X01:deploy_valid", lambda: client.deploy_contract(code=box, args=["b"], fees=fees))
         R.wait("X01:wait2", h2)
         R.rpc("X01:tx2", "eth_getTransactionByHash", [h2])
+    elif a.which == "X03":
+        bad = open(os.path.join(ROOT, f"contracts/badctor_{flavour}.py")).read()
+        for i, step in enumerate(("deploy", "schema", "deploy")):
+            if step == "schema":
+                R.rpc("X03:schema", "gen_getContractSchemaForCode", ["0x" + bad.encode().hex()])
+                continue
+            h = R.sdk(f"X03:deploy{i}", lambda: client.deploy_contract(code=box, args=["x03"], fees=fees))
+            R.wait(f"X03:wait{i}", h)
+            R.rpc(f"X03:tx{i}", "eth_getTransactionByHash", [h])
     else:
         code = box.replace('"""GLSim conformance probe: Box', '"""GLSim conformance probe X02: Box', 1)
         R.rpc("X02:schema", "gen_getContractSchemaForCode", ["0x" + code.encode().hex()])

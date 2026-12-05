@@ -1,0 +1,620 @@
+[
+ {
+  "id": "R01",
+  "method": "eth_chainId",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R02",
+  "method": "eth_getBalance",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R03",
+  "method": "net_version",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R04",
+  "method": "eth_blockNumber",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R05",
+  "method": "eth_gasPrice",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R06",
+  "method": "eth_estimateGas",
+  "severity": "LOW",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/result",
+    "kind": "value_differs",
+    "candidate": "0x5208",
+    "reference": "0x7a120",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "method": "eth_getTransactionCount",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R08",
+  "method": "eth_getBlockByNumber",
+  "severity": "MEDIUM",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/result/baseFeePerGas",
+    "kind": "type_differs",
+    "candidate": null,
+    "reference": "0x0",
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/mixHash",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/sha3Uncles",
+    "kind": "value_differs",
+    "candidate": "<H32_ZERO>",
+    "reference": "<H32>",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "method": "sim_getFeeConfig",
+  "severity": "MEDIUM",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/result/capabilities",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/defaultFees",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/enabled",
+    "kind": "value_differs",
+    "candidate": false,
+    "reference": true,
+    "sev": "LOW"
+   },
+   {
+    "path": "/body/result/policy/defaultExternalGasLimit",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/extraExecGas",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/fixedMessageRevealGas",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/genPerTimeUnit",
+    "kind": "value_differs",
+    "candidate": "0",
+    "reference": "1",
+    "sev": "LOW"
+   },
+   {
+    "path": "/body/result/policy/genvmStartBudgetFloor",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxAllocatedMessages",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxAllocationTreeDepth",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxCommitTimeunits",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxEqOutputsBytes",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxMessagesPerTx",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxProposeTimeunits",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/maxSubmittedMessagesBytes",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/messageFeeParamsBudgetFloor",
+    "kind": "value_differs",
+    "candidate": "0",
+    "reference": "78852000000000",
+    "sev": "LOW"
+   },
+   {
+    "path": "/body/result/policy/minCommitTimeunits",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/minExternalGasLimit",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/minProposeTimeunits",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/receiptGasPrice",
+    "kind": "value_differs",
+    "candidate": "0",
+    "reference": "250000000",
+    "sev": "LOW"
+   },
+   {
+    "path": "/body/result/policy/receiptWrapperBytes",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/result/policy/storageUnitPrice",
+    "kind": "value_differs",
+    "candidate": "0",
+    "reference": "250000000",
+    "sev": "LOW"
+   },
+   {
+    "path": "/body/result/policy/timeUnitOverlayBps",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "method": "glc_noSuchMethod",
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R11",
+  "method": null,
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "error",
+    "reference": "http_400",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/http",
+    "kind": "value_differs",
+    "candidate": 200,
+    "reference": 400,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "method": null,
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "error",
+    "reference": "result",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error",
+    "kind": "missing_in_studionet",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/result",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "method": null,
+  "severity": null,
+  "known_gap": false,
+  "diffs": []
+ },
+ {
+  "id": "R14",
+  "method": null,
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "batch",
+    "reference": "http_400",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body",
+    "kind": "type_differs",
+    "candidate": "list",
+    "reference": "dict",
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/http",
+    "kind": "value_differs",
+    "candidate": 200,
+    "reference": 400,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "method": "eth_getTransactionByHash",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "null",
+    "reference": "error",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/result",
+    "kind": "missing_in_studionet",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "method": "eth_getTransactionReceipt",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/result",
+    "kind": "missing_in_studionet",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R17",
+  "method": "gen_getTransactionStatus",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32000,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "method": "gen_getContractSchema",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32000,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/error/message",
+    "kind": "value_differs",
+    "candidate": "No contract at <ADDR>",
+    "reference": "Contract <ADDR> not found",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R22",
+  "method": "gen_getContractCode",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32601,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/error/message",
+    "kind": "value_differs",
+    "candidate": "Method not found: gen_getContractCode",
+    "reference": "Contract <ADDR> not found",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R23",
+  "method": "gen_getTransactionLifecycle",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32601,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/error/message",
+    "kind": "value_differs",
+    "candidate": "Method not found: gen_getTransactionLifecycle",
+    "reference": "Transaction <H32> not found",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R24",
+  "method": "gen_estimateLatestAppealCharge",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32601,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/error/message",
+    "kind": "value_differs",
+    "candidate": "Method not found: gen_estimateLatestAppealCharge",
+    "reference": "Transaction <H32> not found",
+    "sev": "LOW"
+   }
+  ]
+ },
+ {
+  "id": "R25",
+  "method": "sim_getTransactionsForAddress",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "error",
+    "reference": "result",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error",
+    "kind": "missing_in_studionet",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/result",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R26",
+  "method": "sim_getConsensusContract",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/outcome",
+    "kind": "value_differs",
+    "candidate": "error",
+    "reference": "result",
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error",
+    "kind": "missing_in_studionet",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/result",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "HIGH"
+   }
+  ]
+ },
+ {
+  "id": "R28",
+  "method": "sim_cancelTransaction",
+  "severity": "HIGH",
+  "known_gap": false,
+  "diffs": [
+   {
+    "path": "/body/error/code",
+    "kind": "value_differs",
+    "candidate": -32601,
+    "reference": -32001,
+    "sev": "HIGH"
+   },
+   {
+    "path": "/body/error/data",
+    "kind": "missing_in_glsim",
+    "candidate": null,
+    "reference": null,
+    "sev": "MEDIUM"
+   },
+   {
+    "path": "/body/error/message",
+    "kind": "value_differs",
+    "candidate": "Method not found: sim_cancelTransaction",
+    "reference": "Transaction not found",
+    "sev": "LOW"
+   }
+  ]
+ }
+]
