@@ -1,0 +1,18 @@
+{
+  "study": "pq-vote-budget",
+  "written_utc": "2026-12-04T23:40:00Z",
+  "status": "Written before any budget number was computed. Point estimates below come from published sizes and reasoning only. Not edited after computing; outcomes are recorded separately in data/results.json.",
+  "unit_of_analysis": "one consensus round = 1 leader proposal + N commit + N reveal transactions (N = committee seats); activation and finalization counted separately as non-vote consensus transactions",
+  "baseline": "ECDSA secp256k1, 65 bytes (r, s, yParity), public key recovered and never sent",
+  "schemes": ["ML-DSA-44 (FIPS 204)", "FN-DSA-512 / Falcon-512 (FIPS 206 draft; IETF draft-ietf-cose-falcon-05)", "SLH-DSA-SHA2-128s (FIPS 205)", "leanSig/XMSS (ethresear.ch 25040 parameters: 3,112-byte signature, 52-byte key)"],
+  "designs": {"registered_key": "public key stored once per operator, only the signature travels", "key_in_tx": "public key sent with every signature"},
+  "claims": {
+    "C1": {"statement": "Per-round authentication bytes with ML-DSA-44 and registered keys are at least 30x ECDSA", "pass_if": "ratio >= 30", "point_estimate": 37.2, "range": [30, 40], "reasoning": "2,420 / 65 with every signature replaced one for one"},
+    "C2": {"statement": "On Bradbury's busiest day, authentication grows from <10% to >50% of consensus transaction bytes (ML-DSA-44, registered keys)", "pass_if": "ECDSA share < 10% AND ML-DSA-44 share > 50%", "point_estimate": {"ecdsa_share": 0.25, "mldsa44_share": 0.9}, "range": {"ecdsa_share": [0.15, 0.40], "mldsa44_share": [0.8, 0.97]}, "expected_verdict": "FAIL on the <10% half: consensus transactions are small (68-740 bytes of calldata), so a 65-byte signature is already a large share; the >50% half is expected to pass"},
+    "C3": {"statement": "Falcon-512 with registered keys is at most 12x ECDSA per round", "pass_if": "ratio <= 12", "point_estimate": 10.2, "range": [10.0, 11.0], "reasoning": "666 / 65; 666 is the maximum (padded) signature length, so this is an upper bound"},
+    "C4": {"statement": "The committee size N* at which one hash-based aggregate proof is smaller than N individual leanSig/XMSS signatures is above 5 (aggregation pays only, if at all, on appeal rounds)", "pass_if": "N* > 5", "point_estimate": 70, "range": [50, 130], "reasoning": "leanMultisig README reports aggregate proofs of 216.9-359.5 KiB; divided by 3,112 bytes per signature"}
+  },
+  "null_control": {"statement": "The ECDSA baseline byte model (RLP envelope + calldata + 65-byte signature fields) reproduces the length of saved raw signed transactions within 1%", "pass_if": "max relative error <= 1% over every saved raw transaction", "caveat_if_missing": "Per-transaction bytes of Bradbury vote transactions are NOT saved in the kit (only 12 sampled calldata lengths). If the raw vote transactions are missing, the null is run on the saved raw owner transactions and the vote-transaction sizes are an estimate, stated as such."},
+  "cross_checks": ["sizes from FIPS 204/205/206-draft and leanSig params vs research/pq-verify-cost measured sizes", "second independent script recomputes all totals", "Bradbury event counts vs research/quantum-exposure signature table (49,992 signatures, 3.25 / 120.98 / 186.57 MB)"],
+  "optional_live": "5-10 studionet transactions verifying a 5-signature ML-DSA bundle; may be skipped"
+}
