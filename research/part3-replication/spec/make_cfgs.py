@@ -2,11 +2,15 @@
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCOPES = {"A": dict(N=5, NormalSize=3, AppealSize=2, MaxRound=2),
-          "B": dict(N=6, NormalSize=3, AppealSize=3, MaxRound=2)}
+          "B": dict(N=6, NormalSize=3, AppealSize=3, MaxRound=2),
+          "C": dict(N=4, NormalSize=2, AppealSize=2, MaxRound=2),    # D3: liveness scope
+          "A2": dict(N=5, NormalSize=3, AppealSize=2, MaxRound=2)}   # D4: A without tribunals
+TRIBUNALS = {"A": True, "B": True, "C": True, "A2": False}
 SYSTEMS = {"PreHotfix": ("inline", "FALSE"), "Hotfix": ("sweep", "TRUE"),
            "Race": ("race", "TRUE"), "CurrentInline": ("inline", "TRUE")}
 CATALOGUE_HOLD = ["TypeOK", "CR1", "CR3", "S1", "S2", "S4", "S6State"]
-LIVE = ["S6Step", "TribunalIsolation", "L1", "L2"]
+LIVE = ["S6Step", "TribunalIsolation"]          # box-action properties
+TEMPORAL = ["L1", "L2"]                          # D3: only in the C_*_live runs
 # run name -> (system, invariants, properties, expected)
 RUNS = {
  "PreHotfix_all":   ("PreHotfix", CATALOGUE_HOLD + ["CR2", "S3", "S5"], LIVE, "hold"),
@@ -29,19 +33,22 @@ RUNS = {
  "CurrentInline_CR2": ("CurrentInline", ["CR2"], [], "exploratory"),
  "CurrentInline_S3":  ("CurrentInline", ["S3"], [], "exploratory"),
 }
+LIVE_RUNS = {f"{sys_}_live": (sys_, [], TEMPORAL, "hold")
+             for sys_ in ("PreHotfix", "Hotfix", "Race", "CurrentInline")}
 plan = {}
 for sc, c in SCOPES.items():
-    for name, (system, invs, props, exp) in RUNS.items():
+    for name, (system, invs, props, exp) in (LIVE_RUNS if sc == "C" else RUNS).items():
         hang, ra = SYSTEMS[system]
         fn = f"{sc}_{name}.cfg"
         lines = ["SPECIFICATION Spec", "CONSTANTS"]
         lines += [f"  {k} = {v}" for k, v in c.items()]
-        lines += [f'  HangMode = "{hang}"', f"  RevealAppeal = {ra}"]
+        lines += [f'  HangMode = "{hang}"', f"  RevealAppeal = {ra}", "  Round0Fixed = TRUE",
+                  f"  Tribunals = {'TRUE' if TRIBUNALS[sc] else 'FALSE'}"]
         if invs: lines += ["INVARIANTS"] + [f"  {i}" for i in invs]
         if props: lines += ["PROPERTIES"] + [f"  {p}" for p in props]
         open(os.path.join(HERE, "cfg", fn), "w").write("\n".join(lines) + "\n")
         plan[f"{sc}_{name}"] = dict(cfg=fn, scope=sc, system=system, invariants=invs,
                                     properties=props, expected=exp, **c,
-                                    HangMode=hang, RevealAppeal=ra == "TRUE")
+                                    HangMode=hang, RevealAppeal=ra == "TRUE", Round0Fixed=True, Tribunals=TRIBUNALS[sc])
 json.dump(plan, open(os.path.join(HERE, "cfg", "plan.json"), "w"), indent=1)
 print(len(plan), "configs")

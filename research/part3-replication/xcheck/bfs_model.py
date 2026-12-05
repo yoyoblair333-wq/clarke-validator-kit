@@ -12,7 +12,7 @@ rounds is a tuple of MaxRound+1 entries, each
   (kind, leader, committee, committed, ballots)
 with committee/committed frozensets of ints and ballots a tuple of N strings.
 
-Usage: python3 -I bfs_model.py N NormalSize AppealSize MaxRound HangMode RevealAppeal(0/1) [out.json]
+Usage: python3 -I bfs_model.py N NormalSize AppealSize MaxRound HangMode RevealAppeal(0/1) Round0Fixed(0/1) Tribunals(0/1) [out.json]
 """
 import itertools, json, sys, time
 from collections import deque
@@ -22,14 +22,19 @@ TERMINAL = ("Finalized", "Canceled")
 
 
 class Model:
-    def __init__(self, n, ksize, jsize, maxr, hang, reveal_appeal):
+    def __init__(self, n, ksize, jsize, maxr, hang, reveal_appeal, fixed0=False, tribunals=True):
         self.n, self.k, self.j, self.maxr = n, ksize, jsize, maxr
         self.hang, self.ra = hang, reveal_appeal
+        self.normal_ballots = ("agree", "disagree", "det") if tribunals else ("agree", "disagree")
         self.vals = list(range(1, n + 1))
         self.normal_choices = [(l, frozenset(c))
                                for c in itertools.combinations(self.vals, ksize)
                                for l in c]
         self.jury_choices = [frozenset(c) for c in itertools.combinations(self.vals, jsize)]
+        # deviation D2: validators are interchangeable before round 0 is drawn,
+        # so one representative round-0 draw suffices (symmetry reduction)
+        self.round0_choices = ([(1, frozenset(range(1, ksize + 1)))] if fixed0
+                               else self.normal_choices)
         self.appeal_from = {"Accepted", "ValidatorsTimeout"} | ({"Revealing"} if reveal_appeal else set())
 
     # ---- helpers -------------------------------------------------------
@@ -79,7 +84,7 @@ class Model:
             out.append(("Activate", with_status("Activated")))
             out.append(("Cancel", with_status("Canceled")))
         if st == "Activated":
-            for l, c in self.normal_choices:
+            for l, c in self.round0_choices:
                 r0 = ("normal", l, c, frozenset(), bal)
                 out.append(("StartRound0", with_status("Proposing", rounds=self.put(rounds, 0, r0))))
         if st == "Proposing":
@@ -101,7 +106,7 @@ class Model:
                 for v in sorted(cmts):
                     if bal[v - 1] != "none":
                         continue
-                    for x in ("agree", "disagree", "det"):
+                    for x in self.normal_ballots:
                         nr = (kind, ldr, com, cmts, self.put(bal, v - 1, x))
                         out.append(("Reveal", with_status(st, rounds=self.put(rounds, rnd, nr),
                                                           tri="open" if x == "det" else tri)))
@@ -231,31 +236,52 @@ class Model:
         return P
 
 
-def explore(m):
-    init = m.init()
-    parent = {init: None}
-    level = {init: 0}
-    edges = {}
-    q = deque([init])
-    while q:
-        s = q.popleft()
-        succ = m.successors(s)
-        edges[s] = succ
-        for lab, t in succ:
-            if t not in parent:
-                parent[t] = (s, lab)
-                level[t] = level[s] + 1
-                q.append(t)
-    return init, parent, level, edges
+# ---------------------------------------------------------------------------
+# Compact storage: states are byte strings; ids are BFS order; successors are
+# kept in flat integer arrays. Only storage, not the transition relation.
+STATUSES = ["Pending", "Activated", "Proposing", "Committing", "LeaderRevealing", "Revealing",
+            "Accepted", "Undetermined", "LeaderTimeout", "ValidatorsTimeout", "AppealCommitting",
+            "AppealRevealing", "Finalized", "Canceled", "none"]
+RESULTS = ["none", "MajorityAgree", "Timeout", "NoMajority", "LeaderTimeout"]
+RB = ["none", "fail", "sweep"]
+VB = ["none", "inline", "sweep"]
+TRI = ["none", "open", "resolved"]
+KIND = ["none", "normal", "appeal"]
+BAL = ["none", "agree", "disagree", "det"]
+LABELS = ["Init", "Activate", "Cancel", "StartRound0", "Propose", "LeaderIdle", "Commit", "CloseCommit",
+          "LeaderReveal", "Reveal", "Decide", "LeaderAppeal", "ValidatorAppeal", "AppealCloseCommit",
+          "AppealReveal", "AppealFail", "AppealSucceed", "InlineHang", "SweepHang", "Finalize",
+          "TribunalResolve"]
 
 
-def trace_to(parent, s):
-    path = []
-    while s is not None:
-        p = parent[s]
-        path.append((p[1] if p else "Init", s))
-        s = p[0] if p else None
-    return list(reversed(path))
+def mask(s):
+    return sum(1 << (v - 1) for v in s)
+
+
+def unmask(x, n):
+    return frozenset(v for v in range(1, n + 1) if x >> (v - 1) & 1)
+
+
+def encode(s):
+    st, prev, rnd, rounds, res, flag, rb, vb, sl, red, tri, fin = s
+    out = [STATUSES.index(st), STATUSES.index(prev), rnd, RESULTS.index(res), int(flag),
+           RB.index(rb), VB.index(vb), mask(sl), int(red), TRI.index(tri),
+           sum(1 << RESULTS.index(r) for r in fin)]
+    for (k, l, c, cm, b) in rounds:
+        out += [KIND.index(k), l, mask(c), mask(cm)] + [BAL.index(x) for x in b]
+    return bytes(out)
+
+
+def decode(bs, n, maxr):
+    st, prev, rnd, res, flag, rb, vb, sl, red, tri, fin = bs[:11]
+    rounds, i = [], 11
+    for _ in range(maxr + 1):
+        k, l, c, cm = bs[i:i + 4]
+        b = tuple(BAL[x] for x in bs[i + 4:i + 4 + n])
+        rounds.append((KIND[k], l, unmask(c, n), unmask(cm, n), b))
+        i += 4 + n
+    return (STATUSES[st], STATUSES[prev], rnd, tuple(rounds), RESULTS[res], bool(flag), RB[rb], VB[vb],
+            unmask(sl, n), bool(red), TRI[tri], frozenset(r for j, r in enumerate(RESULTS) if fin >> j & 1))
 
 
 def show(s):
@@ -268,36 +294,24 @@ def show(s):
 
 
 def main():
+    from array import array
     n, k, j, maxr = map(int, sys.argv[1:5])
-    hang, ra = sys.argv[5], sys.argv[6] == "1"
+    hang, ra, fixed0, trib_on = sys.argv[5], sys.argv[6] == "1", sys.argv[7] == "1", sys.argv[8] == "1"
     t0 = time.time()
-    m = Model(n, k, j, maxr, hang, ra)
-    init, parent, level, edges = explore(m)
-    out = {"constants": dict(N=n, NormalSize=k, AppealSize=j, MaxRound=maxr, HangMode=hang, RevealAppeal=ra),
-           "distinct_states": len(parent),
-           "bfs_levels": max(level.values()) + 1,
-           "edges": sum(len(v) for v in edges.values())}
-    # invariants: holds, or shortest counterexample (length in states, incl. initial)
-    inv = {}
-    order = sorted(parent, key=level.get)
-    for name, f in m.props().items():
-        bad = next((s for s in order if not f(s)), None)
-        if bad is None:
-            inv[name] = {"verdict": "holds"}
-        else:
-            tr = trace_to(parent, bad)
-            inv[name] = {"verdict": "violated", "trace_states": len(tr),
-                         "trace": [{"action": a, **show(x)} for a, x in tr]}
-    out["invariants"] = inv
-    # action properties, checked on every edge
+    m = Model(n, k, j, maxr, hang, ra, fixed0, trib_on)
+    P = m.props()
+    first_bad = {name: None for name in P}
+
     def s6step(s, t):
         if s[2] == t[2]:
             return True
         nr = t[3][t[2]]
         return (not nr[3] and all(x == "none" for x in nr[4])
                 and all(s[3][i][3] == t[3][i][3] and s[3][i][4] == t[3][i][4] for i in range(s[2] + 1)))
+
     def trib(s, t):
         return s[10] == t[10] or s[0] == t[0]
+
     def hang_outcomes(s, t):
         if not (m.hanging(s) and t[0] != "AppealCommitting"):
             return True
@@ -305,69 +319,132 @@ def main():
         sweep_shape = t[0] == s[1] and t[8] == s[8] | (com - cm) and t[8] != s[8] and t[4] == s[4]
         inline_shape = t[0] == "Undetermined" and t[8] == s[8]
         return sweep_shape or inline_shape
+
     acts = {"S6Step": s6step, "TribunalIsolation": trib, "HangOutcomes": hang_outcomes}
-    out["action_properties"] = {nm: ("holds" if all(f(s, t) for s, succ in edges.items() for _, t in succ)
-                                     else "violated") for nm, f in acts.items()}
-    # liveness under WF(Next): graph has no cycle, every non-terminal state has a successor,
-    # and no terminal state keeps a tribunal open -> L1 and L2 hold.
-    deadlocks = [s for s, succ in edges.items() if not succ and s[0] not in TERMINAL]
-    # cycle check (iterative DFS colouring)
-    colour = {}
+    act_ok = {a: True for a in acts}
+
+    init = m.init()
+    ids = {encode(init): 0}
+    keys = [encode(init)]
+    parent = array("i", [-1])
+    plabel = array("b", [0])
+    level = array("h", [0])
+    succ_off = array("q", [0])
+    succ = array("i")
+    deadlocks = 0
+    term_open = 0
+    race = {"hanging_states": 0, "hanging_states_with_both_outcomes_as_described": 0,
+            "hanging_states_by_pre_appeal_status": {}, "example": None}
+    reuse_witness = None
+    head = 0
+    while head < len(keys):
+        s = decode(keys[head], n, maxr)
+        for name, f in P.items():
+            if first_bad[name] is None and not f(s):
+                first_bad[name] = head
+        nxt = m.successors(s)
+        if not nxt and s[0] not in TERMINAL:
+            deadlocks += 1
+        if s[0] in TERMINAL and s[10] == "open":
+            term_open += 1
+        if hang == "race" and m.hanging(s):
+            race["hanging_states"] += 1
+            bp = race["hanging_states_by_pre_appeal_status"]
+            bp[s[1]] = bp.get(s[1], 0) + 1
+            d = dict((lab, t) for lab, t in nxt if lab in ("SweepHang", "InlineHang"))
+            if set(d) == {"SweepHang", "InlineHang"}:
+                sw, il = d["SweepHang"], d["InlineHang"]
+                com, cm = s[3][s[2]][2], s[3][s[2]][3]
+                good = (sw[0] == s[1] and sw[8] == com - cm and len(sw[8]) > 0 and sw[4] == s[4]
+                        and il[0] == "Undetermined" and il[8] == frozenset()
+                        and not any(l in ("SweepHang", "InlineHang") for l, _ in m.successors(sw))
+                        and not any(l in ("SweepHang", "InlineHang") for l, _ in m.successors(il)))
+                race["hanging_states_with_both_outcomes_as_described"] += good
+                if good and race["example"] is None:
+                    race["example"] = {"hanging_state": show(s), "after_sweep": show(sw),
+                                       "after_inline": show(il)}
+        for lab, t in nxt:
+            for a, f in acts.items():
+                if act_ok[a] and not f(s, t):
+                    act_ok[a] = False
+            kt = encode(t)
+            tid = ids.get(kt)
+            if tid is None:
+                tid = len(keys)
+                ids[kt] = tid
+                keys.append(kt)
+                parent.append(head)
+                plabel.append(LABELS.index(lab))
+                level.append(level[head] + 1)
+            succ.append(tid)
+        succ_off.append(len(succ))
+        head += 1
+    del ids
+    total = len(keys)
+
+    # cycle check on the flat graph (iterative DFS colouring); self-loops do not occur
+    colour = bytearray(total)
     cyclic = False
-    for root in parent:
-        if root in colour:
+    for root in range(total):
+        if colour[root] or cyclic:
             continue
-        stack = [(root, iter(edges[root]))]
+        stack = [(root, succ_off[root])]
         colour[root] = 1
-        while stack and not cyclic:
-            node, it = stack[-1]
-            nxt = next(it, None)
-            if nxt is None:
-                colour[node] = 2; stack.pop(); continue
-            t = nxt[1]
-            if t == node:
+        while stack:
+            node, pos = stack[-1]
+            if pos == succ_off[node + 1]:
+                colour[node] = 2
+                stack.pop()
                 continue
-            c = colour.get(t, 0)
-            if c == 1:
+            stack[-1] = (node, pos + 1)
+            t = succ[pos]
+            if colour[t] == 1:
                 cyclic = True
-            elif c == 0:
-                colour[t] = 1; stack.append((t, iter(edges[t])))
-    term_open = [s for s in parent if s[0] in TERMINAL and s[10] == "open"]
-    out["liveness"] = {"non_terminal_deadlocks": len(deadlocks), "cycle_found": cyclic,
-                       "terminal_with_open_tribunal": len(term_open),
-                       "L1": "holds" if not deadlocks and not cyclic else "violated",
-                       "L2": "holds" if not deadlocks and not cyclic and not term_open else "violated"}
-    # Finding 5.1: inspect every reachable hanging state directly
+                break
+            if colour[t] == 0:
+                colour[t] = 1
+                stack.append((t, succ_off[t]))
+        if cyclic:
+            break
+
+    def trace(i):
+        path = []
+        while i != -1:
+            path.append({"action": LABELS[plabel[i]], **show(decode(keys[i], n, maxr))})
+            i = parent[i]
+        return list(reversed(path))
+
+    inv = {}
+    for name in P:
+        i = first_bad[name]
+        if i is None:
+            inv[name] = {"verdict": "holds"}
+        else:
+            tr = trace(i)
+            inv[name] = {"verdict": "violated", "trace_states": len(tr), "trace": tr}
+    out = {"constants": dict(N=n, NormalSize=k, AppealSize=j, MaxRound=maxr, HangMode=hang,
+                             RevealAppeal=ra, Round0Fixed=fixed0, Tribunals=trib_on),
+           "distinct_states": total,
+           "bfs_levels": max(level) + 1,
+           "edges": len(succ),
+           "invariants": inv,
+           "action_properties": {a: ("holds" if ok else "violated") for a, ok in act_ok.items()},
+           "liveness": {"non_terminal_deadlocks": deadlocks, "cycle_found": cyclic,
+                        "terminal_with_open_tribunal": term_open,
+                        "L1": "holds" if not deadlocks and not cyclic else "violated",
+                        "L2": "holds" if not deadlocks and not cyclic and not term_open else "violated"}}
     if hang == "race":
-        hs = [s for s in parent if m.hanging(s)]
-        ok = 0
-        examples = None
-        for s in hs:
-            succ = dict((lab, t) for lab, t in m.successors(s) if lab in ("SweepHang", "InlineHang"))
-            if set(succ) != {"SweepHang", "InlineHang"}:
-                continue
-            sw, il = succ["SweepHang"], succ["InlineHang"]
-            com, cm = s[3][s[2]][2], s[3][s[2]][3]
-            good = (sw[0] == s[1] and sw[8] == com - cm and len(sw[8]) > 0 and sw[4] == s[4]
-                    and il[0] == "Undetermined" and il[8] == frozenset()
-                    and not any(l in ("SweepHang", "InlineHang") for l, _ in m.successors(sw))
-                    and not any(l in ("SweepHang", "InlineHang") for l, _ in m.successors(il)))
-            ok += good
-            if good and examples is None:
-                examples = {"hanging_state": show(s), "after_sweep": show(sw), "after_inline": show(il)}
-        by_prev = {}
-        for s in hs:
-            by_prev[s[1]] = by_prev.get(s[1], 0) + 1
-        out["race"] = {"hanging_states": len(hs), "hanging_states_with_both_outcomes_as_described": ok,
-                       "hanging_states_by_pre_appeal_status": by_prev, "example": examples}
+        out["race"] = race
     out["seconds"] = round(time.time() - t0, 1)
     js = json.dumps(out, indent=1, default=list)
-    if len(sys.argv) > 7:
-        open(sys.argv[7], "w").write(js)
-    summary = {k: v for k, v in out.items() if k not in ("invariants",)}
-    summary["invariants"] = {k: v["verdict"] + (f" ({v['trace_states']} states)" if "trace_states" in v else "")
-                             for k, v in inv.items()}
-    print(json.dumps(summary, indent=1, default=list)[:4000])
+    if len(sys.argv) > 9:
+        open(sys.argv[9], "w").write(js)
+    summary = {kk: v for kk, v in out.items() if kk not in ("invariants", "race")}
+    summary["invariants"] = {kk: v["verdict"] + (f" ({v['trace_states']} states)" if "trace_states" in v else "")
+                             for kk, v in inv.items()}
+    if "race" in out:
+        summary["race"] = {kk: v for kk, v in race.items() if kk != "example"}
+    print(json.dumps(summary, indent=1, default=list))
 
 
 if __name__ == "__main__":

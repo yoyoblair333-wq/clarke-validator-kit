@@ -1,0 +1,23 @@
+{
+  "note": "Changes made after prereg.json was committed (be08443). D1 was made before any model-checking run; D2-D4 after the first runs, for resource reasons only. The commit history keeps every earlier version.",
+  "D1": {
+    "when": "before any run (in commit eda1d43)",
+    "what": "A validator appeal requires round + 2 <= MaxRound instead of round < MaxRound, so a successful appeal always has room for its successor round.",
+    "why": "With round < MaxRound an appeal opened in the last round could succeed with no successor round to start; the text gives no outcome for that case."
+  },
+  "D2": {
+    "when": "after the first scope-A runs (TLC 3.77M states and queue still growing after 15 min; Python checker killed for memory on a 7 GB, 2-CPU machine)",
+    "what": "Symmetry reduction: round 0's committee is fixed to validators 1..NormalSize with leader 1 (constant Round0Fixed = TRUE in every configuration).",
+    "why": "Before round 0 is drawn all validators are interchangeable and every checked property is invariant under renaming validators, so one representative draw preserves every verdict. State counts are counts of the reduced system."
+  },
+  "D3": {
+    "when": "after D2 (scope A with liveness at 1.5M states, depth 17, queue growing)",
+    "what": "TLC checks the temporal properties L1 and L2 only in a smaller scope C (N=4, NormalSize=2, AppealSize=2, MaxRound=2). In every scope the Python checker proves L1 and L2 by graph facts: no non-terminal deadlock, no cycle, no terminal state with an open tribunal. Under weak fairness of Next, these imply L1 and L2. Box-action properties (S6Step, TribunalIsolation, HangOutcomes) stay in every scope.",
+    "why": "TLC's liveness tableau on tens of millions of states exceeds the time budget."
+  },
+  "D4": {
+    "when": "after D3 (scope A safety-only passed 25M distinct states, too large for the Python cross-check in 7 GB)",
+    "what": "Added scope A2 = scope A with Tribunals = FALSE (no deterministic-violation reveals), 6.4M states. A2 is the graded, fully cross-checked scope. Scope A (tribunals on) runs in TLC only and is reported as not cross-checked. Scope C keeps tribunals on and is fully cross-checked. Scope B (N=6) is not run.",
+    "why": "None of the four findings involves the tribunal, which the paper describes as running in parallel. Tribunal isolation is still checked in scopes A (TLC) and C (both checkers)."
+  }
+}
