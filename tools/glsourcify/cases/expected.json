@@ -1,0 +1,557 @@
+{
+ "base": "contracts/demo_target.py",
+ "cases": [
+  {
+   "id": "C01",
+   "description": "identical bytes",
+   "onchain": "base.py",
+   "claimed": "base.py",
+   "expect": {
+    "source_match": "EXACT"
+   }
+  },
+  {
+   "id": "C02",
+   "description": "CRLF line endings",
+   "onchain": "base.py",
+   "claimed": "C02.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C03",
+   "description": "trailing spaces on every code line",
+   "onchain": "base.py",
+   "claimed": "C03.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C04",
+   "description": "indentation 4 -> 2 spaces",
+   "onchain": "base.py",
+   "claimed": "C04.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C05",
+   "description": "indentation spaces -> tabs (consistent)",
+   "onchain": "base.py",
+   "claimed": "C05.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C07",
+   "description": "body comment removed, another added",
+   "onchain": "base.py",
+   "claimed": "C07.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C08",
+   "description": "extra blank lines",
+   "onchain": "base.py",
+   "claimed": "C08.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C09",
+   "description": "bracketed expression re-wrapped",
+   "onchain": "base.py",
+   "claimed": "C09.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C31",
+   "description": "final newline removed",
+   "onchain": "base.py",
+   "claimed": "C31.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C38",
+   "description": "backslash continuation added between tokens",
+   "onchain": "base.py",
+   "claimed": "C38.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C10",
+   "description": "second header line added (a comment directly under the runner line)",
+   "onchain": "base.py",
+   "claimed": "C10.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "HEADER_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "description": "runner pin changed to py-genlayer:test",
+   "onchain": "base.py",
+   "claimed": "C11.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "HEADER_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C11b",
+   "description": "runner pin changed to another hash (one character)",
+   "onchain": "base.py",
+   "claimed": "C11b.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "HEADER_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C12",
+   "description": "header JSON spacing only (accepted false negative)",
+   "onchain": "base.py",
+   "claimed": "C12.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "HEADER_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C13",
+   "description": "docstring edited",
+   "onchain": "base.py",
+   "claimed": "C13.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C14",
+   "description": "whitespace inside a string literal",
+   "onchain": "base.py",
+   "claimed": "C14.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C15",
+   "description": "quote style changed (accepted false negative)",
+   "onchain": "base.py",
+   "claimed": "C15.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C16",
+   "description": "unused import added",
+   "onchain": "base.py",
+   "claimed": "C16.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C17",
+   "description": "imports reordered",
+   "onchain": "base.py",
+   "claimed": "C17.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C18",
+   "description": "star import narrowed",
+   "onchain": "base.py",
+   "claimed": "C18.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C19",
+   "description": "Cyrillic a (U+0430) in an identifier",
+   "onchain": "base.py",
+   "claimed": "C19.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ],
+    "warnings_include": [
+     "NON_ASCII_IDENTIFIER"
+    ]
+   }
+  },
+  {
+   "id": "C20",
+   "description": "fullwidth l (U+FF4C) in an identifier: Python NFKC-folds it (accepted false negative)",
+   "onchain": "base.py",
+   "claimed": "C20.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ],
+    "warnings_include": [
+     "NON_ASCII_IDENTIFIER"
+    ]
+   }
+  },
+  {
+   "id": "C21",
+   "description": "Cyrillic o (U+043E) inside a string literal",
+   "onchain": "base.py",
+   "claimed": "C21.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C26",
+   "description": "1000-style literal with underscore",
+   "onchain": "base.py",
+   "claimed": "C26.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C27",
+   "description": "redundant parentheses (accepted false negative)",
+   "onchain": "base.py",
+   "claimed": "C27.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C28",
+   "description": "comparison weakened (> to >=)",
+   "onchain": "base.py",
+   "claimed": "C28.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C30",
+   "description": "empty claimed source",
+   "onchain": "base.py",
+   "claimed": "C30.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:NO_PY_HEADER"
+    ]
+   }
+  },
+  {
+   "id": "C32",
+   "description": "spacing inside an f-string field (accepted false negative)",
+   "onchain": "base.py",
+   "claimed": "C32.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C33",
+   "description": "two statements joined with ;",
+   "onchain": "base.py",
+   "claimed": "C33.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C39",
+   "description": "method renamed",
+   "onchain": "base.py",
+   "claimed": "C39.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C40",
+   "description": "decorator view -> write",
+   "onchain": "base.py",
+   "claimed": "C40.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "BODY_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C06",
+   "description": "inconsistent tabs and spaces (TabError)",
+   "onchain": "base.py",
+   "claimed": "C06.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:"
+    ]
+   }
+  },
+  {
+   "id": "C22",
+   "description": "U+202E (right-to-left override) inside a comment",
+   "onchain": "base.py",
+   "claimed": "C22.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:INVISIBLE"
+    ]
+   }
+  },
+  {
+   "id": "C23",
+   "description": "zero-width space inside a comment",
+   "onchain": "base.py",
+   "claimed": "C23.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:INVISIBLE"
+    ]
+   }
+  },
+  {
+   "id": "C24",
+   "description": "UTF-8 byte-order mark",
+   "onchain": "base.py",
+   "claimed": "C24.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:BOM"
+    ]
+   }
+  },
+  {
+   "id": "C25",
+   "description": "lone CR inside a comment",
+   "onchain": "base.py",
+   "claimed": "C25.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:LONE_CR"
+    ]
+   }
+  },
+  {
+   "id": "C29",
+   "description": "non-UTF-8 byte inside a comment",
+   "onchain": "base.py",
+   "claimed": "C29.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:NOT_UTF8"
+    ]
+   }
+  },
+  {
+   "id": "C34",
+   "description": "self-introspecting contract, comment-only change (INTROSPECTION tripwire)",
+   "onchain": "C34.onchain.bin",
+   "claimed": "C34.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_ONCHAIN:INTROSPECTION"
+    ]
+   }
+  },
+  {
+   "id": "C34b",
+   "description": "self-introspecting contract, identical bytes",
+   "onchain": "C34b.onchain.bin",
+   "claimed": "C34b.claimed.bin",
+   "expect": {
+    "source_match": "EXACT"
+   }
+  },
+  {
+   "id": "C41",
+   "description": "form feed between statements",
+   "onchain": "base.py",
+   "claimed": "C41.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:FORMFEED_VT"
+    ]
+   }
+  },
+  {
+   "id": "C37",
+   "description": "on-chain code carries U+202E; claimed is byte-identical",
+   "onchain": "C37.onchain.bin",
+   "claimed": "C37.claimed.bin",
+   "expect": {
+    "source_match": "EXACT",
+    "warnings_include": [
+     "INVISIBLE_ONCHAIN"
+    ]
+   }
+  },
+  {
+   "id": "C35",
+   "description": "zip: identical bytes",
+   "onchain": "C35.onchain.bin",
+   "claimed": "C35.claimed.bin",
+   "expect": {
+    "source_match": "EXACT"
+   }
+  },
+  {
+   "id": "C35b",
+   "description": "zip: same entries, other timestamps and order",
+   "onchain": "C35b.onchain.bin",
+   "claimed": "C35b.claimed.bin",
+   "expect": {
+    "source_match": "EQUIVALENT"
+   }
+  },
+  {
+   "id": "C35c",
+   "description": "zip: one entry changed",
+   "onchain": "C35c.onchain.bin",
+   "claimed": "C35c.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "ENTRIES_DIFFER"
+    ]
+   }
+  },
+  {
+   "id": "C35d",
+   "description": "zip: compressed entries",
+   "onchain": "C35d.onchain.bin",
+   "claimed": "C35d.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_CLAIMED:ZIP_COMPRESSED"
+    ]
+   }
+  },
+  {
+   "id": "C35e",
+   "description": "zip: claimed is the plain text of the main entry",
+   "onchain": "C35e.onchain.bin",
+   "claimed": "base.py",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "KIND_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C35f",
+   "description": "zip: bytes prepended before the first entry",
+   "onchain": "C35f.onchain.bin",
+   "claimed": "C35f.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "KIND_DIFFERS"
+    ]
+   }
+  },
+  {
+   "id": "C36",
+   "description": "wasm: identical bytes",
+   "onchain": "C36.onchain.bin",
+   "claimed": "C36.claimed.bin",
+   "expect": {
+    "source_match": "EXACT"
+   }
+  },
+  {
+   "id": "C36b",
+   "description": "wasm: one byte changed",
+   "onchain": "C36b.onchain.bin",
+   "claimed": "C36b.claimed.bin",
+   "expect": {
+    "source_match": "NO_MATCH",
+    "reasons_include": [
+     "REFUSED_ONCHAIN:WASM"
+    ]
+   }
+  }
+ ]
+}
