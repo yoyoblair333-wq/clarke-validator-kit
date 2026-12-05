@@ -4,7 +4,8 @@ For each rule with at least one flagged source (frozen detectors, data/findings.
 sources are drawn with random.Random(4403) from the sorted labels; the alphabetically first address
 carrying each is read with gen_getContractCode (hash and rule re-checked). For R03, R04, R08, R09 and R10
 the same addresses are also read with gen_getContractSchema. Raw replies go to data/raw/live/; the
-committed summary is data/live.csv (address labels only).
+committed summary is data/live.csv (address labels only). Needs eth_utils for EIP-55 addresses; the
+first two requests of the run were sent in lower case and returned "not found" (logged, counted).
 """
 import base64
 import csv
@@ -12,6 +13,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +22,7 @@ sys.path.insert(0, HERE)
 import detectors  # noqa: E402
 import detectors_a1  # noqa: E402
 import net  # noqa: E402
+from eth_utils import to_checksum_address  # studionet address lookups are case-sensitive (EIP-55)
 
 RAW = os.path.join(ROOT, "data", "raw")
 SCHEMA_RULES = {"R03", "R04", "R08", "R09", "R10"}
@@ -45,7 +48,7 @@ def plan():
             funcs = sorted({f["func"] for f in F if f["rule"] == rule and f["label"] == lab})
             al = first_addr[lab]
             jobs.append({"rule": rule, "source": lab, "key": S[lab]["key"], "alabel": al,
-                         "address": addr_of_label[al], "funcs": funcs})
+                         "address": to_checksum_address(addr_of_label[al]), "funcs": funcs})
     return jobs
 
 
@@ -99,7 +102,12 @@ def main():
                         parts.append(f"{fn}:present,readonly={m.get('readonly')},payable={m.get('payable')},ret={json.dumps(m.get('ret'), sort_keys=True)}")
                 row["schema"] = "; ".join(parts)
             else:
-                row["schema"] = "error: " + json.dumps(s.get("error") or s.get("transport_error"))[:160]
+                msg = json.dumps(s.get("error") or s.get("transport_error"))
+                m = re.search(r"'(:(?:latest|test) runner used in non-debug mode, this is not allowed)'", msg)
+                t = re.search(r"type is not supported.{0,40}?<class \\+'(\w+)\\+'>", msg)
+                cls = m.group(1) if m else (f"schema: type {t.group(1)} is not supported" if t else "other")
+                v = re.search(r"'version': '([^']+)'", msg)
+                row["schema"] = "error: " + cls + (f" [genvm {v.group(1)}]" if v else "")
         out.append(row)
         print(row, flush=True)
     cols = ["rule", "source", "address", "funcs", "code_fetched", "same_hash", "fires_frozen", "fires_a1", "schema"]

@@ -36,3 +36,15 @@ The hand labels cover the findings of both versions in the sample, so each versi
 `scripts/net.py` gained an optional `tag` argument so that `data/requests.log` records an address label (A0001…)
 instead of a third-party contract address. Budget (150) and spacing (20 s) are unchanged. The one pilot entry
 (the kit's own contract) is unchanged.
+
+## A3. Ten more labels for the amended R14 (after A1, before any precision was computed)
+
+The amended R14 kept only one finding inside the 150-source label sample, too few for a precision estimate. Ten
+more amended R14 findings were drawn from the rest of the corpus with `random.Random(4401)` (draw `a1-topup` in
+`data/label_items.csv`) and labelled. They count only towards the amended version's precision; the frozen
+version is scored on the pre-registered draws alone.
+
+## A4. Schema error classes in data/live.csv (after the live reads, no new request)
+
+`scripts/live.py` was re-run on its cached replies to record why a schema read failed (tag runner refused, or an
+unsupported type) instead of a truncated message. No request was sent; the request count stayed at 77.

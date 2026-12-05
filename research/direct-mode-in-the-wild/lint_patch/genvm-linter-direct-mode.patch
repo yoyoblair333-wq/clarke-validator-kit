@@ -1,0 +1,465 @@
+diff --git a/src/genvm_linter/lint/direct_mode.py b/src/genvm_linter/lint/direct_mode.py
+new file mode 100644
+index 0000000..8030ecf
+--- /dev/null
++++ b/src/genvm_linter/lint/direct_mode.py
+@@ -0,0 +1,273 @@
++"""Direct Mode fidelity checks (W2xx): code patterns whose Direct Mode test can pass while GenVM differs.
++
++genlayer-test's Direct Mode runs a contract in the host Python process. For the patterns below it was
++measured to disagree with GenVM (GenLayer studionet, runner py-genlayer:1jb45aa8..., genlayer-test 0.29.2,
++0.30.2 and aa8f27f): the Direct Mode test passes, or sees a different value or type, while the deployed
++contract fails or behaves differently. A warning means the contract's tests are exposed to that
++divergence; it does not mean the contract is wrong on chain (except W203, which also fails on chain).
++
++Codes follow the mechanism numbers of the measurement (W2NN = mechanism RNN):
++  W203  public method returns a value calldata cannot encode (float, set, non-str dict key)
++  W204  public method returns a tuple, TreeMap, DynArray or storage dataclass (Direct: the object; GenVM: list/dict)
++  W205  self-recursive function (Direct's recursion limit is 100000; GenVM's is lower)
++  W206  builtin hash() or order taken from a set (varies per Direct run; fixed on GenVM)
++  W207  a clock that warp() does not move (time.time, datetime.utcnow, date.today, ...)
++  W208  contract method with no @gl.public decorator and a public-looking name (callable only in Direct)
++  W209  non-payable public method reads gl.message.value (Direct accepts value; GenVM refuses the call)
++  W210  @gl.public.view writes storage (Direct keeps the write; GenVM discards it)
++  W212  web response headers read (Direct's mocked responses have none)
++  W213  web.render in text mode (Direct returns the mock body verbatim; GenVM returns browser-rendered text)
++  W216  exec_prompt without response_format="json" (a JSON-looking mocked reply becomes a dict/int in Direct)
++
++Mechanisms already covered by existing codes are not repeated here: nondet calls outside a nondet block
++(E010), storage writes inside nondet blocks (E025/E026), forbidden imports such as random/threading/sys
++(W001), bare built-in exceptions whose message is lost on chain (W004).
++"""
++
++import ast
++import re
++from dataclasses import dataclass
++from pathlib import Path
++
++from .ast_utils import is_contract_subclass
++
++
++@dataclass
++class DirectModeWarning:
++    code: str
++    msg: str
++    line: int
++    col: int = 0
++
++
++_UNENCODABLE = {"float", "set", "frozenset", "complex"}
++_TUPLE_LIKE = {"tuple", "Tuple", "TreeMap", "DynArray"}
++_CLOCKS = {
++    "time.time", "time.time_ns", "time.monotonic", "time.monotonic_ns", "time.perf_counter",
++    "time.perf_counter_ns", "time.localtime", "time.gmtime", "time.ctime",
++    "datetime.utcnow", "datetime.datetime.utcnow", "date.today", "datetime.date.today",
++    "datetime.today", "datetime.datetime.today",
++}
++
++
++def _u(node: ast.AST) -> str:
++    try:
++        return ast.unparse(node)
++    except Exception:
++        return ""
++
++
++def _kind(fn: ast.FunctionDef) -> str | None:
++    kinds = []
++    for d in fn.decorator_list:
++        s = _u(d.func if isinstance(d, ast.Call) else d)
++        if re.search(r"(^|\.)public\.write\.payable$", s):
++            kinds.append("payable")
++        elif re.search(r"(^|\.)public\.write$", s):
++            kinds.append("write")
++        elif re.search(r"(^|\.)public\.view$", s):
++            kinds.append("view")
++        elif re.search(r"(^|\.)public$", s):
++            kinds.append("public")
++        elif re.search(r"(^|\.)private$", s):
++            kinds.append("private")
++    for k in ("payable", "write", "view", "public", "private"):
++        if k in kinds:
++            return k
++    return None
++
++
++def _self_root(node: ast.AST) -> bool:
++    while isinstance(node, (ast.Subscript, ast.Attribute)):
++        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "self":
++            return True
++        node = node.value
++    return False
++
++
++def _writes(nodes) -> list[int]:
++    out = []
++    mut = {"append", "extend", "insert", "pop", "remove", "clear", "update", "setdefault", "popitem",
++           "add", "discard", "sort", "reverse"}
++    for top in nodes:
++        for n in ast.walk(top):
++            if isinstance(n, (ast.Assign, ast.AugAssign, ast.AnnAssign)):
++                tgts = n.targets if isinstance(n, ast.Assign) else [n.target]
++                for t in tgts:
++                    elts = t.elts if isinstance(t, (ast.Tuple, ast.List)) else [t]
++                    if any(_self_root(e) for e in elts):
++                        out.append(n.lineno)
++                        break
++            elif isinstance(n, ast.Delete) and any(_self_root(t) for t in n.targets):
++                out.append(n.lineno)
++            elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in mut \
++                    and _self_root(n.func.value):
++                out.append(n.lineno)
++    return out
++
++
++def _own(fn: ast.FunctionDef):
++    """Nodes of a function body, not entering nested functions, lambdas or classes."""
++    skip = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)
++    stack = [n for n in fn.body if not isinstance(n, skip)]
++    while stack:
++        n = stack.pop()
++        yield n
++        stack.extend(c for c in ast.iter_child_nodes(n) if not isinstance(c, skip))
++
++
++def _names(ann: ast.AST | None) -> set[str]:
++    if ann is None:
++        return set()
++    if isinstance(ann, ast.Constant) and isinstance(ann.value, str):
++        try:
++            ann = ast.parse(ann.value, mode="eval").body
++        except SyntaxError:
++            return set()
++    return {n.id for n in ast.walk(ann) if isinstance(n, ast.Name)} | \
++           {n.attr for n in ast.walk(ann) if isinstance(n, ast.Attribute)}
++
++
++def _unencodable(e: ast.AST | None, depth: int = 0) -> str | None:
++    if e is None or depth > 4:
++        return None
++    if isinstance(e, ast.Constant) and isinstance(e.value, float):
++        return "a float"
++    if isinstance(e, ast.Call) and isinstance(e.func, ast.Name):
++        if e.func.id == "float" or (e.func.id == "round" and len(e.args) == 2):
++            return "a float"
++        if e.func.id in ("set", "frozenset"):
++            return "a set"
++    if isinstance(e, ast.BinOp) and isinstance(e.op, ast.Div):
++        return "a float (true division)"
++    if isinstance(e, (ast.Set, ast.SetComp)):
++        return "a set"
++    if isinstance(e, ast.Dict):
++        if any(isinstance(k, ast.Constant) and not isinstance(k.value, str) for k in e.keys):
++            return "a dict with a non-str key"
++        for v in e.values:
++            r = _unencodable(v, depth + 1)
++            if r:
++                return r
++    if isinstance(e, (ast.List, ast.Tuple)):
++        for v in e.elts:
++            r = _unencodable(v, depth + 1)
++            if r:
++                return r
++    return None
++
++
++def check_direct_mode(source: str | Path) -> list[DirectModeWarning]:
++    """Return W2xx warnings for patterns whose Direct Mode tests can diverge from GenVM."""
++    if isinstance(source, Path):
++        source = source.read_text()
++    try:
++        tree = ast.parse(source)
++    except SyntaxError:
++        return []
++    out: list[DirectModeWarning] = []
++
++    def add(code, line, msg):
++        out.append(DirectModeWarning(code=code, msg=msg, line=line))
++
++    contracts = [c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and is_contract_subclass(c)]
++    storage_types = {c.name for c in ast.walk(tree) if isinstance(c, ast.ClassDef)
++                     and any("dataclass" in _u(d) or "allow_storage" in _u(d) for d in c.decorator_list)}
++    fields: dict[str, set[str]] = {}
++    for c in contracts:
++        for st in c.body:
++            if isinstance(st, ast.AnnAssign) and isinstance(st.target, ast.Name):
++                fields[st.target.id] = _names(st.annotation)
++    uses_web = "nondet.web" in source or "get_webpage" in source
++
++    for c in contracts:
++        for fn in c.body:
++            if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                continue
++            k = _kind(fn)
++            if k is None and not fn.name.startswith("_"):
++                add("W208", fn.lineno, f"Method '{fn.name}' has no @gl.public decorator: a Direct Mode test can call it, "
++                                       "GenVM cannot; prefix it with '_' or decorate it")
++            if k == "private":
++                add("W208", fn.lineno, f"@gl.private method '{fn.name}' can be called in Direct Mode but not on GenVM")
++            if k not in ("write", "payable", "view", "public"):
++                continue
++            ret = _names(fn.returns)
++            if ret & _UNENCODABLE:
++                add("W203", fn.lineno, f"'{fn.name}' is annotated to return {sorted(ret & _UNENCODABLE)[0]}: GenVM cannot "
++                                       "encode it as calldata and the call fails, while a Direct Mode test passes")
++            else:
++                for n in _own(fn):
++                    if isinstance(n, ast.Return):
++                        why = _unencodable(n.value)
++                        if why:
++                            add("W203", n.lineno, f"'{fn.name}' returns {why}: GenVM cannot encode it as calldata and the "
++                                                  "call fails, while a Direct Mode test passes")
++                            break
++            if ret & _TUPLE_LIKE:
++                add("W204", fn.lineno, f"'{fn.name}' returns {sorted(ret & _TUPLE_LIKE)[0]}: a Direct Mode test receives that "
++                                       "object, GenVM callers receive a list or dict")
++            else:
++                for n in _own(fn):
++                    if isinstance(n, ast.Return) and isinstance(n.value, ast.Tuple):
++                        add("W204", n.lineno, f"'{fn.name}' returns a tuple: Direct Mode gives a tuple, GenVM a list")
++                        break
++                    if isinstance(n, ast.Return) and isinstance(n.value, ast.Attribute) and _self_root(n.value) \
++                            and isinstance(n.value.value, ast.Name) and n.value.attr in fields \
++                            and fields[n.value.attr] & ({"TreeMap", "DynArray"} | storage_types):
++                        add("W204", n.lineno, f"'{fn.name}' returns a storage field: Direct Mode gives the storage object, "
++                                              "GenVM a list or dict")
++                        break
++            if k != "payable":
++                for n in _own(fn):
++                    if isinstance(n, ast.Attribute) and n.attr == "value" and _u(n).endswith("message.value"):
++                        add("W209", n.lineno, f"'{fn.name}' reads gl.message.value but is not payable: Direct Mode accepts a "
++                                              "value sent to it, GenVM refuses the call before this code runs")
++                        break
++            if k == "view":
++                w = _writes(fn.body)
++                if w:
++                    add("W210", w[0], f"View '{fn.name}' writes storage: Direct Mode keeps the write, GenVM discards it")
++
++    methods = {id(st) for c in ast.walk(tree) if isinstance(c, ast.ClassDef) for st in c.body}
++    for n in ast.walk(tree):
++        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
++            me = ("self." + n.name) if id(n) in methods else n.name
++            for m in _own(n):
++                if isinstance(m, ast.Call) and _u(m.func) == me:
++                    add("W205", m.lineno, f"'{n.name}' calls itself: Direct Mode allows 100000 levels of recursion, "
++                                          "GenVM far fewer")
++                    break
++        if isinstance(n, ast.Call):
++            s = _u(n.func)
++            if isinstance(n.func, ast.Name) and n.func.id == "hash":
++                add("W206", n.lineno, "hash() changes on every Direct Mode run (PYTHONHASHSEED) and is fixed on GenVM")
++            if s in _CLOCKS:
++                add("W207", n.lineno, f"{s}() is not moved by Direct Mode's warp(); GenVM sets it to the transaction time. "
++                                      "Use datetime.datetime.now(datetime.timezone.utc)")
++            if (s.endswith("web.render") and "nondet" in s) or s == "gl.get_webpage":
++                mode = [kw.value for kw in n.keywords if kw.arg == "mode"]
++                if not mode or (isinstance(mode[0], ast.Constant) and mode[0].value == "text"):
++                    add("W213", n.lineno, "render in text mode: a Direct Mode mock returns its body verbatim, GenVM returns "
++                                          "browser-rendered text; test with realistic rendered text")
++            if s.endswith("exec_prompt") and ("nondet" in s or s == "gl.exec_prompt"):
++                rf = [kw.value for kw in n.keywords if kw.arg == "response_format"]
++                if not (rf and isinstance(rf[0], ast.Constant) and rf[0].value == "json") \
++                        and not any(kw.arg is None for kw in n.keywords):
++                    add("W216", n.lineno, "exec_prompt without response_format='json': in Direct Mode a mocked reply that "
++                                          "parses as JSON comes back as a dict or int, on GenVM always as str")
++        iters = []
++        if isinstance(n, (ast.For, ast.AsyncFor)):
++            iters.append(n.iter)
++        if isinstance(n, (ast.ListComp, ast.GeneratorExp, ast.DictComp)):
++            iters += [g.iter for g in n.generators]
++        if isinstance(n, ast.Call) and (_u(n.func) in ("list", "tuple", "next", "iter", "enumerate")
++                                        or (isinstance(n.func, ast.Attribute) and n.func.attr == "join")):
++            iters += list(n.args[:1])
++        for it in iters:
++            if isinstance(it, (ast.Set, ast.SetComp)) or \
++                    (isinstance(it, ast.Call) and isinstance(it.func, ast.Name) and it.func.id in ("set", "frozenset")):
++                add("W206", n.lineno, "order taken from a set: it changes on every Direct Mode run and is fixed on GenVM")
++        if uses_web and isinstance(n, ast.Attribute) and n.attr == "headers" and isinstance(n.ctx, ast.Load):
++            add("W212", n.lineno, "response headers: Direct Mode's mocked web responses have none")
++    return out
+diff --git a/src/genvm_linter/lint/linter.py b/src/genvm_linter/lint/linter.py
+index eb71bc7..4d04ffb 100644
+--- a/src/genvm_linter/lint/linter.py
++++ b/src/genvm_linter/lint/linter.py
+@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
+ from pathlib import Path
+ from typing import Any
+ 
++from .direct_mode import check_direct_mode
+ from .safety import check_safety
+ from .structure import check_structure
+ 
+@@ -82,6 +83,10 @@ def lint_contract(contract_path: Path | str) -> LintResult:
+     else:
+         checks_passed += 1
+ 
++    # Direct Mode fidelity checks (warnings only; they never fail the lint)
++    for w in check_direct_mode(source):
++        all_warnings.append({"code": w.code, "msg": w.msg, "line": w.line, "col": w.col})
++
+     # Syntax check (via ast.parse)
+     try:
+         import ast
+diff --git a/tests/test_direct_mode.py b/tests/test_direct_mode.py
+new file mode 100644
+index 0000000..035d89b
+--- /dev/null
++++ b/tests/test_direct_mode.py
+@@ -0,0 +1,157 @@
++"""Tests for the W2xx Direct Mode fidelity checks: each code fires on its pattern and not on the fixed twin."""
++
++import textwrap
++
++import pytest
++
++from genvm_linter.lint.direct_mode import check_direct_mode
++
++HEAD = '# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }\nfrom genlayer import *\nimport datetime\nimport time\n'
++
++
++def contract(body, extra=""):
++    return HEAD + extra + "\nclass C(gl.Contract):\n    n: u256\n    items: DynArray[str]\n\n    def __init__(self):\n        pass\n" + \
++        textwrap.indent(textwrap.dedent(body), "    ")
++
++
++def codes(src):
++    return {w.code for w in check_direct_mode(src)}
++
++
++CASES = {
++    "W203": ("""
++        @gl.public.view
++        def f(self) -> float:
++            return 0.5
++        """, """
++        @gl.public.view
++        def f(self) -> str:
++            return "0.5"
++        """),
++    "W204": ("""
++        @gl.public.view
++        def f(self) -> DynArray[str]:
++            return self.items
++        """, """
++        @gl.public.view
++        def f(self) -> list[str]:
++            return list(self.items)
++        """),
++    "W205": ("""
++        @gl.public.view
++        def f(self, k: int) -> int:
++            return 0 if k == 0 else 1 + self.f(k - 1)
++        """, """
++        @gl.public.view
++        def f(self, k: int) -> int:
++            return k
++        """),
++    "W206": ("""
++        @gl.public.view
++        def f(self) -> int:
++            return hash("a")
++        """, """
++        @gl.public.view
++        def f(self) -> int:
++            return len("a")
++        """),
++    "W207": ("""
++        @gl.public.view
++        def f(self) -> int:
++            return int(time.time())
++        """, """
++        @gl.public.view
++        def f(self) -> int:
++            return int(datetime.datetime.now(datetime.timezone.utc).timestamp())
++        """),
++    "W208": ("""
++        def helper(self) -> int:
++            return 1
++        """, """
++        def _helper(self) -> int:
++            return 1
++        """),
++    "W209": ("""
++        @gl.public.write
++        def f(self) -> None:
++            if gl.message.value:
++                raise gl.vm.UserError("no value")
++        """, """
++        @gl.public.write.payable
++        def f(self) -> None:
++            if gl.message.value:
++                raise gl.vm.UserError("no value")
++        """),
++    "W210": ("""
++        @gl.public.view
++        def f(self) -> None:
++            self.n = u256(1)
++        """, """
++        @gl.public.write
++        def f(self) -> None:
++            self.n = u256(1)
++        """),
++    "W212": ("""
++        @gl.public.write
++        def f(self) -> int:
++            return gl.vm.run_nondet(lambda: len(gl.nondet.web.get("https://example.org").headers), lambda _r: True)
++        """, """
++        @gl.public.write
++        def f(self) -> int:
++            return gl.vm.run_nondet(lambda: gl.nondet.web.get("https://example.org").status, lambda _r: True)
++        """),
++    "W213": ("""
++        @gl.public.write
++        def f(self) -> str:
++            return gl.eq_principle.strict_eq(lambda: gl.nondet.web.render("https://example.org", mode="text"))
++        """, """
++        @gl.public.write
++        def f(self) -> str:
++            return gl.eq_principle.strict_eq(lambda: gl.nondet.web.render("https://example.org", mode="html"))
++        """),
++    "W216": ("""
++        @gl.public.write
++        def f(self) -> str:
++            return gl.eq_principle.strict_eq(lambda: gl.nondet.exec_prompt("Give a JSON object"))
++        """, """
++        @gl.public.write
++        def f(self) -> str:
++            return gl.eq_principle.strict_eq(lambda: str(gl.nondet.exec_prompt("Give a JSON object", response_format="json")))
++        """),
++}
++
++
++@pytest.mark.parametrize("code", sorted(CASES))
++def test_fires_on_pattern(code):
++    assert code in codes(contract(CASES[code][0]))
++
++
++@pytest.mark.parametrize("code", sorted(CASES))
++def test_silent_on_fixed_twin(code):
++    assert code not in codes(contract(CASES[code][1]))
++
++
++def test_nested_leader_is_not_the_method():
++    src = contract("""
++        @gl.public.write
++        def f(self) -> str:
++            def leader() -> float:
++                return 0.5
++            def helper():
++                return (1, 2)
++            return str(gl.eq_principle.strict_eq(leader))
++        """)
++    assert not codes(src) & {"W203", "W204"}
++
++
++def test_clean_contract_has_no_w2xx():
++    src = contract("""
++        @gl.public.write
++        def set_n(self, v: int) -> None:
++            self.n = u256(v)
++
++        @gl.public.view
++        def get_n(self) -> int:
++            return int(self.n)
++        """)
++    assert codes(src) == set()
