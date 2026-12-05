@@ -238,11 +238,11 @@ def main(controls_only):
         ser.append(("fees %s" % pct(f, 1), pts))
     lo = min(v for _, pts in ser for _, v in pts)
     hi = max(v for _, pts in ser for _, v in pts)
-    lo_t, hi_t = math.floor(lo * 50) / 50, math.ceil(hi * 50) / 50
+    lo_t, hi_t = math.floor(lo * 10) / 10, math.ceil(hi * 10) / 10
     svg_lines(os.path.join(ROOT, "charts", "delegator_real_yield_vs_staking.svg"),
               "Year-1 real delegator yield vs staking ratio (contract curve)", "staked share of supply",
               "real yield (vs supply growth)", ser, 0.2, 1.0, lo_t, hi_t, lambda v: pct(v), [0.2, 0.4, 0.6, 0.8, 1.0],
-              [round(lo_t + i * 0.02, 4) for i in range(int(round((hi_t - lo_t) / 0.02)) + 1)])
+              [round(lo_t + i * 0.1, 4) for i in range(int(round((hi_t - lo_t) / 0.1)) + 1)])
 
     res = dict(controls=ctl, facts=facts, baseline=dict(params=base, metrics=b0["metrics"], years=by),
                grid=[dict(params={k: x["params"][k] for k in ("curve", "sigma", "phi0")}, metrics=x["metrics"]) for x in grid],
