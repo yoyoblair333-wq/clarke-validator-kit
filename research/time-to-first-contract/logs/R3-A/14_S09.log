@@ -1,0 +1,43 @@
+### run=R3-A step=S09 attempt=1 kind=sh
+### cmd=gltest tests/integration/ -v -s --network studionet
+### cwd=work/genlayer-project-boilerplate source=ts:298
+### start=2026-12-05T14:33:43.324Z
+INFO: File `gltest.config.yaml` found in the current directory, using it
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: https://studio.genlayer.com/api
+INFO:   Selected Network: studionet
+INFO:   Available networks: ['localnet', 'studionet']
+INFO:   Selected chain type: studionet
+INFO:   Available chains: localnet, studionet, testnet_asimov, testnet_bradbury
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+========================================================================================= test session starts ==========================================================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ttfc/R3-A/py/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/ttfc/R3-A/work/genlayer-project-boilerplate
+configfile: pyproject.toml
+plugins: genlayer-test-0.29.2
+collected 12 items / 1 error                                                                                                                                                                           
+
+================================================================================================ ERRORS ================================================================================================
+_______________________________________________________________________ ERROR collecting tests/integration/test_football_bets.py _______________________________________________________________________
+ImportError while importing test module '/tmp/ttfc/R3-A/work/genlayer-project-boilerplate/tests/integration/test_football_bets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_football_bets.py:7: in <module>
+    from gltest import get_contract_factory, default_account
+E   ImportError: cannot import name 'default_account' from 'gltest' (/tmp/ttfc/R3-A/py/lib/python3.13/site-packages/gltest/__init__.py). Did you mean: 'get_default_account'?
+======================================================================================= short test summary info ========================================================================================
+ERROR tests/integration/test_football_bets.py
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+=========================================================================================== 1 error in 0.17s ===========================================================================================
+### loadavg start=26.41 end=26.41 cpus=2
+### end=2026-12-05T14:33:45.434Z exit=2 dur_s=2.11

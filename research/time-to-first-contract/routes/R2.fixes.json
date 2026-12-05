@@ -1,0 +1,138 @@
+[
+ {
+  "id": "X1",
+  "blocker": "harness",
+  "apply_at": "S08",
+  "op": "insert_before",
+  "operator_repair": true,
+  "why": "not a route blocker: the operator's shell timeout killed the first S08 attempt while gltest was unpacking the GenVM standard library; gltest creates the target directory before unpacking (gltest/direct/sdk_loader.py extract_runner) and later reuses the empty directory, so every later run fails with No module named 'genlayer'. Remove the half-written cache entry",
+  "step": {
+   "id": "X1",
+   "kind": "sh",
+   "cmd": "find ~/.cache/gltest-direct/extracted -mindepth 3 -maxdepth 3 -type d -empty -print -exec rmdir {} \\;",
+   "source": "operator",
+   "expect": {
+    "exit": 0
+   }
+  }
+ },
+ {
+  "id": "F1",
+  "blocker": "B1",
+  "apply_at": "S09",
+  "op": "replace",
+  "why": "README Quick Start step 4.1 says `genlayer network`; the CLI has no such command on its own (it prints help and exits 1). The command that chooses a network is `genlayer network set <name>` (dw:56)",
+  "step": {
+   "id": "S09b",
+   "kind": "sh",
+   "cmd": "genlayer network set studionet",
+   "source": "dw:56",
+   "expect": {
+    "exit": 0,
+    "regex": "Network successfully set to"
+   }
+  }
+ },
+ {
+  "id": "F2",
+  "blocker": "B2",
+  "apply_at": "S10",
+  "op": "replace",
+  "why": "same CLI defect as R1 B2: `genlayer deploy` runs the transpiled deploy/deployScript.ts from os.tmpdir(), so its `import { localnet } from \"genlayer-js/chains\"` cannot resolve (genlayer-cli src/commands/contracts/deploy.ts:50-81). `npm install` was shown not to help in R1. Deploy the contract directly (dw:122)",
+  "step": {
+   "id": "S10b",
+   "kind": "sh",
+   "cmd": "genlayer deploy --contract contracts/football_bets.py",
+   "source": "dw:122",
+   "stage": "deployed",
+   "live": true,
+   "confirm_required": true,
+   "capture": {
+    "ADDR": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   },
+   "expect": {
+    "exit": 0,
+    "regex": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   }
+  }
+ },
+ {
+  "id": "F3",
+  "blocker": "B3",
+  "apply_at": "S11",
+  "op": "insert_before",
+  "why": "the CLI turns every numeric-looking --args value into an integer, also inside JSON, and has no syntax for the string \"1\" (genlayer-cli src/commands/contracts/index.ts:24-71: parseScalar, coerceValue re-parses JSON strings, parseArg ignores a JSON string). create_bet(predicted_winner: str) then fails in GenVM with AttributeError: 'int' object has no attribute 'encode'. Fix: a JSON-quoted value stays a string (patches/genlayer-cli-json-string-args.patch); applied here to the installed CLI to stand in for a patched release",
+  "step": {
+   "id": "F3",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "patched"
+   },
+   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched",
+   "stand_in": true
+  },
+  "stand_in": true
+ },
+ {
+  "id": "F4",
+  "blocker": "B3",
+  "apply_at": "S11",
+  "op": "replace",
+  "why": "with the patched CLI, a JSON-quoted '\"1\"' is passed as the string \"1\" (the docs patch documents this)",
+  "step": {
+   "id": "S11b",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy '\"1\"'",
+   "source": "dw:153",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   }
+  }
+ },
+ {
+  "id": "G1",
+  "blocker": "B4",
+  "apply_at": "S13",
+  "op": "insert_before",
+  "why": "the boilerplate's integration tests import `default_account` from gltest (tests/integration/test_football_bets.py:7), but genlayer-test 0.29.2, which the boilerplate's own requirements.txt installs, exports only `get_default_account` (gltest/__init__.py), so pytest cannot even collect the file",
+  "step": {
+   "id": "G1",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0
+   },
+   "cmd": "sed -i 's/^from gltest import get_contract_factory, default_account$/from gltest import get_contract_factory, get_default_account\\ndefault_account = get_default_account()/' tests/integration/test_football_bets.py && sed -n 7,8p tests/integration/test_football_bets.py"
+  }
+ },
+ {
+  "id": "G2",
+  "blocker": "B5",
+  "apply_at": "S13",
+  "op": "replace",
+  "why": "gltest's default network is localnet (gltest.config.yaml: default: localnet); the README says the tests need Studio 'local or hosted' but gives no hosted command. The hosted form is in tooling-setup.mdx:298",
+  "step": {
+   "id": "S13b",
+   "kind": "sh",
+   "cmd": "gltest tests/integration/ -v -s --network studionet",
+   "source": "ts:298",
+   "stage": "tested_integration",
+   "live": true,
+   "a_run_only": true,
+   "continue_on_fail": true,
+   "timeout_s": 1500,
+   "expect": {
+    "exit": 0,
+    "regex": "=+ .*\\b\\d+ passed",
+    "not_regex": "\\b\\d+ (failed|errors?)\\b"
+   }
+  }
+ }
+]

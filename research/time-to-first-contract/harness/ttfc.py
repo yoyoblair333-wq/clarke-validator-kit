@@ -253,6 +253,7 @@ def main():
         kind = step["kind"]
         cmd = subst(step.get("cmd", ""), state["caps"])
         start, t0 = utc(), time.monotonic()
+        load0 = open("/proc/loadavg").read().split()[0]
         text, exit_code, prompts, confirms = "", 0, [], []
         if kind == "sh":
             exit_code, text, prompts = run_pty(cmd, cwd, env, step.get("timeout_s", 900), state["password"], None)
@@ -314,6 +315,7 @@ def main():
                 f.write("### prompt " + json.dumps(pr) + "\n")
             for c in confirms:
                 f.write("### confirm " + json.dumps(c, sort_keys=True) + "\n")
+            f.write(f"### loadavg start={load0} end={open('/proc/loadavg').read().split()[0]} cpus={os.cpu_count()}\n")
             f.write(f"### end={end} exit={exit_code} dur_s={dur:.2f}\n")
         rec = {"run_id": a.run_id, "route": route["route"], "mode": a.mode, "seq": seq, "step": step["id"],
                "attempt": attempt, "fix": step.get("fix"), "kind": kind, "stage": step.get("stage"),

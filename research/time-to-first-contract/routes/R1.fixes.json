@@ -69,8 +69,10 @@
     "exit": 0,
     "regex": "patched"
    },
-   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched"
-  }
+   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched",
+   "stand_in": true
+  },
+  "stand_in": true
  },
  {
   "id": "F5",

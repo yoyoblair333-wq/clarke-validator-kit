@@ -1,0 +1,82 @@
+[
+ {
+  "id": "F1",
+  "blocker": "B1",
+  "apply_at": "S09",
+  "op": "replace",
+  "why": "README Quick Start step 4.1 says `genlayer network`; the CLI has no such command on its own (it prints help and exits 1). The command that chooses a network is `genlayer network set <name>` (dw:56)",
+  "step": {
+   "id": "S09b",
+   "kind": "sh",
+   "cmd": "genlayer network set studionet",
+   "source": "dw:56",
+   "expect": {
+    "exit": 0,
+    "regex": "Network successfully set to"
+   }
+  }
+ },
+ {
+  "id": "F2",
+  "blocker": "B2",
+  "apply_at": "S10",
+  "op": "replace",
+  "why": "same CLI defect as R1 B2: `genlayer deploy` runs the transpiled deploy/deployScript.ts from os.tmpdir(), so its `import { localnet } from \"genlayer-js/chains\"` cannot resolve (genlayer-cli src/commands/contracts/deploy.ts:50-81). `npm install` was shown not to help in R1. Deploy the contract directly (dw:122)",
+  "step": {
+   "id": "S10b",
+   "kind": "sh",
+   "cmd": "genlayer deploy --contract contracts/football_bets.py",
+   "source": "dw:122",
+   "stage": "deployed",
+   "live": true,
+   "confirm_required": true,
+   "capture": {
+    "ADDR": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   },
+   "expect": {
+    "exit": 0,
+    "regex": "(?:Contract Address|deployed at address|contract_address|contractAddress)\\W+(0x[0-9a-fA-F]{40})"
+   }
+  }
+ },
+ {
+  "id": "F3",
+  "blocker": "B3",
+  "apply_at": "S11",
+  "op": "insert_before",
+  "why": "the CLI turns every numeric-looking --args value into an integer, also inside JSON, and has no syntax for the string \"1\" (genlayer-cli src/commands/contracts/index.ts:24-71: parseScalar, coerceValue re-parses JSON strings, parseArg ignores a JSON string). create_bet(predicted_winner: str) then fails in GenVM with AttributeError: 'int' object has no attribute 'encode'. Fix: a JSON-quoted value stays a string (patches/genlayer-cli-json-string-args.patch); applied here to the installed CLI to stand in for a patched release",
+  "step": {
+   "id": "F3",
+   "kind": "sh",
+   "source": "fix",
+   "expect": {
+    "exit": 0,
+    "regex": "patched"
+   },
+   "cmd": "D=$(npm root -g)/genlayer/dist/index.js && sed -i 's/^    const parsed = JSON.parse(value);$/    const parsed = JSON.parse(value);\\n    if (typeof parsed === \"string\") return [...previous, parsed];/' $D && grep -c 'if (typeof parsed === \"string\") return \\[...previous, parsed\\];' $D && echo patched",
+   "stand_in": true
+  },
+  "stand_in": true
+ },
+ {
+  "id": "F4",
+  "blocker": "B3",
+  "apply_at": "S11",
+  "op": "replace",
+  "why": "with the patched CLI, a JSON-quoted '\"1\"' is passed as the string \"1\" (the docs patch documents this)",
+  "step": {
+   "id": "S11b",
+   "kind": "sh",
+   "cmd": "genlayer write ${ADDR} create_bet --args 2024-06-20 Spain Italy '\"1\"'",
+   "source": "dw:153",
+   "stage": "written",
+   "live": true,
+   "confirm_required": true,
+   "form": true,
+   "expect": {
+    "exit": 0,
+    "not_regex": "(?i)error during write|FINISHED_WITH_ERROR"
+   }
+  }
+ }
+]

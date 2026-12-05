@@ -1,0 +1,28 @@
+diff -ru a/src/commands/contracts/deploy.ts b/src/commands/contracts/deploy.ts
+--- a/src/commands/contracts/deploy.ts
++++ b/src/commands/contracts/deploy.ts
+@@ -47,7 +47,10 @@
+     let tempDir: string | undefined;
+     this.startSpinner(`Transpiling TypeScript file: ${filePath}`);
+     try {
+-      tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "genlayer-deploy-"));
++      // Compile next to the script, not in os.tmpdir(): Node resolves bare imports such as
++      // "genlayer-js/chains" from the importing file's directory, so the project's node_modules
++      // must be reachable from the compiled file.
++      tempDir = fs.mkdtempSync(path.join(path.dirname(filePath), ".genlayer-deploy-"));
+       const outFile = path.join(
+         tempDir,
+         path.basename(filePath).replace(/\.ts$/, ".compiled.js"),
+diff -ru a/src/commands/contracts/index.ts b/src/commands/contracts/index.ts
+--- a/src/commands/contracts/index.ts
++++ b/src/commands/contracts/index.ts
+@@ -62,6 +62,9 @@
+ export function parseArg(value: string, previous: any[] = []): any[] {
+   try {
+     const parsed = JSON.parse(value);
++    // A JSON-quoted value ('"1"') is an explicit string; without this there is no way to pass
++    // a numeric-looking string such as "1", "007" or "2024".
++    if (typeof parsed === "string") return [...previous, parsed];
+     if (typeof parsed === "object" || Array.isArray(parsed)) {
+       return [...previous, coerceValue(parsed)];
+     }
