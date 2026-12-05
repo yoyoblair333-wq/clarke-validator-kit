@@ -4,8 +4,11 @@ Every read-modify-write of keys.json happens under an exclusive flock on keys.js
 as the kit's other runners expect. Values are hex strings; nothing here prints a key.
 Roles used by this study:
   qdv-sender      secp256k1 account that sends the studionet transactions
-  qdv-lms-<i>     LMS co-signer i: hex(I || SEED), 16 + 24 bytes
-  qdv-lms-outsider  an LMS key that is NOT in the committee (negative test)
+  qdv-v2-lms-<i>  production LMS co-signer i (receipt format v2): hex(I || SEED), 16 + 24 bytes
+  qdv-v2-lms-outsider     an LMS key that is NOT in any committee (negative test)
+  qdv-v2-reusetest-lms-0  one-key TEST committee on a separate deployment; one of its
+                          leaves is burned on purpose by the leaf-reuse negative test
+  qdv-lms-0..2, qdv-lms-outsider  retired v1 roles (superseded run); never used again
 """
 import fcntl, json, os
 

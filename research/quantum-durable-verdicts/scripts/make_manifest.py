@@ -8,7 +8,7 @@ SKIP_DIRS = {"__pycache__", "signer_state"}
 
 
 def files():
-    for top in ("data", "contracts", "qdv", "scripts"):
+    for top in ("data", "contracts", "qdv", "scripts", "tests"):
         for d, dirs, fs in os.walk(os.path.join(ROOT, top)):
             dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
             for f in sorted(fs):
@@ -16,6 +16,7 @@ def files():
                     continue
                 yield os.path.relpath(os.path.join(d, f), ROOT)
     yield "verify.py"
+    yield "run_all.sh"
 
 
 def main():
