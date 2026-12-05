@@ -31,7 +31,7 @@ A validator is a long-running service holding a hot key. The node's admin, RPC a
    ```bash
    grep PRETTY_NAME /etc/os-release
    nproc
-   free -g
+   free -h
    df -h /
    ```
 

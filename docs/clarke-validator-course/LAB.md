@@ -129,7 +129,7 @@ journalctl -u genlayer-node -n 300 --no-pager | grep -c '401 Unauthorized'
 bash course-check.sh --module 7
 ```
 
-Expected on a healthy node: `0`, and module 7 passes. If the count is above 0, module 7 fails on the "known failure lines" check, and the fix is module 6, step 2: `bash /root/setkey.sh`, with `rollup.provider: conduit` in `config.yaml`.
+Expected on a healthy node: `0`, and module 7 passes. If such lines appeared since the node last started, module 7 fails on the "known failure lines" check, and the fix is module 6, step 2: `bash /root/setkey.sh`, with `rollup.provider: conduit` in `config.yaml`. The helper restarts the node, so lines from before the fix no longer count.
 
 **Explain to yourself** why `genlayer staking validator-info` keeps working at the same moment: the CLI uses plain HTTP, which works without a key; the node's WebSocket doesn't.
 
@@ -156,11 +156,14 @@ ssh -i ~/.ssh/clarke root@<SERVER_IP> 'echo $(hostname)'
 
 Needs Alloy running (module 8, step 4). Without Alloy, glv-doctor can only warn, and this drill flips nothing.
 
-**Break.** Remove the rule (the same text as the rule, after `delete`):
+**Break.** List the rules with numbers, then delete the one for port 9153 from `172.16.0.0/12` (ufw asks you to confirm):
 
 ```bash
-ufw delete allow from 172.16.0.0/12 to any port 9153 proto tcp
+ufw status numbered
+ufw delete <N>
 ```
+
+Replace `<N>` with that rule's number in the list.
 
 **Read the symptom.**
 

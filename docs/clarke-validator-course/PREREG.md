@@ -75,4 +75,18 @@ Blair runs `sudo bash course-check.sh` once on one of her own Clarke validators 
 
 ## Amendments
 
-None yet.
+Made while writing the checker, its tests and `verify.py`. Each is small and keeps the frozen design.
+
+1. **Journal scan window (module 7).** The frozen plan scanned the last 300 journal lines. The checker scans the lines since the node last started (at most 300). Reason: after a fixed failure, an old `401` line would keep module 7 failing until it scrolled out, which would make lab drill 4 confusing. If the node is not running, it scans the last 300 lines as planned.
+2. **Lab drill 7 break command.** `ufw delete allow from 172.16.0.0/12 ...` became `ufw status numbered` then `ufw delete <N>`. Reason: the numbered form is the one the kit already documents (glv-doctor's fix text), so `verify.py` can check it against the kit.
+3. **Module 2.** `free -g` became `free -h`, the form in the kit's `docs/OPERATIONS.md`.
+4. **Self-check output.** With `--module N`, the verdict `=> Module N: PASS` is the last line, as the modules say. A full run adds the summary after it, as the lab says.
+5. **glv-doctor check count.** The table above lists 22 glv-doctor checks; `course-check.sh` reuses exactly those 22.
+
+### Negative-control results (fake host)
+
+All negative controls behave as pre-registered: the fresh host fails modules 1 to 8, the fully set-up host passes 1 to 8, drills 1, 2, 3, 4, 7 and 8 each flip only the module named above (5, 5, 8, 7, 8, 7) and flip back after the fix, drill 2 with musl installed flips nothing, and the fake file tree is byte-for-byte unchanged after every run. See `tests/test_course_check.py`.
+
+### Real-host run
+
+Still pending (Blair, one read-only run on her own validator).

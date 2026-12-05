@@ -1,0 +1,803 @@
+{
+ "commands": {
+  "account create": {
+   "options": [
+    "--name",
+    "--password",
+    "--overwrite",
+    "--no-set-active"
+   ],
+   "required": [
+    "--name"
+   ]
+  },
+  "account export": {
+   "options": [
+    "--output",
+    "--account",
+    "--password",
+    "--source-password"
+   ],
+   "required": [
+    "--output"
+   ]
+  },
+  "account import": {
+   "options": [
+    "--name",
+    "--private-key",
+    "--keystore",
+    "--password",
+    "--source-password",
+    "--overwrite",
+    "--no-set-active"
+   ],
+   "required": [
+    "--name"
+   ]
+  },
+  "account list": {
+   "options": [],
+   "required": []
+  },
+  "account lock": {
+   "options": [
+    "--account"
+   ],
+   "required": []
+  },
+  "account remove": {
+   "options": [
+    "--force"
+   ],
+   "required": []
+  },
+  "account send": {
+   "options": [
+    "--rpc",
+    "--network",
+    "--account",
+    "--password"
+   ],
+   "required": []
+  },
+  "account show": {
+   "options": [
+    "--rpc",
+    "--network",
+    "--account"
+   ],
+   "required": []
+  },
+  "account unlock": {
+   "options": [
+    "--account",
+    "--password"
+   ],
+   "required": []
+  },
+  "account use": {
+   "options": [],
+   "required": []
+  },
+  "config get": {
+   "options": [],
+   "required": []
+  },
+  "config reset": {
+   "options": [],
+   "required": []
+  },
+  "config set": {
+   "options": [],
+   "required": []
+  },
+  "deploy call": {
+   "options": [
+    "--rpc",
+    "--args"
+   ],
+   "required": []
+  },
+  "deploy code": {
+   "options": [
+    "--rpc"
+   ],
+   "required": []
+  },
+  "deploy estimate-fees": {
+   "options": [
+    "--rpc",
+    "--fees",
+    "--fee-profile",
+    "--fee-preset",
+    "--appeal-rounds",
+    "--json",
+    "--include-report",
+    "--args"
+   ],
+   "required": []
+  },
+  "deploy schema": {
+   "options": [
+    "--rpc"
+   ],
+   "required": []
+  },
+  "deploy write": {
+   "options": [
+    "--rpc",
+    "--fees",
+    "--fee-profile",
+    "--fee-preset",
+    "--appeal-rounds",
+    "--fee-value",
+    "--max-fee",
+    "--gas-limit",
+    "--valid-until",
+    "--args"
+   ],
+   "required": []
+  },
+  "init stop": {
+   "options": [],
+   "required": []
+  },
+  "init up": {
+   "options": [
+    "--reset-validators",
+    "--numValidators",
+    "--headless",
+    "--reset-db",
+    "--ollama"
+   ],
+   "required": []
+  },
+  "localnet count": {
+   "options": [],
+   "required": []
+  },
+  "localnet create": {
+   "options": [
+    "--stake",
+    "--config",
+    "--provider",
+    "--model"
+   ],
+   "required": []
+  },
+  "localnet create-random": {
+   "options": [
+    "--count",
+    "--providers",
+    "--models"
+   ],
+   "required": []
+  },
+  "localnet delete": {
+   "options": [
+    "--address"
+   ],
+   "required": []
+  },
+  "localnet get": {
+   "options": [
+    "--address"
+   ],
+   "required": []
+  },
+  "localnet update": {
+   "options": [
+    "--stake",
+    "--provider",
+    "--model",
+    "--config"
+   ],
+   "required": []
+  },
+  "localnet validators": {
+   "options": [],
+   "required": []
+  },
+  "network add": {
+   "options": [
+    "--base",
+    "--deployment",
+    "--deployment-key",
+    "--rpc",
+    "--consensus-main",
+    "--consensus-data",
+    "--staking",
+    "--fee-manager",
+    "--rounds-storage",
+    "--appeals",
+    "--chain-id",
+    "--explorer"
+   ],
+   "required": [
+    "--base"
+   ]
+  },
+  "network info": {
+   "options": [],
+   "required": []
+  },
+  "network list": {
+   "options": [],
+   "required": []
+  },
+  "network remove": {
+   "options": [],
+   "required": []
+  },
+  "network set": {
+   "options": [],
+   "required": []
+  },
+  "receipt appeal": {
+   "options": [
+    "--bond",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "receipt appeal-bond": {
+   "options": [
+    "--rpc"
+   ],
+   "required": []
+  },
+  "receipt finalize": {
+   "options": [
+    "--rpc"
+   ],
+   "required": []
+  },
+  "receipt finalize-batch": {
+   "options": [
+    "--rpc"
+   ],
+   "required": []
+  },
+  "receipt lifecycle": {
+   "options": [
+    "--timestamp",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "receipt trace": {
+   "options": [
+    "--round",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "staking active-validators": {
+   "options": [
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking banned-validators": {
+   "options": [
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking complete-operator-transfer": {
+   "options": [
+    "--validator",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "staking delegation-info": {
+   "options": [
+    "--validator",
+    "--delegator",
+    "--account",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking delegator-claim": {
+   "options": [
+    "--validator",
+    "--delegator",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking delegator-exit": {
+   "options": [
+    "--validator",
+    "--shares",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": [
+    "--shares"
+   ]
+  },
+  "staking delegator-join": {
+   "options": [
+    "--validator",
+    "--amount",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "staking epoch-info": {
+   "options": [
+    "--epoch",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking initiate-operator-transfer": {
+   "options": [
+    "--validator",
+    "--operator",
+    "--operator-account",
+    "--operator-password",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "staking joined-validators": {
+   "options": [
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking prime-all": {
+   "options": [
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking quarantined-validators": {
+   "options": [
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking set-identity": {
+   "options": [
+    "--validator",
+    "--moniker",
+    "--logo-uri",
+    "--website",
+    "--description",
+    "--email",
+    "--twitter",
+    "--telegram",
+    "--github",
+    "--extra-cid",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": [
+    "--moniker"
+   ]
+  },
+  "staking set-operator": {
+   "options": [
+    "--validator",
+    "--operator",
+    "--operator-account",
+    "--operator-password",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "staking validator-claim": {
+   "options": [
+    "--validator",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "staking validator-deposit": {
+   "options": [
+    "--validator",
+    "--amount",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--force"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "staking validator-exit": {
+   "options": [
+    "--validator",
+    "--shares",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc"
+   ],
+   "required": [
+    "--shares"
+   ]
+  },
+  "staking validator-history": {
+   "options": [
+    "--validator",
+    "--epochs",
+    "--from-epoch",
+    "--from-block",
+    "--all",
+    "--limit",
+    "--account",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking validator-info": {
+   "options": [
+    "--validator",
+    "--account",
+    "--network",
+    "--rpc",
+    "--staking-address",
+    "--json",
+    "--debug"
+   ],
+   "required": []
+  },
+  "staking validator-join": {
+   "options": [
+    "--amount",
+    "--operator",
+    "--operator-password",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--force",
+    "--staking-address"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "staking validator-prime": {
+   "options": [
+    "--validator",
+    "--account",
+    "--password",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking validators": {
+   "options": [
+    "--all",
+    "--json",
+    "--sort-by",
+    "--explorer-url",
+    "--network",
+    "--rpc",
+    "--staking-address"
+   ],
+   "required": []
+  },
+  "staking wizard": {
+   "options": [
+    "--account",
+    "--network",
+    "--skip-identity",
+    "--rpc",
+    "--staking-address",
+    "--non-interactive",
+    "--yes",
+    "--funding-source",
+    "--vesting-contract",
+    "--operator",
+    "--create-operator",
+    "--operator-same",
+    "--operator-password",
+    "--operator-keystore-out",
+    "--amount",
+    "--moniker",
+    "--logo-uri",
+    "--website",
+    "--description",
+    "--email",
+    "--twitter",
+    "--telegram",
+    "--github"
+   ],
+   "required": []
+  },
+  "update ollama": {
+   "options": [
+    "--model",
+    "--remove"
+   ],
+   "required": []
+  },
+  "vesting cancel": {
+   "options": [],
+   "required": []
+  },
+  "vesting claim": {
+   "options": [
+    "--validator"
+   ],
+   "required": []
+  },
+  "vesting complete": {
+   "options": [],
+   "required": []
+  },
+  "vesting delegate": {
+   "options": [
+    "--validator",
+    "--amount"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "vesting deposit": {
+   "options": [
+    "--amount",
+    "--force"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "vesting exit": {
+   "options": [
+    "--shares"
+   ],
+   "required": [
+    "--shares"
+   ]
+  },
+  "vesting initiate": {
+   "options": [
+    "--new-operator"
+   ],
+   "required": []
+  },
+  "vesting list": {
+   "options": [
+    "--beneficiary"
+   ],
+   "required": []
+  },
+  "vesting operator-transfer": {
+   "options": [],
+   "required": []
+  },
+  "vesting set-identity": {
+   "options": [
+    "--moniker",
+    "--logo-uri",
+    "--website",
+    "--description",
+    "--email",
+    "--twitter",
+    "--telegram",
+    "--github",
+    "--extra-cid"
+   ],
+   "required": []
+  },
+  "vesting status": {
+   "options": [],
+   "required": []
+  },
+  "vesting undelegate": {
+   "options": [
+    "--validator"
+   ],
+   "required": []
+  },
+  "vesting validator": {
+   "options": [
+    "--operator",
+    "--amount",
+    "--force"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "vesting withdraw": {
+   "options": [
+    "--amount"
+   ],
+   "required": [
+    "--amount"
+   ]
+  },
+  "wallet connect": {
+   "options": [
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "wallet daemon": {
+   "options": [
+    "--network",
+    "--rpc"
+   ],
+   "required": []
+  },
+  "wallet disconnect": {
+   "options": [],
+   "required": []
+  },
+  "wallet status": {
+   "options": [],
+   "required": []
+  }
+ },
+ "global": [
+  "--version",
+  "--help",
+  "-V",
+  "-h"
+ ],
+ "pin": {
+  "commit": "ed27b718dd8053eb2c4a89545e3d6d84fb5ff705",
+  "repo": "genlayerlabs/genlayer-cli",
+  "tag": "v0.40.3"
+ },
+ "quotes": [
+  {
+   "file": "src/commands/staking/validatorJoin.ts",
+   "id": "join-proof",
+   "line": 71,
+   "text": "must match a local CLI account so its proof of possession can be signed"
+  },
+  {
+   "file": "src/lib/actions/BaseAction.ts",
+   "id": "epoch0-join",
+   "line": 665,
+   "text": "Epoch 0: minimum self-stake not enforced yet."
+  },
+  {
+   "file": "src/lib/actions/BaseAction.ts",
+   "id": "force-after-0",
+   "line": 689,
+   "text": "pass --force to proceed anyway"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "epoch0-info",
+   "line": 261,
+   "text": "toward stake immediately; no validator is active until epoch 0 ends."
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "label-self",
+   "line": 190,
+   "text": "label(\"Self (vStake):\")"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "label-banned",
+   "line": 200,
+   "text": "label(\"Banned:\")"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "not-banned",
+   "line": 54,
+   "text": "\"Not banned\""
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "label-operator",
+   "line": 184,
+   "text": "label(\"Operator:\")"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "label-epoch",
+   "line": 437,
+   "text": "Current Epoch: ${info.currentEpoch}"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "label-min",
+   "line": 467,
+   "text": "Validator Min Stake:  ${info.validatorMinStake}"
+  },
+  {
+   "file": "src/commands/staking/stakingInfo.ts",
+   "id": "json-out",
+   "line": 117,
+   "text": "console.log(JSON.stringify(result, null, 2));"
+  },
+  {
+   "file": "src/lib/config/ConfigFileManager.ts",
+   "id": "keystore-dir",
+   "line": 19,
+   "text": "this.keystoresPath = path.resolve(this.folderPath, \"keystores\");"
+  },
+  {
+   "file": "src/lib/config/ConfigFileManager.ts",
+   "id": "keystore-file",
+   "line": 140,
+   "text": "return path.resolve(this.keystoresPath, `${name}.json`);"
+  },
+  {
+   "file": "src/lib/config/ConfigFileManager.ts",
+   "id": "home-chmod",
+   "line": 38,
+   "text": "fs.chmodSync(this.keystoresPath, 0o700);"
+  },
+  {
+   "file": "src/commands/account/index.ts",
+   "id": "set-active",
+   "line": 48,
+   "text": ".option(\"--no-set-active\", \"Do not set as active account\")"
+  },
+  {
+   "file": "src/commands/account/list.ts",
+   "id": "list-line",
+   "line": 27,
+   "text": "${marker} ${account.name.padEnd(16)} ${account.address}"
+  }
+ ]
+}
