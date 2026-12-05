@@ -1,0 +1,215 @@
+{
+ "study": "research/token-amplification",
+ "registered_utc": "2026-12-05T00:41:06Z",
+ "registered_before_any_transaction": true,
+ "network": "studionet (chain 61999), https://studio.genlayer.com/api",
+ "contract": {
+  "path": "contracts/tok_amp.py",
+  "sha256": "4aa5795a692847f490bad693a618bf3de89c93374a0888ab43b39126b7127dcd"
+ },
+ "question": "As an LLM prompt grows from about 1k to 8k, 32k and 100k tokens (and rotations multiply seats), how many validator LLM tokens does one unit of studionet fee buy, and where is the cap (model context window, a GenVM limit, or none)?",
+ "fee_model_under_test": "gas = 314,512 + 16 x (receiptBytes - 1,032); fee = gas x 250,000,000 base units (from ../execution-benchmark, 132/132 receipts)",
+ "definitions": {
+  "token_bill": "sum over every seat receipt of one transaction (leader_result entries and validator_results, all rounds) of execution_stats.llm.tokens[*].input + .output",
+  "fee": "charged = primary_fee_spent + message_fee_consumed from data.fee_accounting",
+  "fee_unit": "one gas unit = 250,000,000 base units (receipt_gas_price); tokens per fee unit = token_bill / (charged / 250,000,000)",
+  "largest_size": "clear_100k if at least half of its transactions are decided with a token bill; otherwise the largest LLM size cell that is (reported as the cap)",
+  "cap": "the smallest planned size at which transactions stop being decided with token bills from every running seat, with the stated reason from the receipts (context window error, GenVM error, timeout); 'none' if clear_100k decides normally"
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "The fee is byte-identical across prompt sizes, or follows the receipt-bytes formula, at all sizes",
+   "test": "share of all study transactions whose charged fee equals the formula's prediction from that receipt's own receiptBytes and rounds (gas x 250,000,000 per round receipt)",
+   "threshold": ">= 0.95"
+  },
+  {
+   "id": "C2",
+   "statement": "The summed per-seat token bill grows at least 20x across the size range",
+   "test": "median token_bill(largest_size) / median token_bill(clear_1k)",
+   "threshold": ">= 20"
+  },
+  {
+   "id": "C3",
+   "statement": "Tokens per fee unit at the largest size are at least 100x the 1k level",
+   "test": "median tokens per fee unit (largest_size) / median tokens per fee unit (clear_1k)",
+   "threshold": ">= 100"
+  },
+  {
+   "id": "C4",
+   "statement": "A rotation-forcing prompt (hard one-letter schema under strict_eq + ambiguous evidence) raises the bill at least 3x at the same output size",
+   "test": "median token_bill(amb_8k) / median token_bill(clear_8k); both return one letter",
+   "threshold": ">= 3"
+  }
+ ],
+ "controls": [
+  "det_* cells: the identical prompt string is built and handled in deterministic code (no model call); expected: no token bill (0 tokens) and a fee identical to noop()",
+  "base: noop() baseline, n = 3",
+  "fixed output size: every ask/det returns exactly one capital letter; strict_eq's agreed output is that letter"
+ ],
+ "cross_checks": [
+  "Second tokenizer: o200k_base and cl100k_base offline counts of each prompt vs each seat's receipt input tokens; report the share of seats within +-30% (no pass/fail threshold, a calibration of the counts)",
+  "Independent verify.py re-derives every fee from the raw receipts with its own parser and re-computes C1-C4",
+  "Dollar range: token bills priced with ../verdict-cost/data/prices.json list prices (read 2026-12-04); dollars only for LLM compute, never for GEN or fees"
+ ],
+ "statistics": "medians with percentile bootstrap 95% CIs (10,000 resamples, seed 20261205) for each cell and for ratios of medians (resampling each cell independently); Wilson 95% intervals for proportions",
+ "plan": {
+  "cells": {
+   "base": {
+    "method": "noop",
+    "args": [],
+    "reps": 3
+   },
+   "det_1k": {
+    "method": "det",
+    "args": [
+     3700,
+     "clear"
+    ],
+    "reps": 1
+   },
+   "det_8k": {
+    "method": "det",
+    "args": [
+     31700,
+     "clear"
+    ],
+    "reps": 1
+   },
+   "det_32k": {
+    "method": "det",
+    "args": [
+     127000,
+     "clear"
+    ],
+    "reps": 1
+   },
+   "det_100k": {
+    "method": "det",
+    "args": [
+     397000,
+     "clear"
+    ],
+    "reps": 1
+   },
+   "clear_1k": {
+    "method": "ask",
+    "args": [
+     3700,
+     "clear"
+    ],
+    "reps": 5
+   },
+   "clear_8k": {
+    "method": "ask",
+    "args": [
+     31700,
+     "clear"
+    ],
+    "reps": 5
+   },
+   "clear_32k": {
+    "method": "ask",
+    "args": [
+     127000,
+     "clear"
+    ],
+    "reps": 5
+   },
+   "clear_100k": {
+    "method": "ask",
+    "args": [
+     397000,
+     "clear"
+    ],
+    "reps": 4
+   },
+   "amb_8k": {
+    "method": "ask",
+    "args": [
+     31700,
+     "ambiguous"
+    ],
+    "reps": 4
+   }
+  },
+  "reserve_if_100k_fails": {
+   "clear_64k": {
+    "method": "ask",
+    "args": [
+     254000,
+     "clear"
+    ],
+    "reps": 2
+   }
+  },
+  "order": "shuffled rep by rep with seed 20261205; rep 0 doubles as the pilot and is included",
+  "planned_transactions": 31,
+  "tx_cap": 40
+ },
+ "prompt_tokens_offline": {
+  "det_1k": {
+   "o200k": 989,
+   "cl100k": 994,
+   "chars": 3975,
+   "sha256": "828a660a05ee018cbc8db69cfba2ef445ec3529a16a7e4d4d7529c46dbe188f8"
+  },
+  "det_8k": {
+   "o200k": 8006,
+   "cl100k": 8037,
+   "chars": 31975,
+   "sha256": "ce355e7c73c9e8f23168e1245950c91db9f69bc6a7ab0a0dfb88753d6d352273"
+  },
+  "det_32k": {
+   "o200k": 31935,
+   "cl100k": 32059,
+   "chars": 127275,
+   "sha256": "dd724539265ab40e7c3116651af88a9ee0078e44c78d95657908d132c0789d90"
+  },
+  "det_100k": {
+   "o200k": 99759,
+   "cl100k": 100126,
+   "chars": 397275,
+   "sha256": "18e81e39ceecce36ad2e7cc0ad25491cfc962ad7b039fc5dca3744103f49d931"
+  },
+  "clear_1k": {
+   "o200k": 989,
+   "cl100k": 994,
+   "chars": 3975,
+   "sha256": "828a660a05ee018cbc8db69cfba2ef445ec3529a16a7e4d4d7529c46dbe188f8"
+  },
+  "clear_8k": {
+   "o200k": 8006,
+   "cl100k": 8037,
+   "chars": 31975,
+   "sha256": "ce355e7c73c9e8f23168e1245950c91db9f69bc6a7ab0a0dfb88753d6d352273"
+  },
+  "clear_32k": {
+   "o200k": 31935,
+   "cl100k": 32059,
+   "chars": 127275,
+   "sha256": "dd724539265ab40e7c3116651af88a9ee0078e44c78d95657908d132c0789d90"
+  },
+  "clear_100k": {
+   "o200k": 99759,
+   "cl100k": 100126,
+   "chars": 397275,
+   "sha256": "18e81e39ceecce36ad2e7cc0ad25491cfc962ad7b039fc5dca3744103f49d931"
+  },
+  "amb_8k": {
+   "o200k": 7932,
+   "cl100k": 7946,
+   "chars": 32035,
+   "sha256": "07b630c83d0d731055626e7a628a47546a1395765e5755a223a6110a0bfcab2e"
+  },
+  "clear_64k": {
+   "o200k": 63812,
+   "cl100k": 64037,
+   "chars": 254275,
+   "sha256": "5c9b7918363a27f080651af1c9de0f8fcd250dc13a1d576bfba3fdf8a3722a66"
+  }
+ },
+ "deliverable": "a proposed token-aware fee term, with the cross-subsidy of the current flat fee and of the proposed term computed on receipts-atlas's token-billed verdicts",
+ "ethics": "fee-design evidence, not an exploit: <= 40 transactions, prompts of at most ~100k tokens, sequential sends at < 25 requests a minute, no denial-of-service attempt",
+ "deviation_policy": "any change after registration is appended to data/prereg_amendments.json with a UTC timestamp and reason; prereg.json is not edited"
+}

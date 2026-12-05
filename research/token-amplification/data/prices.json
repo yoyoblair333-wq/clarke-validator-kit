@@ -1,0 +1,29 @@
+{
+ "fetched_utc": "2026-12-04",
+ "unit": "US dollars per 1,000,000 tokens, standard (pay-as-you-go, not batch, not priority) tier, short-context rates",
+ "note": "Each price was read on the page named in 'source' on 2026-12-04 (UTC). 'official' = the model maker's own price page. 'gateway' = the OpenRouter listing (headline price), used where the maker publishes no page for that model id or where studionet validators reach the model through OpenRouter. Hidden reasoning ('thinking') tokens are billed as output where the page says so; see 'reasoning_note'.",
+ "models": {
+  "gpt-6.1-sol":              {"in": 2.00,   "out": 10.00, "kind": "official", "source": "https://developers.openai.com/api/docs/pricing.md", "maker": "OpenAI"},
+  "claude-sonnet-5.5":        {"in": 2.00,   "out": 10.00, "kind": "official", "source": "https://platform.claude.com/docs/en/about-claude/pricing.md", "maker": "Anthropic"},
+  "gemini-3.5-flash-lite":    {"in": 0.30,   "out": 2.50,  "kind": "official", "source": "https://ai.google.dev/pricing", "maker": "Google", "reasoning_note": "output price includes thinking tokens (page wording)"},
+  "grok-4.3":                 {"in": 1.25,   "out": 2.50,  "kind": "official", "source": "https://docs.grok.com/developers/models/grok-4.3", "maker": "xAI"},
+  "deepseek-v4.1-flash-1017": {"in": 0.30,   "out": 1.20,  "kind": "official", "source": "https://api-docs.deepseek.com/quick_start/pricing", "maker": "DeepSeek", "reasoning_note": "peak-hour rate (01:00-04:00 and 06:00-10:00 UTC on weekdays); off-peak is half (0.15 / 0.60). The benchmark ran 02:34-03:57 UTC on a Friday, i.e. at peak."},
+  "mistral-large-2512":       {"in": 0.50,   "out": 1.50,  "kind": "gateway",  "source": "https://openrouter.ai/mistralai/mistral-large-2512/pricing", "maker": "Mistral", "reasoning_note": "Mistral's own pricing page (docs.mistral.ai/inference/pricing) no longer lists this id; OpenRouter lists Mistral as the provider at this price."},
+  "gpt-oss-120b":             {"in": 0.03,   "out": 0.15,  "kind": "gateway",  "source": "https://openrouter.ai/openai/gpt-oss-120b/pricing", "maker": "OpenAI (open weights)", "reasoning_note": "listed default; the weighted average actually paid on OpenRouter was 0.1068 / 0.3761, providers range 0.03-0.35 in and 0.15-0.95 out"},
+  "gemma-4-31b-it":           {"in": 0.10,   "out": 0.34,  "kind": "gateway",  "source": "https://openrouter.ai/google/gemma-4-31b-it/pricing", "maker": "Google (open weights)"},
+  "kimi-k2.7-code":           {"in": 0.60,   "out": 3.00,  "kind": "gateway",  "source": "https://openrouter.ai/moonshotai/kimi-k2.7-code", "maker": "Moonshot"},
+  "minimax-m3":               {"in": 0.23,   "out": 0.96,  "kind": "gateway",  "source": "https://openrouter.ai/minimax/minimax-m3/pricing", "maker": "MiniMax"},
+  "qwen3.8-27b":              {"in": 0.035,  "out": 1.50,  "kind": "gateway",  "source": "https://openrouter.ai/qwen/qwen3.8-27b/providers", "maker": "Alibaba (open weights)"},
+  "glm-5.3":                  {"in": 0.0697, "out": 1.40,  "kind": "gateway",  "source": "https://openrouter.ai/z-ai/glm-5.3", "maker": "Zhipu"}
+ },
+ "reference_models": {
+  "claude-haiku-4.5":   {"in": 1.00, "out": 5.00,  "kind": "official", "source": "https://platform.claude.com/docs/en/about-claude/pricing.md", "why": "in GenVM v0.3.0-rc7's default backend list (ai-monoculture/data/genvm_rc7_llm_backends.json)"},
+  "gemini-2.5-flash":   {"in": 0.30, "out": 2.50,  "kind": "official", "source": "https://ai.google.dev/pricing", "why": "in GenVM v0.3.0-rc7's default backend list"},
+  "claude-haiku-5.5":   {"in": 0.10, "out": 0.50,  "kind": "official", "source": "https://platform.claude.com/docs/en/about-claude/pricing.md", "why": "cheapest current frontier-lab model on the pages read; 'small model' lever"},
+  "gpt-6-luna":         {"in": 0.10, "out": 0.50,  "kind": "official", "source": "https://developers.openai.com/api/docs/pricing.md", "why": "smallest GPT-6 model; 'small model' lever"}
+ },
+ "gpu_rental": {
+  "h100_pcie_per_hour": 2.89, "h100_sxm_per_hour": 4.39, "l40s_per_hour": 1.09, "a100_80gb_pcie_per_hour": 2.09,
+  "source": "https://www.runpod.io/gpu-cloud/pricing", "tier": "RunPod Secure Cloud, on-demand"
+ }
+}
