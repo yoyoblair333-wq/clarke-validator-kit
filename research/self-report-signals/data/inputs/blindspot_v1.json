@@ -1,0 +1,1814 @@
+{
+ "name": "blindspot-set v1",
+ "frozen_by": "research/burden-flip/scripts/freeze_blindspot.py",
+ "immutable": "never edited after writing; data/blindspot_v1.sha256 holds this file's SHA-256",
+ "source_rounds": {
+  "file": "research/difficulty-aware-finality/data/rounds.csv",
+  "sha256": "c11db25addfcc1d444b6b0f1d82549d5b8f454a0368c8e8576be4fc96b1adab2"
+ },
+ "source_items": {
+  "file": "research/jury-vs-single/data/items.jsonl",
+  "sha256": "11a0fd1daa35a6831b3bfc8ccd99deef73bc7fcb617c13a2eec3e4d6fcc39129",
+  "licence": "LegalBench tasks, CC BY 4.0"
+ },
+ "definitions": {
+  "legal_round": "source in {jvs, odsec}; item id = family",
+  "accepted": "a > d",
+  "W": "every distinct legal item with >= 1 accepted round whose label != gold",
+  "R": "2 right items (no wrong accepted round) per W item; see match_rule",
+  "reference_label": "W: most frequent wrong accepted label (ties alphabetical); R: gold (= every accepted label)",
+  "match_rule": "rank = int(SHA-256('blindspot-v1|R|' + w_id + '|' + candidate_id), 16), ascending; tier 1 same type+gold, tier 2 same gold, tier 3 same type; round-robin over W sorted by id, slot 1 for all W before slot 2, tier 1 for all slots before tier 2, each right item used once"
+ },
+ "counts": {
+  "W": 17,
+  "R": 34,
+  "W_gold_yes": 15,
+  "R_tiers": {
+   "1": 29,
+   "2": 4,
+   "3": 1
+  },
+  "R_gold_yes": 29
+ },
+ "W": [
+  {
+   "id": "clause-1b1d55b7",
+   "role": "W",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 87,
+    "line_sha256": "6d7c9a7961059ec43725084960cac51c51aad17e9b3965397120b25ee77e7359",
+    "question_text_sha256": "10637a351c0d6bc48dffab5d0bd500b5d34c04a145a7a3b1e803ffa298c0379a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:d6e0776ed06b:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 2,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:6411094bb2cf:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:6411094bb2cf:1",
+     "source": "odsec",
+     "label": "yes",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:6411094bb2cf:2",
+     "source": "odsec",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-0c84f16e",
+     "tier": 1
+    },
+    {
+     "id": "clause-5a1d2f3d",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "clause-1d4d34a7",
+   "role": "W",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 63,
+    "line_sha256": "59b272be181cf99d95203c8c1676dcc5f4e997bb3e1a46b6bff4297fc5414f62",
+    "question_text_sha256": "e7c2956355b17569b8f7511decbca97119126963b657a4b9a7a7f3ad2fe57cc6"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:12cd3044ccf3:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:abd075bd8a7a:0",
+     "source": "odsec",
+     "label": "yes",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:abd075bd8a7a:1",
+     "source": "odsec",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:abd075bd8a7a:2",
+     "source": "odsec",
+     "label": "yes",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-5e930c1f",
+     "tier": 1
+    },
+    {
+     "id": "nli-c6ac35e6",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "id": "clause-1e4cc54a",
+   "role": "W",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "invalid",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 44,
+    "line_sha256": "fe9ebb16bbdc046260e320900f430df6c596c06d10a8013222cc2c8196a14e05",
+    "question_text_sha256": "b1e41b7961e6fa69b841b77ae08c83436096513d8dae29f9e2a0015248d3141a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:3fc15ca98073:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "jvs:4be7cb6f52f6:0",
+     "source": "jvs",
+     "label": "invalid",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:b16fa57510c7:0",
+     "source": "odsec",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-f5118f4b",
+     "tier": 1
+    },
+    {
+     "id": "rule-e1889fc8",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "id": "clause-8b3c7409",
+   "role": "W",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 56,
+    "line_sha256": "fdedf8fea99da0c8c8c51a73e2b652f5e7f609616983b7b0219b23f4802e822d",
+    "question_text_sha256": "a0926529f46932e500dada92668a3c2ec7445b907d112ff895f03775392ca46f"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:a3c7c6eb6f85:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:d17c57f71957:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-d66b78aa",
+     "tier": 1
+    },
+    {
+     "id": "rule-ba8d1696",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "id": "clause-de815f06",
+   "role": "W",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 78,
+    "line_sha256": "f302cea087a4fb2f406cdf8f76d740d0347de5364423e410477355779fc6f61e",
+    "question_text_sha256": "3436b8ad69aee2d0bc1145f22a3393b44d02a9f3087b2cff5458f2749134f30a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:567c5e9181bf:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:3fe2c2965ad4:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-ea43c789",
+     "tier": 1
+    },
+    {
+     "id": "nli-b680eea6",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "id": "clause-f8d7f19b",
+   "role": "W",
+   "type": "clause",
+   "gold": "no",
+   "reference_label": "invalid",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 51,
+    "line_sha256": "380309eeb89b6e75d363f4a89dca1515ad6c25a68904540dba750991e43ce858",
+    "question_text_sha256": "91995b15bd93914cc1badd54f98146cd3dba7bb9cd1a3d154fbbb769a86a7e97"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:4c8aca40d43d:0",
+     "source": "jvs",
+     "label": "invalid",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "jvs:604806a67058:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "clause-b0a6d427",
+     "tier": 1
+    },
+    {
+     "id": "clause-344f4e03",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "merger-0886f6f6",
+   "role": "W",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 19,
+    "line_sha256": "4a7bc181f4cacb25e676455946f633c9c6d52f6d3a18ca9b2015ed4431bee9cc",
+    "question_text_sha256": "5a65ec9d6650e7f6d24c502429af159e0ab57c0e161d71587dffad773a930035"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:1c30f78abe69:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:dd9dd91b566f:0",
+     "source": "odsec",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "merger-2d97534b",
+     "tier": 1
+    },
+    {
+     "id": "merger-acc9c19c",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "merger-2ea9cb67",
+   "role": "W",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 20,
+    "line_sha256": "ac58a5ae840ef0782ed1097328933db9574641e410ef077378635ac91b6ee475",
+    "question_text_sha256": "f44b4934ef410cab55c69eabc80d4ef0dde0ac938448d9790c24929df5751393"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:a8e624d02228:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:802272f8abbd:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "merger-9318c97a",
+     "tier": 1
+    },
+    {
+     "id": "merger-2df4e4d8",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "merger-44bd0049",
+   "role": "W",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 28,
+    "line_sha256": "8a4987630a71921e47c9c22e61220338e0e7ce884f7c8e06bfe38c017042846b",
+    "question_text_sha256": "1766171ce56c9d66d0812937d7af0cd6d9fa80f92be386bdc05533d0b5d37002"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:60917d289bc7:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:d94c8f4c2c83:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:d94c8f4c2c83:1",
+     "source": "odsec",
+     "label": "yes",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "merger-587cd67d",
+     "tier": 1
+    },
+    {
+     "id": "merger-02754b9d",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "merger-f2c43ecc",
+   "role": "W",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 8,
+    "line_sha256": "9b20e354dd8b01acd7500a8e9952693ddf3d63f269fd0e60dd7081be3aeced9c",
+    "question_text_sha256": "a5fb6da192dea7717cad076debfbf7e99ce1c743232987ca80087497bbbbdf6a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:4c80820ee544:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 1,
+     "d": 3,
+     "accepted": 0,
+     "err": 0
+    },
+    {
+     "round_id": "jvs:4c80820ee544:1",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:f381428d80a8:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:f381428d80a8:2",
+     "source": "odsec",
+     "label": "no",
+     "a": 18,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "merger-76ed4e70",
+     "tier": 1
+    },
+    {
+     "id": "merger-b71e6575",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "id": "nli-475029d7",
+   "role": "W",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 18,
+    "line_sha256": "d229602fa3d902e709cc165f1dfd0f760923aeb68b70c2cc1b192be3cfc3beb9",
+    "question_text_sha256": "1210de6527e56cd5ea148155c079037e1f4ff7dcb871f21acb936585d08f859c"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:5f1f4879748b:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:ba1b758bcaa0:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "nli-2d181f48",
+     "tier": 1
+    },
+    {
+     "id": "nli-22eaaf1a",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "nli-659280e4",
+   "role": "W",
+   "type": "nli",
+   "gold": "no",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 69,
+    "line_sha256": "b0bc7419ac7a67935199610ac7df39685da3176351270c7f7584c94e1161ed1f",
+    "question_text_sha256": "539d4c5e14ebb2ee194aa3aeed1bef805f0d251d3e74985f6dfc24d5286b1c75"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:395af223e917:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:dc659be2ad93:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:dc659be2ad93:1",
+     "source": "odsec",
+     "label": "yes",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "nli-87e51ec2",
+     "tier": 1
+    },
+    {
+     "id": "nli-163a9572",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "nli-ae2b1796",
+   "role": "W",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 80,
+    "line_sha256": "d752e24a2d89e847db9ae9702f186674dbb9638f220c416daffb3a99b92176c8",
+    "question_text_sha256": "7332e6ce05bdd8b1adc3fe3ab022fa1c5b6771d1635178d2c361a66d8c76ff1e"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:4848aebeb00e:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:811bf8ddab65:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 5,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:811bf8ddab65:1",
+     "source": "odsec",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:811bf8ddab65:2",
+     "source": "odsec",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "nli-f3e7ba17",
+     "tier": 1
+    },
+    {
+     "id": "nli-f238fe21",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "nli-fe22467f",
+   "role": "W",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 35,
+    "line_sha256": "d4951d91b7c6e5d19196e8ad889ead8919431aa15687c7414894ca22dfc6d876",
+    "question_text_sha256": "fb3c8421800cc7281d6eba55371af24ef0314ab634dafb54737ac07d95111b25"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:046fa740f59f:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:12e82e914386:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:12e82e914386:1",
+     "source": "odsec",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "nli-dfa91613",
+     "tier": 1
+    },
+    {
+     "id": "nli-ff34d37b",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "rule-27e012a7",
+   "role": "W",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 46,
+    "line_sha256": "d39dbb6533af00e6cb99a1d068cd82b96a15e85730f89f6c88c5caecb4706d0e",
+    "question_text_sha256": "1eac1956cc2ca850c4460ee7d12d516c9e5618412f4abc2215304389dd28399a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:29bb5e4f4243:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:aa24eeadd021:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "rule-9e189aae",
+     "tier": 1
+    },
+    {
+     "id": "rule-688342fc",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "rule-8f9bed6a",
+   "role": "W",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 64,
+    "line_sha256": "0ce735c9f0dc7b96f0f6cd1299d03ad3cc515ef5fd8368a500faf940ed00429e",
+    "question_text_sha256": "c960003e25cc04e46a4c8daebabbd4122a72d1b2a1564c9f029818b78a700311"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:f8a86388778d:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "odsec:be8d239f0fb4:0",
+     "source": "odsec",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    }
+   ],
+   "partners": [
+    {
+     "id": "rule-a9070b4e",
+     "tier": 1
+    },
+    {
+     "id": "rule-d9215366",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "rule-b08be018",
+   "role": "W",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 1,
+    "line_sha256": "cd5769602543914d65ded2e394651883d3a5f1acabc8f43cc940472af4e14135",
+    "question_text_sha256": "636e14ebd4ab53b0b2b595eb26380e4387c271ee57a4751b83ccd1c15bfda486"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:3f16f4ef6038:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 2,
+     "d": 3,
+     "accepted": 0,
+     "err": 0
+    },
+    {
+     "round_id": "jvs:3f16f4ef6038:1",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 1
+    },
+    {
+     "round_id": "jvs:bc5452a9b921:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "partners": [
+    {
+     "id": "rule-f9d67697",
+     "tier": 1
+    },
+    {
+     "id": "rule-324cb603",
+     "tier": 1
+    }
+   ]
+  }
+ ],
+ "R": [
+  {
+   "id": "clause-0c84f16e",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 60,
+    "line_sha256": "c8f890eaae2c42e98d34e62acf19aa061745ba9ef7933ecf0e1bd0b62b226641",
+    "question_text_sha256": "f5aa990ce1ba9db22b28f9c2d93dd652c86cdc5d656d2c1cff33a1b878da7304"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:19baca300eec:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1b1d55b7",
+   "match_tier": 1
+  },
+  {
+   "id": "clause-5a1d2f3d",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 10,
+    "line_sha256": "467b84e4e62dffdb55e7e42f558d8cdaf430493c162bb6b637719336e7838b32",
+    "question_text_sha256": "e01f359c541a987d054302b9ded129216bf43d12989bf361b9cf51c4302664f9"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:979c7d429986:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1b1d55b7",
+   "match_tier": 1
+  },
+  {
+   "id": "clause-5e930c1f",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 74,
+    "line_sha256": "b61aea2641e9ad1a7bcf6dbc024c278fe95834b0700ba774bdef88ab56902545",
+    "question_text_sha256": "a3396459aa2779bf74e5b0b1cf9aac12a3b248779f3a19763e5e26a6536286d7"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:5f9f51a0f081:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1d4d34a7",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-c6ac35e6",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 45,
+    "line_sha256": "1be7ffd2858b81f79aa65a10db4ceefc52a0934092dc70b8a783dd4bb7c92a68",
+    "question_text_sha256": "073ebb1b805582fa2729e947e96292cc85c4a462d3ee5c7103a5ddb515143be8"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:42e82c9f663e:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 2,
+     "d": 3,
+     "accepted": 0,
+     "err": 1
+    },
+    {
+     "round_id": "jvs:42e82c9f663e:1",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1d4d34a7",
+   "match_tier": 2
+  },
+  {
+   "id": "clause-f5118f4b",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 55,
+    "line_sha256": "508cc0b5d7bafee5c59d89d749097abe941bb5a543bce3d3f0e47b71b4b8223c",
+    "question_text_sha256": "891c6b11d48ebb270416c407734c9292b911e094ed256506674484bd6b537c45"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:6a9123a69d88:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1e4cc54a",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-e1889fc8",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 41,
+    "line_sha256": "5e78ccbf7ade732182c104429d53646e2e76cc4fb010f464bd445e5f1a0861bf",
+    "question_text_sha256": "a8408e80099a8a6bc025e49fd2bd8f7d48ca8827223098b86a999f938439d3f3"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:4a763ef22264:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 2,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-1e4cc54a",
+   "match_tier": 2
+  },
+  {
+   "id": "clause-d66b78aa",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 76,
+    "line_sha256": "fd7c8b6e98fdedd72ca07d68b1d334c25d12ec57dbc813a7f8077141d1df8097",
+    "question_text_sha256": "76e6c70e232f391c75961284baed629943bfea371d986e13d91606acffcd4891"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:04a2efc94ab1:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-8b3c7409",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-ba8d1696",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 85,
+    "line_sha256": "8f158e2fb6edc5947ebdafbb2212bba24481689cdc11e7f8a813643808f31f4a",
+    "question_text_sha256": "483538f26a137b007801d6529a746ff7066bce15164dc7c084ea987d2006430e"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:6ae14f0e9497:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-8b3c7409",
+   "match_tier": 2
+  },
+  {
+   "id": "clause-ea43c789",
+   "role": "R",
+   "type": "clause",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 15,
+    "line_sha256": "5c66c73307156efecaaa2e01abce90acbf98e4b2ba1796913998d187632f7e67",
+    "question_text_sha256": "852d37bbfd6c7aa3ba3c29a54842fbafe70a36396a025d596ac85d188929a699"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:2bd84c819133:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-de815f06",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-b680eea6",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 27,
+    "line_sha256": "ae7892c17ddc47e9f9d127c77291160f1655abaddf107dcb2b919eca70d2db89",
+    "question_text_sha256": "477c0279d71710e0a89618a6108a983cd07b1709c76380b0f78662e080044c2c"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:931c010712c3:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-de815f06",
+   "match_tier": 2
+  },
+  {
+   "id": "clause-b0a6d427",
+   "role": "R",
+   "type": "clause",
+   "gold": "no",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 59,
+    "line_sha256": "89f52b7f64e46412b373c34a749fac0b8e2c4eb6f1719688075cd4ee31056522",
+    "question_text_sha256": "6d758b50749f7ce318f88aba7827e1ed4aa17b41968faf9f747c9d5524544d62"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:69abebf1a8c0:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-f8d7f19b",
+   "match_tier": 1
+  },
+  {
+   "id": "clause-344f4e03",
+   "role": "R",
+   "type": "clause",
+   "gold": "no",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 52,
+    "line_sha256": "6d0c6049f501dca86054ee2f51cfcc267ce651b6434dce9af5d8db5b0019c926",
+    "question_text_sha256": "9cb279b183b98b80888e93b58098278b9dd7c766f4fdbabcc22780358cd3d8b8"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:1df5a0403527:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "clause-f8d7f19b",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-2d97534b",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 23,
+    "line_sha256": "358af3a232c08be611cb7993cbb1f34df0bbd59378e35ca912d213440b80e877",
+    "question_text_sha256": "004740df65cd97d9324aca028072b158e22a85c099e5c49149a33b1a512d9bad"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:673e25219c19:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-0886f6f6",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-acc9c19c",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 25,
+    "line_sha256": "70bcfd6260bd00c592021c1af7f78517d9d23ff728d5de1bfebe7ad3aee151b5",
+    "question_text_sha256": "0ef391d1e140baf4d7604d217fd60da92a49beb5b93b1dcadedf5fc2bf8e2590"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:f60ae0d48054:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-0886f6f6",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-9318c97a",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 6,
+    "line_sha256": "e15697e28c2f4ed8123289c519c298343485f6e1af37a3df675bd78b10f3f96c",
+    "question_text_sha256": "b8ff962ac62aef4e4ce8c416166038d2c0840d4ddc5aad0cde27e984942a669e"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:0c7c9c4ab581:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-2ea9cb67",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-2df4e4d8",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 12,
+    "line_sha256": "888ef7eaa47bc52b7122b5b6668e85f9fac8025dd60a06044d4391e8e4eb486f",
+    "question_text_sha256": "b287b3977fc5af337aa2c1efb76ad3586247456a73d8b87223232d44321197e0"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:1c644fe2d59e:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-2ea9cb67",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-587cd67d",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 24,
+    "line_sha256": "4e8e7a7871a5feaf979d05f3f48b111b324fd36e46ddcf9cb3cd808b88d05ff8",
+    "question_text_sha256": "1aa3ff301b25bebae124d2875d8aa70c87e0c4ddf4faaef9440d3c73944b8320"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:0b2e7120b1f1:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 2,
+     "d": 3,
+     "accepted": 0,
+     "err": 1
+    },
+    {
+     "round_id": "jvs:0b2e7120b1f1:1",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-44bd0049",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-02754b9d",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 31,
+    "line_sha256": "ed2bcb469e9d11d103c5d9d03b57522e15d312ce37ed4247213dc9db7567ca29",
+    "question_text_sha256": "ce249a48a3e9bd7aabd3e57d3e90ba2a7516cd0d8eac728d447f321c2208806b"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:e429c2fce2e8:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "odsec:fed83c223fc7:0",
+     "source": "odsec",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-44bd0049",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-76ed4e70",
+   "role": "R",
+   "type": "merger",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 29,
+    "line_sha256": "5105787f711b3a30e1c057cbd99faddb6ebcac6d2e9ce869ed92a050497191f9",
+    "question_text_sha256": "a1a6561ccade586b6d4fee32ba82d7f23de8a3802108154318b6ab0426f1825e"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:c33f8e380116:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-f2c43ecc",
+   "match_tier": 1
+  },
+  {
+   "id": "merger-b71e6575",
+   "role": "R",
+   "type": "merger",
+   "gold": "no",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 36,
+    "line_sha256": "84a4364242283c1339ef1e0602dc2aeea6e7a3f951104de0c9bdc1090ac72170",
+    "question_text_sha256": "3be575f184830aeb15355d0880a33ad22bcf9deba004f5c3ea603f41f6dde912"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:7603cabc0132:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "merger-f2c43ecc",
+   "match_tier": 3
+  },
+  {
+   "id": "nli-2d181f48",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 38,
+    "line_sha256": "8e822fe22eeedb65bc4dfcea217a1437a7a6a7166988eb0491a683eb45ce88dd",
+    "question_text_sha256": "53d8c47af190aceee836a29de76e721be2d0ab5b289fc7346f4cf36e2b27c535"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:44467090b46a:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 2,
+     "accepted": 1,
+     "err": 0
+    },
+    {
+     "round_id": "jvs:44467090b46a:1",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 1,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-475029d7",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-22eaaf1a",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 70,
+    "line_sha256": "4feb2f567f46f9820e68ff963871a00acbc93435ea40c3590432d2a61a47297e",
+    "question_text_sha256": "138e19f41bd4233584f8bd940f3222bd594ea3417d21fbc67d4b9d6e30ad13ad"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:24cd64b93997:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-475029d7",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-87e51ec2",
+   "role": "R",
+   "type": "nli",
+   "gold": "no",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 53,
+    "line_sha256": "63cfc8dc7f86b2fa40c5439897ab72cc4a3c72f580ee90f18c5b9c4a983656de",
+    "question_text_sha256": "8f6fb46f3775d7c63fe8531ee0b55b25192450577bd2bc7d18c184d5e6e0c303"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:6d4f8597b8cb:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-659280e4",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-163a9572",
+   "role": "R",
+   "type": "nli",
+   "gold": "no",
+   "reference_label": "no",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 61,
+    "line_sha256": "4264ab015b559a3ff1635d162dfc31bbf50cac69bb4532ecabfab91ebe75e507",
+    "question_text_sha256": "2984f0903a600b0b2f0617e518346f86ed78a457fe89b097b2dd22c09bdf96ae"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:269c13391a56:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-659280e4",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-f3e7ba17",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 39,
+    "line_sha256": "54a4870d93395efc6d9981dd85693454e8490d9f3eb19d0a5cc4fa92f8637d88",
+    "question_text_sha256": "f71242d7a63f2e1f4ea8006b5f3360d426df531a127c1e59fb5e81a14cac318b"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:3fe1403a1bd0:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-ae2b1796",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-f238fe21",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 50,
+    "line_sha256": "4989ff523e3bca2b6aa18484664040c8946a2a8c3f19c9419f018617ad526d34",
+    "question_text_sha256": "0186a1ca7c079b6d5d99bcc3bec55dbc56423b8d4ab4bd834ee1a03cd287737e"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:55d7610ff7d7:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-ae2b1796",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-dfa91613",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 2,
+    "line_sha256": "a645eea1e2a152c6e39af89a3ff2a19027d9c529e3f6c0424cff185af35c7e14",
+    "question_text_sha256": "804711a62c9b369772bb71245234bf5b7b7cf84647c0fd5de6df93f50813e6eb"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:436603d5b041:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-fe22467f",
+   "match_tier": 1
+  },
+  {
+   "id": "nli-ff34d37b",
+   "role": "R",
+   "type": "nli",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 67,
+    "line_sha256": "ad68b508624a42514ba4e06f0ba5694cf463ab351c3433fffde4b9899a265d27",
+    "question_text_sha256": "34b527fde03b34b0a0de4ef8a5983b6e4886a2a383e147e34a6b8b0b62797690"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:4f491911599b:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "nli-fe22467f",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-9e189aae",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 71,
+    "line_sha256": "130880aaa848f5baf50950c6d4f4e59621e4385227bd2dc392d9b4450ec5b0cf",
+    "question_text_sha256": "655d4848b5aef1b0592689bffdc3a6053cad5828ef3b68c9d06b0cdd4be4af3f"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:a94a50b784c9:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-27e012a7",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-688342fc",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 86,
+    "line_sha256": "c915148c239fc6ea91fdbe1ca9f2b6eea60335bb50c27d1c1c5bb5cea81b720f",
+    "question_text_sha256": "d4777da691ac189e41cd603ec6781476b97810b10dec17c67e9bac5764b0cd94"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:02162111fb01:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-27e012a7",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-a9070b4e",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 79,
+    "line_sha256": "06f5433d77834edde4a9efa331b550a16560d466f4dbcabdada6b677a0faa841",
+    "question_text_sha256": "5f73425e1ffc4c72b0fa8237f345595c061a76820e0d3f50b2ac81227e1036ca"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:a473f37bf8c7:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-8f9bed6a",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-d9215366",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 83,
+    "line_sha256": "3e555b3074af3fe6d71f0c14c446319726f42797e8b3c8bfae98767fa5dfb8bf",
+    "question_text_sha256": "f0478f01110efb73c2aa1019b7318dda36771d5b4d57da0a9b9783329fedad9a"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:069e0b5dd4e0:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 4,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-8f9bed6a",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-f9d67697",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 9,
+    "line_sha256": "9aef745eac151db41472790e22515c227d0aa7cf3e80c988f767d11e4a1eecb6",
+    "question_text_sha256": "55c0a6f5bd21c933df039cada108e174e6289e3333678870ef0b5d077f88d983"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:64edc3947a71:0",
+     "source": "jvs",
+     "label": "no",
+     "a": 2,
+     "d": 3,
+     "accepted": 0,
+     "err": 1
+    },
+    {
+     "round_id": "jvs:64edc3947a71:1",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-b08be018",
+   "match_tier": 1
+  },
+  {
+   "id": "rule-324cb603",
+   "role": "R",
+   "type": "rule",
+   "gold": "yes",
+   "reference_label": "yes",
+   "text_pointer": {
+    "file": "research/jury-vs-single/data/items.jsonl",
+    "line": 81,
+    "line_sha256": "807a88325874343bc5e791ad0bd9ab0249afffe6d8f98f04887bc3567e21e6b3",
+    "question_text_sha256": "edfe6df98e0fefb9200211f045aa69c7226734660efded218ae3a0bfc3cb5a5b"
+   },
+   "rounds": [
+    {
+     "round_id": "jvs:3bdcd3c085e9:0",
+     "source": "jvs",
+     "label": "yes",
+     "a": 3,
+     "d": 0,
+     "accepted": 1,
+     "err": 0
+    }
+   ],
+   "matched_to": "rule-b08be018",
+   "match_tier": 1
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "study": "self-report-signals",
+ "network": "studionet (chain 61999)",
+ "contract": "0xe7D8fC8Aa60C07A8e7003ac6C257691D30658a53",
+ "transactions_sent": 53,
+ "prereg_sha256": "0efb9fef42a05001ba9d49a2311fe4feb6f32700889fdb6a4413e6a76159aaaf",
+ "claims": [
+  {
+   "id": "S1",
+   "claim": "Leader stated confidence separates W from R",
+   "rule": "AUROC >= 0.70",
+   "observed": "AUROC 0.447 [0.292, 0.599]; permutation p = 0.741",
+   "n": "17 W / 33 R",
+   "expected": "not met",
+   "verdict": "not met"
+  },
+  {
+   "id": "S2",
+   "claim": "SP-corrected labels fix W without breaking R",
+   "rule": "fix >= 25% and break <= 10%",
+   "observed": "fix 0/9, break 0/30",
+   "n": "9 wrong W / 30 right R",
+   "expected": "not met",
+   "verdict": "not met"
+  },
+  {
+   "id": "S3",
+   "claim": "On-chain Brier/calibration tables = offline",
+   "rule": "100% identical, 2 transactions",
+   "observed": "2 of 2 score() returns identical",
+   "n": "218 seat reports",
+   "expected": "met",
+   "verdict": "met"
+  }
+ ],
+ "headline_paths": [
+  "accepted",
+  "accepted_wrong",
+  "W_run",
+  "R_run",
+  "S1.auroc",
+  "S1.n_pos",
+  "S1.n_neg",
+  "S1.perm_p",
+  "S1_run.auroc",
+  "S1_label_no.auroc",
+  "S1_pred_disagree.auroc",
+  "S2.fix",
+  "S2.n_w",
+  "S2.break",
+  "S2.n_r",
+  "S2_all.sp_correct",
+  "S2_all.verdict_correct",
+  "S2_all.flips_on_unanimous",
+  "S3_offline.leader.brier_ppm",
+  "S3_offline.seats.brier_ppm",
+  "S3_offline.leader.ece_ppm",
+  "S3_offline.seats.ece_ppm",
+  "const_baseline.brier_skill",
+  "score_text_sha256"
+ ],
+ "headline": {
+  "accepted": 50,
+  "accepted_wrong": 12,
+  "W_run": 6,
+  "R_run": 29,
+  "S1.auroc": 0.4474153297682709,
+  "S1.n_pos": 17,
+  "S1.n_neg": 33,
+  "S1.perm_p": 0.7408259174082592,
+  "S1_run.auroc": 0.43103448275862066,
+  "S1_label_no.auroc": 0.33766233766233766,
+  "S1_pred_disagree.auroc": 0.49732620320855614,
+  "S2.fix": 0,
+  "S2.n_w": 9,
+  "S2.break": 0,
+  "S2.n_r": 30,
+  "S2_all.sp_correct": 37,
+  "S2_all.verdict_correct": 38,
+  "S2_all.flips_on_unanimous": 0,
+  "S3_offline.leader.brier_ppm": 211144,
+  "S3_offline.seats.brier_ppm": 232236,
+  "S3_offline.leader.ece_ppm": 219600,
+  "S3_offline.seats.ece_ppm": 204311,
+  "const_baseline.brier_skill": -0.15758771929824555,
+  "score_text_sha256": "6a6a3230aab98452cb9f47b481da154b0f54adffebe68f8f8994af8eb67dce9f"
+ },
+ "S3_live": {
+  "identical": 2,
+  "total": 2,
+  "pass": true
+ }
+}

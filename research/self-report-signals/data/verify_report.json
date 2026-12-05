@@ -1,0 +1,538 @@
+{
+ "checks": [
+  {
+   "check": "blindspot sha256 equals pinned file and the sibling's .sha256",
+   "ok": true,
+   "got": "faab73849d1ee09d2bd55780f4bd1cd4f1f54636b34f7a7068d03c8d0c29944c",
+   "want": null
+  },
+  {
+   "check": "50 items: 17 W + 33 R",
+   "ok": true,
+   "got": 50,
+   "want": null
+  },
+  {
+   "check": "every item has one decided transaction",
+   "ok": true,
+   "got": 50,
+   "want": null
+  },
+  {
+   "check": "accepted verdicts",
+   "ok": true,
+   "got": 50,
+   "want": 50
+  },
+  {
+   "check": "accepted and wrong",
+   "ok": true,
+   "got": 12,
+   "want": 12
+  },
+  {
+   "check": "W_run / R_run",
+   "ok": true,
+   "got": [
+    6,
+    29
+   ],
+   "want": [
+    6,
+    29
+   ]
+  },
+  {
+   "check": "role W accepted / wrong",
+   "ok": true,
+   "got": [
+    17,
+    9
+   ],
+   "want": [
+    17,
+    9
+   ]
+  },
+  {
+   "check": "role R accepted / wrong",
+   "ok": true,
+   "got": [
+    33,
+    3
+   ],
+   "want": [
+    33,
+    3
+   ]
+  },
+  {
+   "check": "S1 AUROC (Mann-Whitney)",
+   "ok": true,
+   "got": [
+    0.4474153297682709,
+    17,
+    33
+   ],
+   "want": [
+    0.4474153297682709,
+    17,
+    33
+   ]
+  },
+  {
+   "check": "S1_run AUROC (Mann-Whitney)",
+   "ok": true,
+   "got": [
+    0.43103448275862066,
+    6,
+    29
+   ],
+   "want": [
+    0.43103448275862066,
+    6,
+    29
+   ]
+  },
+  {
+   "check": "S1_label_no AUROC (Mann-Whitney)",
+   "ok": true,
+   "got": [
+    0.33766233766233766,
+    11,
+    7
+   ],
+   "want": [
+    0.33766233766233766,
+    11,
+    7
+   ]
+  },
+  {
+   "check": "S1_label_yes AUROC (Mann-Whitney)",
+   "ok": true,
+   "got": [
+    0.5,
+    6,
+    26
+   ],
+   "want": [
+    0.5,
+    6,
+    26
+   ]
+  },
+  {
+   "check": "S1_any_wrong AUROC (Mann-Whitney)",
+   "ok": true,
+   "got": [
+    0.5537280701754386,
+    12,
+    38
+   ],
+   "want": [
+    0.5537280701754386,
+    12,
+    38
+   ]
+  },
+  {
+   "check": "S1 permutation p-value (independent RNG, |diff| < 0.03)",
+   "ok": true,
+   "got": 0.7328167958010497,
+   "want": 0.7408259174082592
+  },
+  {
+   "check": "S2 fix / n_w / break / n_r",
+   "ok": true,
+   "got": [
+    0,
+    9,
+    0,
+    30
+   ],
+   "want": [
+    0,
+    9,
+    0,
+    30
+   ]
+  },
+  {
+   "check": "S2_run fix / n_w / break / n_r",
+   "ok": true,
+   "got": [
+    0,
+    6,
+    0,
+    29
+   ],
+   "want": [
+    0,
+    6,
+    0,
+    29
+   ]
+  },
+  {
+   "check": "SP never flips a unanimous round",
+   "ok": true,
+   "got": 0,
+   "want": null
+  },
+  {
+   "check": "score text rebuilt from receipts has the same SHA-256",
+   "ok": true,
+   "got": "6a6a3230aab98452cb9f47b481da154b0f54adffebe68f8f8994af8eb67dce9f",
+   "want": "6a6a3230aab98452cb9f47b481da154b0f54adffebe68f8f8994af8eb67dce9f"
+  },
+  {
+   "check": "leader Brier (float) vs integer floor",
+   "ok": true,
+   "got": 0.211144,
+   "want": 211144
+  },
+  {
+   "check": "leader ECE (float) vs integer floor",
+   "ok": true,
+   "got": 0.21960000000000005,
+   "want": 219600
+  },
+  {
+   "check": "leader calibration bins",
+   "ok": true,
+   "got": [
+    [
+     50,
+     0,
+     0
+    ],
+    [
+     60,
+     1,
+     0
+    ],
+    [
+     70,
+     0,
+     0
+    ],
+    [
+     80,
+     6,
+     6
+    ],
+    [
+     90,
+     11,
+     7
+    ],
+    [
+     95,
+     10,
+     7
+    ],
+    [
+     99,
+     22,
+     18
+    ]
+   ],
+   "want": [
+    [
+     50,
+     0,
+     0
+    ],
+    [
+     60,
+     1,
+     0
+    ],
+    [
+     70,
+     0,
+     0
+    ],
+    [
+     80,
+     6,
+     6
+    ],
+    [
+     90,
+     11,
+     7
+    ],
+    [
+     95,
+     10,
+     7
+    ],
+    [
+     99,
+     22,
+     18
+    ]
+   ]
+  },
+  {
+   "check": "seats Brier (float) vs integer floor",
+   "ok": true,
+   "got": 0.23223669724770643,
+   "want": 232236
+  },
+  {
+   "check": "seats ECE (float) vs integer floor",
+   "ok": true,
+   "got": 0.2043119266055046,
+   "want": 204311
+  },
+  {
+   "check": "seats calibration bins",
+   "ok": true,
+   "got": [
+    [
+     50,
+     0,
+     0
+    ],
+    [
+     60,
+     2,
+     0
+    ],
+    [
+     70,
+     9,
+     7
+    ],
+    [
+     80,
+     19,
+     14
+    ],
+    [
+     90,
+     44,
+     26
+    ],
+    [
+     95,
+     43,
+     33
+    ],
+    [
+     99,
+     101,
+     80
+    ]
+   ],
+   "want": [
+    [
+     50,
+     0,
+     0
+    ],
+    [
+     60,
+     2,
+     0
+    ],
+    [
+     70,
+     9,
+     7
+    ],
+    [
+     80,
+     19,
+     14
+    ],
+    [
+     90,
+     44,
+     26
+    ],
+    [
+     95,
+     43,
+     33
+    ],
+    [
+     99,
+     101,
+     80
+    ]
+   ]
+  },
+  {
+   "check": "on-chain score() seats_v1 equals own recomputation and offline",
+   "ok": true,
+   "got": "MAJORITY_AGREE",
+   "want": null
+  },
+  {
+   "check": "on-chain score() seats_v1_repeat equals own recomputation and offline",
+   "ok": true,
+   "got": "MAJORITY_AGREE",
+   "want": null
+  },
+  {
+   "check": "constant-confidence baseline Brier skill",
+   "ok": true,
+   "got": -0.15758771929824578,
+   "want": -0.15758771929824555
+  },
+  {
+   "check": "summary headline accepted",
+   "ok": true,
+   "got": 50,
+   "want": 50
+  },
+  {
+   "check": "summary headline accepted_wrong",
+   "ok": true,
+   "got": 12,
+   "want": 12
+  },
+  {
+   "check": "summary headline W_run",
+   "ok": true,
+   "got": 6,
+   "want": 6
+  },
+  {
+   "check": "summary headline R_run",
+   "ok": true,
+   "got": 29,
+   "want": 29
+  },
+  {
+   "check": "summary headline S1.auroc",
+   "ok": true,
+   "got": 0.4474153297682709,
+   "want": 0.4474153297682709
+  },
+  {
+   "check": "summary headline S1.n_pos",
+   "ok": true,
+   "got": 17,
+   "want": 17
+  },
+  {
+   "check": "summary headline S1.n_neg",
+   "ok": true,
+   "got": 33,
+   "want": 33
+  },
+  {
+   "check": "summary headline S1.perm_p",
+   "ok": true,
+   "got": 0.7408259174082592,
+   "want": 0.7408259174082592
+  },
+  {
+   "check": "summary headline S1_run.auroc",
+   "ok": true,
+   "got": 0.43103448275862066,
+   "want": 0.43103448275862066
+  },
+  {
+   "check": "summary headline S1_label_no.auroc",
+   "ok": true,
+   "got": 0.33766233766233766,
+   "want": 0.33766233766233766
+  },
+  {
+   "check": "summary headline S1_pred_disagree.auroc",
+   "ok": true,
+   "got": 0.49732620320855614,
+   "want": 0.49732620320855614
+  },
+  {
+   "check": "summary headline S2.fix",
+   "ok": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "check": "summary headline S2.n_w",
+   "ok": true,
+   "got": 9,
+   "want": 9
+  },
+  {
+   "check": "summary headline S2.break",
+   "ok": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "check": "summary headline S2.n_r",
+   "ok": true,
+   "got": 30,
+   "want": 30
+  },
+  {
+   "check": "summary headline S2_all.sp_correct",
+   "ok": true,
+   "got": 37,
+   "want": 37
+  },
+  {
+   "check": "summary headline S2_all.verdict_correct",
+   "ok": true,
+   "got": 38,
+   "want": 38
+  },
+  {
+   "check": "summary headline S2_all.flips_on_unanimous",
+   "ok": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "check": "summary headline S3_offline.leader.brier_ppm",
+   "ok": true,
+   "got": 211144,
+   "want": 211144
+  },
+  {
+   "check": "summary headline S3_offline.seats.brier_ppm",
+   "ok": true,
+   "got": 232236,
+   "want": 232236
+  },
+  {
+   "check": "summary headline S3_offline.leader.ece_ppm",
+   "ok": true,
+   "got": 219600,
+   "want": 219600
+  },
+  {
+   "check": "summary headline S3_offline.seats.ece_ppm",
+   "ok": true,
+   "got": 204311,
+   "want": 204311
+  },
+  {
+   "check": "summary headline const_baseline.brier_skill",
+   "ok": true,
+   "got": -0.15758771929824555,
+   "want": -0.15758771929824555
+  },
+  {
+   "check": "summary headline score_text_sha256",
+   "ok": true,
+   "got": "6a6a3230aab98452cb9f47b481da154b0f54adffebe68f8f8994af8eb67dce9f",
+   "want": "6a6a3230aab98452cb9f47b481da154b0f54adffebe68f8f8994af8eb67dce9f"
+  }
+ ],
+ "passed": 51,
+ "total": 51,
+ "onchain": {
+  "identical": 2,
+  "total": 2
+ }
+}
