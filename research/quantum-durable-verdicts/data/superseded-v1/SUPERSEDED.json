@@ -1,0 +1,18 @@
+{
+ "status": "SUPERSEDED on 2026-12-04. Do not trust the v1 pinned root or any v1 bundle.",
+ "format": "GLQDV receipt format v1",
+ "root": "d15925c4eb4515a6fff240ab92e585628a736d5288f51788605f3ef93ab56654",
+ "contract": "0x089B9139E1127DAd2dA5A0d218C057Edb79Fbe2A",
+ "reasons": [
+  "Burned key: the v1 leaf-reuse negative test signed with committee key 0 at leaf q=3 a second time. Two different valid signatures from that one-time key are public (attach v-01 and the rejected neg-leaf-reuse v-11 calldata), which makes forging further signatures from that leaf practical. Committee key 0 therefore cannot be trusted, and with it the 2-of-3 committee root.",
+  "Checker design: the v1 offline checker read threshold and committee_size from the signed body and pinned only the Merkle root, and the v1 tree duplicated the last node on odd levels. Offline, one signer could declare threshold 1, or count one key twice under committee_size 4. Format v2 pins (root, threshold, size) together and pads with a distinct EMPTY leaf."
+ ],
+ "burned": {
+  "key_index": 0,
+  "q": 3
+ },
+ "burn_tx": "0xb3e9db77db3f5f9bce725bb3d7a4cb63737a2a4f814fb397760dfc01a18336f9",
+ "found_by": "an independent red-team review",
+ "replacement": "receipt format v2, new committee keys, new deployment: data/committee.json and README.md",
+ "kept_for": "the record only. These files are byte-identical to the v1 publication (the contract file is renamed pq_verdict_registry_v1.py; its SHA-256 still equals source_sha256 in deployment.json). The v1 retired key roles never sign again."
+}

@@ -1,6 +1,7 @@
-job,rejected_on_chain,message,tx,consensus_result,offline_detected,offline_reason
-neg-below-threshold:v-09,True,[EXPECTED] rejected: below threshold,0x30df77bd705083e4c914ad3d76d47d3d21cd9dedd5092c7d162d69d80c1a32c0,MAJORITY_AGREE,True,"1 valid co-signatures, threshold 2"
-neg-tampered-sig:v-10,True,[EXPECTED] rejected: invalid LMS signature,0x58329474233d86bb017bf1ac3acc6a6f41cd8b0f249afc03c4a6c7906d6f30ed,MAJORITY_AGREE,True,"signer 1: LMS signature invalid; 1 valid co-signatures, threshold 2"
-neg-wrong-body:v-10,True,[EXPECTED] rejected: invalid LMS signature,0x1f5cacb9305a323a4d87951f740f6f12ff735c58cbd5fa88bbf95676b8d04d22,MAJORITY_AGREE,True,"signer 0: LMS signature invalid; signer 2: LMS signature invalid; 0 valid co-signatures, threshold 2"
-neg-outsider-key:v-10,True,[EXPECTED] rejected: key not in committee,0x336920369f56ce1c5501c9be5d0fb3f04e05b7c94bf6381a6f50549c2f7f97c5,MAJORITY_AGREE,True,"signer 2: key not in committee; 1 valid co-signatures, threshold 2"
-neg-leaf-reuse:v-11,True,[EXPECTED] rejected: LMS leaf already used for v-01,0xb3e9db77db3f5f9bce725bb3d7a4cb63737a2a4f814fb397760dfc01a18336f9,MAJORITY_AGREE,True,LMS leaf reused: q=3 signed two bodies
+job,contract,rejected_on_chain,message,tx,consensus_result,offline_detected,offline_reason
+neg-below-threshold:v-09,production,True,[EXPECTED] rejected: below threshold,0x5fcb269fe26b91565d579fbfc930b8d06eec68b18c32935ff40b23a208f510bc,MAJORITY_AGREE,True,"1 valid co-signatures, pinned threshold 2"
+neg-tampered-sig:v-10,production,True,[EXPECTED] rejected: invalid LMS signature,0x224a3c164de1a10ecaf64a79d512e515ec7c84017b6a69f33b89385bdb4ec195,MAJORITY_AGREE,True,"signer 1: LMS signature invalid; 1 valid co-signatures, pinned threshold 2"
+neg-wrong-body:v-10,production,True,[EXPECTED] rejected: invalid LMS signature,0x4d40cdf496e918cd7d9768c7ec09ea2a1a8921729814551ae855f386a65970d8,MAJORITY_AGREE,True,"signer 0: LMS signature invalid; signer 2: LMS signature invalid; 0 valid co-signatures, pinned threshold 2"
+neg-outsider-key:v-10,production,True,[EXPECTED] rejected: key not in committee,0xe964d9607ea1240e2a462116299ff8601e442adff93b0d49f1c3a39dec8525da,MAJORITY_AGREE,True,"signer 2: key not in committee; 1 valid co-signatures, pinned threshold 2"
+neg-duplicate-key:v-10,production,True,[EXPECTED] rejected: duplicate signer,0xff3853d5f97c20b4d5764dc58ca2225bd55424ef6dc366d97b2aa7a456a11b98,MAJORITY_AGREE,True,"duplicate signer 3; 1 valid co-signatures, pinned threshold 2"
+neg-leaf-reuse:r-02,reusetest,True,[EXPECTED] rejected: LMS leaf already used for r-01,0xdfd6a6b359239e6aa868a3ba3943e85cc293a2b6bea2a548ad2955c4830db32e,MAJORITY_AGREE,True,LMS leaf reused: q=0 appears twice (seq 0 and seq 1)

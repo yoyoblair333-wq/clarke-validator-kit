@@ -297,6 +297,7 @@ class LmsPrivateKey:
         if not self.state_path:
             return
         tmp = self.state_path + ".tmp"
+        os.makedirs(os.path.dirname(os.path.abspath(tmp)), exist_ok=True)
         with open(tmp, "w") as f:
             json.dump({"next_q": next_q}, f)
             f.flush()

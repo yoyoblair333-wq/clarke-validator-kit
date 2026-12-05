@@ -4,7 +4,8 @@
     /tmp/glv/bin/python scripts/fetch_results.py
 
 Writes data/txs/<job>.json.gz (full gen_getTransaction object), data/tx_table.csv (one
-row per job), data/onchain_records.json (get(verdict_id) for every verdict, info()).
+row per job), data/onchain_records.json and data/reuse_test/onchain_records.json
+(get(verdict_id) for every verdict, info(), for each of the two deployments).
 Read-only; throttled to one request per 2.5 s with the study's User-Agent.
 """
 import base64, csv, gzip, json, os, sys
@@ -27,7 +28,8 @@ def extract(job, rec, t):
     fa = (t.get("data") or {}).get("fee_accounting") or {}
     rep = fa.get("execution_fee_report") or {}
     pr = rep.get("proposalReceipt") or {}
-    cd = ((t.get("data") or {}).get("calldata") or {}).get("base64") or ""
+    cd = (t.get("data") or {}).get("calldata") or ""
+    cd = cd if isinstance(cd, str) else (cd.get("base64") or "")   # the SDK leaves undecodable calldata as base64
     votes = (t.get("consensus_data") or {}).get("votes") or {}
     result = lr.get("result") or {}
     err = ""
@@ -38,7 +40,7 @@ def extract(job, rec, t):
         except Exception:
             err = str(raw)
     return {
-        "job": job, "kind": rec.get("kind"), "vid": rec.get("vid"), "tx": rec.get("tx"),
+        "job": job, "contract": rec.get("contract"), "kind": rec.get("kind"), "vid": rec.get("vid"), "tx": rec.get("tx"),
         "expect": rec.get("expect", "accept"),
         "consensus_result": t.get("resultName") or t.get("result_name"),
         "tx_execution_result": t.get("txExecutionResultName"),
@@ -81,15 +83,17 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    addr = json.load(open(rs.DEPLOY))["address"]
-    recs = {"address": addr, "info": rs.plain(rs.retry(lambda: c.read_contract(address=addr, function_name="info"))),
-            "verdicts": {}}
-    vids = [v for v, _, _ in rs.LLM_CASES] + rs.DET
-    for vid in vids:
-        recs["verdicts"][vid] = rs.plain(rs.retry(lambda: c.read_contract(address=addr, function_name="get",
-                                                                         args=[vid])))
-    json.dump(recs, open(os.path.join(rs.DATA, "onchain_records.json"), "w"), indent=1, sort_keys=True)
-    print(len(rows), "transactions,", len(vids), "verdicts read")
+    for name, vids, out in (("production", [v for v, _, _ in rs.LLM_CASES] + rs.DET, "onchain_records.json"),
+                            ("reusetest", rs.RT, os.path.join("reuse_test", "onchain_records.json"))):
+        addr = json.load(open(rs.DEPLOYS[name]))["address"]
+        recs = {"address": addr, "committee": name,
+                "info": rs.plain(rs.retry(lambda: c.read_contract(address=addr, function_name="info"))),
+                "verdicts": {}}
+        for vid in vids:
+            recs["verdicts"][vid] = rs.plain(rs.retry(lambda: c.read_contract(address=addr, function_name="get",
+                                                                             args=[vid])))
+        json.dump(recs, open(os.path.join(rs.DATA, out), "w"), indent=1, sort_keys=True)
+    print(len(rows), "transactions saved; records read from both deployments")
 
 
 if __name__ == "__main__":

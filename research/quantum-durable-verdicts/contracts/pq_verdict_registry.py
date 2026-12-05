@@ -6,7 +6,9 @@ PQVerdictRegistry - verdicts with a post-quantum co-signature record
 Stores GenLayer verdicts in a SHA-256 hash chain and lets a committee of co-signers
 attach LMS signatures (NIST SP 800-208, RFC 8554) over each verdict's receipt body.
 The committee is fixed at deployment as a Merkle root over the co-signers' LMS public
-keys. Nothing here replaces GenLayer's own (ECDSA-based) transaction authentication:
+keys (leaf level padded with a distinct EMPTY leaf, never a duplicated node), a threshold
+and a size, bound together in one pin = H(PIN_TAG || root || u16 threshold || u16 size).
+Receipt format v2; v1 (duplicated odd nodes, bare-root pin) is superseded. Nothing here replaces GenLayer's own (ECDSA-based) transaction authentication:
 the co-signatures are a second, hash-based record that an offline verifier can check
 years later without trusting ECDSA (see ../verify.py and ../qdv/receipt.py).
 
@@ -17,8 +19,10 @@ Methods
   anchor(verdict_id, bundle_sha256, nbytes)       store a hash only (no verification)
   get / body / info / leaf_used                   views
 
-attach() checks, in deterministic code: each key's Merkle path to the committee root,
-each LMS signature over MSG_PREFIX + canonical(body), distinct signers, the threshold,
+attach() checks, in deterministic code, against the threshold and size stored at
+deployment (never values read from a body): each key's Merkle path to the committee
+root, each LMS signature over MSG_PREFIX + canonical(body), distinct indices and distinct
+public keys, the threshold,
 and that no (key, leaf index q) was used before for a different verdict. That last
 check turns the chain into a witness against one-time-key reuse, the failure mode that
 makes stateful hash-based signatures dangerous.
@@ -30,9 +34,11 @@ import hashlib
 import json
 
 # --- BEGIN PQ VERIFY (pure Python, standard library only; tests exec this block) ---
-PQ_LEAF_TAG = b"GLQDV/v1/committee-leaf\x00"
-PQ_NODE_TAG = b"GLQDV/v1/committee-node\x00"
-PQ_MSG_PREFIX = b"GLQDV/v1/verdict-receipt\x00"
+PQ_FORMAT = 2
+PQ_LEAF_TAG = b"GLQDV/v2/committee-leaf\x00"
+PQ_NODE_TAG = b"GLQDV/v2/committee-node\x00"
+PQ_PIN_TAG = b"GLQDV/v2/committee-pin\x00"
+PQ_MSG_PREFIX = b"GLQDV/v2/verdict-receipt\x00"
 PQ_GENESIS = "00" * 32
 
 # LM-OTS typecode -> (family, n, w, p, ls); LMS typecode -> (family, m, h). RFC 8554 / RFC 9858.
@@ -128,6 +134,12 @@ def pq_lms_verify(pub: bytes, msg: bytes, sig: bytes) -> bool:
     return tmp == T1
 
 
+def pq_committee_pin(root: bytes, threshold: int, size: int) -> bytes:
+    if not (1 <= threshold <= size <= 256) or len(root) != 32:
+        raise ValueError("bad committee parameters")
+    return hashlib.sha256(PQ_PIN_TAG + root + threshold.to_bytes(2, "big") + size.to_bytes(2, "big")).digest()
+
+
 def pq_merkle_check(root: bytes, pub: bytes, index: int, proof: list, size: int) -> bool:
     if index < 0 or index >= size:
         return False
@@ -171,24 +183,32 @@ def pq_decode_cosigs(b: bytes) -> list:
     return out
 
 
-def pq_check_cosigs(body: dict, blob: bytes) -> list:
+def pq_check_cosigs(body: dict, blob: bytes, root_hex: str, threshold: int, size: int) -> list:
     """Returns [(index, leaf_hash_hex, q)] for valid co-signatures; raises ValueError on
-    any invalid, duplicate or out-of-committee co-signature, or below threshold."""
-    root = bytes.fromhex(body["committee_root"])
+    any invalid, duplicate or out-of-committee co-signature, or below threshold.
+    root_hex, threshold and size are the deployment's parameters, not the body's; a body
+    that states other values is rejected."""
+    root = bytes.fromhex(root_hex)
+    pin = pq_committee_pin(root, threshold, size).hex()
+    if (body.get("v") != PQ_FORMAT or body.get("committee_root") != root_hex or body.get("committee_pin") != pin
+            or body.get("threshold") != threshold or body.get("committee_size") != size):
+        raise ValueError("body committee parameters differ from the deployment")
     msg = PQ_MSG_PREFIX + pq_canonical(body)
     seen = set()
+    seen_pub = set()
     good = []
     for idx, pub, proof, sig in pq_decode_cosigs(blob):
-        if idx in seen:
+        if idx in seen or pub in seen_pub:
             raise ValueError("duplicate signer")
-        if not pq_merkle_check(root, pub, idx, proof, int(body["committee_size"])):
+        if not pq_merkle_check(root, pub, idx, proof, size):
             raise ValueError("key not in committee")
         if not pq_lms_verify(pub, msg, sig):
             raise ValueError("invalid LMS signature")
         seen.add(idx)
+        seen_pub.add(pub)
         leaf = hashlib.sha256(PQ_LEAF_TAG + pub).hexdigest()
         good.append((idx, leaf, int.from_bytes(sig[0:4], "big")))
-    if len(good) < int(body["threshold"]):
+    if len(good) < threshold:
         raise ValueError("below threshold")
     return good
 # --- END PQ VERIFY ---
@@ -210,6 +230,7 @@ def _clean(s, limit: int) -> str:
 
 class PQVerdictRegistry(gl.Contract):
     committee_root: str
+    committee_pin: str
     threshold: u256
     committee_size: u256
     head: str
@@ -226,6 +247,7 @@ class PQVerdictRegistry(gl.Contract):
         if not (1 <= int(threshold) <= int(committee_size) <= 256):
             _fail("need 1 <= threshold <= committee_size <= 256")
         self.committee_root = root
+        self.committee_pin = pq_committee_pin(bytes.fromhex(root), int(threshold), int(committee_size)).hex()
         self.threshold = u256(int(threshold))
         self.committee_size = u256(int(committee_size))
         self.head = PQ_GENESIS
@@ -236,7 +258,7 @@ class PQVerdictRegistry(gl.Contract):
         if vid in self.bodies:
             _fail("verdict id already recorded")
         body = {
-            "v": 1,
+            "v": PQ_FORMAT,
             "chain_id": int(gl.message.chain_id),
             "contract": gl.message.contract_address.as_hex.lower(),
             "seq": int(self.seq),
@@ -244,6 +266,7 @@ class PQVerdictRegistry(gl.Contract):
             "verdict_sha256": hashlib.sha256(pq_canonical(verdict)).hexdigest(),
             "prev": self.head,
             "committee_root": self.committee_root,
+            "committee_pin": self.committee_pin,
             "threshold": int(self.threshold),
             "committee_size": int(self.committee_size),
             "recorded_at": str(gl.message_raw["datetime"])[:19] + "Z",
@@ -290,7 +313,8 @@ class PQVerdictRegistry(gl.Contract):
         body = json.loads(self.bodies[vid])
         try:
             blob = bytes.fromhex(str(cosigs_hex))
-            good = pq_check_cosigs(body, blob)
+            good = pq_check_cosigs(body, blob, self.committee_root, int(self.threshold),
+                                   int(self.committee_size))
         except (ValueError, IndexError, KeyError) as e:
             _fail("rejected: " + str(e))
         for idx, leaf, q in good:
@@ -338,5 +362,5 @@ class PQVerdictRegistry(gl.Contract):
 
     @gl.public.view
     def info(self) -> dict:
-        return {"committee_root": self.committee_root, "threshold": int(self.threshold),
+        return {"committee_root": self.committee_root, "committee_pin": self.committee_pin, "threshold": int(self.threshold),
                 "committee_size": int(self.committee_size), "seq": int(self.seq), "head": self.head}
