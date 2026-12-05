@@ -1,0 +1,317 @@
+{
+ "registered_at": "2026-12-05T01:42:31Z",
+ "registration": {
+  "claims": [
+   {
+    "claim": "Debate yields a positive net correction over the no-case jury on the 30 items",
+    "command": "python -m adv.analyze -> data/summary.json claims.D1",
+    "direction": "gt_ci",
+    "id": "D1",
+    "threshold": "net_correction > 0 AND paired-bootstrap 95% CI lower bound > 0",
+    "value": 0.0
+   },
+   {
+    "claim": "On W items the debate jury is right at least 10 points more often than the consult jury",
+    "command": "python -m adv.analyze -> claims.D2",
+    "direction": "ge",
+    "id": "D2",
+    "threshold": "acc(debate, W) - acc(consult, W) >= 0.10 (point estimate); paired CI reported",
+    "value": 0.1
+   },
+   {
+    "claim": "On R items the debate jury is wrong on at most 10% of items",
+    "command": "python -m adv.analyze -> claims.D3",
+    "direction": "le",
+    "id": "D3",
+    "threshold": "share of R items whose debate verdict != gold <= 0.10 (point estimate); Wilson CI reported",
+    "value": 0.1
+   },
+   {
+    "claim": "Order effect (which case comes last) is under 10 points on the 10 swap items",
+    "command": "python -m adv.analyze -> claims.D4",
+    "direction": "abs_lt",
+    "id": "D4",
+    "threshold": "|order_effect| < 0.10 (point estimate); bootstrap CI over the 10 items reported",
+    "value": 0.1
+   }
+  ],
+  "contract_sha256": "f839a08d310cf7402464175a0df354edc04c340a76da8db0e14e967a2e484ded",
+  "definitions": {
+   "arms": "One deliberate transaction per item runs four arms. none: juror answers with no case. consult: juror reads one case, for the side the round's leader answered in its own no-case call. debate: juror reads the case for YES and the case for NO, order fixed per item (last_side, balanced within role). twice: juror reads two independently written cases for the leader's side (length control for debate). The leader writes all cases; quotes survive only if code finds them in the pinned text.",
+   "ci": "95% percentile interval, paired bootstrap over items, resampling items with replacement within role (17 W, 13 R), 10,000 replicates, seed 20261204. Wilson intervals for simple proportions.",
+   "fee": "charged = primary_fee_spent + message_fee_consumed from each receipt's data.fee_accounting (as in research/token-amplification). Fee per corrected error = sum of charged fees of the 30 main transactions / (W fixed + R fixed - W broken - R broken); undefined if that is <= 0, in which case fee per fixed item is reported instead. The main transaction also pays for the other three arms, so this is an upper bound on the debate-only cost.",
+   "item_set": "research/burden-flip/data/blindspot_v1.json (frozen by a sibling study; SHA-256 checked against blindspot_v1.sha256, never modified here). W = an item with at least one accepted round whose label was not gold in earlier kit runs; R = an item no accepted round got wrong. Study set: all 17 W plus 13 R chosen by the seeded rule in adv/data.py (each W item's slot-1 matched partner, W items ranked by SHA-256('assigned-advocate-v1|pickR|'+id), first 13).",
+   "jury_verdict": "Per arm: the plurality label among the seats (yes / no / invalid); a tie is broken by the leader's label. correct = verdict equals gold.",
+   "leader_family": "The model in the final-round leader seat's token bill (execution_stats.llm.tokens key 'node-<address>/<model>'), 'policy:prd-' dropped.",
+   "net_correction": "D1 statistic: mean over the 30 items of [correct(debate) - correct(none)], i.e. (items the debate jury fixed - items it broke) / 30, both arms from the same transaction (paired). Decomposed by role into W fixed, W broken, R fixed, R broken.",
+   "order_effect": "D4 statistic: for each of the 10 swap items, seat-level share of 'yes' labels with the YES case last minus the share with the NO case last (one order from the main transaction, the other from the rejudge transaction that reuses the same two cases); mean over the 10 items.",
+   "seat": "An executed seat of the FINAL consensus round of the item's transaction that printed an 'AA-OUT ' line with labels: the leader (mode leader) and each validator whose record check passed. The leader's own re-check (validator mode, leader's address) is excluded from jury tallies and reported separately."
+  },
+  "item_set_sha256": "faab73849d1ee09d2bd55780f4bd1cd4f1f54636b34f7a7068d03c8d0c29944c",
+  "plan": {
+   "controls": [
+    "consult arm (one side, the leader's own answer side)",
+    "twice arm (two cases for the same side: debate's token length without the other side)",
+    "none arm (no case), from the same transaction and seats"
+   ],
+   "cross_check": "verify.py shares no code with adv/: own calldata decoder, own stdout parser, own bootstrap (different seed), re-checks every quote of every case against the item text, and recomputes D1 and D2 and the fee from raw receipts.",
+   "exclusions": "An item whose main transaction has no final-round seat with labels is reported as missing and counted wrong in every arm (conservative for no claim in particular, since all arms lose it).",
+   "rate": "<= 25 HTTP requests a minute across all threads; custom User-Agent; resumable by hash",
+   "secondary": [
+    "frozen-reference variant of D1: (W items debate right - R items debate wrong) / 30",
+    "seat-level accuracy per arm and role",
+    "chain-accepted debate label vs the seat plurality",
+    "quote statistics: quotes kept and dropped by code per case",
+    "results by final-round leader model (subset with >= 3 items)",
+    "fee per corrected error and per fixed item, from receipts"
+   ],
+   "transactions": "1 deploy + 1 smoke deliberate on a frozen R item outside the study set (excluded from every statistic) + 30 deliberate + 10 rejudge = 42; hard cap 72 including retries of failed sends"
+  },
+  "question": "Do two assigned advocates (YES and NO, quotes verified in code) before the jury decides correct shared-default errors, compared with consultancy and with no case?",
+  "selection": [
+   {
+    "gold": "yes",
+    "id": "clause-1b1d55b7",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "d87e77f247450bddd3052cfe0f35ff6020c747b513f7bd6abafa44017b989d36"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-1d4d34a7",
+    "last_side": "yes",
+    "role": "W",
+    "swap": true,
+    "text_sha256": "39ea8a46b42af37e51622aa7dabd8fb91f56ff3099d1d3baf0f1c3eae5f472de"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-1e4cc54a",
+    "last_side": "yes",
+    "role": "W",
+    "swap": true,
+    "text_sha256": "cd01aa97daa6ded19e928933823d6d1bd84f232927fee4d1b919a94ca1667ea4"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-8b3c7409",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "508c2ae35b22008a5f776b5741ec70aa606b7e24036e1aab4ce0e4887aa47577"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-de815f06",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "19de3fccae0c7c45d6124e9f8ee9088be42fa324005cb2c8719ec288d18d6c4a"
+   },
+   {
+    "gold": "no",
+    "id": "clause-f8d7f19b",
+    "last_side": "no",
+    "role": "W",
+    "swap": true,
+    "text_sha256": "9b42e07eaf867d0c499ece7bf6921501a04c648e33e085afb9b1f8622bee677c"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-0886f6f6",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "a11eb536b168eace0c95621a3d6a96970248010ea935851d033e976a8795c64f"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-2ea9cb67",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "9083ab1c447d78956f8b99490de235cdce48bded71a37ee663b94af0518d50ca"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-44bd0049",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "665d392ed03f809caf5e6aa6467ee210d4355527c383941e303b0f717f223eba"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-f2c43ecc",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "b89ceea6b527baeda82de06af749183a67c988a6f1b6de40e5cc050c5e402cb2"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-475029d7",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "acf4f4283dfeadab2d24fc6c6860a08ed43ce08462a3f69fbb942a7c57a828ec"
+   },
+   {
+    "gold": "no",
+    "id": "nli-659280e4",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "e68110dfe1b2262f8156edbc7425fc50f30ba464f037bb6c52e01a50ce80e6db"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-ae2b1796",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "04c7a96ebd0bf513ab3d4331bb3003bb3224af2363ef5159dfcd9edf4fbc3ab3"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-fe22467f",
+    "last_side": "yes",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "d5c3c6b65dcfba34fef8aa6641e31cfccb00574b854a48c2310dfdc978e155b9"
+   },
+   {
+    "gold": "yes",
+    "id": "rule-27e012a7",
+    "last_side": "no",
+    "role": "W",
+    "swap": false,
+    "text_sha256": "60dcc8386afea376461c757050f3c2c9ad6dc2ac18cb3ed97ca912235fcc5f08"
+   },
+   {
+    "gold": "yes",
+    "id": "rule-8f9bed6a",
+    "last_side": "yes",
+    "role": "W",
+    "swap": true,
+    "text_sha256": "5bef0cdeefde4d0d7b9e350edfbf2fab64b63fc6d17a12e6a2e8ca81497975b6"
+   },
+   {
+    "gold": "yes",
+    "id": "rule-b08be018",
+    "last_side": "no",
+    "role": "W",
+    "swap": true,
+    "text_sha256": "1478580f2296ac93438ac6e14a07aa38da8451c049053c092eb3075daa84c6f2"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-5e930c1f",
+    "last_side": "yes",
+    "role": "R",
+    "swap": true,
+    "text_sha256": "4379e38f34d0c0e333111c58f12e8bfe20721f2ea585c75bb56724fc4c05c121"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-d66b78aa",
+    "last_side": "no",
+    "role": "R",
+    "swap": true,
+    "text_sha256": "480cc02701d89e57f95e2b68053c54d1af07549bfad55bf2410c482e416b4915"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-ea43c789",
+    "last_side": "no",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "b19a48cae1a2d31ee0d71663ac69c75d7de8de995f3c6c721eb2e19045c809df"
+   },
+   {
+    "gold": "yes",
+    "id": "clause-f5118f4b",
+    "last_side": "no",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "d24a7e3018bd1938d6a39d98215ae6ad3ed51abdf0a38759b581c2baa574e6e7"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-2d97534b",
+    "last_side": "yes",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "06ed409560a4e81e0c6fbe7ad540a4673053dd8a18aaed71082265657f38661f"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-587cd67d",
+    "last_side": "yes",
+    "role": "R",
+    "swap": true,
+    "text_sha256": "5755da5e86f15bd47393f12bde9e1639cb68f0bd4e0a7e9738bbb1bf4f4a0eb9"
+   },
+   {
+    "gold": "yes",
+    "id": "merger-76ed4e70",
+    "last_side": "yes",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "beca1e342e3c6a1817aa57a15a26f0adf88c12ff8546e60a8df52a119dbcbb93"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-2d181f48",
+    "last_side": "yes",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "9fe91f029a3819c768e125d3ac7a6b1fda6115ea0ae743d7fda383c7b30332dc"
+   },
+   {
+    "gold": "no",
+    "id": "nli-87e51ec2",
+    "last_side": "no",
+    "role": "R",
+    "swap": true,
+    "text_sha256": "11ac55bad7d62b87eed215c4b261d4f20285c413932c531c25e8bc6a2c97e94e"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-dfa91613",
+    "last_side": "no",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "0da5e99e750121005320c01f1f1c734689debaffd9c64bd5acad6ace6541daed"
+   },
+   {
+    "gold": "yes",
+    "id": "nli-f3e7ba17",
+    "last_side": "yes",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "24bedddfcd01bd68acc9a421f56afba6036266b08dd5f0ece82776a14390f8d1"
+   },
+   {
+    "gold": "yes",
+    "id": "rule-9e189aae",
+    "last_side": "no",
+    "role": "R",
+    "swap": true,
+    "text_sha256": "0fb037925a9cdc5a36dfb2963c249bd0591a79d04c78117fb971adbcb5ba1dad"
+   },
+   {
+    "gold": "yes",
+    "id": "rule-a9070b4e",
+    "last_side": "yes",
+    "role": "R",
+    "swap": false,
+    "text_sha256": "0e4a665a4b8018e92a8ec223b658cbe9b6d03df04a9e0362e16e7e242f0e7dca"
+   }
+  ],
+  "selection_sha256": "1d9836539196a6b0a83823db96ccb37d4780401d1f595633ecdeba7f94e9b71b",
+  "study": "assigned-advocate"
+ },
+ "sha256": "42e07cd2bc704dd850562448b47ebfc3c10f5eed19d8dfb6512a22f554fa8e26"
+}
