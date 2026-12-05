@@ -173,5 +173,5 @@ This checks the vendored copy and the frozen item set's hash, re-checks the chec
 | `gg/items.py`, `gg/checklists.py`, `gg/plan.py`, `gg/prereg.py`, `gg/live.py` | item set and blind file, checklists, plan, pre-registration, live runner |
 | `gg/receipts.py`, `gg/analyze.py`, `gg/stats.py` | receipt parsing, tables, statistics |
 | `verify.py` | independent recount and re-implementation |
-| `gg/leakscan.py`, `gg/manifest.py`, `MANIFEST.json` | key and wording scan, file hashes with lineage |
+| `gg/leakscan.py`, `gg/manifest.py`, `MANIFEST.json` | key-material scan, file hashes with lineage |
 | `tests/` | library, contract (gltest direct mode), release-integrity tests |
