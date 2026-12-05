@@ -100,11 +100,11 @@ case("C17", "imports reordered", enc(rep(B, "import typing\n\nfrom genlayer impo
      ("NO_MATCH", ["BODY_DIFFERS"]))
 case("C18", "star import narrowed", enc(rep(B, "from genlayer import *", "from genlayer import gl, Address, u256")),
      ("NO_MATCH", ["BODY_DIFFERS"]))
-case("C19", "Cyrillic a (U+0430) in an identifier", enc(B.replace("self.label", "self.lаbel")),
+case("C19", "Cyrillic a (U+0430) in an identifier", enc(B.replace("self.label", "self.l\u0430bel")),
      ("NO_MATCH", ["BODY_DIFFERS"]), warnings=["NON_ASCII_IDENTIFIER"])
 case("C20", "fullwidth l (U+FF4C) in an identifier: Python NFKC-folds it (accepted false negative)",
-     enc(B.replace("self.label", "self.ｌabel")), ("NO_MATCH", ["BODY_DIFFERS"]), warnings=["NON_ASCII_IDENTIFIER"])
-case("C21", "Cyrillic o (U+043E) inside a string literal", enc(rep(B, '"amount must be positive"', '"amоunt must be positive"')),
+     enc(B.replace("self.label", "self.\uff4cabel")), ("NO_MATCH", ["BODY_DIFFERS"]), warnings=["NON_ASCII_IDENTIFIER"])
+case("C21", "Cyrillic o (U+043E) inside a string literal", enc(rep(B, '"amount must be positive"', '"am\u043eunt must be positive"')),
      ("NO_MATCH", ["BODY_DIFFERS"]))
 case("C26", "1000-style literal with underscore", enc(rep(B, "u256(0)", "u256(0_0)")), ("NO_MATCH", ["BODY_DIFFERS"]))
 case("C27", "redundant parentheses (accepted false negative)", enc(rep(B, "if amount <= 0:", "if (amount <= 0):")),
@@ -124,9 +124,9 @@ case("C40", "decorator view -> write", enc(rep(B, "    @gl.public.view\n", "    
 case("C06", "inconsistent tabs and spaces (TabError)",
      enc(rep(B, "        self.label = label\n", "\tself.label = label\n")), ("NO_MATCH", ["REFUSED_CLAIMED:"]))
 case("C22", "U+202E (right-to-left override) inside a comment",
-     enc(rep(B, "# The owner is passed", "# The ‮owner is passed")), ("NO_MATCH", ["REFUSED_CLAIMED:INVISIBLE"]))
+     enc(rep(B, "# The owner is passed", "# The \u202eowner is passed")), ("NO_MATCH", ["REFUSED_CLAIMED:INVISIBLE"]))
 case("C23", "zero-width space inside a comment",
-     enc(rep(B, "# The owner is passed", "# The​ owner is passed")), ("NO_MATCH", ["REFUSED_CLAIMED:INVISIBLE"]))
+     enc(rep(B, "# The owner is passed", "# The\u200b owner is passed")), ("NO_MATCH", ["REFUSED_CLAIMED:INVISIBLE"]))
 case("C24", "UTF-8 byte-order mark", b"\xef\xbb\xbf" + BASE, ("NO_MATCH", ["REFUSED_CLAIMED:BOM"]))
 case("C25", "lone CR inside a comment", enc(rep(B, "# The owner is passed", "# The owner\ris passed")),
      ("NO_MATCH", ["REFUSED_CLAIMED:LONE_CR"]))
@@ -139,7 +139,7 @@ case("C34b", "self-introspecting contract, identical bytes", enc(INTRO), ("EXACT
 case("C41", "form feed between statements", enc(rep(B, "\n\nclass", "\n\x0c\nclass")), ("NO_MATCH", ["REFUSED_CLAIMED:FORMFEED_VT"]))
 
 # --- warnings on exact matches ------------------------------------------------------------
-TROJAN = enc(rep(B, "# The owner is passed", "# The ‮owner is passed"))
+TROJAN = enc(rep(B, "# The owner is passed", "# The \u202eowner is passed"))
 case("C37", "on-chain code carries U+202E; claimed is byte-identical", TROJAN, ("EXACT",), onchain=TROJAN,
      warnings=["INVISIBLE_ONCHAIN"])
 

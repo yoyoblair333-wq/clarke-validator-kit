@@ -48,7 +48,7 @@ The canonical form is refused (the file can then only match byte-for-byte) when 
 | `NO_PY_HEADER` | the text does not start with `#` | GenVM needs a runner comment; `//` and `--` headers are not Python |
 | `TOKENIZE` | Python's `tokenize` raises, or yields `ERRORTOKEN` | |
 | `SYNTAX` | `compile(text, "<contract>", "exec", dont_inherit=True)` raises | for example inconsistent tabs (`TabError`) |
-| `INTROSPECTION` | a `NAME` token is one of: `__file__`, `__loader__`, `__spec__`, `__code__`, `__traceback__`, `inspect`, `getsource`, `getsourcelines`, `linecache`, `traceback`, `_getframe`, `f_lineno`, `f_code`, `co_firstlineno`, `co_lines`, `co_positions`, `co_linetable`, `co_lnotab`, `tb_lineno`, `open`, `importlib`, `pkgutil`, `get_data` | the program might read its own text or line numbers, so layout could change behaviour. This is a tripwire, not a proof (section 9). |
+| `INTROSPECTION` | a `NAME` token outside f-strings, or any word inside an f-string literal, is one of: `__file__`, `__loader__`, `__spec__`, `__code__`, `__traceback__`, `inspect`, `getsource`, `getsourcelines`, `linecache`, `traceback`, `_getframe`, `f_lineno`, `f_code`, `co_firstlineno`, `co_lines`, `co_positions`, `co_linetable`, `co_lnotab`, `tb_lineno`, `open`, `importlib`, `pkgutil`, `get_data` | the program might read its own text or line numbers, so layout could change behaviour. This is a tripwire, not a proof (section 9). |
 
 ### 4.2 Steps
 
