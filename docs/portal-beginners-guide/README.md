@@ -366,7 +366,7 @@ The [GenLayer Discord](https://discord.gg/genlayerlabs). For validator setup, th
 
 **Appeals.** A submission record carries appeal fields: `can_appeal`, `appeal_due_at`, `has_appeal` and `appeal_reason`. I saw these in the signed-in my-submissions API response. That suggests a rejected submission may be appealable until its due date, so check your submission page before you give up on one.
 
-**The "Running node not confirmed" banner.** On the Validator Journey page, a Clarke validator card can show "Running node not confirmed" until GenLayer's monitoring receives metrics and logs from the node (the Alloy monitoring profile). A common cause is a firewall rule that blocks the node's metrics port from the monitoring container. For general node checks, see the kit's [troubleshooting doc](../TROUBLESHOOTING.md).
+**The "Running node not confirmed" banner.** On the Validator Journey page, a Clarke validator card can show "Running node not confirmed" until GenLayer's monitoring receives metrics and logs from the node (the Alloy monitoring profile). A common cause is a firewall rule that blocks the node's metrics port from the monitoring container. The fix for that case is in the kit's troubleshooting doc: [Running node not confirmed / metrics not reaching monitoring](../TROUBLESHOOTING.md#7-running-node-not-confirmed--metrics-not-reaching-monitoring).
 
 **Support tickets.** In the GenLayer Discord, the `#support` channel has an "Open Ticket" message with buttons for Team Assistance, Partnership and Dev-support. Each account can have one ticket open at a time; clicking again links you to the ticket you already have. Ticket channels don't accept file attachments, and the server's filter blocks some links, so describe things in text.
 

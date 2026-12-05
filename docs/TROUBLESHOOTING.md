@@ -57,3 +57,32 @@ genlayer staking validator-deposit <VALIDATOR> --amount 42000gen --network testn
 ## 6. Running commands over SSH from Windows PowerShell
 
 Wrap the remote command in **single quotes** so PowerShell doesn't expand `$(...)` on your PC. Even then, PowerShell can strip inner double quotes and split on `|`. For anything non-trivial, `scp` a script to the server and run it with `bash`.
+
+## 7. Running node not confirmed / metrics not reaching monitoring
+
+Fixed on 3 December 2026 on two Clarke nodes.
+
+**Symptom:** GenLayer's monitoring receives logs from the node but no metrics. On the Portal, the Validator Journey card shows "Running node not confirmed".
+
+**Cause:** `ufw` on the server allowed only OpenSSH. That blocked the Alloy container from reaching the node's metrics/ops port at `host.docker.internal:9153`. Alloy was started from `/opt/genlayer/current` with:
+
+```bash
+docker compose --profile monitoring up -d alloy
+```
+
+**Before you start:** the monitoring `.env` must be in `/opt/genlayer/current` and set:
+
+- `NODE_ID` to your validator wallet address
+- `VALIDATOR_NAME`
+- `NETWORK_NAME=clarke`
+- the monitoring push token the GenLayer team gives you
+
+Never print the token or commit it.
+
+**Fix:** on each node, allow Docker's address range to reach port 9153:
+
+```bash
+ufw allow from 172.16.0.0/12 to any port 9153 proto tcp comment 'alloy metrics'
+```
+
+**Check:** from inside the Alloy container, the metrics endpoint on port 9153 is now reachable. In our case GenLayer confirmed shortly afterwards that both metrics and logs were arriving.
