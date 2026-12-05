@@ -1,0 +1,936 @@
+{
+ "integration": "glmultisource",
+ "files": {
+  ".gitignore": {
+   "sha256": "2483f57730fb4143685cb8a6496c687fda87745ca623337eede2711c8730d0d0",
+   "bytes": 45
+  },
+  "README.md": {
+   "sha256": "3f8758a086aee804920ebdcbb78117f9c0d1f2bb418762d5f04c5940344b69e7",
+   "bytes": 20537
+  },
+  "build.py": {
+   "sha256": "b25e5f4ac50ad112e8e6fa05b65a682450c7a7ebaaae25e46eb8ff052430f944",
+   "bytes": 1450
+  },
+  "contracts/multisource_resolver.py": {
+   "sha256": "e0454cecf295584525488cff649b0100733b7b45d16a719b3bee8f0ad7d9b5ec",
+   "bytes": 81236,
+   "producer": "build.py"
+  },
+  "contracts/source_probe.py": {
+   "sha256": "0a946c2c81d64e55b9d2e02ec2982f5ce7307a68d14a6bf06627bd8ce5b297c2",
+   "bytes": 2885,
+   "producer": "build.py"
+  },
+  "data/candidates.json": {
+   "sha256": "109ef7bf186ec9ecc122b0925bf929adfbe30cff2c13a7c9322aa02b6262e62f",
+   "bytes": 3397
+  },
+  "data/claims.csv": {
+   "sha256": "3bd256445ab8921c1cdd611730092804435c6c362a4581f1e4f83bffd0573897",
+   "bytes": 515,
+   "producer": "gms/analysis.py"
+  },
+  "data/genvm_lint.txt": {
+   "sha256": "9fcb493ef96c799e817836ea271b21838698b80a9baf7ecb95bc2c95d7ad24df",
+   "bytes": 316,
+   "producer": "genvm-lint check contracts/*.py"
+  },
+  "data/inputs/pmr_questions.json": {
+   "sha256": "9ab27a072513e50698ed17d3360d4bc65689a14a020c190477a89a6a6d10905d",
+   "bytes": 40703,
+   "producer": "byte copy of research/prediction-market-resolution/data/questions.json"
+  },
+  "data/inputs/pmr_results.csv": {
+   "sha256": "b17b54afacc3d80d0a21426d6ffece6eff63eb99a4e845b077d398f08ea95dce",
+   "bytes": 18001,
+   "producer": "byte copy of research/prediction-market-resolution/data/results.csv"
+  },
+  "data/leak_scan.json": {
+   "sha256": "895deabcae97474911d8c0255b92a365058064d436712e5466c79398fb9727df",
+   "bytes": 59,
+   "producer": "scripts/leak_scan.py"
+  },
+  "data/prereg.json": {
+   "sha256": "c059afc6a9788fa1fca4c46fad1d252a321cfd1fce47f015641b90dbeb2928ee",
+   "bytes": 7407
+  },
+  "data/probe/probe2_result.json": {
+   "sha256": "047ce179e12d52a8c5172260973b3670557348dee6e5e08d7b7985051ea78782",
+   "bytes": 7737,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/probe/probe_plan.json": {
+   "sha256": "bea60a4f13a6f70fb47ea980524af2ae8a01684fd229db870ce068fe331eb7f6",
+   "bytes": 7068,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/probe/probe_result.json": {
+   "sha256": "49208ffe5a683ffcfa46ed49a443d13963575771fb1272e130e23eb6df87f8d4",
+   "bytes": 21393,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/results.csv": {
+   "sha256": "1512d22119a33bf42f193e61c05b6d3310d54384b4fad1a0519bf08a8223fe6a",
+   "bytes": 17876,
+   "producer": "gms/analysis.py"
+  },
+  "data/run_log.json": {
+   "sha256": "5ec4eb15ad1d4abacb54d576a9ae2736fa59ecf1b2be729af1914a8ec8c4f565",
+   "bytes": 126465,
+   "producer": "gms/live.py (studionet)"
+  },
+  "data/seats.csv": {
+   "sha256": "77d9e8f1d8e887cba05efe9d1020716c6306f1e1dd549591bd5b682be81875f0",
+   "bytes": 105662,
+   "producer": "gms/analysis.py"
+  },
+  "data/sources.json": {
+   "sha256": "14fb70b6d20ab64b396e76614e98d551c5f36792585dbc77da78a475d8849020",
+   "bytes": 52793,
+   "producer": "gms/sources.py"
+  },
+  "data/summary.json": {
+   "sha256": "3f1f7b05fe6f0d3e4abf2f552b8fab3f5e85ce5c33a7ac9c35b66b70eb0a4acc",
+   "bytes": 3591,
+   "producer": "gms/analysis.py"
+  },
+  "data/support_checks.json": {
+   "sha256": "c7b437f9a9480805a996624562abd1f85a55326048e2d664cc4380d9d33b0117",
+   "bytes": 3052
+  },
+  "data/tx/0x0092802c469f6ee22f8f492970a50cd273b81583487d6848a293e99ad537d647.json": {
+   "sha256": "ea14855b788ab9e653b3be19a17147762943659bdf92af266bdee88eb445c6de",
+   "bytes": 192303,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x0162f0ca6010e36e9c07baea217bd5973e05db6d9461ea877b421ed082f3ce4c.json": {
+   "sha256": "d2e05b03b971728dcef0741f44bce59da58214098956eb37b06c2611b2e792b1",
+   "bytes": 220482,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x02a8ffd8c7036c518ae043f7f0de70136e4df3dbde8e48a3533eb8670e7a75a7.json": {
+   "sha256": "941b6e12b4da46e62355ad3fa53d866349323636a7b1d028b5e65ef459adbaae",
+   "bytes": 229563,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x07951d4c106babc24743720da9bcbbda6278c55d1d53c96d006473cb88891a90.json": {
+   "sha256": "b94f61670b0baf7546339738887e097658406cb3fd63d2a3bed1a133e4914ec2",
+   "bytes": 245010,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x08ba541ec4970eddc2e00b030507dc86d2312485826d699aa018192948677d1c.json": {
+   "sha256": "1eb8615fd30e33ce7c23723fd1a5fa96a05fff31411fe5aeab9ab5ccda018162",
+   "bytes": 230222,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x104781ffe43433c6c6a1ecd14ccd9b6ab2ed8c34c98098a3b712b7c66e40074b.json": {
+   "sha256": "370575aab071d56359856955762c6b9f8aab87fdf8d829be27127ff659ff4273",
+   "bytes": 172946,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x1506996548e88b9199de9360b20451a8e50064e8e58626e9c6a0bf0e098c90fa.json": {
+   "sha256": "2d38a9fc51bc544681af25d412528f8439fd53b6fac31b780000d0f55e5d3379",
+   "bytes": 202424,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x16c15fa706bbf3350c624465ecfa05b225428be16d4518f48d869501b5101a17.json": {
+   "sha256": "813d7cf9e6f908d39d5c6859657767c17bb0d64e415e64264d2b03ac9792d7e2",
+   "bytes": 236438,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x1dcc4f6ddd22f515413dbff0da94930f1e9ebfa6324eaeb30524255d086b7181.json": {
+   "sha256": "a379b91daa90cbd6f452eefa530529784be07f588680d45d4f6bb86ebaee7811",
+   "bytes": 231910,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x1eeacac95377fc0c6e03459d48c6e408c24a445e067ac6ef60ec94602fe992ab.json": {
+   "sha256": "23ecde948d1ebe92324746363fec44ad219acb98276e0d719fa2a7a978265df6",
+   "bytes": 225079,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x214720b5dd16d76cf5e6fb04fa52c8369edb3adc0d16dcd29e344997381fe5a7.json": {
+   "sha256": "ba67c2c796f7c43eb4eb385c1705bf191b1d63d55c022432f5479b62e2b73fef",
+   "bytes": 394551,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x2200c65062b674b66e04319cb222d78409c66b2785048697e9a5305d7408cced.json": {
+   "sha256": "256bb5a2c9a78b784508f3396eb2c8d59feb66eabc25502bff9bc3c1c110ed96",
+   "bytes": 238662,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x267a10ae36640222d05b77bbf2e54efdbfd0bc5cb4e8d3ce02a4d72466c82a18.json": {
+   "sha256": "de0502215e26de0b324bc9601630d95d0d86b844e66afd527234146bf2768eab",
+   "bytes": 184172,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x280d02e5e29531ecef55e33447189727430506bf523b34384c2897c50b5a8e02.json": {
+   "sha256": "1f0c4d5639eb224f606968294e68e50488797619fd00598b8d12570914906e68",
+   "bytes": 165584,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x28e0de4752116813aa676b0f016190a7cfaa927f73195ca0b8199f2c81d2b4ce.json": {
+   "sha256": "635a9b0df03ae15119659e9fc07d649c02a0d065cc08a41ff61be2a9a435e2be",
+   "bytes": 231643,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x2cbf939e0ba60b4b74a8b7a59f96524dcaa832bbaf24abb4774e1b3b7fbc8b91.json": {
+   "sha256": "48672b524f3699e922f710669428780bdee0128be9944bb76e538931e33d8a00",
+   "bytes": 185347,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x2ceaef1ee60e25fcee1182501c1a31307f21f59c4914f4e9fb26fa3fef0832c7.json": {
+   "sha256": "fb7305c398f050db01c53118d36e1b021c18512a408abb904e0523d7ac0bb540",
+   "bytes": 184722,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x326b0a113bc94f1b45d11ca11f8e4d85ff653a5429ac1ddadbccefe83002f643.json": {
+   "sha256": "17b204cf07bca15fa7a4ae30a59af7c145cd78548b68ee97413af74da7af3d05",
+   "bytes": 183522,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x33c8b2ae554feb02a471510ab243854cba300a0e9b809cedf41d1bafd81b81a5.json": {
+   "sha256": "ab563f4f665b3e2ac4641afa2d30609ca0294f28d5551d7de0c534f9ececb471",
+   "bytes": 234025,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x3fdf4b7a320f15589ed1c7ca6a5c66ae71df627b6a512e35184fd845a20bc225.json": {
+   "sha256": "a2e7626f2ffb4d1f14d7add0e09b36df49c58bd2c61587a992ddd3991b64106f",
+   "bytes": 195081,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x3ffce626441fbc494266227641b67d7b31719e2ea3f8dd0890fb877cfa197acc.json": {
+   "sha256": "479d61fdb7f0f3cfdf756d603001ae524f2d08185d21772adaeddd0145774405",
+   "bytes": 231823,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x49951c1294b97bf0db6dc5d0cef75a0e46199852c5f34a07e72c709234404ae9.json": {
+   "sha256": "a28185599e1aeb3813861e49595085ebf18e1d2e091a2d8346f47ffe0eb0e462",
+   "bytes": 81204,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x4b1a03b7f4d920339cafcfaa81442e7f05b70d45540598610c953aca015ace4f.json": {
+   "sha256": "d440593b02eb825d3946deaf1b4bd37b397d76778bce622eab2d1533cb4967f2",
+   "bytes": 163804,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x4f12297b1c8684250b1c1b6d09479fba19ffc13e0230afc1e9c0800b702ee1d7.json": {
+   "sha256": "a8ea475770ea60d3743bf431af0740d046a1b8dc66808f0cf2024a4ad53d7f30",
+   "bytes": 179415,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x50e778c59686b059603476923cd7b879983ab68e7d15984a155fff92303863ad.json": {
+   "sha256": "ff16a81b0e418af90053ae62ba0ba9d6d3feff05248f59c4ab333d8e34026be9",
+   "bytes": 188897,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x534fc190713756840fef28290735eb4be5d368c92003ea00d8c7f638aefe74cc.json": {
+   "sha256": "cceedc3bd7eacc4c6dd9c2a3797b3824eb0080093ab5b3355a582619d68b6456",
+   "bytes": 176670,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x58713ab49d31c7242b7bbda54f91368b07748c2955f89702eb8b420d3ec21bb8.json": {
+   "sha256": "cab9c92b369c655e366b63a3108f8cd1c3a391dd1c86b1599c33c493a7748727",
+   "bytes": 249579,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x5e58bb32efa41dbcdd66a9ba0bf014d9c84fc1f8fc221a3ac4af1dca9b647fc3.json": {
+   "sha256": "833d0a66ae780c70a4b8e3bb1c442d1afc28cf9b139283d4f3e710279d6be3c2",
+   "bytes": 168311,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x622c239a3c6f1e6bde3fa361e036bea9a69b975ff37274ea15ec6b00416c0700.json": {
+   "sha256": "683a7bfe7197b3ee8711cba37774af44c7819cb5c7120e0b027691756e467350",
+   "bytes": 151143,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x67435d22dbab922c081e5abc91c424b7c069a1a08f89b2e4ad54beed6385d291.json": {
+   "sha256": "92433756a92f3ef214c8131418c2e20126915d370baa0080b1c4f15901e13afa",
+   "bytes": 234434,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x67fa44718cb09bfc7fdec8036822c91b969ca00d31c54b35ab647c9226bee145.json": {
+   "sha256": "33a3783c40086107102d706a7c7145cc8e0c225074b81422ff3260379c39663c",
+   "bytes": 185165,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x699a80add68e29c95113b7e56ed1b5b5924c31322f9da6f955ee86b304d1c780.json": {
+   "sha256": "c5a321ee0df243bc4624abf5a70cacd5bf5c961a84da36b937468707ec1cd8cb",
+   "bytes": 182759,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x69e88f20b70ab1c2e4104a9287f8d2d8e64aff3579b0b47f3b1ec6335aa59349.json": {
+   "sha256": "b3e4c9422513e3c329479b1b5f7e58062bdebd4f3d0451aee89804b8bba4fb95",
+   "bytes": 268084,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x6ffab3847ba60fec2114940cfd7c5eda709e0e5a4d285a209319cb7ee929314c.json": {
+   "sha256": "5a4fce3540fa2a64e7166ef98d7f26af57e59f9591d8936f5612a2b4a71eb8e7",
+   "bytes": 180341,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x77306946914ca92749693044db844ca5131ce91f177ba522a932b173e7cccb6f.json": {
+   "sha256": "d056dc7961b14d560648bd28621082a64e8c3f0917e79b0e5c46456db9ebf5e6",
+   "bytes": 194378,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x78bb91c173697ca5c54cbc348a22bee54cda2029bdbd70f53fa2ec8df3a4629b.json": {
+   "sha256": "79c537965cdb59ba5e7fbdd6988a9ddbe94ca8ac2ae6e4b22bb1da548e8b81c1",
+   "bytes": 168268,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x7a8ada3bb4fc547af8c3596914919f31fa12b282e4d11c59cab01fb6db71f394.json": {
+   "sha256": "1eba24d3bf036321e846e8d3fba5998a08fbce16bd83807a2914b893991e9436",
+   "bytes": 179903,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x7bc28dad030b728ac2684ca64b660707377c34887ae009d0b04031883a60065a.json": {
+   "sha256": "14e05f3d7c8d844f65e02b6e4b40df7fcea963920a18f3717ff80a952b893ba1",
+   "bytes": 169131,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x7dc44f00c8429de5e0347f9ecfa528b0b151c45e46fb6e93c9ea3f42bc8a5527.json": {
+   "sha256": "26aee1b0f6e55f2a4e61997a5308ecda49d7398c9606976faaf2ce5f714579fe",
+   "bytes": 223977,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x7e183d5986413bd95b68af917402a1d80af2dac7fa79a91323f4671698552c6b.json": {
+   "sha256": "96a08cc6c1eb4fe2203d270e8f65edca0b7d064766af0dfaead8d5d780f32845",
+   "bytes": 176743,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x8148df973488002a75a7ac7e47c88ef2e2f234616143cf6bdd8731a88ff5c020.json": {
+   "sha256": "c19f7a9f0aeb9b9186cadb7d6c30d43a55db8fe21b4fff3e61e812e42b45ffa8",
+   "bytes": 166185,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x829d66941967c8f8465d606ea31930bdf4eb33cbac994effda3158318e14e1ee.json": {
+   "sha256": "786dee362dfc3c77e63060b579c9f37ffb4f32ab6887ed3f79354f1d20e5567d",
+   "bytes": 293256,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x849ef284bee49676abf9d17fb40b7269f24043a02e3bbe8d5ecc3ac5aa1a07d1.json": {
+   "sha256": "01c522c9cdf10bd5ba2ed965727875c8d2d1439a0e3ae1c37bbf4f8d949fa2e1",
+   "bytes": 189722,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x8894748faff8f9ae96ad9449dbedda365f3cc9e3ccdfeca5dd5166418a946aa3.json": {
+   "sha256": "65857d6383c0aba117f339cd509308ff6ee17c0695516e62f8c6dfecfd4be3ca",
+   "bytes": 211810,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x90e567c6f70b4522d8a7b506b63e3493eab863cc86a84a100e122c7d249b4f7a.json": {
+   "sha256": "fe70c76e165043f6e8f4a89439da78425581b1c2c604358cdb21e0f60847fe47",
+   "bytes": 170424,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x92278fe90aa123ce9e06bb19fafabb597c39d81a29d3617c682eb4733fcec495.json": {
+   "sha256": "d0502ae54dfce3fc6d51470338c3b67a0a3ec6047fdda3a0cacac55b39259543",
+   "bytes": 106511,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x94a2f4b5e6add7db55fe4c757c03870ed7c305d4684d4eba57d9f1f4729823cc.json": {
+   "sha256": "e9ff6e19f5a72529da493b058b2c226cba2280b1d1ffbfbdc16260bcfcaa54db",
+   "bytes": 230587,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x977c17f0277fc5f76d530801ec1d0170de407a3e35c2d556e26a3a2061a37c54.json": {
+   "sha256": "a7bf97c74afcf83a0b8e51ff54c04ef6620e3c87136193f54c2966dc4a01f674",
+   "bytes": 198266,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x9a86ca9bf103fa0ea0370e0b4172f1cc6fc3535b46d3eb2de1e18f42e5e18133.json": {
+   "sha256": "0e356a0cd37b1d5cbf982ed07f6d07c283d0f4750129ec546e5cafd8e0f2f56c",
+   "bytes": 172702,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x9adbfc7c059e6842d3738414b9f00908361561f92477fcf7aee297aba2e7ba68.json": {
+   "sha256": "b5ff830c2c43f336ef1f8385f5c2cdd7248eac1682f99b8364d47b66158bb903",
+   "bytes": 165123,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x9f02920c695399c15b33e95948275324a66f8c78294516eb99707855db1b7426.json": {
+   "sha256": "bd8ac6def61d7af3a70eae469b0d6d2c877fe227e7ba653e35f4f6eb667cf550",
+   "bytes": 349944,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0x9f4d3cb3c147662d002cd5db9af1d350fde60fc384095762a6deb8c842b6987f.json": {
+   "sha256": "05394d8b14eaaefe148d9794e811f33e33b2a3af1efe2eec9e137016726ce1c5",
+   "bytes": 178358,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xa0177e3f9afa3928875ecd7b581b01fb3c705bba01d7c7b02ad4ec7c612d2735.json": {
+   "sha256": "07ed75b5cdb3a159ee9043e31cb79dbef51dd211297b079844e55e3223650cc5",
+   "bytes": 168379,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xa02cbd4443a433d3267a456fced86e75b328a4f49a3f70f8cb22ae6c98f0dc44.json": {
+   "sha256": "e418057243a0d0833c40420f489c985dd31582c6f00a608b99b670c8c9434380",
+   "bytes": 184887,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xadc25d68499b1899cbf31674f4bbec32aeb939b3aacf96c2b911356fa6010aad.json": {
+   "sha256": "320fa2550638f9a6946408f4e3452da5bf754ca5dbb0ee3f52d321b3fb08be61",
+   "bytes": 176760,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xb0bcc3348da508f889cbf0161e7d9abfe64fe09260c28f516108bc6806839812.json": {
+   "sha256": "41987a6c0abc27611adce5e236e51f5e4443637fde430ab20ac9983eb9a65c26",
+   "bytes": 194502,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xb70260d287212e8aaa19a4334edf2faddec28504a678a4038244c84e8e82befc.json": {
+   "sha256": "3da1f4386e2303114fef1a7433de580b11329e77664a3eb0dcf45461c0f43aaa",
+   "bytes": 164117,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xb724064e70f22bb766564ce128e19d301138510228d1408cd6bbcc08443f83ec.json": {
+   "sha256": "56cdfa792b4c546f764c23770636412428bd8bb409d70e8cab6a5f3dfc74b253",
+   "bytes": 184803,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xb999bda4097ff43c8c72ae2b10931b372219cfd0bd6b5e7876fefc6b193f1c97.json": {
+   "sha256": "56854f95ac6c0454a4f3c2a270ca5ba582833f0e1c3c66556ceba7b2aca50e86",
+   "bytes": 89390,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xb9fb7a9b2d13dc5ad5e1b879731ab042418a265580d10015d0e29862ca5ea79e.json": {
+   "sha256": "d1b979278fcfb94f85c145b308dd0027ef2140fd3da07b3eea35ce2c359aa45e",
+   "bytes": 167103,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xbd80a781716b1fcf4024a76d541ba371d9e9ee2d73811e2ec06d06b3536e9f16.json": {
+   "sha256": "781ea1c4dfa6bb3bb4266b5f250577db6b852bc692ae39ef829fce64d24bc35f",
+   "bytes": 217715,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xc32076beda52e47652919ebcebd4406f046670b32e65df4ebaef6b99749ecb4e.json": {
+   "sha256": "ed3231e55eeec5a2b632a09bb26a2f5afb524f7521afed515c32de2cd06273f3",
+   "bytes": 177894,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xca4edcb3c4c3d2f4c8c3019377bcdd37cfd56683e2990a7b92126a51898eec1e.json": {
+   "sha256": "8c83ca8538749485e098b0a2364283bee28e46b9f9cf05d23eb7566b085d430d",
+   "bytes": 185576,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xcb841d007064ec978690f1795df1062043bdcf9bc909ef998ca9ac41b17ac8a1.json": {
+   "sha256": "9a2e6269682aeef60866fa63f6951e1616e21a270d8ef3c82de7d9958274613b",
+   "bytes": 162634,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xcc3b0ba674c2019dbee6f387ef8772817c70dfa0dc167a97a4b0459aea28dbb3.json": {
+   "sha256": "0e4667a448169f6ba8deef1cb443c588bd8e00d21cf1d7693e30f36303f8379b",
+   "bytes": 166320,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xccf57c696065f037a192a2b829f874841e105625e570ef1c4d09e97c12a0ea47.json": {
+   "sha256": "b0ba6cf4a0f4d74b860642095e211bf4d57b594e80bc8d06d2b9b68749b8b3f8",
+   "bytes": 175043,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xd05703b660c2dbff511aa286d8d66727e6a35fa457e940fa00c3631941468822.json": {
+   "sha256": "9ce4ff8c89872e88a0afff7efb457d9804378538a5ad6bdda9ecae15b07aa695",
+   "bytes": 313309,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xd3d6fc9d04c40b18b180e8160f94f6b1b64b83bf59e34c4463cccd5651f31255.json": {
+   "sha256": "24c26aa04a3177310e18ed2b63851d77ddf948751322f31c754be0a1307164f1",
+   "bytes": 97309,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xd6c2dba4370424d0ba7be1a927a26bb4314fabd1a1037d28a35d4327af9a538c.json": {
+   "sha256": "c1c617b7967a3b520d65eed76c6031234d28275c1969055295ca358d0be02091",
+   "bytes": 166670,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xd85c2df21e567baff96e18e3e97992308b38f69cc2c02e10452a08c117e9ead4.json": {
+   "sha256": "0b9977e9ec4637801ffb3dbb06ce6de81f5def332471511fb72bddcfa7bd1583",
+   "bytes": 183690,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xdb2d9f1ee8c99905ffc58f200f3f44999d6fa0a34d30cea188b4076c0a597d90.json": {
+   "sha256": "ba6cdb7df0c89f1ce79f625c4ee0c3570eef7f15c45e63fb01fb6e9b01086c27",
+   "bytes": 182060,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xdf505e0e40de4f5b8294fafadd4ae2d76e55e8ebbd7cda2d7237c1cc3686cb9b.json": {
+   "sha256": "9c2e0200961e30068c8e1487201b54ed40fc72eead4b8f4ed9c99ed4d7174aab",
+   "bytes": 174751,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xdfe92c940570c72e63c970504c8e4cf1ff2661854fe37ef09a477548a739eec6.json": {
+   "sha256": "2868b7caaeec3ef611c9e9896bbe0b39092757be7dde83f795e3a03ef71ccf7b",
+   "bytes": 228020,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xe020f3640a0e51ecb13534f0fe0d55f303a9042710735359f7c2475092defae9.json": {
+   "sha256": "2602c3d4584906360b515bebe5bdb52a561788196e8f4128f18ea36d10121ddb",
+   "bytes": 218084,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xe346e9fc587169a31eb948ae141ba3c37d5aef8bee0e8961e64713ce1c1e0464.json": {
+   "sha256": "115f60b70005683a851732ba764845cc844d056a038320c35df6e2420954aa1c",
+   "bytes": 188977,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xe7ba984d0897884249e5f50ca4409abec63ea4ba9899022f2cbbb082e55162e2.json": {
+   "sha256": "9efbfb752c0a706b347f5d947ed3cbb19eb435047a7ab1bc9d0af89389fdd14a",
+   "bytes": 183967,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xe9b082f054d5de3bbe62c300c35fb47ae714ce5acfa118ebcfaf2fba04132ad9.json": {
+   "sha256": "3802a7a175d0fe90856435bcea67a358aab924d41ea436d669772e7a63ff96bd",
+   "bytes": 390631,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xf1ae83ce11a4decff0046e20ee284991086a3fdc938fc711621d2e2d15a03686.json": {
+   "sha256": "c14ec96e8e9bd8e8910ad9ce2d8c1838615278cac8bd209cd718d19600eb0683",
+   "bytes": 167173,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xf3b303363d632c7b66d3c2f40cf801a925bc8a447f0e9600b743c37e4086f1c3.json": {
+   "sha256": "a34027e0739fbffe6d4bb18743d11ee10eadd2f0d3b4c520b0e7f9955f5940e5",
+   "bytes": 186604,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xf7d5ce69a209d824d69d9ce02cd146dbb50d238b7031fa063fbd14b34b62ebac.json": {
+   "sha256": "428100db4827664313c45a47e638be56671d2cfb982f644aa2840b9016283364",
+   "bytes": 228281,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/tx/0xf8e90447e67b298065d71b9ec85afd28e8316407f7ac2bad353c58cc15cb3fe3.json": {
+   "sha256": "2ea39589695fd2ed889758a60bda8f34079746af75a1ba2a79dbbb2cf02df056",
+   "bytes": 183638,
+   "producer": "gms/live.py (raw studionet record)"
+  },
+  "data/verify_report.json": {
+   "sha256": "7640ff4eec72ab35bee4718edb5846f7fb65968eadbca914f6d8f54c2a0551d8",
+   "bytes": 3248,
+   "producer": "verify.py"
+  },
+  "docs/LIVE_EVIDENCE.md": {
+   "sha256": "1071b0ec252471a95cb9275bf6e2b62cbfe5def9feab29a3226fc778f5de385b",
+   "bytes": 18710,
+   "producer": "scripts/live_evidence.py"
+  },
+  "docs/results.png": {
+   "sha256": "c0fa7cfe74b43f715fcc2f7fec2ea685799b57033bd68bf61ea4a68be1ee8786",
+   "bytes": 61844,
+   "producer": "scripts/chart.py"
+  },
+  "evidence/sha256/09b3367ce776717f3cdda355c2d57c05959c6d81de4c8f505484a3b1b5371efc.json": {
+   "sha256": "c1e95592354b3dbe3cd16e1a3a9eb72ee2640068f0a52caeef0b18b6bf0d0bfb",
+   "bytes": 687,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/09b3367ce776717f3cdda355c2d57c05959c6d81de4c8f505484a3b1b5371efc.txt": {
+   "sha256": "09b3367ce776717f3cdda355c2d57c05959c6d81de4c8f505484a3b1b5371efc",
+   "bytes": 6179,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/13a88ea79d7572fae401dcf71541647d871b1374d1bf722bc9202d6c580d29bf.json": {
+   "sha256": "512a3dbc562b42060edec01fbe42154029cdcc66cbc8272131e282087d5a55f2",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/13a88ea79d7572fae401dcf71541647d871b1374d1bf722bc9202d6c580d29bf.txt": {
+   "sha256": "13a88ea79d7572fae401dcf71541647d871b1374d1bf722bc9202d6c580d29bf",
+   "bytes": 6083,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/1f1a672cbde0db801e576f610cad490a7e59c9f0522c3d691c0a7dbe337f4c7c.json": {
+   "sha256": "ccca7997ffa920932263610b5fe9d4a696507baf79c17723cffb216bfd20749a",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/1f1a672cbde0db801e576f610cad490a7e59c9f0522c3d691c0a7dbe337f4c7c.txt": {
+   "sha256": "1f1a672cbde0db801e576f610cad490a7e59c9f0522c3d691c0a7dbe337f4c7c",
+   "bytes": 6177,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/3203419b29223cffe7128f4c883e614b92e1414b36816f9788b7add652c6dca2.json": {
+   "sha256": "0f5a8dde795cbd61e9f72d70feb1b8e8292a2199b74505f3e38ea751b3287847",
+   "bytes": 690,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/3203419b29223cffe7128f4c883e614b92e1414b36816f9788b7add652c6dca2.txt": {
+   "sha256": "3203419b29223cffe7128f4c883e614b92e1414b36816f9788b7add652c6dca2",
+   "bytes": 6151,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/466bc204911c8ad79e6f99e4f8e9db74a2739d9e92e81255860d74fae98502d5.json": {
+   "sha256": "8022e07f5196642cece5ff63f40599579032f286f43f2d259f417cba975509f8",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/466bc204911c8ad79e6f99e4f8e9db74a2739d9e92e81255860d74fae98502d5.txt": {
+   "sha256": "466bc204911c8ad79e6f99e4f8e9db74a2739d9e92e81255860d74fae98502d5",
+   "bytes": 6172,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/4f68c4edfaa4789ea61df3b39145882dee8a273b5b427aabedeafd8703b04aa8.json": {
+   "sha256": "a8c82972018898237ce792ea667b618de52fdf461db6a0aa23e8217e2e30b741",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/4f68c4edfaa4789ea61df3b39145882dee8a273b5b427aabedeafd8703b04aa8.txt": {
+   "sha256": "4f68c4edfaa4789ea61df3b39145882dee8a273b5b427aabedeafd8703b04aa8",
+   "bytes": 6159,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/561f0ebe01393ee472c30ab3d3dedda95b2956ca6e9c911ca12959760f333512.json": {
+   "sha256": "fc8106f8f92b28d0b3bdc5bb3a6e0840bb57567a382a2a0f7cc1df880b13a6c7",
+   "bytes": 1347,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/561f0ebe01393ee472c30ab3d3dedda95b2956ca6e9c911ca12959760f333512.txt": {
+   "sha256": "561f0ebe01393ee472c30ab3d3dedda95b2956ca6e9c911ca12959760f333512",
+   "bytes": 6151,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/60ae4332288489686b4cdc13d69d4b982cfb0f56ba10bf8e356ae6d8ec58ff6d.json": {
+   "sha256": "79635c425c3a044f395fd167072c97ef629ecb5f8444f6149b3258b4e60bf6b7",
+   "bytes": 687,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/60ae4332288489686b4cdc13d69d4b982cfb0f56ba10bf8e356ae6d8ec58ff6d.txt": {
+   "sha256": "60ae4332288489686b4cdc13d69d4b982cfb0f56ba10bf8e356ae6d8ec58ff6d",
+   "bytes": 6167,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/63f1f2a7cb6cafaa3ccddce1f4ed5dc3789e5baabcd36d2862a3f3400bc833a4.json": {
+   "sha256": "5c8d378a67cec5d68175a2655da2aa2df493688a03e6266bd6a598303c42f2a2",
+   "bytes": 687,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/63f1f2a7cb6cafaa3ccddce1f4ed5dc3789e5baabcd36d2862a3f3400bc833a4.txt": {
+   "sha256": "63f1f2a7cb6cafaa3ccddce1f4ed5dc3789e5baabcd36d2862a3f3400bc833a4",
+   "bytes": 6183,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/65ca603395f7bd15babdd751cd0906fac53b885d0d9fee0370f3749f77349a81.json": {
+   "sha256": "030bb4159f7a03120f1d4d24d489127f130e0d6a33149593c879ae73528e0f5d",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/65ca603395f7bd15babdd751cd0906fac53b885d0d9fee0370f3749f77349a81.txt": {
+   "sha256": "65ca603395f7bd15babdd751cd0906fac53b885d0d9fee0370f3749f77349a81",
+   "bytes": 6124,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/68e42901436e5b8efd784c8ec7728d80faf1643a036d399d8cbb1140871b6b9b.json": {
+   "sha256": "ba2fe581d76cace48cda3b83084346f7ca727695d4e23b42fe42a91dbd8eed08",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/68e42901436e5b8efd784c8ec7728d80faf1643a036d399d8cbb1140871b6b9b.txt": {
+   "sha256": "68e42901436e5b8efd784c8ec7728d80faf1643a036d399d8cbb1140871b6b9b",
+   "bytes": 6147,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/6cdfd3f16c66f04cecf01ff6f06787733e5c9f3d44e5b834b0133168f0319fd8.json": {
+   "sha256": "d13b779eb8f06d439fc0cab40fed3ce3ebd4ef7bf4839d939630e494fc8c5e61",
+   "bytes": 817,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/6cdfd3f16c66f04cecf01ff6f06787733e5c9f3d44e5b834b0133168f0319fd8.txt": {
+   "sha256": "6cdfd3f16c66f04cecf01ff6f06787733e5c9f3d44e5b834b0133168f0319fd8",
+   "bytes": 967,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/835d5ec614ca6aaec4d60f78319ea1aadc5f2b43bb24b43c5a4b551cc47feb7a.json": {
+   "sha256": "80301510d71b358627189872d60e1ee3e12b984125cf527a3914bcfcc4874324",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/835d5ec614ca6aaec4d60f78319ea1aadc5f2b43bb24b43c5a4b551cc47feb7a.txt": {
+   "sha256": "835d5ec614ca6aaec4d60f78319ea1aadc5f2b43bb24b43c5a4b551cc47feb7a",
+   "bytes": 6124,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/8fce7e301eec3da55e72a295174ff25fe40365ae54b1983b457911bb8055e808.json": {
+   "sha256": "20d8d1b0479d67c27082a0a1767f7da3ccdd4a741241b57239a13a6c7b8784f7",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/8fce7e301eec3da55e72a295174ff25fe40365ae54b1983b457911bb8055e808.txt": {
+   "sha256": "8fce7e301eec3da55e72a295174ff25fe40365ae54b1983b457911bb8055e808",
+   "bytes": 6130,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/95eb8d8be30a8d4c270b75c8fa47df34c87b33d8975c897070f0b5f279546503.json": {
+   "sha256": "d7ac2efe155a8ecb616675b296099ce37eea76c184316270baa76ed9eb68607c",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/95eb8d8be30a8d4c270b75c8fa47df34c87b33d8975c897070f0b5f279546503.txt": {
+   "sha256": "95eb8d8be30a8d4c270b75c8fa47df34c87b33d8975c897070f0b5f279546503",
+   "bytes": 4436,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/9ad697340a5f5d2befde4bb90349ab8ee81a63586043839e773de6360eed1945.json": {
+   "sha256": "d234f01677101374ca141f69621b54f5e0b0e3b73b6759be7da0065b3d9ff61d",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/9ad697340a5f5d2befde4bb90349ab8ee81a63586043839e773de6360eed1945.txt": {
+   "sha256": "9ad697340a5f5d2befde4bb90349ab8ee81a63586043839e773de6360eed1945",
+   "bytes": 6001,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/a9fc9dffd73f93728b2e464ffa772255a6f21c8fbccc74ea139eac617040c7ec.json": {
+   "sha256": "6180a462a376b4200d91b2a936c16458fbd0375ffbd76fcb3749e36d54ed794a",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/a9fc9dffd73f93728b2e464ffa772255a6f21c8fbccc74ea139eac617040c7ec.txt": {
+   "sha256": "a9fc9dffd73f93728b2e464ffa772255a6f21c8fbccc74ea139eac617040c7ec",
+   "bytes": 6182,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ac17f27b33bbb11cb750d01ce1581698a8243f3c3d000e39a7dc21b87c895599.json": {
+   "sha256": "4af2f51eca10976df2e04c44f69a4fea9845ee8e101861f046d599e892fb778c",
+   "bytes": 698,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ac17f27b33bbb11cb750d01ce1581698a8243f3c3d000e39a7dc21b87c895599.txt": {
+   "sha256": "ac17f27b33bbb11cb750d01ce1581698a8243f3c3d000e39a7dc21b87c895599",
+   "bytes": 6171,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/afa0caec2a119d71c8e68943b37654f4e6c860485e022b31465d71b34e42d758.json": {
+   "sha256": "268d5219d2e35782d0b59866c6c2773a387f9caa3453230a68519bb8f329ce49",
+   "bytes": 690,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/afa0caec2a119d71c8e68943b37654f4e6c860485e022b31465d71b34e42d758.txt": {
+   "sha256": "afa0caec2a119d71c8e68943b37654f4e6c860485e022b31465d71b34e42d758",
+   "bytes": 6178,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/bb31097c0d571cc71517ba572c6ff240f8418cf9c09c37139de9357f3ee648d4.json": {
+   "sha256": "57ba543eeed70f587851edf947073201376f31170559b76a09502dee22d991ff",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/bb31097c0d571cc71517ba572c6ff240f8418cf9c09c37139de9357f3ee648d4.txt": {
+   "sha256": "bb31097c0d571cc71517ba572c6ff240f8418cf9c09c37139de9357f3ee648d4",
+   "bytes": 6136,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/bd0348a680bcb1a938ad6e5cecbc95b646b4fbde001767429e10c827ad40aa9e.json": {
+   "sha256": "4ef83ffabdd7d00482762adeb7ad218d3785877390ea2ecc92a0d6f22b6bc702",
+   "bytes": 687,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/bd0348a680bcb1a938ad6e5cecbc95b646b4fbde001767429e10c827ad40aa9e.txt": {
+   "sha256": "bd0348a680bcb1a938ad6e5cecbc95b646b4fbde001767429e10c827ad40aa9e",
+   "bytes": 4906,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/c3a5232c89876e72ed99ab30948a66d0c2e68b273844e17973090eb90a40b4cd.json": {
+   "sha256": "8fa67359c5a0bc4788bd4d9302be67eb037716cb25f197bed7ae178c9f9c195b",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/c3a5232c89876e72ed99ab30948a66d0c2e68b273844e17973090eb90a40b4cd.txt": {
+   "sha256": "c3a5232c89876e72ed99ab30948a66d0c2e68b273844e17973090eb90a40b4cd",
+   "bytes": 6159,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/c557f5c176f88848b0295f35ccd27763508c6dbd52b491347ac20693defacc11.json": {
+   "sha256": "1252be9594a6bd7942e4ef3cb875ec0c0556432d6379c6a7c8dad3b40627fcdd",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/c557f5c176f88848b0295f35ccd27763508c6dbd52b491347ac20693defacc11.txt": {
+   "sha256": "c557f5c176f88848b0295f35ccd27763508c6dbd52b491347ac20693defacc11",
+   "bytes": 6135,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d1032b98673b970a7c12d9321407e5b4b74a58d7ceab00610e2bcd58e0455f4a.json": {
+   "sha256": "ca0c83b89cf2eba667e4e75989018fa8e0e8d3e4de7e4b6009ab3ecf60861831",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d1032b98673b970a7c12d9321407e5b4b74a58d7ceab00610e2bcd58e0455f4a.txt": {
+   "sha256": "d1032b98673b970a7c12d9321407e5b4b74a58d7ceab00610e2bcd58e0455f4a",
+   "bytes": 6163,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d59d3b4adf5722559e1bdaae641a6cbfbc3332ad92380ba178c0a0fd01935a95.json": {
+   "sha256": "bf6d74a51829e2934db198dc5735c6e073846776d295bc75e100c4a25f025e61",
+   "bytes": 667,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d59d3b4adf5722559e1bdaae641a6cbfbc3332ad92380ba178c0a0fd01935a95.txt": {
+   "sha256": "d59d3b4adf5722559e1bdaae641a6cbfbc3332ad92380ba178c0a0fd01935a95",
+   "bytes": 184,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d5c44d68d6a65ea4bc4451f80c0c523234dce351cd86928831fe1b235f374f70.json": {
+   "sha256": "92e5dbdd3584c16b53ee5e3480b68d0f6031a571ee882fdbc0db396899fd349d",
+   "bytes": 816,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d5c44d68d6a65ea4bc4451f80c0c523234dce351cd86928831fe1b235f374f70.txt": {
+   "sha256": "d5c44d68d6a65ea4bc4451f80c0c523234dce351cd86928831fe1b235f374f70",
+   "bytes": 1470,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d857338756789e1b3a8c1c6546080cc40143d86382d5ef061de7c1f52b470679.json": {
+   "sha256": "65b7b5a650ae63dcf5cf6d2b57d7a7992b06e7bf968ca598aa96e41a441fed26",
+   "bytes": 698,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/d857338756789e1b3a8c1c6546080cc40143d86382d5ef061de7c1f52b470679.txt": {
+   "sha256": "d857338756789e1b3a8c1c6546080cc40143d86382d5ef061de7c1f52b470679",
+   "bytes": 6168,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/e0ccd60aea7e423c187dd1f3ca58b300497cad5140f38f4cd9684b751a3c9d87.json": {
+   "sha256": "be915c2aa10440f15841394c1d9771d8e82ae2f76a03ddbff8138b29b82653a2",
+   "bytes": 687,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/e0ccd60aea7e423c187dd1f3ca58b300497cad5140f38f4cd9684b751a3c9d87.txt": {
+   "sha256": "e0ccd60aea7e423c187dd1f3ca58b300497cad5140f38f4cd9684b751a3c9d87",
+   "bytes": 6146,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ece4f3970e4f37adfa9b4b5fb0cdee2264df0cd0141436b6858bc38f01ef186c.json": {
+   "sha256": "04148e4057e02e111fb6f8813c55d90d1e9aeb9643a4ae70ae5ef572361329ea",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ece4f3970e4f37adfa9b4b5fb0cdee2264df0cd0141436b6858bc38f01ef186c.txt": {
+   "sha256": "ece4f3970e4f37adfa9b4b5fb0cdee2264df0cd0141436b6858bc38f01ef186c",
+   "bytes": 6144,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ef37d035f3aa03aaf99efade53edcf1dbe3c29de63282f47b46e89fbf07e1a8b.json": {
+   "sha256": "fc0844debb6ebca0c9745d1a68bf88d24065132d4223cbe6e99bdda3803f4e10",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/ef37d035f3aa03aaf99efade53edcf1dbe3c29de63282f47b46e89fbf07e1a8b.txt": {
+   "sha256": "ef37d035f3aa03aaf99efade53edcf1dbe3c29de63282f47b46e89fbf07e1a8b",
+   "bytes": 6097,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/f58c8d529775011f2cdecf37bc52c4f12d4034cba46e06350cc48c6f076f2173.json": {
+   "sha256": "46f7771aa29703764ede48532e0b876d1eeea2b902703ac2d645d3ad707e0c50",
+   "bytes": 688,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/f58c8d529775011f2cdecf37bc52c4f12d4034cba46e06350cc48c6f076f2173.txt": {
+   "sha256": "f58c8d529775011f2cdecf37bc52c4f12d4034cba46e06350cc48c6f076f2173",
+   "bytes": 6062,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/fbd088a3a2ec4d97e034d950e0146973a280d1bbf4f73322574baf3ebebc19ec.json": {
+   "sha256": "f52838530f0cb0944a2e9dee5a904b0f0b46cd35dd61d03950d3c3b1d9e304db",
+   "bytes": 689,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "evidence/sha256/fbd088a3a2ec4d97e034d950e0146973a280d1bbf4f73322574baf3ebebc19ec.txt": {
+   "sha256": "fbd088a3a2ec4d97e034d950e0146973a280d1bbf4f73322574baf3ebebc19ec",
+   "bytes": 6152,
+   "producer": "gms/analysis.py (leader evidence from the transaction record)"
+  },
+  "glmultisource.py": {
+   "sha256": "cc9df231fa9b4b2af8a09b2c1e006f190f44ab159eb4eab315d425c546dbc058",
+   "bytes": 23501
+  },
+  "gms/__init__.py": {
+   "sha256": "9a41a0f470b1727e31af6a2a891e744930f348fd188155f8ad59bea45f621fbb",
+   "bytes": 207
+  },
+  "gms/analysis.py": {
+   "sha256": "2c4867937b035f9a6796dad17ff05fb292db0f6df3d0858f8e6575609873a202",
+   "bytes": 14946
+  },
+  "gms/chain.py": {
+   "sha256": "0b701ccfd91089740de9cb3abc92ceee3f7b17fe2e366646d7513ef24a958e14",
+   "bytes": 5052
+  },
+  "gms/lib.py": {
+   "sha256": "3bc9eccdec6f7c8c2ce0929b80e18aa2408446a9d8e708fa8115e430966da336",
+   "bytes": 492
+  },
+  "gms/live.py": {
+   "sha256": "c66e3144c33ab132f80147356c0170a15168238b02d9bc84c179f8e07e278a13",
+   "bytes": 9335
+  },
+  "gms/sources.py": {
+   "sha256": "904e78a35a128396aa3e9e4e72e1be381bc20587e76f838f861ae323839a9d62",
+   "bytes": 5845
+  },
+  "pytest.ini": {
+   "sha256": "5af92f079590dd729537e1178555aca8d71d7498acc6bcf1f6705dbab013d26e",
+   "bytes": 60
+  },
+  "reproduce.py": {
+   "sha256": "5f188a151bc8c39b21141e6fc99e07b31750845ca883968245504639a2dcd581",
+   "bytes": 1940
+  },
+  "requirements.txt": {
+   "sha256": "ea51e2fbaaf06d6f160be35f07ead511003b715a25d72f7349604e56bc54b222",
+   "bytes": 284
+  },
+  "scripts/chart.py": {
+   "sha256": "342f4f5ca393da395df4a62912e23b3c0246d2cc5b562a504f21f972d58849bc",
+   "bytes": 2384
+  },
+  "scripts/leak_scan.py": {
+   "sha256": "4493fe11bc228833db093b60f14e0625ab22a6f2a0b2b7d6eb8c7504ff659cab",
+   "bytes": 1469
+  },
+  "scripts/live_evidence.py": {
+   "sha256": "2b9bf15105220b29dd419a43a80be8fa975e4f533e520bf87613be00e35babf3",
+   "bytes": 1371
+  },
+  "scripts/manifest.py": {
+   "sha256": "5ae5e176c4a8f9d32833c611ea28c8bcb8c180bbc73d9c9ed64f6e3fedb02c6e",
+   "bytes": 2155
+  },
+  "src/multisource_resolver.py": {
+   "sha256": "437988973bb683955e6942ccc410e50816587ff636309e669575f1df71a54dbe",
+   "bytes": 4352
+  },
+  "src/source_probe.py": {
+   "sha256": "0a946c2c81d64e55b9d2e02ec2982f5ce7307a68d14a6bf06627bd8ce5b297c2",
+   "bytes": 2885
+  },
+  "tests/conftest.py": {
+   "sha256": "34cb7122c1ae9476477ddc3e2f9026565c6dd739733574f52e9af51283cc9818",
+   "bytes": 591
+  },
+  "tests/test_contract.py": {
+   "sha256": "cabde09d566c028df821606e63b2bab93202a7d95d93d239165854f98417062e",
+   "bytes": 4590
+  },
+  "tests/test_library.py": {
+   "sha256": "7e17919168b4abe6fb7fd2d6a38864e94a541af7749636c4d5cc678141d201c5",
+   "bytes": 11592
+  },
+  "tests/test_results.py": {
+   "sha256": "5519509cc09631b1c7cd89c0cdb5ab4b5e522db9daf1bc9f210bbc471e879659",
+   "bytes": 3000
+  },
+  "vendor/glevidence.py": {
+   "sha256": "e32bc604835d2ae5aeb4280a72aa9fee433e7cb101f4e6e8323cac95466f456b",
+   "bytes": 16287
+  },
+  "vendor/glshield.py": {
+   "sha256": "f6fd87b25602c870d2dcd0a8c49b0ec0d4ad68e327e6d90b7c02f672f2c06a18",
+   "bytes": 37112
+  },
+  "verify.py": {
+   "sha256": "a5bffffae76f30629dde6a3902ee0cfa5fb4b4c8f5154fc101cb1f51e5282b3f",
+   "bytes": 8326
+  }
+ }
+}

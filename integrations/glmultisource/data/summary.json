@@ -1,0 +1,197 @@
+{
+ "E4_diff_single_minus_multi": {
+  "literal": {
+   "ci95": [
+    0.00402,
+    0.13412
+   ],
+   "diff": 0.07109
+  },
+  "walked": {
+   "ci95": [
+    -0.03902,
+    0.18272
+   ],
+   "diff": 0.08122
+  }
+ },
+ "arms": {
+  "multi": {
+   "E4_literal": {
+    "cov": 0.054501425141347926,
+    "p_both": 0.6771794871794872,
+    "p_fail": 0.7890995260663507,
+    "pairs": 489,
+    "phi": 0.3274903598499107,
+    "rounds": 130,
+    "seats": 422
+   },
+   "E4_walked": {
+    "cov": -0.131604279590463,
+    "p_both": 0.16133333333333333,
+    "p_fail": 0.5412371134020618,
+    "pairs": 119,
+    "phi": -0.5300223292313179,
+    "rounds": 25,
+    "seats": 194
+   },
+   "clean_committed": 5,
+   "committed": 7,
+   "contested_committed": 2,
+   "contested_n": 13,
+   "contested_wrong": 0,
+   "correct": 7,
+   "coverage": 0.1842,
+   "coverage_ci95": [
+    0.0922,
+    0.3342
+   ],
+   "decisive_source": {
+    "espn": 1,
+    "wikidata": 2,
+    "wikinews": 0,
+    "wikipedia": 4
+   },
+   "end_states": {
+    "FINALIZED/MAJORITY_AGREE/OK": 8,
+    "FINALIZED/MAJORITY_DISAGREE/NO_EVIDENCE": 30
+   },
+   "n": 38,
+   "outcomes": {
+    "ABSTAIN": 31,
+    "NO": 3,
+    "YES": 4
+   },
+   "precision": 1.0,
+   "precision_ci95": [
+    0.6457,
+    1.0
+   ],
+   "rounds_mean": 3.421,
+   "votes": {
+    "agree": 21,
+    "disagree": 271,
+    "timeout": 3
+   },
+   "wrong": 0
+  },
+  "single": {
+   "E4_literal": {
+    "cov": 0.12559179515400454,
+    "p_both": 0.5466666666666666,
+    "p_fail": 0.6489028213166145,
+    "pairs": 359,
+    "phi": 0.551257188865884,
+    "rounds": 100,
+    "seats": 319
+   },
+   "E4_walked": {
+    "cov": -0.05038807405062548,
+    "p_both": 0.044871794871794865,
+    "p_fail": 0.30864197530864196,
+    "pairs": 110,
+    "phi": -0.23614010989010986,
+    "rounds": 26,
+    "seats": 162
+   },
+   "clean_committed": 14,
+   "committed": 17,
+   "contested_committed": 3,
+   "contested_n": 13,
+   "contested_wrong": 0,
+   "correct": 16,
+   "coverage": 0.4474,
+   "coverage_ci95": [
+    0.3015,
+    0.6029
+   ],
+   "decisive_source": {
+    "espn": 0,
+    "wikidata": 0,
+    "wikinews": 0,
+    "wikipedia": 17
+   },
+   "end_states": {
+    "FINALIZED/MAJORITY_AGREE/OK": 19,
+    "FINALIZED/MAJORITY_DISAGREE/NO_EVIDENCE": 19
+   },
+   "n": 38,
+   "outcomes": {
+    "ABSTAIN": 21,
+    "NO": 7,
+    "YES": 10
+   },
+   "precision": 0.9412,
+   "precision_ci95": [
+    0.7302,
+    0.9895
+   ],
+   "rounds_mean": 2.632,
+   "votes": {
+    "agree": 42,
+    "disagree": 177,
+    "timeout": 0
+   },
+   "wrong": 1
+  }
+ },
+ "date_filter_audit": {
+  "after_cutoff": 0,
+  "leader_records": 230,
+  "timestamps_checked": 51,
+  "trail_after_cutoff_rejections": 0
+ },
+ "hypotheses": {
+  "E1": {
+   "met": false,
+   "observed": 0.1842,
+   "rule": ">= 0.70"
+  },
+  "E2": {
+   "met": false,
+   "observed": [
+    1.0,
+    0.6457
+   ],
+   "rule": "precision >= 0.90 and Wilson low >= 0.75"
+  },
+  "E3": {
+   "met": true,
+   "observed": 0,
+   "rule": "<= 1"
+  },
+  "E4": {
+   "corrected_walked_only": {
+    "ci95": [
+     -0.03902,
+     0.18272
+    ],
+    "diff": 0.08122,
+    "met": false
+   },
+   "met": true,
+   "observed": {
+    "ci95": [
+     0.00402,
+     0.13412
+    ],
+    "diff": 0.07109
+   },
+   "rule": "cov_multi < cov_single and bootstrap CI of (single - multi) excludes 0",
+   "testable": true
+  }
+ },
+ "leader_fetch_codes": {
+  "multi/espn/200": 1,
+  "multi/wikidata/200": 77,
+  "multi/wikidata/429": 74,
+  "multi/wikinews/200": 42,
+  "multi/wikinews/429": 73,
+  "multi/wikipedia/200": 52,
+  "multi/wikipedia/429": 74,
+  "single/wikipedia/200": 66,
+  "single/wikipedia/429": 34
+ },
+ "n_markets": 38,
+ "transactions": 81
+}
