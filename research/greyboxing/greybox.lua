@@ -202,8 +202,8 @@ function M.new(deps, user_cfg)
 				for i, img in pairs(p.images) do
 					out[i] = deps.filter_image(img, {
 						{ Unsharpen = { between(rand, cfg.unsharpen_sigma), between(rand, cfg.unsharpen_threshold) } },
-						{ GaussianNoise = between(rand, cfg.gaussian_noise) },
-						{ JpegRecompress = between(rand, cfg.jpeg_quality) },
+						{ GuassianNoise = between(rand, cfg.gaussian_noise) },
+						{ JPEG = between(rand, cfg.jpeg_quality) },
 					})
 				end
 				p.images = out

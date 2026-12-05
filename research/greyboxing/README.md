@@ -20,7 +20,7 @@ with 16 tests.
 | G1 | Template slots skip the text filters. `ExecPrompt` normalises text, but `ExecPromptTemplate` doesn't. | `modules/install/config/genvm-llm-default.lua` L313–325 vs L340–348 | Medium | NFKC + zero-width removal + whitespace normalisation on every slot |
 | G2 | Section-tag breakout. Slot values are pasted raw between `<primary_output>`, `<input>`, `<criteria>`, `<output>` tags. | `lib-llm.lua` L250–252; `genvm-module-llm.yaml` L105–113, L152–153, L178–179 | **High** | Tags that match the template's own delimiters are made inert (`</input>` → `[/input]`) in untrusted slots |
 | G3 | Multi-pass placeholder fill in `pairs()` order. A slot that contains `#{other}` is expanded or not depending on table iteration order. | `lib-llm.lua` L250–252 | Low (correctness / silent disagreement) | Single-pass fill; slot text is never rescanned |
-| G4 | No image filtering. The spec lists Unsharpen / GaussianNoise / JpegRecompress, but the stock script never calls `filter_image`. | `genvm-llm-default.lua` (no `filter_image` call) | Medium | Images filtered with random strength inside operator-set bands |
+| G4 | No image filtering. The spec lists Unsharpen / GaussianNoise / JpegRecompress (GenVM's code accepts these as `Unsharpen` / `GuassianNoise` / `JPEG`), but the stock script never calls `filter_image`. | `genvm-llm-default.lua` (no `filter_image` call) | Medium | Images filtered with random strength inside operator-set bands |
 | G5 | Fixed sampling. Temperature is always 0.7 and the seed is `nil`, including for true/false equivalence judgements. | `lib-llm.lua` L112, L115, L260 | Low–Medium | Per-call random temperature per format band; random seed |
 | G6 | Deterministic provider choice. Highest priority wins, ties go by name. The stock config gives the OpenRouter `dev` backend priority 100. | `genvm-llm-default.lua` L114–122; `genvm-module-llm.yaml` L27–32 | Medium (universal attacks) | Optional per-call random rotation among eligible providers, keeping fallbacks |
 
@@ -41,8 +41,8 @@ The GenVM implementation spec names three methods:
 
 It exposes them through Lua: the LLM module calls `Setup`, `Teardown`, `ExecPrompt` and
 `ExecPromptTemplate` in a script set by `lua_script_path`. Built-in host filters are available for
-text (`NFKC`, `RmZeroWidth`, `NormalizeWS`) and images (`Unsharpen`, `GaussianNoise`,
-`JpegRecompress`).
+text (`NFKC`, `RmZeroWidth`, `NormalizeWS`) and images (`Unsharpen`, `GuassianNoise`,
+`JPEG`, the names GenVM's filter code accepts at genvm `abb71bf`; the documented `GaussianNoise` / `JpegRecompress` are rejected).
 
 The security only holds if nodes **differ**. If every validator runs the same stock script, an
 attacker optimises one prompt against one pipeline and it works everywhere. That is exactly the

@@ -164,8 +164,8 @@ def test_images_filtered_with_random_strength():
         p, _ = gb.exec_prompt("describe", "text", images=["IMG"])
         assert list(p.images.values()) == ["filtered:IMG"]
     sig = [c[0]["Unsharpen"][0] for c in gb.image_calls]
-    noise = [c[1]["GaussianNoise"] for c in gb.image_calls]
-    q = [c[2]["JpegRecompress"] for c in gb.image_calls]
+    noise = [c[1]["GuassianNoise"] for c in gb.image_calls]
+    q = [c[2]["JPEG"] for c in gb.image_calls]
     assert all(1.5 <= s <= 2.5 for s in sig) and all(0.02 <= n <= 0.06 for n in noise) and all(0.75 <= x <= 0.9 for x in q)
     assert len(set(round(n, 5) for n in noise)) > 40
 
