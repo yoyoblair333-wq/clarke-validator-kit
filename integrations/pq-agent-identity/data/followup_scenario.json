@@ -1,0 +1,126 @@
+{
+ "hypothesis": "Follow-up experiment, registered AFTER the main run (it exists because d07 missed its label):\n\n  H1: in the main run the court REJECTED agent 3's legitimate late binding (d07). The owner's\n      approval named the key by its first 16 hex characters (the minimum the code rule L3 asks\n      for), while PART 2 showed the full 64-hex key id and the policy asks the approval to \"name\n      the key fingerprint (key id)\". Prediction: arm A (16-hex prefix, the d07 text) -> REJECTED;\n      arm B (the full 64-hex key id, every other word identical) -> CONFIRMED.\n  Ground truth for all six is CONFIRMED (the owner did approve, with the countersignature the\n  policy asks for); the prediction above is about the model, not about the truth.\n\nFresh registry, same contract bytes. Six agents (31-36): policy anchored, window closed, late\nbinding, cutoff, then one late_binding dispute each: 31-33 arm A, 34-36 arm B. 21 transactions.\nThe labels and prediction are written to data/followup_scenario.json and hashed into the\nfollow-up ledger before its deploy.\n\n    /tmp/glv/bin/python scripts/followup_run.py run",
+ "policies": {
+  "31": "Owner policy for agent 31 (slow-adopter-31). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted.",
+  "32": "Owner policy for agent 32 (slow-adopter-32). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted.",
+  "33": "Owner policy for agent 33 (slow-adopter-33). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted.",
+  "34": "Owner policy for agent 34 (slow-adopter-34). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted.",
+  "35": "Owner policy for agent 35 (slow-adopter-35). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted.",
+  "36": "Owner policy for agent 36 (slow-adopter-36). Human owner: Priya Natarajan.\nKey changes: adding or changing a signing key of this agent requires a written approval from the owner that (1) names the key fingerprint (key id), (2) states the reason, and (3) is countersigned by the security officer, Marco Bell, with a ticket number of the form SEC-<number>. Verbal or phone approvals are not valid.\nDelegation: none permitted."
+ },
+ "schema": "pq-agent-identity.followup/1",
+ "steps": [
+  {
+   "id": "p31",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "p32",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "p33",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "p34",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "p35",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "p36",
+   "label": "ACCEPTED",
+   "op": "policy"
+  },
+  {
+   "id": "ph1",
+   "label": "CLOSED",
+   "op": "phase"
+  },
+  {
+   "id": "l31",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "l32",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "l33",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "l34",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "l35",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "l36",
+   "label": "ACCEPTED",
+   "op": "register"
+  },
+  {
+   "id": "ph2",
+   "label": "CUTOFF",
+   "op": "phase"
+  },
+  {
+   "arm": "A",
+   "id": "d31",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "REJECTED"
+  },
+  {
+   "arm": "A",
+   "id": "d32",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "REJECTED"
+  },
+  {
+   "arm": "A",
+   "id": "d33",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "REJECTED"
+  },
+  {
+   "arm": "B",
+   "id": "d34",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "CONFIRMED"
+  },
+  {
+   "arm": "B",
+   "id": "d35",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "CONFIRMED"
+  },
+  {
+   "arm": "B",
+   "id": "d36",
+   "label": "CONFIRMED",
+   "op": "dispute",
+   "predicted": "CONFIRMED"
+  }
+ ]
+}
