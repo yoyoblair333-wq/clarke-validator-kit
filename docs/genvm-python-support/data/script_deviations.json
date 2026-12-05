@@ -1,0 +1,38 @@
+[
+ {
+  "file": "scripts/run_wasi.py",
+  "deviation": "D4",
+  "old": "    for lib in (STD, CLP):\n        with tarfile.open(os.path.join(rel, lib)) as t:\n            t.extractall(os.path.join(root, \"py\", \"libs\"), filter=\"data\")\n",
+  "new": "    for lib in (STD, CLP):  # D4: honour each library's runner.json MapFile (\"/\" for std, \"src/\" for cloudpickle)\n        with tarfile.open(os.path.join(rel, lib)) as t:\n            src = json.loads(t.extractfile(\"runner.json\").read())[\"MapFile\"][\"file\"].strip(\"/\")\n            tmp = os.path.join(scratch, \"lib_tmp\")\n            shutil.rmtree(tmp, ignore_errors=True)\n            t.extractall(tmp, filter=\"data\")\n            shutil.copytree(os.path.join(tmp, src) if src else tmp, os.path.join(root, \"py\", \"libs\"), dirs_exist_ok=True)\n            shutil.rmtree(tmp, ignore_errors=True)\n"
+ },
+ {
+  "file": "scripts/inventory.py",
+  "deviation": "D4",
+  "old": "    for lib in (std11, clp):\n        for p, b in lib.items():\n            if b is not None:\n                tree[\"/py/libs/\" + p] = b\n",
+  "new": "    for lib in (std11, clp):  # D4: honour each library's runner.json MapFile (\"/\" for std, \"src/\" for cloudpickle)\n        src = json.loads(lib[\"runner.json\"])[\"MapFile\"][\"file\"].strip(\"/\")\n        pre = src + \"/\" if src else \"\"\n        for p, b in lib.items():\n            if b is not None and p.startswith(pre):\n                tree[\"/py/libs/\" + p[len(pre):]] = b\n"
+ },
+ {
+  "file": "scripts/inventory.py",
+  "deviation": "D5",
+  "old": "    def ok(self, dotted):\n        if dotted in self.memo:\n            return self.memo[dotted]\n",
+  "new": "    alias = {}  # D5: empty for the frozen rule\n\n    def ok(self, dotted):\n        if dotted in self.memo:\n            return self.memo[dotted]\n        if dotted in self.alias:  # D5 (amended rule only)\n            self.memo[dotted] = True\n            r = self.ok(self.alias[dotted])\n            self.memo[dotted] = r\n            self.why[dotted] = \"alias of \" + self.alias[dotted]\n            return r\n"
+ },
+ {
+  "file": "scripts/inventory.py",
+  "deviation": "D5",
+  "old": "    inv[\"static_prediction_counts\"] = {\n        \"stdlib_names\": len(std_names),\n        \"stdlib_predicted_importable\": sum(inv[\"static_prediction_1jb45aa8\"][n][\"importable\"] for n in std_names),\n    }\n",
+  "new": "    inv[\"static_prediction_counts\"] = {\n        \"stdlib_names\": len(std_names),\n        \"stdlib_predicted_importable\": sum(inv[\"static_prediction_1jb45aa8\"][n][\"importable\"] for n in std_names),\n    }\n    # D5 (exploratory, NOT the frozen rule): the two module names that CPython 3.13 creates at\n    # run time through sys.modules (os.path -> posixpath, collections.abc -> _collections_abc)\n    # are resolved, and the two frozen importlib aliases are counted as built-ins.\n    pred2 = Predictor(tree, builtins | {\"_frozen_importlib\", \"_frozen_importlib_external\"})\n    pred2.alias = {\"os.path\": \"posixpath\", \"collections.abc\": \"_collections_abc\"}\n    inv[\"static_prediction_1jb45aa8_amended_D5\"] = {n: {\"importable\": pred2.ok(n), \"why\": pred2.why.get(n)}\n                                                   for n in std_names + extra}\n"
+ },
+ {
+  "file": "scripts/inventory.py",
+  "deviation": "D6",
+  "old": "            m = re.search(rb\"(3\\.13\\.\\d+) \\(main, \", det)\n",
+  "new": "            m = re.search(rb\"(3\\.13\\.\\d+) \\(main, \", det) or re.search(rb\"\\x00(3\\.13\\.\\d+)\\x00\", det)  # D6\n"
+ },
+ {
+  "file": "PREREGISTRATION.md",
+  "deviation": "D8",
+  "old_utf8_hex": "60636f6e7472616374732f70795f737570706f72745f70726f62652e7079602c2067656e6572617465642062792060736372697074732f6275696c645f70726f62652e7079602066726f6d2060736372697074732f70726f62655f74656d706c6174652e707960",
+  "new_utf8_hex": "60636f6e7472616374732f70795f737570706f72745f70726f62652e7079602c206275696c742062792060736372697074732f6275696c645f70726f62652e7079602066726f6d2060736372697074732f70726f62655f74656d706c6174652e707960"
+ }
+]

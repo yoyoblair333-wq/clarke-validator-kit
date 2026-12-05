@@ -207,9 +207,17 @@ class Predictor:
                     deps.append(target)
         return deps
 
+    alias = {}  # D5: empty for the frozen rule
+
     def ok(self, dotted):
         if dotted in self.memo:
             return self.memo[dotted]
+        if dotted in self.alias:  # D5 (amended rule only)
+            self.memo[dotted] = True
+            r = self.ok(self.alias[dotted])
+            self.memo[dotted] = r
+            self.why[dotted] = "alias of " + self.alias[dotted]
+            return r
         self.memo[dotted] = True  # cycle guard
         if dotted in self.builtins:
             self.why[dotted] = "built-in"
@@ -295,7 +303,7 @@ def main():
             m = re.search(rb"'VERSION': '([^']+)'", files.get("py/std/_sysconfigdata__wasi_wasm32-wasi.py", b""))
             ver["sysconfig_VERSION"] = m.group(1).decode() if m else None
             det = files["cpython.det.wasm"]
-            m = re.search(rb"(3\.13\.\d+) \(main, ", det)
+            m = re.search(rb"(3\.13\.\d+) \(main, ", det) or re.search(rb"\x00(3\.13\.\d+)\x00", det)  # D6
             ver["sys_version_string_in_det_wasm"] = m.group(1).decode() if m else None
             rec["versions"] = ver
             inv["cpython"][key] = rec
@@ -306,10 +314,12 @@ def main():
     for p, b in cp_files["1bk9g3zg"].items():
         if b is not None and p.startswith("py/"):
             tree["/" + p] = b
-    for lib in (std11, clp):
+    for lib in (std11, clp):  # D4: honour each library's runner.json MapFile ("/" for std, "src/" for cloudpickle)
+        src = json.loads(lib["runner.json"])["MapFile"]["file"].strip("/")
+        pre = src + "/" if src else ""
         for p, b in lib.items():
-            if b is not None:
-                tree["/py/libs/" + p] = b
+            if b is not None and p.startswith(pre):
+                tree["/py/libs/" + p[len(pre):]] = b
     builtins = set(inv["cpython"]["1bk9g3zg"]["cpython.det.wasm"]["pyinit"]) | CORE_BUILTINS
     pred = Predictor(tree, builtins)
     std_names, extra = probe_names(contract)
@@ -318,6 +328,13 @@ def main():
         "stdlib_names": len(std_names),
         "stdlib_predicted_importable": sum(inv["static_prediction_1jb45aa8"][n]["importable"] for n in std_names),
     }
+    # D5 (exploratory, NOT the frozen rule): the two module names that CPython 3.13 creates at
+    # run time through sys.modules (os.path -> posixpath, collections.abc -> _collections_abc)
+    # are resolved, and the two frozen importlib aliases are counted as built-ins.
+    pred2 = Predictor(tree, builtins | {"_frozen_importlib", "_frozen_importlib_external"})
+    pred2.alias = {"os.path": "posixpath", "collections.abc": "_collections_abc"}
+    inv["static_prediction_1jb45aa8_amended_D5"] = {n: {"importable": pred2.ok(n), "why": pred2.why.get(n)}
+                                                   for n in std_names + extra}
     json.dump(inv, open(out, "w"), indent=1, sort_keys=True)
     c = inv["cpython"]["1bk9g3zg"]
     print("entries", c["tar_entries"], "std top-level", c["std_top_level_count"], "pyinit",

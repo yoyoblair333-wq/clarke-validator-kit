@@ -1,0 +1,83 @@
+---
+description: "Which Python modules import inside GenVM, which do not, and where the ones that import behave differently from CPython."
+---
+import { Callout } from "nextra-theme-docs";
+
+# Python inside GenVM
+
+Intelligent Contracts run on CPython 3.13.1 compiled to WebAssembly (`wasm32-wasi`), not on the Python you test with. Most of the standard library is there, but not all of it, and some modules import and then fail when you use them. This page lists what was measured.
+
+<Callout type="info">
+Measured on 5 December 2026 for the runner `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6` (CPython runner `cpython:1bk9g3zg…`). The import lists were measured on Studionet. The behaviour tables were measured by running that runner's own interpreter and files outside GenVM, because on Studionet the combined behaviour check failed as a whole. Other runner versions can differ. A machine-readable copy of these lists is published with the study (`genvm-python-support.json`).
+</Callout>
+
+## What is available
+
+- **250 of the 290** standard library module names CPython 3.13 knows about import inside GenVM.
+- Two third-party libraries are bundled: **numpy 2.2.0.dev0** and **Pillow 11.3.0.dev0** (development builds). `import numpy` and `from PIL import Image` work.
+- No other third-party package is available: `requests`, `pydantic`, `typing_extensions`, `eth_abi`, `tzdata` all fail to import.
+
+## Modules that import in CPython but not in GenVM
+
+These 27 names import in CPython 3.13 on Linux and fail inside GenVM. A test in Direct Mode, which runs your local Python, will not catch them.
+
+| Area | Modules | What to do instead |
+|---|---|---|
+| Databases | `_sqlite3`, `sqlite3` | No SQLite. Keep data in contract storage (`TreeMap`, `DynArray`). |
+| TLS | `_ssl`, `ssl` | No TLS from contract code. Use `gl.nondet.web` for web access. |
+| OpenSSL hashing backend | `_hashlib` | `hashlib` itself works with its built-in algorithms (see below). |
+| Processes, shared memory and subinterpreters | `_interpchannels`, `_interpqueues`, `_interpreters`, `_multiprocessing`, `_posixshmem`, `_posixsubprocess`, `mmap` | There is no process model. `subprocess` and `multiprocessing` import, but cannot start anything. |
+| Unix system interfaces | `fcntl`, `grp`, `pty`, `pwd`, `resource`, `syslog`, `termios`, `tty` |  |
+| Terminals | `_curses`, `_curses_panel`, `curses`, `readline` |  |
+| UUID C backend | `_uuid` | `uuid` itself works (`uuid3`, `uuid4`, `uuid5` all ran). |
+| Apple platform helpers | `_apple_support`, `_ios_support` | Not needed in contracts; listed for completeness. |
+
+These 13 names are missing too, but they were also missing from the CPython build used for comparison (Windows-only, macOS-only, Tk GUI and dbm back ends): `_dbm`, `_gdbm`, `_overlapped`, `_scproxy`, `_tkinter`, `_winapi`, `_wmi`, `msvcrt`, `nt`, `tkinter`, `turtle`, `winreg`, `winsound`.
+
+## Modules that import but do not work as in CPython
+
+Measured in the runner's own interpreter. Inside GenVM, treat each of these as unavailable.
+
+| Module | What happens in GenVM | In CPython |
+|---|---|---|
+| `zoneinfo` | `ZoneInfo("Europe/Paris")` and even `ZoneInfo("UTC")` raise `ZoneInfoNotFoundError`: no time zone database is shipped (`available_timezones()` is empty). Use `datetime.timezone.utc` or a fixed `datetime.timezone(timedelta(...))`. | works with the system tz database |
+| `hashlib` | SHA-2, SHA-3, BLAKE2, SHA-1 and MD5 work and give the same digests. `pbkdf2_hmac` and `scrypt` do not exist (`AttributeError`), and `hashlib.new("ripemd160")` raises `ValueError`. | all available through OpenSSL |
+| `numpy.random` | `import numpy.random` fails (`ModuleNotFoundError: No module named '_philox'`), so `np.random.default_rng()` is unavailable. Use `random.Random(seed)`. | works |
+| `numpy.testing` | fails at import (`AttributeError`). | works |
+| `PIL` (Pillow) | PNG decode and encode work, GIF decode and WebP encode work. There is no JPEG codec (`OSError: encoder jpeg not available`), no FreeType (TrueType fonts) and no LittleCMS. | all present in the PyPI wheel |
+| `asyncio` | `asyncio.run()` raises `OSError: [Errno 58] Not supported`. | works |
+| `threading` | `Thread.start()` raises `RuntimeError: can't start new thread`. | works |
+| `tempfile`, `open(..., "w")` | No writable directory: `TemporaryFile()` and writes under `/tmp` raise `FileNotFoundError`. | works |
+| `uuid` | works, without its C backend. | C backend |
+
+<Callout type="warning">
+Two Pillow operations stop the interpreter itself, so the whole call fails and `try`/`except` cannot catch it: **opening (decoding) a WebP image** and **saving an image as GIF**. Both end in the WebAssembly trap `indirect call type mismatch`. Do not decode user-supplied image bytes with Pillow unless you have checked the format first.
+</Callout>
+
+## Values that differ because GenVM is 32-bit WebAssembly
+
+| Expression | GenVM | CPython on 64-bit Linux |
+|---|---|---|
+| `sys.maxsize` | `2147483647` | `9223372036854775807` |
+| `struct.calcsize("P")` | `4` | `8` |
+| `struct.calcsize("l")` | `4` | `8` |
+| `sys.platform` | `wasi` | `linux` |
+| naive `datetime.astimezone()` | always UTC | the machine's local zone |
+| `locale.setlocale(LC_ALL, "de_DE.UTF-8")` | accepted | depends on installed locales |
+
+Use explicit sizes in `struct` formats (`<q`, `<I`), not native ones (`l`, `P`, `n`), if bytes must match another system.
+
+## What behaves exactly like CPython
+
+94 of the 127 checked values were identical to CPython 3.13, including all of these:
+
+- `decimal` (default context, division, `localcontext` precision), `fractions`, `statistics`, `json` float formatting
+- `math` results, bit for bit (`sqrt`, `exp`, `sin`, `log`, `lgamma`, `fsum`), and `repr` of floats
+- `numpy.linalg` (`solve`, `inv`, `det`, `eigvalsh`, `svd`) and `numpy.fft`, bit for bit
+- `zlib`, `lzma` and `bz2`: the compressed bytes are identical
+- `re`, `csv`, `xml.etree.ElementTree`, `xml.dom.minidom`, `struct` with explicit sizes
+- `random.Random(seed)`, `uuid3`/`uuid5`, `int` to `str` limits (4300 digits)
+
+## Testing tip
+
+Direct Mode runs your contract in your own Python, so an import that works in a test can still fail on deploy. In this measurement 31 module names imported in a Direct Mode test and failed in GenVM: the 27 standard library names above, plus `requests`, `pydantic`, `typing_extensions`, `eth_abi`, which arrive with the dependencies of genlayer-test. The reverse also happens: numpy and Pillow are in GenVM but may not be in your test environment. Before deploying, check every import against the lists on this page.

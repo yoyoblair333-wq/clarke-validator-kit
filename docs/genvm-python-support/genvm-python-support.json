@@ -1,0 +1,1404 @@
+{
+ "cpython_runner": "cpython:1bk9g3zgym0rrpd9lk584cxfaa4rg0cz36w6xhzkqdj1m2p4xa9n",
+ "crashes_interpreter": [
+  {
+   "call": "PIL.Image.open(<WebP data>).load()",
+   "effect": "wasm trap: indirect call type mismatch; the whole call fails"
+  },
+  {
+   "call": "PIL.Image.Image.save(<file>, 'GIF')",
+   "effect": "wasm trap: indirect call type mismatch; the whole call fails"
+  }
+ ],
+ "imports_but_fails_at_use": {
+  "B05_hashlib.new_ripemd160": "ValueError: unsupported hash type ripemd160",
+  "B05_hashlib.pbkdf2": "AttributeError: module 'hashlib' has no attribute 'pbkdf2_hmac'",
+  "B05_hashlib.scrypt": "AttributeError: module 'hashlib' has no attribute 'scrypt'",
+  "B06_zoneinfo.paris_offset": "ZoneInfoNotFoundError: 'No time zone found with key Europe/Paris'",
+  "B06_zoneinfo.utc_key": "ZoneInfoNotFoundError: 'No time zone found with key UTC'",
+  "B16_numpy.rng42": "ModuleNotFoundError: No module named '_philox'",
+  "B17_pil.jpeg_roundtrip": "OSError: encoder jpeg not available",
+  "B18_sqlite3.import": "ModuleNotFoundError: No module named '_sqlite3'",
+  "B18_sqlite3.memory_db": "ModuleNotFoundError: No module named '_sqlite3'",
+  "B19_ssl.import": "ModuleNotFoundError: No module named '_ssl'",
+  "B19_ssl.openssl_version": "ModuleNotFoundError: No module named '_ssl'",
+  "B22_asyncio_threads.gather": "OSError: [Errno 58] Not supported",
+  "B22_asyncio_threads.run": "OSError: [Errno 58] Not supported",
+  "B22_asyncio_threads.thread_start": "RuntimeError: can't start new thread",
+  "B25_filesystem.temporary_file": "FileNotFoundError: [Errno 44] No usable temporary directory found in ['/tmp', '/var/tmp', '/usr/tmp', '/']",
+  "B25_filesystem.write_tmp": "FileNotFoundError: [Errno 44] No such file or directory: '/tmp/genvm58_probe.txt'"
+ },
+ "measured": "2026-12-05",
+ "modules": {
+  "PIL": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.GifImagePlugin": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.Image": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.ImageDraw": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.ImageFilter": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.ImageFont": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.ImageOps": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.JpegImagePlugin": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.PngImagePlugin": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.WebPImagePlugin": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "PIL.features": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "__future__": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_abc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_aix_support": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_android_support": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_apple_support": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_apple_support'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_ast": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_asyncio": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_bisect": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_blake2": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_bz2": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_cn": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_hk": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_iso2022": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_jp": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_kr": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_codecs_tw": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_collections": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_collections_abc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_colorize": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_compat_pickle": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_compression": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_contextvars": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_csv": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_ctypes": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_curses": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_curses'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_curses_panel": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_curses_panel'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_datetime": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_dbm": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_dbm'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_decimal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_elementtree": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_frozen_importlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_frozen_importlib_external": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_functools": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_gdbm": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_gdbm'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_hashlib": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_hashlib'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_heapq": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_imp": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_interpchannels": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_interpchannels'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_interpqueues": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_interpqueues'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_interpreters": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_interpreters'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_io": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_ios_support": {
+   "cpython": "ok",
+   "error": "ImportError: ObjC runtime library couldn't be loaded",
+   "genvm": "fails",
+   "reason": "other: ImportError"
+  },
+  "_json": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_locale": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_lsprof": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_lzma": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_markupbase": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_md5": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_multibytecodec": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_multiprocessing": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_multiprocessing'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_opcode": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_opcode_metadata": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_operator": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_osx_support": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_overlapped": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_overlapped'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_pickle": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_posixshmem": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_posixshmem'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_posixsubprocess": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_posixsubprocess'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_py_abc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_pydatetime": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_pydecimal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_pyio": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_pylong": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_pyrepl": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_queue": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_random": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_scproxy": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_scproxy'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_sha1": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_sha2": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_sha3": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_signal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_sitebuiltins": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_socket": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_sqlite3": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_sqlite3'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_sre": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_ssl": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_ssl'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_stat": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_statistics": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_string": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_strptime": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_struct": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_suggestions": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_symtable": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_sysconfig": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_thread": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_threading_local": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_tkinter": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_tkinter'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_tokenize": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_tracemalloc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_typing": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_uuid": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_uuid'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_warnings": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_weakref": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_weakrefset": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "_winapi": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_winapi'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_wmi": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named '_wmi'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "_zoneinfo": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "abc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "antigravity": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "argparse": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "array": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ast": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "asyncio": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "atexit": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "base64": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "bdb": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "binascii": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "bisect": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "builtins": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "bz2": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "cProfile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "calendar": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "cloudpickle": {
+   "cpython": "fails",
+   "genvm": "ok"
+  },
+  "cmath": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "cmd": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "code": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "codecs": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "codeop": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "collections": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "colorsys": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "compileall": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "concurrent": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "configparser": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "contextlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "contextvars": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "copy": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "copyreg": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "csv": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ctypes": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "curses": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_curses'",
+   "genvm": "fails",
+   "reason": "missing dependency _curses"
+  },
+  "dataclasses": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "datetime": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "dbm": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "decimal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "difflib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "dis": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "doctest": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "email": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "encodings": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ensurepip": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "enum": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "errno": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "eth_abi": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'eth_abi'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "faulthandler": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "fcntl": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'fcntl'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "filecmp": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "fileinput": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "fnmatch": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "fractions": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ftplib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "functools": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "gc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "genericpath": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "genlayer": {
+   "cpython": "fails",
+   "genvm": "ok"
+  },
+  "getopt": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "getpass": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "gettext": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "glob": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "graphlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "grp": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'grp'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "gzip": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "hashlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "heapq": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "hmac": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "html": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "http": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "idlelib": {
+   "cpython": "fails",
+   "genvm": "ok"
+  },
+  "imaplib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "importlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "inspect": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "io": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ipaddress": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "itertools": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "json": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "keyword": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "linecache": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "locale": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "logging": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "lzma": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "mailbox": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "marshal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "math": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "mimetypes": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "mmap": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'mmap'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "modulefinder": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "msvcrt": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'msvcrt'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "multiprocessing": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "netrc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "nt": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'nt'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "ntpath": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "nturl2path": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numbers": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.fft": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.lib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.linalg": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.ma": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.polynomial": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.random": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_philox'",
+   "genvm": "fails",
+   "reason": "missing dependency _philox"
+  },
+  "numpy.strings": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "numpy.testing": {
+   "cpython": "ok",
+   "error": "AttributeError: module 'numpy.linalg._umath_linalg' has no attribute '_ilp64'",
+   "genvm": "fails",
+   "reason": "other: AttributeError"
+  },
+  "numpy.typing": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "opcode": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "operator": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "optparse": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "os": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pathlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pdb": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pickle": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pickletools": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pkgutil": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "platform": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "plistlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "poplib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "posix": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "posixpath": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pprint": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "profile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pstats": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pty": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'termios'",
+   "genvm": "fails",
+   "reason": "missing dependency termios"
+  },
+  "pwd": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'pwd'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "py_compile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pyclbr": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pydantic": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'pydantic'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "pydoc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pydoc_data": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "pyexpat": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "queue": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "quopri": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "random": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "re": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "readline": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'readline'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "reprlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "requests": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'requests'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "resource": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'resource'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "rlcompleter": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "runpy": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sched": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "secrets": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "select": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "selectors": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "shelve": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "shlex": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "shutil": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "signal": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "site": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "smtplib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "socket": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "socketserver": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sqlite3": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_sqlite3'",
+   "genvm": "fails",
+   "reason": "missing dependency _sqlite3"
+  },
+  "sre_compile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sre_constants": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sre_parse": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "ssl": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named '_ssl'",
+   "genvm": "fails",
+   "reason": "missing dependency _ssl"
+  },
+  "stat": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "statistics": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "string": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "stringprep": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "struct": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "subprocess": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "symtable": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sys": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "sysconfig": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "syslog": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'syslog'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "tabnanny": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tarfile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tempfile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "termios": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'termios'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "textwrap": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "this": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "threading": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "time": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "timeit": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tkinter": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'tkinter'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "token": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tokenize": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tomllib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "trace": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "traceback": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tracemalloc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "tty": {
+   "cpython": "ok",
+   "error": "ModuleNotFoundError: No module named 'termios'",
+   "genvm": "fails",
+   "reason": "missing dependency termios"
+  },
+  "turtle": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'tkinter'",
+   "genvm": "fails",
+   "reason": "missing dependency tkinter"
+  },
+  "turtledemo": {
+   "cpython": "fails",
+   "genvm": "ok"
+  },
+  "types": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "typing": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "typing_extensions": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'typing_extensions'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "tzdata": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'tzdata'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "unicodedata": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "unittest": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "urllib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "uuid": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "venv": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "warnings": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "wave": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "weakref": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "webbrowser": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "winreg": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'winreg'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "winsound": {
+   "cpython": "fails",
+   "error": "ModuleNotFoundError: No module named 'winsound'",
+   "genvm": "fails",
+   "reason": "not shipped"
+  },
+  "wsgiref": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "xml": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "xmlrpc": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "zipapp": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "zipfile": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "zipimport": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "zlib": {
+   "cpython": "ok",
+   "genvm": "ok"
+  },
+  "zoneinfo": {
+   "cpython": "ok",
+   "genvm": "ok"
+  }
+ },
+ "python": "3.13.1",
+ "runner": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6",
+ "schema": "genvm-python-support/1",
+ "source": "docs/genvm-python-support (studionet import matrix; behaviour from the runner's own interpreter offline)"
+}

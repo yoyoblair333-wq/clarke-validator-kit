@@ -1,0 +1,75 @@
+[
+ {
+  "id": "D1",
+  "what": "Q6 (behaviour repeat) was sent although Q4 had failed. Section 6 said Q6 is not sent in that case; run_studionet.py did not implement that branch.",
+  "effect": "1 request spent on a read that failed the same way as Q4 (identical error text). Within the cap of 8.",
+  "files": [
+   "scripts/run_studionet.py",
+   "data/studionet/run.json"
+  ]
+ },
+ {
+  "id": "D2",
+  "what": "Not pre-registered diagnostic: the offline WASI behaviour() run stopped with a wasm trap in both runs, so scripts/diagnose_wasi.py announced each step before running it, skipped the failing step, and repeated until a run finished; then split the two failing Pillow round trips into encode and decode in fresh instances, with a PNG encode as a control.",
+  "effect": "Found the two steps that stop the interpreter: decoding WebP and encoding GIF (wasm trap: indirect call type mismatch). GIF decode, WebP encode and PNG encode do not trap.",
+  "files": [
+   "scripts/diagnose_wasi.py",
+   "data/diagnose/wasi_diagnose.json"
+  ]
+ },
+ {
+  "id": "D3",
+  "what": "A v2 contract (scripts/build_probe_v2.py: only B17 changed, the two trapping round trips replaced by the two halves that do not trap) was deployed (Q7) and behaviour() read once (Q8), bringing studionet to 8 requests (planned 6, cap 8) and 2 transactions (planned 1). The offline columns (CPython, Direct, WASI) were run with v2 as well; the behaviour table uses v2 in every column.",
+  "effect": "Q8 failed with the same bare 'execution failed' as Q4 and Q6, so the studionet failure is not only the two Pillow steps. No studionet behaviour values exist; the behaviour table and H2 use the WASI column, as section 6 allowed. v2 imports() output equals v1 in all three offline columns.",
+  "files": [
+   "scripts/build_probe_v2.py",
+   "contracts/py_support_probe_v2.py",
+   "scripts/run_v2.py",
+   "scripts/run_studionet_v2.py",
+   "data/v2/",
+   "data/studionet/run_v2.json"
+  ]
+ },
+ {
+  "id": "D4",
+  "what": "Harness bug: run_wasi.py and inventory.py put the whole py-lib-cloudpickle tar under /py/libs, but its runner.json maps only src/ there (MapFile file 'src/'). The pre-registration table repeated the same misreading. Fixed in both scripts (exact edits in data/script_deviations.json) and the WASI runs repeated.",
+  "effect": "Before the fix, cloudpickle failed offline and H3 had 1 exception; after it, 0, and the offline import matrix is byte-identical to studionet's. The pre-fix outputs are kept in data/wasi_before_D4/ and data/v2/wasi_before_D4/.",
+  "files": [
+   "scripts/run_wasi.py",
+   "scripts/inventory.py",
+   "data/script_deviations.json"
+  ]
+ },
+ {
+  "id": "D5",
+  "what": "Exploratory, not the frozen rule: an amended static prediction that resolves the two module names CPython 3.13 creates at run time (os.path, collections.abc) and counts the frozen importlib aliases as built-ins. Written after seeing the frozen rule's misses.",
+  "effect": "Agreement with studionet 314/319 (frozen rule 207/319). Reported separately and not used for any hypothesis.",
+  "files": [
+   "scripts/inventory.py"
+  ]
+ },
+ {
+  "id": "D6",
+  "what": "inventory.py looked for the CPython version string in cpython.det.wasm with a pattern that did not match; a second pattern (NUL-delimited '3.13.N') was added.",
+  "effect": "Static version 3.13.1 found, used for X2.",
+  "files": [
+   "scripts/inventory.py"
+  ]
+ },
+ {
+  "id": "D7",
+  "what": "X1 and X2 were to use the studionet M00 record, which does not exist because behaviour() failed on studionet. They are reported from the WASI column instead.",
+  "effect": "X1 and X2 cross-check the static inventory against the runner's interpreter, not against GenVM.",
+  "files": [
+   "data/results.json"
+  ]
+ },
+ {
+  "id": "D8",
+  "what": "Wording only: the verb in the PREREGISTRATION.md table row that says how the probe contract file is made was changed after the pre-registration commit (to 'built by').",
+  "effect": "None on any rule or number. The exact edit is in data/script_deviations.json, and verify.py reverses it before checking the pre-registered hash.",
+  "files": [
+   "PREREGISTRATION.md"
+  ]
+ }
+]

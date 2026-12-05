@@ -74,9 +74,14 @@ def unpack(tarball, scratch):
         with tarfile.open(os.path.join(rel, CPY)) as t:
             t.extractall(cp, filter="data")
     shutil.copytree(os.path.join(cp, "py"), os.path.join(root, "py"))
-    for lib in (STD, CLP):
+    for lib in (STD, CLP):  # D4: honour each library's runner.json MapFile ("/" for std, "src/" for cloudpickle)
         with tarfile.open(os.path.join(rel, lib)) as t:
-            t.extractall(os.path.join(root, "py", "libs"), filter="data")
+            src = json.loads(t.extractfile("runner.json").read())["MapFile"]["file"].strip("/")
+            tmp = os.path.join(scratch, "lib_tmp")
+            shutil.rmtree(tmp, ignore_errors=True)
+            t.extractall(tmp, filter="data")
+            shutil.copytree(os.path.join(tmp, src) if src else tmp, os.path.join(root, "py", "libs"), dirs_exist_ok=True)
+            shutil.rmtree(tmp, ignore_errors=True)
     sf = os.path.join(scratch, "softfloat_08")
     if not os.path.isdir(sf):
         os.makedirs(sf)
