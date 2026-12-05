@@ -77,4 +77,4 @@ A funnel table per route (furthest stage reached as documented, and with fixes),
 
 ## Amendments
 
-(none yet)
+**Amendment 1 (5 Dec 2026, 13:35 UTC, after the first attempt at R1, before any other route run).** Harness defect, not a route finding. The harness's pseudo-terminal had no window size (0 rows × 0 columns). Under it, `genlayer new myProject` created the project and then its spinner redrew without end (about 4 MB of cursor-up/clear-line codes per second; reproduced once outside the harness with `script`, which also sets no size). A real terminal always has a size. Fix: the harness now sets 50 × 200 on every pseudo-terminal, and keeps at most the first and last 2 MB of a step's output. Run `R1-A` (two steps logged, S03 killed by hand after 10 minutes and not logged) is **void**; the R1 A run restarts from an empty machine as `R1-A2`. Nothing else changes.
