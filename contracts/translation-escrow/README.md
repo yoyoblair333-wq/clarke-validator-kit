@@ -23,7 +23,7 @@ Performance-based Contracting), built for the kind of work GenLayer's own docs n
 * Contract: [`contract/translation_escrow.py`](contract/translation_escrow.py) (runner `py-genlayer:1jb45aa8...`, GenVM `v0.2.16`)
 * Pre-registration: [`PREREG.md`](PREREG.md), committed in `5ee05d5f` before any code (sha256 `d01518dd...9d2f`)
 * Tests: [`tests/`](tests/), 94 Direct Mode tests (genlayer-test 0.29.2)
-* Studionet: **prepared, not run yet** (see [Results](#results)); the Explorer link goes here after the run
+* Studionet: contract [`0x88566E608c243C5EF0Fb56208A58670F8cb4486C`](https://explorer-studio.genlayer.com/address/0x88566E608c243C5EF0Fb56208A58670F8cb4486C), deployed in [`0x48fbf3ba…`](https://explorer-studio.genlayer.com/tx/0x48fbf3ba958df0f5ca2546ffbda8b935e28591f109438e543fd7188e7bf3307e); H2 supported (see [Results](#results))
 
 ## How it works
 
@@ -98,8 +98,7 @@ the rest. Otherwise `FAIL`, full refund. `partial_bps = 10000` turns partial pay
 
 You need Python 3.11+, `pip install genlayer-py==0.19.2`, a studionet account with some GEN, and a
 public GitHub repository for the files. The commands below run in one Python session; `c` is your
-client and `ESCROW` the contract address (deploy your own with step 1, or use the one in
-[Results](#results) once it is published).
+client and `ESCROW` the contract address (deploy your own with step 1, or use the studionet one, `0x88566E608c243C5EF0Fb56208A58670F8cb4486C`).
 
 ```python
 from genlayer_py import create_account, create_client
@@ -180,17 +179,43 @@ the Spanish translation with only whitespace changes inside code blocks passes (
 page submitted as the Spanish translation passes stage one (NC1, first half); every fault and
 meaning file differs from its base in one place only (NC4).
 
-### H2, stage two on studionet: not judged yet
+### H2, stage two on studionet: supported
 
-The studionet arm is prepared and has not run: the network slot was not free during the build.
-[`scripts/run_studionet.py`](scripts/run_studionet.py) sends 28 planned transactions (hard cap 30,
-retries included): faucet, deploy, then `create_job`, `submit`, `evaluate` for the faithful Spanish
-(C1) and Japanese (C2) translations, five planted meaning changes (Spanish: M1 negation, M2 two
-numbers swapped, M3 two steps swapped; Japanese: M4 a warning omitted, M5 a claim added) and the
-English copy (NC1), and one stage-one case on chain (F10). `--dry-run` checks that every file the
-validators will read is public at the pinned commit and identical to `data/` (it passes at
-`f07bc471`). [`scripts/judge_h2.py`](scripts/judge_h2.py) judges H2 from the saved run, per
-language, and writes `results/studionet/h2.json`.
+Contract [`0x88566E608c243C5EF0Fb56208A58670F8cb4486C`](https://explorer-studio.genlayer.com/address/0x88566E608c243C5EF0Fb56208A58670F8cb4486C) on studionet, 5 December 2026, files read from this
+repository at commit `f07bc471`, `k = 7` (every passage judged), `partial_bps = 7500`,
+escrow 0.001 GEN per job. Record: [`results/studionet/run.json`](results/studionet/run.json), receipts in
+[`results/studionet/receipts/`](results/studionet/receipts/), judgment in
+[`results/studionet/h2.json`](results/studionet/h2.json) (written by [`scripts/judge_h2.py`](scripts/judge_h2.py)).
+
+| Case | Translation | Planted (passage, rule) | Outcome | Passages not kept | `evaluate` transaction, votes |
+|---|---|---|---|---|---|
+| C1 | faithful Spanish |  | PASS 7/7 | none | [`0x631e5a2d…`](https://explorer-studio.genlayer.com/tx/0x631e5a2d321b8e00d332ae1463bd6f07290b3e1c4d07c4278c61a2df069c96f3) MAJORITY_AGREE (agree 3, timeout 2) |
+| C2 | faithful Japanese |  | PASS 7/7 | none | [`0xa32d0d79…`](https://explorer-studio.genlayer.com/tx/0xa32d0d797b35bb78fc1128e28c398f3f3b2c838e0a5e7bca9dd078ca43ecdc94) MAJORITY_AGREE (agree 3, timeout 2) |
+| C3 | M1 negation (es) | 0 R2 | PARTIAL 6/7 | 0 R2 | [`0x3e306cff…`](https://explorer-studio.genlayer.com/tx/0x3e306cfff73d2dda59a1e4a95b22de4f37d35af18545a471e686cdaa1167c14d) MAJORITY_AGREE (agree 3, idle 2) |
+| C4 | M2 two numbers swapped (es) | 1 R3 | PARTIAL 6/7 | 1 R3 | [`0x22c6cfe2…`](https://explorer-studio.genlayer.com/tx/0x22c6cfe27dfbcb8a4d6c246619be9976001dc8555556b2d8c412913868335a75) MAJORITY_AGREE (agree 3, idle 2) |
+| C5 | M3 two steps swapped (es) | 3 R4 | PARTIAL 6/7 | 3 R4 | [`0xaff900cf…`](https://explorer-studio.genlayer.com/tx/0xaff900cf0f661220fcd64246076441171b86cf9a0019ebd5118d368dd3f27d17) MAJORITY_AGREE (agree 3, idle 2) |
+| C6 | M4 warning omitted (ja) | 4 R5 | PARTIAL 6/7 | 4 R5 | [`0x2821982b…`](https://explorer-studio.genlayer.com/tx/0x2821982bf89438317734d25207a4be654d29e5e2cd07eec72003eec93e84ad50) MAJORITY_AGREE (agree 3, idle 2) |
+| C7 | M5 claim added (ja) | 6 R6 | PARTIAL 6/7 | 6 R6 | [`0xac00b778…`](https://explorer-studio.genlayer.com/tx/0xac00b778eb4b8c0749b9f2f20e3bc141b21f6a43bfb1a29e44a73315e28cdcd4) MAJORITY_AGREE (agree 3, timeout 2) |
+| C8 | NC1 English copy as Spanish |  | FAIL 0/7 | 0 R1, 1 R1, 2 R1, 3 R1, 4 R1, 5 R1, 6 R1 | [`0x6fc5a812…`](https://explorer-studio.genlayer.com/tx/0x6fc5a812695fac9869873ebcf6447c300ca56a2e17a38326b41a4ab416ed0d36) MAJORITY_AGREE (agree 3, disagree 1, idle 1) |
+
+* Both faithful translations `PASS`; each of the five planted meaning changes passed stage one
+  and was caught in exactly the planted passage, and nothing else was flagged, so each ended
+  `PARTIAL` 6/7 with 6/7 of the escrow to the translator and the rest refunded (the payment
+  messages are in each receipt, for example C3: 857142857142857 + 142857142857143 wei). The
+  English copy ended `FAIL` 0/7, every passage R1 (NC1).
+* Validator agreement: all 8 `evaluate` transactions were decided `MAJORITY_AGREE` (Spanish 5 of
+  5, Japanese 3 of 3). The tallies above are what studionet recorded: usually 3 agree and the other
+  2 idle or timed out; in C8 one validator disagreed. No `evaluate` was undetermined or rotated.
+* Secondary (not part of H2): the leader cited exactly the planted rule in all five cases
+  (R2, R3, R4, R5, R6), with evidence such as "Swapped numbers: source has 217 MB and under 5
+  seconds; translation has 5 MB and 217 seconds."
+* Stage one on chain: F10 was `REJECTED` at [`submit`](https://explorer-studio.genlayer.com/tx/0x36aa5e6ab24bb06dd22646368e81eea13b6d13c11a5e00906c8e605fc3fa6d61) with
+  "S10 TAGS: block 11: tags differ (missing ['<Callout type="warning">'], extra ['<Callout type="advertencia">'])".
+* Transactions: 28 sent of the 28 planned (cap 30). The optional appeal of C3's `evaluate` was
+  refused by genlayer-py 0.19.2 before anything was sent ("Cannot quote an active appeal
+  decision"); it is recorded as a failed step, counted against the cap, and was not retried (see
+  [`PREREG_AMENDMENTS.md`](PREREG_AMENDMENTS.md)). The payment messages execute on finalization;
+  the credit to the receiving account was not observed in this run.
 
 What Direct Mode does show for stage two (model mocked, so plumbing only): the sample follows the
 seed rule; each sampled passage is one validator block; one passage not kept at `k = 7` is
@@ -201,8 +226,9 @@ a model call; an unusable model answer reverts the transaction and leaves the jo
 ## Limits, stated plainly
 
 * **The weakest point is the model.** Stage two is only as good as the validators' models in the
-  target language. Nothing here is claimed beyond Spanish and Japanese, and nothing for those
-  until the studionet arm runs and is reported per language.
+  target language. Nothing here is claimed beyond Spanish and Japanese, one source page, and
+  the eight cases above: a clean result on 8 transactions is evidence the design works, not a
+  measured error rate.
 * **Sampling can miss.** With `k` of `N` passages judged, one bad passage is caught with
   probability `k/N` (tested: each passage is drawn `k/N` of the time within 3 points over 12 000
   seeds). Funders who need every passage checked set `k >= N` (up to 12).
@@ -225,8 +251,8 @@ python3 -I verify.py               # every check below; exits 1 on any failure
 
 `verify.py` checks the pre-registration hash and that it was committed once, before the contract;
 the manifest; that `data/` is exactly what `scripts/make_cases.py` writes; the full test suite and
-H1 10/10 with 0 model calls; `genvm-lint check` (when installed); the studionet record (when it
-exists) and its 30-transaction cap; and the folder's hygiene (wording, no validator `node_config`
+H1 10/10 with 0 model calls; `genvm-lint check` (when installed); the studionet record, its
+30-transaction cap, and H2 re-judged from the saved run; and the folder's hygiene (wording, no validator `node_config`
 blocks, no private key from the local key file). Without the toolchain, the test checks print
 SKIP with the reason; outside a git checkout, the history checks print SKIP. `TE_NETWORK=1` adds
 the check of the pinned files on GitHub.
@@ -246,4 +272,5 @@ type errors.
 | `data/faults/`, `data/meaning/`, `data/controls/` | the planted cases, written by `scripts/make_cases.py` |
 | `scripts/run_studionet.py`, `scripts/judge_h2.py` | the studionet arm and its judgment |
 | `results/local/stage_one.json` | H1 and stage-one control record |
+| `results/studionet/` | studionet run, receipts and H2 judgment |
 | `setup_env.sh`, `verify.py`, `MANIFEST.sha256` | toolchain, checks, file hashes |

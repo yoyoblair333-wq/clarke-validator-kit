@@ -1,0 +1,512 @@
+{
+ "activator": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+ "appeal_validators_timeout": false,
+ "consensus_data": {
+  "leader_receipt": [
+   {
+    "calldata": {
+     "readable": "{\"\":\"submit\",\"args\":[6,\"https://raw.githubusercontent.com/yoyoblair333-wq/clarke-validator-kit/f07bc471cb75535585f1b90a373dc3bf1a8e6172/contracts/translation-escrow/data/meaning/M4-warning-omitted.ja.md\",\"8b7dd3f17918205ac24e6d9b1e9b936d84317b2b6bb47dcde03a4c55b516fd9b\"]}"
+    },
+    "eq_outputs": {
+     "0": {
+      "payload": {
+       "readable": "{\"sha256\":\"8b7dd3f17918205ac24e6d9b1e9b936d84317b2b6bb47dcde03a4c55b516fd9b\",\"status\":200,\"text\":\"---\\ntitle: Direct Mode \\u3067 Intelligent Contract \\u3092\\u30c6\\u30b9\\u30c8\\u3059\\u308b\\ndescription: \\u30c6\\u30b9\\u30c8\\u30d7\\u30ed\\u30bb\\u30b9\\u306e\\u4e2d\\u3067\\u30b3\\u30f3\\u30c8\\u30e9\\u30af\\u30c8\\u306e\\u30c6\\u30b9\\u30c8\\u3092\\u5b9f\\u884c\\u3057\\u3001Web \\u3068\\u30e2\\u30c7\\u30eb\\u3092\\u30e2\\u30c3\\u30af\\u3057\\u3066\\u3001\\u30d0\\u30ea\\u30c7\\u30fc\\u30bf\\u30fc\\u306b\\u898b\\u3048\\u308b\\u3082\\u306e\\u3092\\u78ba\\u8a8d\\u3057\\u307e\\u3059\\u3002\\n---\\n\\n# Direct Mode \\u3067 Intelligent Contract \\u3092\\u30c6\\u30b9\\u30c8\\u3059\\u308b\\n\\nDirect Mode \\u306f\\u3001\\u672c\\u7269\\u306e GenVM Python SDK \\u3092\\u4f7f\\u3063\\u3066\\u3001\\u30c6\\u30b9\\u30c8\\u30d7\\u30ed\\u30bb\\u30b9\\u306e\\u4e2d\\u3067\\u30b3\\u30f3\\u30c8\\u30e9\\u30af\\u30c8\\u3092\\u5b9f\\u884c\\u3057\\u307e\\u3059\\u3002Direct Mode \\u306e\\u30c6\\u30b9\\u30c8\\u306f Docker \\u3082\\u7a3c\\u50cd\\u4e2d\\u306e\\u30ce\\u30fc\\u30c9\\u3082\\u4f7f\\u308f\\u305a\\u306b\\u5b9f\\u884c\\u3055\\u308c\\u308b\\u305f\\u3081\\u3001\\u30c6\\u30b9\\u30c8\\u4e00\\u5f0f\\u306f\\u901a\\u5e38\\u6570\\u79d2\\u3067\\u7d42\\u308f\\u308a\\u307e\\u3059\\u3002\\n\\n## \\u30a4\\u30f3\\u30b9\\u30c8\\u30fc\\u30eb\\n\\n```bash\\npython3 -m venv .venv\\n.venv/bin/pip install genlayer-test==0.29.2 pytest\\n```\\n\\n\\u521d\\u56de\\u306e\\u5b9f\\u884c\\u3067\\u306f\\u3001GenVM \\u306e\\u30ea\\u30ea\\u30fc\\u30b9\\uff08\\u7d04 217 MB\\uff09\\u304c\\u4e00\\u5ea6\\u3060\\u3051 `~/.cache/gltest-direct/` \\u306b\\u30c0\\u30a6\\u30f3\\u30ed\\u30fc\\u30c9\\u3055\\u308c\\u307e\\u3059\\u3002\\u4ee5\\u5f8c\\u306e\\u5b9f\\u884c\\u3067\\u306f\\u305d\\u308c\\u3092\\u518d\\u5229\\u7528\\u3057\\u30015 \\u79d2\\u672a\\u6e80\\u3067\\u8d77\\u52d5\\u3057\\u307e\\u3059\\u3002\\n\\n## \\u30c6\\u30b9\\u30c8\\u3092\\u66f8\\u304f\\n\\n\\u5404\\u30c6\\u30b9\\u30c8\\u306f `direct_vm` \\u30d5\\u30a3\\u30af\\u30b9\\u30c1\\u30e3\\u3092\\u53d7\\u3051\\u53d6\\u308a\\u307e\\u3059\\u3002\\u6b21\\u306e\\u624b\\u9806\\u3092\\u9806\\u756a\\u306b\\u884c\\u3063\\u3066\\u304f\\u3060\\u3055\\u3044\\u3002\\n\\n1. `direct_deploy` \\u3067\\u30b3\\u30f3\\u30c8\\u30e9\\u30af\\u30c8\\u3092\\u30c7\\u30d7\\u30ed\\u30a4\\u3057\\u3001\\u8fd4\\u3055\\u308c\\u305f\\u30aa\\u30d6\\u30b8\\u30a7\\u30af\\u30c8\\u3092\\u4fdd\\u6301\\u3057\\u307e\\u3059\\u3002\\n2. \\u3059\\u3079\\u3066\\u306e Web \\u30ea\\u30af\\u30a8\\u30b9\\u30c8\\u3068\\u3059\\u3079\\u3066\\u306e\\u30d7\\u30ed\\u30f3\\u30d7\\u30c8\\u306b\\u5bfe\\u3057\\u3066\\u3001`mock_web` \\u3068 `mock_llm` \\u3067\\u30e2\\u30c3\\u30af\\u3092\\u767b\\u9332\\u3057\\u307e\\u3059\\u3002\\n3. \\u30ea\\u30fc\\u30c0\\u30fc\\u3068\\u540c\\u3058\\u3088\\u3046\\u306b\\u3001\\u30c6\\u30b9\\u30c8\\u3057\\u305f\\u3044\\u30e1\\u30bd\\u30c3\\u30c9\\u3092\\u547c\\u3073\\u51fa\\u3057\\u307e\\u3059\\u3002\\n4. `direct_vm.run_validator()` \\u3092\\u5b9f\\u884c\\u3057\\u3066\\u3001\\u8a18\\u9332\\u3055\\u308c\\u305f\\u30d0\\u30ea\\u30c7\\u30fc\\u30bf\\u30fc\\u3092\\u518d\\u5b9f\\u884c\\u3057\\u3001\\u540c\\u610f\\u3059\\u308b\\u3053\\u3068\\u3092\\u78ba\\u8a8d\\u3057\\u307e\\u3059\\u3002\\n\\n```python\\ndef test_agrees(direct_vm, direct_deploy):\\n    c = direct_deploy(\\\"contract.py\\\")\\n    direct_vm.mock_llm(r\\\"sentiment\\\", '{\\\"label\\\": \\\"positive\\\"}')\\n    c.classify(\\\"Works well.\\\")\\n    assert direct_vm.run_validator() is True\\n```\\n\\n## Direct Mode \\u304c\\u78ba\\u8a8d\\u3057\\u306a\\u3044\\u3053\\u3068\\n\\n<Callout type=\\\"warning\\\">\\n  Direct Mode \\u306f GenVM \\u306e\\u3059\\u3079\\u3066\\u306e\\u30eb\\u30fc\\u30eb\\u3092\\u9069\\u7528\\u3059\\u308b\\u308f\\u3051\\u3067\\u306f\\u3042\\u308a\\u307e\\u305b\\u3093\\u3002\\n</Callout>\\n\\n\\u6b21\\u306e\\u8868\\u306f\\u3001\\u6700\\u3082\\u91cd\\u8981\\u306a\\u4e09\\u3064\\u306e\\u9055\\u3044\\u3092\\u307e\\u3068\\u3081\\u305f\\u3082\\u306e\\u3067\\u3059\\u3002\\n\\n| \\u52d5\\u4f5c | Direct Mode | \\u30cd\\u30c3\\u30c8\\u30ef\\u30fc\\u30af |\\n|---|---|---|\\n| \\u66f8\\u304d\\u8fbc\\u307f\\u3092\\u884c\\u3046\\u30d3\\u30e5\\u30fc\\u30e1\\u30bd\\u30c3\\u30c9 | \\u66f8\\u304d\\u8fbc\\u307f\\u306f\\u4fdd\\u6301\\u3055\\u308c\\u308b | \\u66f8\\u304d\\u8fbc\\u307f\\u306f\\u7834\\u68c4\\u3055\\u308c\\u308b |\\n| `@gl.public` \\u306e\\u306a\\u3044\\u30e1\\u30bd\\u30c3\\u30c9\\u306e\\u547c\\u3073\\u51fa\\u3057 | \\u8a31\\u53ef\\u3055\\u308c\\u308b | \\u62d2\\u5426\\u3055\\u308c\\u308b |\\n| \\u30e2\\u30c7\\u30eb\\u306e\\u5fdc\\u7b54 | \\u81ea\\u5206\\u306e\\u30e2\\u30c3\\u30af | \\u5404\\u30d0\\u30ea\\u30c7\\u30fc\\u30bf\\u30fc\\u4e0a\\u306e\\u5b9f\\u969b\\u306e\\u30e2\\u30c7\\u30eb |\\n\\n## \\u6b21\\u306e\\u30b9\\u30c6\\u30c3\\u30d7\\n\\n\\u30d0\\u30ea\\u30c7\\u30fc\\u30bf\\u30fc\\u3092\\u66f8\\u304f\\u524d\\u306b\\u3001[\\u7b49\\u4fa1\\u6027\\u539f\\u5247\\u306e\\u30ac\\u30a4\\u30c9](https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle)\\u3092\\u8aad\\u3093\\u3067\\u304f\\u3060\\u3055\\u3044\\u3002\\u30c6\\u30b9\\u30c8\\u306b\\u5408\\u683c\\u3057\\u305f\\u3089 studionet \\u306b\\u30c7\\u30d7\\u30ed\\u30a4\\u3057\\u3001\\u5b9f\\u969b\\u306e\\u30c8\\u30e9\\u30f3\\u30b6\\u30af\\u30b7\\u30e7\\u30f3\\u3092\\u3072\\u3068\\u3064\\u30c6\\u30b9\\u30c8\\u3068\\u6bd4\\u8f03\\u3057\\u3066\\u304f\\u3060\\u3055\\u3044\\u30025 \\u3064\\u306e\\u30d0\\u30ea\\u30c7\\u30fc\\u30bf\\u30fc\\u306b\\u3088\\u308b\\u30c8\\u30e9\\u30f3\\u30b6\\u30af\\u30b7\\u30e7\\u30f3\\u306b\\u306f 2\\u301c3 \\u5206\\u304b\\u304b\\u308b\\u3068\\u8003\\u3048\\u3066\\u304f\\u3060\\u3055\\u3044\\u3002\\n\"}"
+      },
+      "status": "return"
+     }
+    },
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "fee_policy_snapshot": {
+      "bootloader_overhead": 60000,
+      "calldata_gas_per_byte": 16,
+      "default_external_gas_limit": 500000,
+      "enforce_v06_submission_config": 1,
+      "extra_exec_gas": 210000,
+      "fixed_message_reveal_gas": 100000,
+      "fixed_propose_receipt_gas": 210000,
+      "gas_per_changed_slot": 1000,
+      "gen_per_time_unit": 1,
+      "intrinsic_gas": 21000,
+      "max_allocated_messages": 20,
+      "max_allocation_tree_depth": 5,
+      "max_commit_timeunits": 600,
+      "max_eq_outputs_bytes": 0,
+      "max_messages_per_tx": 0,
+      "max_propose_timeunits": 600,
+      "max_submitted_messages_bytes": 0,
+      "min_commit_timeunits": 30,
+      "min_external_gas_limit": 0,
+      "min_propose_timeunits": 30,
+      "receipt_gas_price": 250000000,
+      "receipt_wrapper_bytes": 1024,
+      "storage_unit_price": 250000000,
+      "time_unit_overlay_bps": 1500
+     },
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "leader",
+    "result": {
+     "payload": {
+      "readable": "{\"job\":6,\"reason\":\"structure intact (S1-S10); waiting for evaluate\",\"status\":\"SUBMITTED\"}"
+     },
+     "status": "return"
+    },
+    "vote": null
+   },
+   {
+    "calldata": {
+     "readable": "{\"\":\"submit\",\"args\":[6,\"https://raw.githubusercontent.com/yoyoblair333-wq/clarke-validator-kit/f07bc471cb75535585f1b90a373dc3bf1a8e6172/contracts/translation-escrow/data/meaning/M4-warning-omitted.ja.md\",\"8b7dd3f17918205ac24e6d9b1e9b936d84317b2b6bb47dcde03a4c55b516fd9b\"]}"
+    },
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "result": {
+     "payload": {
+      "readable": "{\"job\":6,\"reason\":\"structure intact (S1-S10); waiting for evaluate\",\"status\":\"SUBMITTED\"}"
+     },
+     "status": "return"
+    },
+    "vote": "agree"
+   }
+  ],
+  "validators": [
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "vote": "agree"
+   },
+   {
+    "execution_result": "ERROR",
+    "genvm_result": {
+     "error_code": "CONSENSUS_VALIDATOR_QUORUM_REACHED",
+     "raw_error": {
+      "causes": [
+       "VALIDATOR_QUORUM_REACHED"
+      ],
+      "fatal": false
+     },
+     "stderr": "Validator execution cancelled after quorum",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "vote": "idle"
+   },
+   {
+    "execution_result": "ERROR",
+    "genvm_result": {
+     "error_code": "CONSENSUS_VALIDATOR_QUORUM_REACHED",
+     "raw_error": {
+      "causes": [
+       "VALIDATOR_QUORUM_REACHED"
+      ],
+      "fatal": false
+     },
+     "stderr": "Validator execution cancelled after quorum",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "vote": "idle"
+   },
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "vote": "agree"
+   }
+  ],
+  "votes": {
+   "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+   "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+   "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+   "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+  }
+ },
+ "created_at": "2026-12-05T23:27:38.867369+00:00",
+ "data": {
+  "calldata": {
+   "readable": "{\"\":\"submit\",\"args\":[6,\"https://raw.githubusercontent.com/yoyoblair333-wq/clarke-validator-kit/f07bc471cb75535585f1b90a373dc3bf1a8e6172/contracts/translation-escrow/data/meaning/M4-warning-omitted.ja.md\",\"8b7dd3f17918205ac24e6d9b1e9b936d84317b2b6bb47dcde03a4c55b516fd9b\"]}"
+  },
+  "fee_accounting": {
+   "activation_prices_locked": true,
+   "active_message_generation": {
+    "acceptanceDispatchRequired": true,
+    "acceptanceDispatched": true
+   },
+   "appeal_bond_sender_refunded": 0,
+   "appeal_bonds_payout_total": 0,
+   "appeal_bonds_total": 0,
+   "appeal_charge_surplus_refunded": 0,
+   "appeal_funding_total": 0,
+   "contributions": [
+    {
+     "amount": "100000000000010352",
+     "depositor": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+     "message": 0,
+     "overlay": 1552,
+     "primary": "100000000000008800"
+    }
+   ],
+   "execution_budget_total": "100000000000000000",
+   "execution_fee_consumed": 0,
+   "external_message_fee_reimbursed": 0,
+   "external_message_fee_remainder": 0,
+   "external_message_fee_reserved": 0,
+   "external_message_fee_settled": 0,
+   "fees_distribution": {
+    "appealRounds": 0,
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": 0,
+    "leaderTimeunitsAllocation": 100,
+    "maxPriceGenPerTimeUnit": 2,
+    "receiptFeeMaxGasPrice": 300000000,
+    "rotations": [
+     3
+    ],
+    "storageFeeMaxGasPrice": 300000000,
+    "totalMessageFees": 0,
+    "validatorTimeunitsAllocation": 200
+   },
+   "funding_overlay_bps": 1500,
+   "genvm_message_fee_consumed": 0,
+   "locked_prices": {
+    "genPerTimeUnit": 1,
+    "receiptGasPrice": 250000000,
+    "storageUnitPrice": 250000000
+   },
+   "message_allocation_policy": "open",
+   "message_allocations_restricted": false,
+   "message_consumption_events": [
+    {
+     "consumed": 0,
+     "externalReimbursed": 0,
+     "internalConsumed": 0,
+     "remaining": 0
+    }
+   ],
+   "message_fee_budget": 0,
+   "message_fee_consumed": 0,
+   "message_fee_refunded": 0,
+   "message_fees_recorded_at_reveal": true,
+   "message_phase_emitted": {
+    "accepted": true
+   },
+   "paid_fee_value": "100000000000010352",
+   "policy_snapshot": {
+    "bootloader_overhead": 60000,
+    "calldata_gas_per_byte": 16,
+    "default_external_gas_limit": 500000,
+    "enforce_v06_submission_config": 1,
+    "extra_exec_gas": 210000,
+    "fixed_message_reveal_gas": 100000,
+    "fixed_propose_receipt_gas": 210000,
+    "gas_per_changed_slot": 1000,
+    "gen_per_time_unit": 1,
+    "intrinsic_gas": 21000,
+    "max_allocated_messages": 20,
+    "max_allocation_tree_depth": 5,
+    "max_commit_timeunits": 600,
+    "max_eq_outputs_bytes": 0,
+    "max_messages_per_tx": 0,
+    "max_propose_timeunits": 600,
+    "max_submitted_messages_bytes": 0,
+    "min_commit_timeunits": 30,
+    "min_external_gas_limit": 0,
+    "min_propose_timeunits": 30,
+    "receipt_gas_price": 250000000,
+    "receipt_wrapper_bytes": 1024,
+    "storage_unit_price": 250000000,
+    "time_unit_overlay_bps": 1500
+   },
+   "primary_fee_budget": "100000000000010352",
+   "primary_fee_refunded": 0,
+   "primary_fee_required": "100000000000010352",
+   "primary_fee_spent": 0,
+   "required_fee_value": "100000000000010352",
+   "selection_pool_addresses": [
+    "0x5e880d85a70de78ddef86236d57c42e73f560615",
+    "0xbe58b43df1d991e054f743cc5571dd7029f3b888",
+    "0x6dc61b906f74f44612c5545b0b79486133b3556d",
+    "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa",
+    "0xee46b9dc4c860149b1d140840284e5374854e746",
+    "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+    "0x813890bc5bedeb4f5437570962379f04738f18cb",
+    "0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f",
+    "0x88e148da14d45c5a5dd2db25e776ebcbce0df539",
+    "0x725ab89db6a9dd886ba71bc5e63a01070c325be3",
+    "0xe358f855c96d8e7243836cf986eb037175b9467e",
+    "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+    "0x240d2d7c8df220110c26cfffc532479319cca0dc",
+    "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+    "0x1b490819e040562a5fb40cd64b1c70d4419c38d1",
+    "0x5744305308d62592b7de585e1999c4ea51e03c29",
+    "0x534af64ffb6796bc69abf4c26c50788f1ffafe56",
+    "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+    "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+    "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0"
+   ],
+   "selection_pool_count": 20,
+   "sender": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+   "source": "submission",
+   "status": "active",
+   "time_unit_overlay_budget": 1552,
+   "top_ups": [
+    {
+     "amount": "100000000000010352",
+     "feesDistribution": {
+      "appealRounds": 0,
+      "executionBudgetPerRound": "25000000000000000",
+      "executionConsumed": 0,
+      "leaderTimeunitsAllocation": 100,
+      "maxPriceGenPerTimeUnit": 2,
+      "receiptFeeMaxGasPrice": 300000000,
+      "rotations": [
+       3
+      ],
+      "storageFeeMaxGasPrice": 300000000,
+      "totalMessageFees": 0,
+      "validatorTimeunitsAllocation": 200
+     },
+     "messageFees": 0,
+     "primaryAmount": "100000000000010352",
+     "sender": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8"
+    }
+   ],
+   "total_refunded": 0,
+   "untracked_contributions": 0,
+   "user_value": 0,
+   "version": 2
+  },
+  "fee_value": "100000000000010352",
+  "fees_distribution": {
+   "appealRounds": 0,
+   "executionBudgetPerRound": "25000000000000000",
+   "executionConsumed": 0,
+   "leaderTimeunitsAllocation": 100,
+   "maxPriceGenPerTimeUnit": 2,
+   "receiptFeeMaxGasPrice": 300000000,
+   "rotations": [
+    3
+   ],
+   "storageFeeMaxGasPrice": 300000000,
+   "totalMessageFees": 0,
+   "validatorTimeunitsAllocation": 200
+  },
+  "message_allocations_count": 0,
+  "salt_nonce": 0,
+  "user_value": 0,
+  "valid_until": 1796516857
+ },
+ "execution_mode": "NORMAL",
+ "fees": {
+  "consumed": {
+   "executionConsumed": "0",
+   "leaderTimeunitsUsed": "1",
+   "messageFeesBudgetTotal": "0",
+   "messageFeesConsumed": "0",
+   "perRound": [
+    {
+     "consensusRound": "Accepted",
+     "leaderTimeunits": "1",
+     "maxValidatorTimeunits": "2",
+     "round": 0,
+     "validatorTimeunits": "5"
+    }
+   ],
+   "storageFeeUsed": "0",
+   "validatorTimeunitsUsed": "5"
+  },
+  "deposit": "100000000000010352",
+  "distribution": {
+   "appealRounds": "0",
+   "executionBudgetPerRound": "25000000000000000",
+   "leaderTimeunitsAllocation": "100",
+   "maxPriceGenPerTimeUnit": "2",
+   "receiptFeeMaxGasPrice": "300000000",
+   "rotations": [
+    "3"
+   ],
+   "storageFeeMaxGasPrice": "300000000",
+   "totalMessageFees": "0",
+   "validatorTimeunitsAllocation": "200"
+  },
+  "locked": {
+   "genPerTimeUnit": "1",
+   "receiptGasPrice": "250000000",
+   "storageUnitPrice": "250000000"
+  },
+  "userValue": "0"
+ },
+ "from_address": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+ "gaslimit": 17,
+ "hash": "0x8d192836cfecf3a757fe3923bb5e28083e0695a8f34bdc0902df5bd9cc97c2aa",
+ "last_leader": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+ "last_round": {
+  "appeal_bond": "0",
+  "leader_index": "0",
+  "result": 1,
+  "rotations_left": "3",
+  "round": "0",
+  "round_validators": [
+   "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+   "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+   "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+   "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+   "0x1B490819e040562a5fb40CD64B1c70D4419c38d1"
+  ],
+  "validator_votes": [
+   1,
+   1,
+   3,
+   3,
+   1
+  ],
+  "validator_votes_hash": [
+   "0x1a8f6b0805fe18a4828d929a6cd8a5e1462387c6ceeef31595216d7984dec3b7",
+   "0x35a0c7e8742a72b7219dbf1225377379746444e9d541b69835ca4fe36b326e2a",
+   "0x146905053fd4a725a3b2be776e1d310383758fcbe88fd432c65e846af7eb4af9",
+   "0xca7e10c43dfd217f5f42d899c5e1e8d5b324b7106ac565ffdb71dd0ead6bb4f6",
+   "0x10cdbc2bb8e0abccf630a691a794a4f7db928f60c4b80feb04f9513afd80e1a4"
+  ],
+  "validator_votes_name": [
+   "AGREE",
+   "AGREE",
+   "IDLE",
+   "IDLE",
+   "AGREE"
+  ],
+  "votes_committed": "5",
+  "votes_revealed": "5"
+ },
+ "leader_only": false,
+ "lifecycle": {
+  "outcome": "accepted",
+  "state": "decided"
+ },
+ "nonce": 17,
+ "num_of_rounds": "0",
+ "origin_address": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+ "recipient": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C",
+ "result": 1,
+ "result_name": "MAJORITY_AGREE",
+ "sender": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+ "sim_config": {
+  "signed_rollup_transaction": "0xf904b111808307a12094b7278a61aa25c888815afc32ad3cc52ff24fe57588016345785d8a2870b9044435a251fb000000000000000000000000000000000000000000000000000000000000002000000000000000000000000067ffde20bfddcd053ed4de61121821ff98b24cc800000000000000000000000088566e608c243c5ef0fb56208a58670f8cb4486c00000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000006b14abf900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000002c00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000058d15e1762800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000011e1a30000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000010df9010ab901061600347375626d697404617267731d31940b68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f796f796f626c6169723333332d77712f636c61726b652d76616c696461746f722d6b69742f663037626334373163623735353335353835663162393061333733646333626631613865363137322f636f6e7472616374732f7472616e736c6174696f6e2d657363726f772f646174612f6d65616e696e672f4d342d7761726e696e672d6f6d69747465642e6a612e6d64840438623764643366313739313832303561633234653664396231653962393336643834333137623262366262343764636465303361346335356235313666643962800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008301e481a09b9b9c9a5f57f09f1c607b2c81342bf0f5065ec3f1f6e19603d34ed22469decaa013f188c8e03153b19d76b45f84f8a352c078ac518688591e22784f735f27ef9e"
+ },
+ "to_address": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C",
+ "triggered_on": null,
+ "txExecutionResult": 1,
+ "txExecutionResultName": "FINISHED_WITH_RETURN",
+ "tx_id": "0x8d192836cfecf3a757fe3923bb5e28083e0695a8f34bdc0902df5bd9cc97c2aa",
+ "type": 2,
+ "value": 0,
+ "value_credited": false
+}

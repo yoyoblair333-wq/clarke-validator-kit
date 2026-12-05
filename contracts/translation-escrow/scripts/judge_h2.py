@@ -13,9 +13,16 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUN = os.path.join(ROOT, "results", "studionet", "run.json")
-OUT = os.path.join(ROOT, "results", "studionet", "h2.json")
+OUT = os.environ.get("TE_H2_OUT") or os.path.join(ROOT, "results", "studionet", "h2.json")
 PLANTED = {"C3": (0, "R2"), "C4": (1, "R3"), "C5": (3, "R4"), "C6": (4, "R5"), "C7": (6, "R6")}
 AGREE = "MAJORITY_AGREE"
+
+
+def tally(votes):
+    out = {}
+    for v in (votes or {}).values() if isinstance(votes, dict) else []:
+        out[v] = out.get(v, 0) + 1
+    return dict(sorted(out.items()))
 
 
 def main():
@@ -46,6 +53,7 @@ def main():
                "not_kept": sorted(i for i, v in verdicts.items() if not v["kept"]),
                "rules": {str(i): v["rule"] for i, v in sorted(verdicts.items()) if not v["kept"]},
                "evaluate_tx": ev.get("tx"), "evaluate_result": ev.get("result"), "submit_result": sub.get("result"),
+               "evaluate_votes": tally(ev.get("votes")),
                "expectation_holds": holds, "validators_agreed": agreed, "cited_rule_matches": rule_match}
         ok_all = ok_all and holds and agreed
         rows.append(row)

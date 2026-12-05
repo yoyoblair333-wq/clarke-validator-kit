@@ -192,11 +192,25 @@ def main():
     else:
         run = json.load(open(run_path, encoding="utf-8"))
         txs = [s for s in run["steps"] if s.get("kind") == "transaction"]
-        check(f"studionet transactions within the cap of {TX_CAP}", len(txs) <= TX_CAP, f"{len(txs)} sent")
+        check(f"studionet transactions within the cap of {TX_CAP}", len(txs) <= TX_CAP, f"{len(txs)} counted, failed steps included")
         h2_path = os.path.join(HERE, "results", "studionet", "h2.json")
         if os.path.exists(h2_path):
             h2 = json.load(open(h2_path, encoding="utf-8"))
             check("results/studionet/h2.json is judged from run.json", h2.get("run_sha256") == sha(run_path))
+            work = tempfile.mkdtemp(prefix="te-h2-")
+            try:
+                tmp = os.path.join(work, "h2.json")
+                subprocess.run([sys.executable, "-I", os.path.join(HERE, "scripts", "judge_h2.py")],
+                               capture_output=True, text=True, env=dict(os.environ, TE_H2_OUT=tmp))
+                again = json.load(open(tmp, encoding="utf-8")) if os.path.exists(tmp) else None
+            finally:
+                shutil.rmtree(work, ignore_errors=True)
+            check("H2 re-judged from the saved run equals results/studionet/h2.json", again == h2)
+            check("H2: faithful es/ja PASS, M1-M5 planted passage not kept, NC1 FAIL, every evaluate MAJORITY_AGREE",
+                  h2.get("h2_supported") is True,
+                  ", ".join(f"{r['case']} {r['status']}" for r in h2.get("cases", [])))
+            s1 = h2.get("structural_on_chain", {})
+            check("F10 on chain: REJECTED with S10 TAGS", s1.get("status") == "REJECTED" and str(s1.get("reason", "")).startswith("S10 TAGS:"))
         else:
             skip("H2 judgment", "results/studionet/h2.json not written yet")
     if os.environ.get("TE_NETWORK") == "1":
