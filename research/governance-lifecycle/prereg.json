@@ -1,0 +1,258 @@
+{
+ "study": "governance-lifecycle",
+ "written": "2026-12-05",
+ "sources": {
+  "genlayer-consensus-governance": "7267ca99752529753a4ddf503d0118563acee68d",
+  "genlayer-networks": "f1f0c92ab7503eb127c1b55d8e300359a08a9242",
+  "clarke_release_genlayer-consensus": "02d00d1d0f1524d5622d93d6759968ee42460d18",
+  "tla2tools": {
+   "version": "2026.12.03.193208",
+   "sha256": "05d7411488abe0abaa2a9f6c8cbb2a1cfa5003e25775b3b8e4c80999bb32f63e"
+  }
+ },
+ "tlc": {
+  "jvm": [
+   "-Xmx2g",
+   "-XX:+UseParallelGC"
+  ],
+  "args": [
+   "-workers",
+   "2",
+   "-deadlock",
+   "-cleanup",
+   "-noGenerateSpecTE"
+  ],
+  "fallback": "if a run exceeds 3 GB of state files or 45 minutes, re-run it with Horizon - 2 and record the change"
+ },
+ "base": {
+  "Prep": 1,
+  "Vote": 2,
+  "LQW": 1,
+  "LateExt": 1,
+  "MaxLateExt": 1,
+  "VetoW": 1,
+  "VetoExtW": 2,
+  "ReviewW": 2,
+  "TL": 1,
+  "ExecW": 1,
+  "SettleDelay": 1,
+  "MaxClass": 1,
+  "NumGrounds": 2,
+  "MaxOverride": 1,
+  "SoftCap": 1,
+  "HardCap": 2,
+  "Budget": 2,
+  "Period": 12,
+  "HardCooldown": 2,
+  "FreezeBounded": true,
+  "WithMaint": false,
+  "WithTimelock": true,
+  "IncidentRecheck": true,
+  "WithOverride": true,
+  "Horizon": 14
+ },
+ "bounds": {
+  "UBound": "(MaxClass+1)*Prep + Vote + MaxLateExt*LateExt + max(max(VetoW,VetoExtW) + max(ReviewW,TL) + ExecW, SettleDelay)",
+  "WBound": "UBound + Budget   (valid when UBound + Budget <= Period: the whole life fits in one budget window)",
+  "P4Bound": "Budget",
+  "P5Bound": "SettleDelay + Budget",
+  "note": "bounds are computed from the base constants plus the run's bound_overrides; a run that changes a constant without changing its bound tests whether the bound depends on that constant"
+ },
+ "runs": [
+  {
+   "id": "R01",
+   "config": {},
+   "invariants": [
+    "TypeOK",
+    "P1u",
+    "P1w",
+    "P2",
+    "P3a",
+    "P4",
+    "P5",
+    "ClockBudget"
+   ],
+   "expect": "hold"
+  },
+  {
+   "id": "R02",
+   "config": {},
+   "invariants": [
+    "P1b"
+   ],
+   "expect": "violation",
+   "why": "overrideVeto revives a Vetoed proposal, and a retry revives Execution Failed (A-8, A-9)"
+  },
+  {
+   "id": "R03",
+   "config": {},
+   "invariants": [
+    "P1bStrict"
+   ],
+   "expect": "hold"
+  },
+  {
+   "id": "R04",
+   "config": {},
+   "invariants": [
+    "P3b"
+   ],
+   "expect": "violation",
+   "why": "a vetoed and then overridden proposal executes"
+  },
+  {
+   "id": "R05",
+   "config": {},
+   "invariants": [
+    "X1"
+   ],
+   "expect": "violation",
+   "why": "settle arrives no earlier than the veto window closes (SettleDelay >= VetoW), so the proposal goes straight to the timelock"
+  },
+  {
+   "id": "R06",
+   "config": {
+    "WithOverride": false
+   },
+   "invariants": [
+    "P3"
+   ],
+   "expect": "hold"
+  },
+  {
+   "id": "R07",
+   "config": {
+    "SettleDelay": -1
+   },
+   "bound_overrides": {
+    "SettleDelay": 1
+   },
+   "invariants": [
+    "P5"
+   ],
+   "expect": "violation",
+   "why": "with no keeper nobody settles and Succeeded persists"
+  },
+  {
+   "id": "R08",
+   "config": {
+    "SettleDelay": -1
+   },
+   "bound_overrides": {
+    "SettleDelay": 1
+   },
+   "invariants": [
+    "P1u"
+   ],
+   "expect": "violation"
+  },
+  {
+   "id": "R09",
+   "config": {
+    "MaxLateExt": 3
+   },
+   "bound_overrides": {
+    "MaxLateExt": 1
+   },
+   "invariants": [
+    "P1u"
+   ],
+   "expect": "violation",
+   "why": "each further late-quorum extension adds up to LateExt"
+  },
+  {
+   "id": "R10",
+   "config": {
+    "Budget": 1,
+    "Period": 2,
+    "Vote": 3,
+    "SoftCap": 1,
+    "HardCap": 1
+   },
+   "invariants": [
+    "P4"
+   ],
+   "expect": "violation",
+   "why": "a window longer than the budget period can be frozen once per period"
+  },
+  {
+   "id": "R11",
+   "config": {
+    "WithMaint": true
+   },
+   "invariants": [
+    "P4m"
+   ],
+   "expect": "violation",
+   "why": "maintenance stops the clock with no cap"
+  },
+  {
+   "id": "R12",
+   "config": {
+    "WithMaint": true
+   },
+   "invariants": [
+    "P4",
+    "P1u",
+    "P2",
+    "P3a",
+    "ClockBudget"
+   ],
+   "expect": "hold"
+  },
+  {
+   "id": "R13",
+   "config": {
+    "WithMaint": true
+   },
+   "invariants": [
+    "P1w"
+   ],
+   "expect": "violation"
+  },
+  {
+   "id": "R14",
+   "config": {
+    "IncidentRecheck": false
+   },
+   "invariants": [
+    "P2"
+   ],
+   "expect": "violation",
+   "why": "a Risk Review action created in Risk Review lands after the proposal moved on"
+  },
+  {
+   "id": "NC1",
+   "config": {
+    "WithTimelock": false,
+    "WithOverride": false
+   },
+   "invariants": [
+    "P3a"
+   ],
+   "expect": "violation",
+   "control": "removing the timelock must violate P3"
+  },
+  {
+   "id": "NC2",
+   "config": {
+    "FreezeBounded": false
+   },
+   "invariants": [
+    "P4"
+   ],
+   "expect": "violation",
+   "control": "an unbounded freeze must violate P4"
+  },
+  {
+   "id": "R15",
+   "config": {
+    "SettleDelay": 0
+   },
+   "invariants": [
+    "X1"
+   ],
+   "expect": "hold"
+  }
+ ]
+}
