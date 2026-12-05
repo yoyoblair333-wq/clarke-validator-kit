@@ -31,7 +31,7 @@ Every figure is a field of [`data/summary.json`](data/summary.json) (last column
 | ... ethpq.org rotation rounds whose reply could be replayed | **0 of 44** (receipts keep only the error string; pre-registered: 0) | yes | `ethpq_replay` |
 | Offline variants: valid byte-identical / fixable returned equal / ambiguous refused / wrong types left failing | 700/700 / 1,810/1,810 / 1,540/1,540 / 410/410 | | `offline.by_class` |
 | **Silent value changes** (repaired object passes the check but differs from the original) | **0 of 4,460** | yes | `offline.silent_changes` |
-| Independent verifier / tests / leak scan / `genvm-lint check` | 25 of 25 PASS / 70 passed / PASS / 2 of 2 contracts | | [`data/verify.json`](data/verify.json), [`data/leak_scan.json`](data/leak_scan.json) |
+| Independent verifier / tests / leak scan / `genvm-lint check` | 25 of 25 PASS / 69 passed / PASS / 2 of 2 contracts | | [`data/verify.json`](data/verify.json), [`data/leak_scan.json`](data/leak_scan.json) |
 
 ## Pre-registered claims and outcomes
 
@@ -186,5 +186,5 @@ Checks the vendored copies, rebuilds the items and the offline benchmark, recomp
 | `sfx/items.py`, `sfx/prereg.py`, `sfx/live.py` | items and plan, pre-registration, live runner |
 | `sfx/offline.py`, `sfx/receipts.py`, `sfx/analyze.py`, `sfx/stats.py` | offline benchmark and ethpq replay, receipt parsing, tables, statistics |
 | `verify.py` | independent re-count from raw receipts |
-| `sfx/leakscan.py`, `sfx/manifest.py`, `MANIFEST.json` | key and wording scan, file hashes with lineage |
+| `sfx/leakscan.py`, `sfx/manifest.py`, `MANIFEST.json` | key-material scan, file hashes with lineage |
 | `tests/` | module, contracts (gltest direct mode), analysis, manifest and leak tests |
