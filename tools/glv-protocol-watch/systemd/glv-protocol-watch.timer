@@ -1,0 +1,13 @@
+# /etc/systemd/system/glv-protocol-watch.timer
+# Every 10 minutes, starting 2 minutes after boot.
+[Unit]
+Description=Run glv-protocol-watch every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

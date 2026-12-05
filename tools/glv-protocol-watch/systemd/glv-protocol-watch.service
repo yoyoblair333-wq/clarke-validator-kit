@@ -1,0 +1,20 @@
+# /etc/systemd/system/glv-protocol-watch.service
+# One read of the chain: every watched protocol event since the last run, and the
+# slots and views once a day. Read-only; writes only /var/lib/glv-protocol-watch/state.json.
+# Exit 1 means a change or drift was found (alerts sent); that is not a failure.
+# See tools/glv-protocol-watch/README.md.
+[Unit]
+Description=glv-protocol-watch: alert on GenLayer protocol upgrades and ownership moves
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/glv-protocol-watch/glv_protocol_watch.py
+SuccessExitStatus=1
+StateDirectory=glv-protocol-watch
+TimeoutStartSec=900
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
