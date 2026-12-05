@@ -1,0 +1,237 @@
+diff --git a/pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx b/pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx
+index 998563d..5468747 100644
+--- a/pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx
++++ b/pages/developers/intelligent-contracts/examples/fetch-github-profile.mdx
+@@ -89,14 +89,16 @@ This contract demonstrates several important concepts:
+ - **Initial State**: The profile content starts empty.
+ - **Valid GitHub Handle**: The content will contain the text from the GitHub profile page.
+ - **Invalid Handle**: May result in a 404 page content or error.
+-- **Network Consensus**: All nodes will agree on the same content due to the equivalence principle.
++- **Network Consensus**: All nodes must fetch byte-identical content for `strict_eq` to agree; a live GitHub profile page does not meet that (see the note below).
++
++> **Note:** a GitHub profile page contains values that change on every request, so validators that fetch it separately do not get identical bytes and `strict_eq` over the whole page does not reach agreement. Compare a small value extracted from the page instead, as the [GitHub Profile Projects](/developers/intelligent-contracts/examples/github-profile-projects) example does.
+ 
+ ## Important Notes
+ 
+ 1. This example fetches public GitHub profile pages only.
+ 2. Profile content may change over time.
+ 3. The equivalence principle ensures that all nodes store identical content.
+-4. The `mode="text"` parameter ensures only text content is retrieved.
++4. `gl.nondet.web.get()` returns the raw response body, so the stored content is the page's HTML.
+ 
+ ## Security Considerations
+ 
+diff --git a/pages/developers/intelligent-contracts/examples/github-profile-summary.mdx b/pages/developers/intelligent-contracts/examples/github-profile-summary.mdx
+index 67679e6..ef606b9 100644
+--- a/pages/developers/intelligent-contracts/examples/github-profile-summary.mdx
++++ b/pages/developers/intelligent-contracts/examples/github-profile-summary.mdx
+@@ -114,7 +114,9 @@ This contract demonstrates several important concepts:
+ 
+ 1. Summaries are generated once and cached.
+ 2. The AI task is focused on extracting key metrics and attributes.
+-3. Profile content is fetched deterministically using strict equivalence.
++3. Profile content is fetched under strict equivalence, which requires byte-identical pages on every validator; a live GitHub profile page does not meet that.
++
++> **Note:** a GitHub profile page contains values that change on every request, so validators that fetch it separately do not get identical bytes and `strict_eq` over the whole page does not reach agreement. Compare a small value extracted from the page instead, as the [GitHub Profile Projects](/developers/intelligent-contracts/examples/github-profile-projects) example does.
+ 4. Summary generation allows for semantic variation while maintaining quality.
+ 
+ ## Security Considerations
+diff --git a/pages/developers/intelligent-contracts/examples/snippets.mdx b/pages/developers/intelligent-contracts/examples/snippets.mdx
+index 8154dd5..d775550 100644
+--- a/pages/developers/intelligent-contracts/examples/snippets.mdx
++++ b/pages/developers/intelligent-contracts/examples/snippets.mdx
+@@ -79,6 +79,10 @@ class MarketFactory(gl.Contract):
+   - `on="accepted"` deploys the child as soon as the factory transaction is accepted. Use `on="finalized"` (the default) if the child must not exist until the factory transaction can no longer be appealed.
+ - **Deployment is asynchronous**: the child is created in a separate transaction after `create_market` completes, so you cannot call the child in the same transaction that deploys it.
+ 
++<Callout type="warning">
++A transaction that emits a message (here, the child deployment) needs a message fee budget. With a plain fee estimate the budget is zero, and on Studionet the transaction is cancelled although its code succeeded. Estimate the fees from a simulation of the call (`estimateTransactionFeesForWrite` in genlayer-js, `estimate_transaction_fees_for_write` in genlayer-py), as described in [Writing Data](/developers/decentralized-applications/writing-data).
++</Callout>
++
+ <Callout type="info">
+ Deployed children are immutable. To change their logic, deploy new children with updated code from the factory. See [Upgradability](/developers/intelligent-contracts/features/upgradability) if a single instance must be upgradable.
+ </Callout>
+@@ -243,6 +247,10 @@ class CounterCaller(gl.Contract):
+ - **Sending value**: `emit(value=u256(100))` also transfers GEN with the call. The receiving method must be marked `@gl.public.write.payable`. See [Value Transfers](/developers/intelligent-contracts/features/value-transfers).
+ - **Sender**: inside `increment`, `gl.message.sender_address` is the address of `CounterCaller`, not the account that called `bump`.
+ 
++<Callout type="warning">
++A transaction that emits a message (here, the `increment` call) needs a message fee budget. With a plain fee estimate the budget is zero, and on Studionet the transaction is cancelled although its code succeeded. Estimate the fees from a simulation of the call (`estimateTransactionFeesForWrite` in genlayer-js, `estimate_transaction_fees_for_write` in genlayer-py), as described in [Writing Data](/developers/decentralized-applications/writing-data).
++</Callout>
++
+ <Callout type="info">
+ To call a contract on the EVM chain instead of another Intelligent Contract, use `@gl.evm.contract_interface`. See [Interacting with EVM Contracts](/developers/intelligent-contracts/features/interacting-with-evm-contracts).
+ </Callout>
+diff --git a/pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx b/pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx
+index 2310e02..b97d5b6 100644
+--- a/pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx
++++ b/pages/developers/intelligent-contracts/examples/vector-store-log-indexer.mdx
+@@ -9,13 +9,14 @@ The LogIndexer contract is an Intelligent Contract example that uses the Vector
+ ```python
+ # {
+ #   "Seq": [
+-#     { "Depends": "py-lib-genlayermodelwrappers:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" },
++#     { "Depends": "py-lib-genlayer-embeddings:09h0i209wrzh4xzq86f79c60x0ifs7xcjwl53ysrnw06i54ddxyi" },
+ #     { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+ #   ]
+ # }
+ 
+ from genlayer import *
+-import genlayermodelwrappers
++import genlayer_embeddings
++from genlayer_embeddings import VecDB
+ import numpy as np
+ from dataclasses import dataclass
+ import typing
+@@ -36,7 +37,7 @@ class LogIndexer(gl.Contract):
+         pass
+ 
+     def get_embedding_generator(self):
+-        return genlayermodelwrappers.SentenceTransformer("all-MiniLM-L6-v2")
++        return genlayer_embeddings.SentenceTransformer("all-MiniLM-L6-v2")
+ 
+     def get_embedding(
+         self, txt: str
+diff --git a/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx b/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
+index 7a47e95..2ca0e45 100644
+--- a/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
++++ b/pages/developers/intelligent-contracts/examples/wizard-of-coin.mdx
+@@ -56,7 +56,7 @@ This result should be perfectly parseable by a JSON parser without errors.
+ 
+         result = gl.eq_principle.strict_eq(nondet)
+         assert isinstance(result, bool)
+-        self.have_coin = result
++        self.have_coin = not result
+ 
+     @gl.public.view
+     def get_have_coin(self) -> bool:
+diff --git a/pages/developers/intelligent-contracts/features/storage.mdx b/pages/developers/intelligent-contracts/features/storage.mdx
+index ac70545..3ac3749 100644
+--- a/pages/developers/intelligent-contracts/features/storage.mdx
++++ b/pages/developers/intelligent-contracts/features/storage.mdx
+@@ -73,7 +73,7 @@ class Contract(gl.Contract):
+ 
+     @gl.public.write
+     def add_user(self, name: str):
+-        user = UserData(scores=DynArray[u32](), username=name)
++        user = UserData(scores=gl.storage.inmem_allocate(DynArray[u32], []), username=name)
+         self.users.append(user)
+ ```
+ 
+diff --git a/pages/developers/intelligent-contracts/features/vector-storage.mdx b/pages/developers/intelligent-contracts/features/vector-storage.mdx
+index 14ac1e1..ebc4ebc 100644
+--- a/pages/developers/intelligent-contracts/features/vector-storage.mdx
++++ b/pages/developers/intelligent-contracts/features/vector-storage.mdx
+@@ -36,15 +36,17 @@ Here’s an example of a contract using the Vector Store for indexing and search
+ ```python
+ # {
+ #   "Seq": [
+-#     { "Depends": "py-lib-genlayermodelwrappers:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" },
++#     { "Depends": "py-lib-genlayer-embeddings:09h0i209wrzh4xzq86f79c60x0ifs7xcjwl53ysrnw06i54ddxyi" },
+ #     { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+ #   ]
+ # }
+ 
+ from genlayer import *
+-import genlayermodelwrappers
++import genlayer_embeddings
++from genlayer_embeddings import VecDB
+ import numpy as np
+ from dataclasses import dataclass
++import typing
+ 
+ 
+ @allow_storage
+@@ -62,7 +64,7 @@ class LogIndexer(gl.Contract):
+         pass
+ 
+     def get_embedding_generator(self):
+-        return genlayermodelwrappers.SentenceTransformer("all-MiniLM-L6-v2")
++        return genlayer_embeddings.SentenceTransformer("all-MiniLM-L6-v2")
+ 
+     def get_embedding(
+         self, txt: str
+@@ -100,7 +102,6 @@ class LogIndexer(gl.Contract):
+         for el in self.vector_store:
+             if el.value.log_id == id:
+                 el.remove()
+-
+ ```
+ 
+ 
+diff --git a/pages/developers/intelligent-contracts/introduction.mdx b/pages/developers/intelligent-contracts/introduction.mdx
+index eb1ca88..efea823 100644
+--- a/pages/developers/intelligent-contracts/introduction.mdx
++++ b/pages/developers/intelligent-contracts/introduction.mdx
+@@ -36,23 +36,23 @@ Intelligent Contracts are written in Python using the GenVM SDK library. The bas
+ Here's an example:
+ 
+ ```py
+-   # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+-   from genlayer import *
++# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
++from genlayer import *
+ 
+-   class MyContract(gl.Contract):
+-       # State variables with type annotations
+-       variable: str
++class MyContract(gl.Contract):
++    # State variables with type annotations
++    variable: str
+ 
+-       def __init__(self):
+-           self.variable = "initial value"
++    def __init__(self):
++        self.variable = "initial value"
+ 
+-       @gl.public.view
+-       def read_method(self) -> str:
+-           return self.variable
++    @gl.public.view
++    def read_method(self) -> str:
++        return self.variable
+ 
+-       @gl.public.write
+-       def write_method(self, new_value: str):
+-           self.variable = new_value
++    @gl.public.write
++    def write_method(self, new_value: str):
++        self.variable = new_value
+ ```
+ ### Validation Process
+ - When transactions are submitted to Intelligent Contracts, they are automatically queued in a contract-specific order and marked with a "pending" status
+diff --git a/pages/developers/intelligent-contracts/tooling-setup.mdx b/pages/developers/intelligent-contracts/tooling-setup.mdx
+index 4f0c4fb..8c898a2 100644
+--- a/pages/developers/intelligent-contracts/tooling-setup.mdx
++++ b/pages/developers/intelligent-contracts/tooling-setup.mdx
+@@ -111,8 +111,8 @@ class MyContract(gl.Contract):
+         self.data = TreeMap()
+ 
+     @gl.public.view
+-    def get_data(self, addr: Address) -> str:
+-        return self.data.get(addr, "")
++    def get_data(self, addr: str) -> str:
++        return self.data.get(Address(addr), "")
+ 
+     @gl.public.write
+     def set_data(self, value: str):
+diff --git a/pages/developers/intelligent-contracts/types/address.mdx b/pages/developers/intelligent-contracts/types/address.mdx
+index 1e8ae84..8c65bad 100644
+--- a/pages/developers/intelligent-contracts/types/address.mdx
++++ b/pages/developers/intelligent-contracts/types/address.mdx
+@@ -131,13 +131,13 @@ class AddressOperations(gl.Contract):
+     @gl.public.view
+     def get_my_balance(self) -> int:
+         # Look up the balance associated with the message sender's Address
+-        return self.balances.get(gl.message.sender_address)
++        return self.balances.get(gl.message.sender_address, u256(0))
+ 
+     @gl.public.view
+     def get_balance(self, account_hex: str) -> int:
+         # Convert external input to Address so lookups match normalized keys
+         account = Address(account_hex)
+-        return self.balances.get(account)
++        return self.balances.get(account, u256(0))
+     
+     @gl.public.view
+     def get_my_address(self) -> str:
