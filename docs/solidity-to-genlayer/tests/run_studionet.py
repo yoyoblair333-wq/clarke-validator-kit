@@ -254,8 +254,17 @@ def _default(o):
     return str(o)
 
 
+def _strip(o):
+    """Drop node_config (validator model and provider settings): no check uses it."""
+    if isinstance(o, dict):
+        return {k: _strip(v) for k, v in o.items() if k != "node_config"}
+    if isinstance(o, list):
+        return [_strip(v) for v in o]
+    return o
+
+
 def jsonable(x):
-    return json.loads(json.dumps(x, default=_default))
+    return _strip(json.loads(json.dumps(x, default=_default)))
 
 
 def main():

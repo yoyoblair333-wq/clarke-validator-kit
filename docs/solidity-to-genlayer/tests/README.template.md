@@ -15,7 +15,8 @@ one prediction was wrong (pattern 20: sending value lowers the balance at once, 
 **11 of the confirmed surprises are not stated anywhere in the GenLayer docs**, against a
 pre-registered threshold of 5. The four Direct Mode negative controls failed as they must, the
 Solidity negative control did not compile, and `python3 verify.py` re-checks everything:
-**{{VERIFY}}**.
+**{{VERIFY}}** in this repository (two of the checks read git history and are skipped in a copy
+without it; `S2G_SRC` adds one more, see [Reproduce](#reproduce)).
 
 Pinned versions: runner `py-genlayer:1jb45aa8…` (the one studionet accepts, and the one the docs'
 own examples use), whose std library is byte-identical (43 of 43 files) to genvm tag `v0.2.16`

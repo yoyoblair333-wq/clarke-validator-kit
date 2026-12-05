@@ -98,3 +98,11 @@ is skipped (recorded as `skipped` in the log) to keep within budget. C12 and C27
 on studionet; they are reported as "not observed (studionet canceled every internal-message
 transaction)", their criteria fail, and they do not count for H1. The guide keeps their code and
 cites the docs and std lines for the documented behaviour, labelled as not executed here.
+
+## Data note (after judging; no check affected)
+
+The saved transaction records and read errors included each validator's `node_config` (its model
+and provider settings). No check reads them and they describe the validators rather than the
+contracts, so `tests/strip_node_config.py` removed them from `data/receipts/` and
+`data/studionet.jsonl` (41 records), and the runner now drops them when saving. The judge and
+`verify.py` give the same verdicts before and after.
