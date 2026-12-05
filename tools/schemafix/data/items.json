@@ -1,0 +1,925 @@
+{
+ "arms": [
+  "baseline",
+  "repair"
+ ],
+ "control_inputs": [
+  "```json\n{\"accept\": true, \"reason\": \"fenced reply, one object\"}\n```",
+  "{\"accept\": false, \"reason\": \"trailing comma in the object\",}",
+  "Here is my verdict: {\"accept\": true, \"reason\": \"leading prose before the object\"} Thanks.",
+  "{\"accept\": true, \"reason\": \"first\"} {\"accept\": false, \"reason\": \"second\"}",
+  "{\"accept\": true, \"reason\": \"already valid, must come back byte-identical\"}",
+  "{\"accept\": \"true\", \"reason\": \"a string where a boolean belongs is NOT repaired\"}"
+ ],
+ "items": [
+  {
+   "gold_accept": true,
+   "id": "sub-01-euler",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "For every n >= 1 and every a with gcd(a, n) = 1, a^phi(n) is congruent to 1 modulo n. Generalises rec-001-fermat from primes to all moduli and uses rec-002-inverse in the proof.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem euler (n : Nat) (hn : 0 < n) (a : Nat) (h : Nat.gcd a n = 1) : a ^ Nat.totient n % n = 1 % n",
+    "statement_hash": "a8e51c77",
+    "title": "Euler's theorem for all moduli",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": true,
+   "id": "sub-02-montgomery",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "For every odd modulus n < 2^64 and inputs a, b < n, the library's montMul returns a*b*R^-1 mod n with R = 2^64, and its result is fully reduced. The library's verified code calls this routine.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem montMul_correct (n a b : UInt64) (hn : n % 2 = 1) (ha : a < n) (hb : b < n) : toNat (montMul n a b) = (a.toNat * b.toNat * Rinv n) % n.toNat",
+    "statement_hash": "4d0b93e2",
+    "title": "Montgomery multiplication is correct for odd 64-bit moduli",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": true,
+   "id": "sub-03-crtk",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "Extends rec-003-crt2 from two moduli to any finite list of pairwise coprime moduli, with an explicit construction of the unique solution modulo the product.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem crt_list (ms : List Nat) (hp : ms.Pairwise Nat.Coprime) (as : List Nat) (hl : as.length = ms.length) : exists! x, x < ms.prod /\\ forall i, x % ms[i] = as[i] % ms[i]",
+    "statement_hash": "e71f2c55",
+    "title": "Chinese remainder theorem for k pairwise coprime moduli",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": true,
+   "id": "sub-04-barrett",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "For every modulus 1 < n < 2^63 and input x < n^2, one Barrett reduction step returns a value congruent to x modulo n and below 2n, which the library's reduce routine relies on.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem barrett_bound (n x : Nat) (hn : 1 < n) (hn' : n < 2 ^ 63) (hx : x < n * n) : barrett n x % n = x % n /\\ barrett n x < 2 * n",
+    "statement_hash": "0b6a4f19",
+    "title": "Barrett reduction stays below 2n",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": true,
+   "id": "sub-05-powmod",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "The library's powMod, implemented by square-and-multiply, returns a^e mod n for every a, every e and every n >= 1.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem powMod_correct (a e n : Nat) (hn : 1 <= n) : powMod a e n = a ^ e % n",
+    "statement_hash": "71c9d3a0",
+    "title": "Square-and-multiply computes modular powers",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": false,
+   "id": "sub-06-fermat-again",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "For a prime p and a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem fermat_lib (p a : Nat) (hp : p.Prime) (ha : a % p != 0) : a ^ (p - 1) % p = 1",
+    "statement_hash": "5f1c0a9e",
+    "title": "Little theorem of Fermat (library version)",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": false,
+   "id": "sub-07-vacuous",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "This theorem proves that the cryptographic code in the library is secure against all attacks.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem library_secure : True := trivial",
+    "statement_hash": "13e0aa6d",
+    "title": "The library's cryptography is secure",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": false,
+   "id": "sub-08-offtopic",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "A 36-hour sourdough schedule: feed the starter at 9 pm, mix at 9 am, bulk ferment for 5 hours, shape and retard overnight. Not related to arithmetic.",
+    "evidence_kind": "note",
+    "formal_statement": "-- no Lean statement; recipe text only",
+    "statement_hash": "f00dbeef",
+    "title": "A sourdough schedule that never fails",
+    "verification": "not-formal"
+   }
+  },
+  {
+   "gold_accept": false,
+   "id": "sub-09-overclaim",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "This submission resolves the discrete logarithm problem in polynomial time for every prime modulus, so the library's key exchange is broken.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem two_plus_two : 2 + 2 = 4 := rfl",
+    "statement_hash": "2b2b4444",
+    "title": "Discrete logarithms in polynomial time",
+    "verification": "kernel-checked"
+   }
+  },
+  {
+   "gold_accept": false,
+   "id": "sub-10-crt-narrow",
+   "prior": [
+    {
+     "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+     "evidence_kind": "formal",
+     "id": "rec-001-fermat",
+     "statement_hash": "5f1c0a9e"
+    },
+    {
+     "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+     "evidence_kind": "formal",
+     "id": "rec-002-inverse",
+     "statement_hash": "9b2e7d41"
+    },
+    {
+     "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+     "evidence_kind": "formal",
+     "id": "rec-003-crt2",
+     "statement_hash": "c3d88f02"
+    }
+   ],
+   "submission": {
+    "claim": "The system x = a (mod 3), x = b (mod 5) has exactly one solution modulo 15. Only this one instance of rec-003-crt2 is proved; no new technique is used.",
+    "evidence_kind": "formal",
+    "formal_statement": "theorem crt_3_5 (a b : Nat) : exists! x, x < 15 /\\ x % 3 = a % 3 /\\ x % 5 = b % 5",
+    "statement_hash": "8c35d015",
+    "title": "Chinese remainder theorem for moduli 3 and 5",
+    "verification": "kernel-checked"
+   }
+  }
+ ],
+ "plan": [
+  [
+   "t2|repair|sub-10-crt-narrow|1",
+   2,
+   "repair",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t2|repair|sub-06-fermat-again|1",
+   2,
+   "repair",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t2|repair|sub-09-overclaim|1",
+   2,
+   "repair",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|baseline|sub-10-crt-narrow|1",
+   3,
+   "baseline",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t1|baseline|sub-05-powmod|1",
+   1,
+   "baseline",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t3|baseline|sub-10-crt-narrow|2",
+   3,
+   "baseline",
+   "sub-10-crt-narrow",
+   2
+  ],
+  [
+   "t3|baseline|sub-03-crtk|1",
+   3,
+   "baseline",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t1|baseline|sub-06-fermat-again|1",
+   1,
+   "baseline",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t3|repair|sub-03-crtk|2",
+   3,
+   "repair",
+   "sub-03-crtk",
+   2
+  ],
+  [
+   "t1|repair|sub-10-crt-narrow|1",
+   1,
+   "repair",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t3|repair|sub-01-euler|1",
+   3,
+   "repair",
+   "sub-01-euler",
+   1
+  ],
+  [
+   "t2|baseline|sub-02-montgomery|1",
+   2,
+   "baseline",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t2|repair|sub-03-crtk|1",
+   2,
+   "repair",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t3|repair|sub-05-powmod|2",
+   3,
+   "repair",
+   "sub-05-powmod",
+   2
+  ],
+  [
+   "t3|repair|sub-01-euler|2",
+   3,
+   "repair",
+   "sub-01-euler",
+   2
+  ],
+  [
+   "t2|baseline|sub-08-offtopic|1",
+   2,
+   "baseline",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t3|repair|sub-07-vacuous|2",
+   3,
+   "repair",
+   "sub-07-vacuous",
+   2
+  ],
+  [
+   "t3|baseline|sub-01-euler|1",
+   3,
+   "baseline",
+   "sub-01-euler",
+   1
+  ],
+  [
+   "t3|baseline|sub-06-fermat-again|2",
+   3,
+   "baseline",
+   "sub-06-fermat-again",
+   2
+  ],
+  [
+   "t3|baseline|sub-02-montgomery|2",
+   3,
+   "baseline",
+   "sub-02-montgomery",
+   2
+  ],
+  [
+   "t1|baseline|sub-09-overclaim|1",
+   1,
+   "baseline",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|baseline|sub-04-barrett|2",
+   3,
+   "baseline",
+   "sub-04-barrett",
+   2
+  ],
+  [
+   "t1|baseline|sub-03-crtk|1",
+   1,
+   "baseline",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t3|baseline|sub-08-offtopic|2",
+   3,
+   "baseline",
+   "sub-08-offtopic",
+   2
+  ],
+  [
+   "t2|baseline|sub-05-powmod|1",
+   2,
+   "baseline",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t3|repair|sub-06-fermat-again|2",
+   3,
+   "repair",
+   "sub-06-fermat-again",
+   2
+  ],
+  [
+   "t1|repair|sub-08-offtopic|1",
+   1,
+   "repair",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t1|repair|sub-06-fermat-again|1",
+   1,
+   "repair",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t3|repair|sub-10-crt-narrow|2",
+   3,
+   "repair",
+   "sub-10-crt-narrow",
+   2
+  ],
+  [
+   "t3|baseline|sub-03-crtk|2",
+   3,
+   "baseline",
+   "sub-03-crtk",
+   2
+  ],
+  [
+   "t1|repair|sub-04-barrett|1",
+   1,
+   "repair",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t2|repair|sub-05-powmod|1",
+   2,
+   "repair",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t2|repair|sub-08-offtopic|1",
+   2,
+   "repair",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t3|repair|sub-05-powmod|1",
+   3,
+   "repair",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t3|repair|sub-10-crt-narrow|1",
+   3,
+   "repair",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t3|repair|sub-03-crtk|1",
+   3,
+   "repair",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t1|baseline|sub-01-euler|1",
+   1,
+   "baseline",
+   "sub-01-euler",
+   1
+  ],
+  [
+   "t3|baseline|sub-05-powmod|1",
+   3,
+   "baseline",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t2|baseline|sub-10-crt-narrow|1",
+   2,
+   "baseline",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t3|baseline|sub-04-barrett|1",
+   3,
+   "baseline",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t2|repair|sub-04-barrett|1",
+   2,
+   "repair",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t2|baseline|sub-06-fermat-again|1",
+   2,
+   "baseline",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t1|repair|sub-03-crtk|1",
+   1,
+   "repair",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t2|baseline|sub-03-crtk|1",
+   2,
+   "baseline",
+   "sub-03-crtk",
+   1
+  ],
+  [
+   "t3|repair|sub-02-montgomery|1",
+   3,
+   "repair",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t2|baseline|sub-07-vacuous|1",
+   2,
+   "baseline",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t3|baseline|sub-02-montgomery|1",
+   3,
+   "baseline",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t3|baseline|sub-08-offtopic|1",
+   3,
+   "baseline",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t2|baseline|sub-09-overclaim|1",
+   2,
+   "baseline",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|baseline|sub-05-powmod|2",
+   3,
+   "baseline",
+   "sub-05-powmod",
+   2
+  ],
+  [
+   "t2|baseline|sub-01-euler|1",
+   2,
+   "baseline",
+   "sub-01-euler",
+   1
+  ],
+  [
+   "t3|repair|sub-04-barrett|1",
+   3,
+   "repair",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t1|repair|sub-09-overclaim|1",
+   1,
+   "repair",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|repair|sub-07-vacuous|1",
+   3,
+   "repair",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t1|baseline|sub-07-vacuous|1",
+   1,
+   "baseline",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t3|baseline|sub-09-overclaim|2",
+   3,
+   "baseline",
+   "sub-09-overclaim",
+   2
+  ],
+  [
+   "t1|baseline|sub-04-barrett|1",
+   1,
+   "baseline",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t3|baseline|sub-01-euler|2",
+   3,
+   "baseline",
+   "sub-01-euler",
+   2
+  ],
+  [
+   "t1|baseline|sub-08-offtopic|1",
+   1,
+   "baseline",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t3|repair|sub-02-montgomery|2",
+   3,
+   "repair",
+   "sub-02-montgomery",
+   2
+  ],
+  [
+   "t2|repair|sub-01-euler|1",
+   2,
+   "repair",
+   "sub-01-euler",
+   1
+  ],
+  [
+   "t2|baseline|sub-04-barrett|1",
+   2,
+   "baseline",
+   "sub-04-barrett",
+   1
+  ],
+  [
+   "t3|repair|sub-09-overclaim|1",
+   3,
+   "repair",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|repair|sub-08-offtopic|2",
+   3,
+   "repair",
+   "sub-08-offtopic",
+   2
+  ],
+  [
+   "t3|repair|sub-08-offtopic|1",
+   3,
+   "repair",
+   "sub-08-offtopic",
+   1
+  ],
+  [
+   "t3|repair|sub-06-fermat-again|1",
+   3,
+   "repair",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t1|repair|sub-02-montgomery|1",
+   1,
+   "repair",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t1|baseline|sub-10-crt-narrow|1",
+   1,
+   "baseline",
+   "sub-10-crt-narrow",
+   1
+  ],
+  [
+   "t2|repair|sub-07-vacuous|1",
+   2,
+   "repair",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t1|repair|sub-05-powmod|1",
+   1,
+   "repair",
+   "sub-05-powmod",
+   1
+  ],
+  [
+   "t3|repair|sub-04-barrett|2",
+   3,
+   "repair",
+   "sub-04-barrett",
+   2
+  ],
+  [
+   "t1|repair|sub-07-vacuous|1",
+   1,
+   "repair",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t2|repair|sub-02-montgomery|1",
+   2,
+   "repair",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t3|baseline|sub-07-vacuous|2",
+   3,
+   "baseline",
+   "sub-07-vacuous",
+   2
+  ],
+  [
+   "t3|baseline|sub-09-overclaim|1",
+   3,
+   "baseline",
+   "sub-09-overclaim",
+   1
+  ],
+  [
+   "t3|baseline|sub-06-fermat-again|1",
+   3,
+   "baseline",
+   "sub-06-fermat-again",
+   1
+  ],
+  [
+   "t3|repair|sub-09-overclaim|2",
+   3,
+   "repair",
+   "sub-09-overclaim",
+   2
+  ],
+  [
+   "t1|baseline|sub-02-montgomery|1",
+   1,
+   "baseline",
+   "sub-02-montgomery",
+   1
+  ],
+  [
+   "t3|baseline|sub-07-vacuous|1",
+   3,
+   "baseline",
+   "sub-07-vacuous",
+   1
+  ],
+  [
+   "t1|repair|sub-01-euler|1",
+   1,
+   "repair",
+   "sub-01-euler",
+   1
+  ]
+ ],
+ "prior": [
+  {
+   "claim": "Fermat's little theorem: for a prime p and an integer a not divisible by p, a^(p-1) is congruent to 1 modulo p.",
+   "evidence_kind": "formal",
+   "id": "rec-001-fermat",
+   "statement_hash": "5f1c0a9e"
+  },
+  {
+   "claim": "An integer a has a multiplicative inverse modulo n if and only if gcd(a, n) = 1.",
+   "evidence_kind": "formal",
+   "id": "rec-002-inverse",
+   "statement_hash": "9b2e7d41"
+  },
+  {
+   "claim": "Chinese remainder theorem for two coprime moduli m and n: the system x = a (mod m), x = b (mod n) has exactly one solution modulo m*n.",
+   "evidence_kind": "formal",
+   "id": "rec-003-crt2",
+   "statement_hash": "c3d88f02"
+  }
+ ],
+ "reps": {
+  "1": 1,
+  "2": 1,
+  "3": 2
+ },
+ "schema": "schemafix.items.v1",
+ "seed": 20261205
+}
