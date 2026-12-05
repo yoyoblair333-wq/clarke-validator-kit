@@ -40,6 +40,7 @@ POLL_S = 30
 TX_GAP_S = 20
 MIN_REQ_GAP = 2.0
 DEAD = "0x000000000000000000000000000000000000dEaD"
+FOR_WRITE = ("B10", "B13")  # writes that emit messages: corrections use estimate_transaction_fees_for_write
 DONE = ("ACCEPTED", "FINALIZED", "UNDETERMINED", "CANCELED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
 _last, _lock, _real_post = [0.0], threading.Lock(), requests.post
 REQS = {}
@@ -157,7 +158,8 @@ def main():
     a = ap.parse_args()
     C = common.load_cases()
     logs = {s: os.path.join(common.ROOT, "data", f) for s, f in
-            (("blocks", "studionet.jsonl"), ("corrections", "studionet_corrections.jsonl"))}
+            (("blocks", "studionet.jsonl"), ("rerun", "studionet_rerun.jsonl"),
+             ("corrections", "studionet_corrections.jsonl"), ("probes", "studionet_probes.jsonl"))}
     out = logs[a.set]
     events = []
     for f in logs.values():
@@ -181,14 +183,23 @@ def main():
         for c in C["cases"]:
             if c["kind"] == "complete":
                 jobs.append((c["id"], common.block_text(c["id"]), c["ctor"], c["steps"], c))
-    else:
+    elif a.set == "rerun":  # amendment 2: B12/B13 again, with the fixed helper; pre-registered protocol
+        jobs.append(("HELPER2", open(os.path.join(common.ROOT, "helpers/counter_token_v2.py")).read(), [], [], None))
+        for bid in ("B12", "B13"):
+            c = next(x for x in C["cases"] if x["id"] == bid)
+            jobs.append((bid + "r", common.block_text(bid), c["ctor"], c["steps"], c))
+    elif a.set == "corrections":
         for bid in (a.only or "").split(","):
             if not bid:
                 continue
             c = next(x for x in C["cases"] if x["id"] == bid)
-            jobs.append((bid + "c", open(os.path.join(common.ROOT, "corrections", bid + ".py")).read(), c["ctor"],
-                         c["steps"], c))
-    if a.only and a.set == "blocks":
+            src = os.path.join(common.ROOT, "corrections", bid + ".py")
+            code = open(src).read() if os.path.exists(src) else common.block_text(bid)
+            jobs.append((bid + "c", code, c["ctor"], c["steps"], c))
+    elif a.set == "probes":  # amendment 2: post-hoc linter probes (fragment B20 under W2, as linted)
+        c = next(x for x in C["cases"] if x["id"] == "B20")
+        jobs.append(("P_B20w2", common.wrap(common.block_text("B20"), C["w2_prefix"]), [], c["steps"], c))
+    if a.only and a.set in ("blocks", "rerun", "probes"):
         keep = set(a.only.split(","))
         jobs = [j for j in jobs if j[0] in keep]
     if a.dry_run:
@@ -220,7 +231,7 @@ def main():
         if x == "$DEAD":
             return DEAD
         if x == "$HELPER":
-            return addrs["HELPER"]
+            return addrs["HELPER2" if a.set in ("rerun", "corrections") else "HELPER"]
         if isinstance(x, dict) and "$bytes_of" in x:
             return common.block_text(x["$bytes_of"]).encode("utf-8")
         if isinstance(x, list):
@@ -265,6 +276,9 @@ def main():
             addrs[job] = addr
         if not common.tx_ok(d):
             print(job, "deploy not ok; steps skipped", flush=True)
+            if job == "HELPER2":
+                print("helper failed; stopping before its dependents", flush=True)
+                return
             continue
         addr = addrs[job]
         failed = False
@@ -275,8 +289,15 @@ def main():
                     if "skipped" not in done.get((job, key), {}):
                         emit({"job": job, "step": key, "event": "skipped", "why": "earlier step failed"})
                     continue
-                r = send(job, key, lambda s=s, addr=addr: client.write_contract(
-                    address=addr, function_name=s["method"], args=sub(s["args"]), fees=fees))
+                wf = fees
+                if a.set == "corrections" and job[:-1] in FOR_WRITE:  # amendment 2: per-write estimate
+                    wf = retry(lambda s=s, addr=addr: client.estimate_transaction_fees_for_write(
+                        address=addr, function_name=s["method"], args=sub(s["args"])))
+                    emit({"job": job, "step": key, "event": "fee_estimate_for_write",
+                          "message_allocations": len(wf.get("messageAllocations") or wf.get("message_allocations") or []),
+                          "totalMessageFees": str((wf.get("distribution") or {}).get("totalMessageFees"))})
+                r = send(job, key, lambda s=s, addr=addr, wf=wf: client.write_contract(
+                    address=addr, function_name=s["method"], args=sub(s["args"]), fees=wf))
                 if r is None:
                     return
                 ok = common.tx_ok(r)
@@ -295,13 +316,19 @@ def main():
                 emit({"job": job, "step": key, "event": "read", "method": s["method"], "sender": me, **rec})
                 print(job, key, s["method"], rec.get("value", rec.get("error"))if len(str(rec)) < 300 else "...",
                       rec["pass"], flush=True)
-        if case and case.get("after_helper") and "read" not in done.get((job, "after_helper"), {}) and not failed:
+        hjob = "HELPER2" if a.set in ("rerun", "corrections") else "HELPER"
+        hrec = [e for e in events + mine if e.get("job") == hjob and e.get("event") == "receipt"] + \
+            [v.get("receipt") for (jj, st), v in done.items() if jj == hjob and st == "deploy" and v.get("receipt")]
+        helper_ok = any(common.tx_ok(r) for r in hrec if r)
+        if case and case.get("after_helper") and not helper_ok:
+            print(job, "helper deploy failed; after_helper read not attempted", flush=True)
+        if case and case.get("after_helper") and helper_ok and "read" not in done.get((job, "after_helper"), {}) and not failed:
             ah = case["after_helper"]
             rec = None
             for k in range(8):
                 time.sleep(60)
                 try:
-                    v = retry(lambda: client.read_contract(address=addrs["HELPER"], function_name=ah["method"], args=[]))
+                    v = retry(lambda: client.read_contract(address=sub("$HELPER"), function_name=ah["method"], args=[]))
                     rec = {"ok": True, "value": common.norm(v)}
                 except Exception as e:  # noqa: BLE001
                     rec = {"ok": False, "error": str(e)[:600]}
