@@ -1,0 +1,25 @@
+ok   R01 eth_chainId: match
+ok   R02 eth_getBalance: match
+ok   R03 net_version: match
+ok   R04 eth_blockNumber: match
+ok   R05 eth_gasPrice: match
+ok   R06 eth_estimateGas: LOW  /body/result value_differs
+ok   R07 eth_getTransactionCount: match
+ok   R08 eth_getBlockByNumber: MEDIUM  /body/result/baseFeePerGas type_differs
+ok   R09 sim_getFeeConfig: MEDIUM  /body/result/capabilities missing_in_glsim
+ok   R10 glc_noSuchMethod: match
+FAIL R11 raw: HIGH  /outcome value_differs
+FAIL R12 raw: HIGH  /outcome value_differs
+ok   R13 raw: match
+FAIL R14 raw: HIGH  /outcome value_differs
+FAIL R15 eth_getTransactionByHash: HIGH  /outcome value_differs
+FAIL R16 eth_getTransactionReceipt: HIGH  /body/result missing_in_studionet
+FAIL R17 gen_getTransactionStatus: HIGH  /body/error/code value_differs
+FAIL R18 gen_getContractSchema: HIGH  /body/error/code value_differs
+FAIL R22 gen_getContractCode: HIGH  /body/error/code value_differs
+FAIL R23 gen_getTransactionLifecycle: HIGH  /body/error/code value_differs
+FAIL R24 gen_estimateLatestAppealCharge: HIGH  /body/error/code value_differs
+FAIL R25 sim_getTransactionsForAddress: HIGH  /outcome value_differs
+FAIL R26 sim_getConsensusContract: HIGH  /outcome value_differs
+FAIL R28 sim_cancelTransaction: HIGH  /body/error/code value_differs
+11/24 within tolerance

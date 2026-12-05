@@ -1,0 +1,31 @@
+diff --git a/glsim/engine.py b/glsim/engine.py
+index cf389f4..65c8525 100644
+--- a/glsim/engine.py
++++ b/glsim/engine.py
+@@ -483,7 +483,8 @@ class SimEngine:
+         Returns (result, result_encoded_bytes).
+         """
+         cd = decode_calldata_bytes(calldata_bytes)
+-        method = cd.get("method")
++        # genlayer-py >= 0.19 and genlayer-js 2.x put the method name under the empty key
++        method = cd.get("", cd.get("method"))
+         args = cd.get("args", [])
+         kwargs = cd.get("kwargs", {})
+ 
+@@ -544,11 +545,12 @@ class SimEngine:
+         # Load the class without deploying
+         from gltest.direct.loader import load_contract_class
+ 
++        # Load with the engine's own (already active) VM. A throwaway VMContext's
++        # deactivate() removes the GenLayer SDK from sys.path, after which every
++        # deploy of a cached class silently skips storage setup.
+         self._reset_contract_registry()
+-        vm = VMContext()
+-        with vm.activate():
+-            cls = load_contract_class(path, vm, sdk_version=None)
+-        self._class_cache[path_key] = cls
++        cls = load_contract_class(path, self.vm, sdk_version=None)
++        # Not added to _class_cache: deploy() must build its own class.
+         self._code_hash_cache[code_hash] = cls
+         return self._extract_sdk_schema(cls)
+ 
