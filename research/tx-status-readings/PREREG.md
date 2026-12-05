@@ -95,3 +95,11 @@ Up to 2 retries in total. Each transaction is polled with `gen_getTransactionSta
 ## 8. Shared-enum proposal (deliverable, not a prediction)
 
 One JSON file (`proposal/status_enum.json`, validated by `proposal/genlayer_status.schema.json`) lists the 14 protocol statuses with ordinal, protocol name, SCREAMING_SNAKE name, lifecycle state/outcome, decided flag, appealable flag, Studio aliases (`ACTIVATED`) and retired names (`READY_TO_FINALIZE`, ordinal 11 in genlayer-js ≤ 1.2.0). A stdlib generator writes Python and TypeScript constants; tests check the generated files against the JSON, against every protocol table in `data/crosswalk.json`, and that the planted swap of NC2 is rejected.
+
+## Amendment 1 (5 Dec 2026, after the offline decoder runs, before any studionet transaction)
+
+Procedure only; no prediction, rule or control changes.
+
+- **Budget.** A request-by-request count of the section 5 plan came to about 420 JSON-RPC requests, so the cap is raised from 400 to **450**. A local counting forwarder enforces it and logs every request (`data/live/rpc_log.jsonl`). The transaction cap (12) is unchanged.
+- **Polling form.** Transactions are polled with the object form `gen_getTransactionStatus({txId})`, which returns the name and the code in one request. The positional form is recorded at the first poll of each transaction and at every decided, `FINALIZED` and `CANCELED` status. Studionet's finality window was read once before the run: `sim_getFinalityWindowTime` = 30 s. Poll cadence: 8 s for the first minute of a status, then 20 s; 6 s while decided; 2 s for T6 until its appeal is sent.
+- **Live SDK reads** are taken at 8 points (T1 `ACCEPTED` and `FINALIZED`, T2 `UNDETERMINED`, T3 `LEADER_TIMEOUT` and `FINALIZED`, T4 `CANCELED`, T5 `VALIDATORS_TIMEOUT` and `FINALIZED`) instead of at every decided and final status. Every recorded record, including all the others, is still read by all four SDKs through the replay server, and NC4 (replay = live) is checked at these 8 points.
