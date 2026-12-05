@@ -1,0 +1,37 @@
+# Example GitHub Actions workflow for genlayerlabs/genlayer-networks (not active in this repository).
+# On every pull request that touches a deployment folder it:
+#   1. diffs each changed deployment against the base branch and fails on breaking changes
+#      to an already published deployment (removed or re-pointed keys, removed or changed entries);
+#   2. writes a Markdown changelog of the new deployment against the previous one;
+#   3. checks the SDK presets, docs and manifests against the books and fails on DRIFT.
+name: network-book check
+on:
+  pull_request:
+    paths: ["*/testnet_deployments.json", "*/abi/**", "*/README.md", "index.json"]
+jobs:
+  glnetdiff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: head }
+      - uses: actions/checkout@v4
+        with: { path: base, ref: "${{ github.base_ref }}" }
+      - uses: actions/checkout@v4
+        with: { repository: yoyoblair333-wq/clarke-validator-kit, path: kit }
+      - name: Existing deployments must not break
+        run: |
+          cd kit/tools/glnetdiff
+          for d in $(cd ../../../base && ls -d */ | tr -d /); do
+            [ -f "../../../head/$d/testnet_deployments.json" ] || continue
+            python3 -m glnetdiff dirs ../../../base ../../../head --a "$d" --b "$d" \
+              --fail-on book.key_removed,book.key_repointed,entry.removed,entry.signature_changed,function.mutability_changed,function.outputs_changed,event.indexing_changed
+          done
+      - name: Changelog and cross-source drift (SDK presets, docs, manifests)
+        run: |
+          cd kit/tools/glnetdiff
+          ./fetch_sources.sh sources            # pinned SDK/docs commits; bump sources.lock.json to follow their main branches
+          rm -rf sources/genlayer-networks && cp -r ../../../head sources/genlayer-networks
+          python3 -m glnetdiff run --sources sources --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: network-book-changelog, path: kit/tools/glnetdiff/out }

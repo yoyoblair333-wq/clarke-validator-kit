@@ -1,0 +1,28 @@
+{
+  "note": "Written by hand from the planted list in tests/make_fixtures.py before the fixture was first analysed. Changes: [code, category, subject]. Findings: [code, level, title].",
+  "changes": [
+    ["E1", "entry.added", "FeeManager function:newFee(uint256)"],
+    ["E1", "entry.added", "FeeManager event:FeeSet(uint256)"],
+    ["E1", "entry.added", "FeeManager error:FeeTooHigh()"],
+    ["E2", "entry.removed", "Appeals function:oldAppeal()"],
+    ["E2", "entry.removed", "Appeals event:OldEvent(address)"],
+    ["E2", "entry.removed", "Appeals error:OldError()"],
+    ["E3", "entry.signature_changed", "RoundsStorage.getRound"],
+    ["E3", "entry.signature_changed", "RoundsStorage.RoundSet"],
+    ["E4", "function.mutability_changed", "ConsensusData function:getTx(bytes32)"],
+    ["E5", "function.outputs_changed", "ConsensusData function:count()"],
+    ["E6", "event.indexing_changed", "ConsensusData event:TxAdded(bytes32)"],
+    ["X1", "artifact.added", "NewThing"],
+    ["X2", "artifact.removed", "OldThing"],
+    ["B1", "book.key_added", "NewThing"],
+    ["B2", "book.key_removed", "OldThing"],
+    ["B3", "book.key_repointed", "ConsensusData"],
+    ["B3", "book.key_repointed", "Staking"],
+    ["P1", "param.changed", "Epoch length"]
+  ],
+  "findings": [
+    ["C2", "DRIFT", "genlayer-js@v2:testnetClarke feeManager: ABI entry function:ghost() is not in the deployed FeeManager ABI (clarke)"],
+    ["C1", "DRIFT", "genlayer-py:testnet_clarke appeals address differs from the clarke book key Appeals"]
+  ],
+  "ignored_categories": ["book.key_unchanged"]
+}
