@@ -144,4 +144,17 @@ claim); arms below 5 are reported as incomplete.
 
 ## Amendments
 
-(none yet)
+### Amendment 1 (5 Dec 2026, 11:52 UTC; after the pilot and 1 scored A0 parent, before any other scored parent)
+
+- **What happened.** For the first A1 parent the targeted fee estimate
+  (`estimate_transaction_fees_for_write`) returned "execution failed"; the runner fell back to the
+  static estimate, which carries no message budget (`totalMessageFees` 0). That parent
+  (`0x79bfcd0b6d…`, listed in `data/runs.json`) stopped in REVEALING with no decision for more than
+  10 minutes and, because Studio runs one contract's transactions in order, blocks the first
+  Emitter's queue.
+- **Changes.** (1) Every later parent reuses ONE fee object: the pilot's targeted estimate, which
+  carries message allocations for the three messages; there is no static fallback. (2) A second
+  Emitter (`emitter_b`, the same `contracts/emitter.py`) is deployed and all later parents use it;
+  the Sink is unchanged. (3) Deliveries are keyed by (emitter address, seq) in the analysis. (4)
+  The stuck parent is non-qualifying and reported; the A0 parent already scored on the first
+  Emitter stays scored. Arms, predictions, qualification rules and N are unchanged.
