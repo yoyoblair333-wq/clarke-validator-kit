@@ -1,0 +1,75 @@
+set,id,category,line,mutated,killed,killed_only_by_crash,killed_by
+graded,M01,BRANCH,80,IF ~(GoodBasin) THEN PreservationSpread ELSE -PreservationSpread,True,False,green+weak_response
+graded,M02,OBO,88,/\ epoch = 1,True,False,green
+graded,M03,REL,95,/\ epoch <= MaxEpochs,False,False,
+graded,M04,REL,96,/\ slot <= EpochLength,False,False,
+graded,M05,GUARD,96,/\ TRUE,False,False,
+graded,M06,BRANCH,99,"preservationTasks + IF ~(kind = ""preservation"") THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+graded,M07,BRANCH,101,"correctionTasks + IF ~(kind = ""correction"") THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+graded,M08,GUARD,117,/\ TRUE,True,False,green+weak_response
+graded,M09,SIGN,123,epochAdvantage + TaskSpread(kind) + CostSavingPerTask,True,False,no_effective_diagnostics+no_vindication
+graded,M10,SIGN,123,epochAdvantage - TaskSpread(kind) - CostSavingPerTask,True,False,green+weak_response
+graded,M11,SIGN,140,"competent..Min(Population, competent - TurnoverBound)",False,False,
+graded,M12,OBO,143,IF competent = 1,False,False,
+graded,M13,SIGN,147,"Max(0, competent + TurnoverBound)..(competent - 1)",True,False,no_effective_diagnostics+no_vindication
+graded,M14,GUARD,152,/\ TRUE,False,False,
+graded,M15,REL,154,/\ IF EpochNet >= 0,False,False,
+graded,M16,REL,156,ELSE IF EpochNet <= 0,False,False,
+graded,M17,OBO,161,/\ preservationTasks' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+graded,M18,OBO,163,/\ zeroSpreadTasks' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+graded,M19,FAIR,171,/\ TRUE,True,False,green
+graded,M20,FAIR,172,/\ TRUE,True,False,green
+graded,M00,IDENTITY,215,,False,False,
+census,C001,SIGN,80,IF GoodBasin THEN PreservationSpread ELSE PreservationSpread,True,False,bad_bootstrap
+census,C002,BRANCH,80,IF ~(GoodBasin) THEN PreservationSpread ELSE -PreservationSpread,True,False,green+weak_response
+census,C003,OBO,87,/\ slot = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C004,OBO,88,/\ epoch = 1,True,False,green
+census,C005,OBO,89,/\ preservationTasks = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C006,OBO,90,/\ correctionTasks = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C007,OBO,91,/\ zeroSpreadTasks = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C008,OBO,92,/\ epochAdvantage = 1,False,False,
+census,C009,REL,95,/\ epoch <= MaxEpochs,False,False,
+census,C010,GUARD,95,/\ TRUE,False,False,
+census,C011,REL,96,/\ slot <= EpochLength,False,False,
+census,C012,GUARD,96,/\ TRUE,False,False,
+census,C013,OBO,99,"preservationTasks + IF kind = ""preservation"" THEN 0 ELSE 0",True,False,green+no_effective_diagnostics+weak_response
+census,C014,SIGN,99,"preservationTasks - IF kind = ""preservation"" THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+weak_response
+census,C015,BRANCH,99,"preservationTasks + IF ~(kind = ""preservation"") THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C016,OBO,101,"correctionTasks + IF kind = ""correction"" THEN 0 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response
+census,C017,SIGN,101,"correctionTasks - IF kind = ""correction"" THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response
+census,C018,BRANCH,101,"correctionTasks + IF ~(kind = ""correction"") THEN 1 ELSE 0",True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C019,OBO,108,THEN 0,True,False,green+no_effective_diagnostics+weak_response
+census,C020,OBO,110,nextSlot == slot + 2,True,False,green+no_effective_diagnostics+no_vindication+weak_response
+census,C021,OBO,110,nextSlot == slot + 0,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C022,SIGN,112,"Max(0, MinPreservationTasks + nextPreservation)",True,False,green
+census,C023,SIGN,114,"Max(0, MinCorrectionTasks + nextCorrection)",True,False,green+no_vindication
+census,C024,SIGN,115,remainingSlots == EpochLength + nextSlot,True,False,green+weak_response
+census,C025,REL,117,/\ preservationDeficit + correctionDeficit < remainingSlots,True,False,green+no_effective_diagnostics+no_vindication
+census,C026,SIGN,117,/\ preservationDeficit - correctionDeficit <= remainingSlots,True,False,green+weak_response
+census,C027,GUARD,117,/\ TRUE,True,False,green+weak_response
+census,C028,SIGN,123,epochAdvantage + TaskSpread(kind) + CostSavingPerTask,True,False,no_effective_diagnostics+no_vindication
+census,C029,SIGN,123,epochAdvantage - TaskSpread(kind) - CostSavingPerTask,True,False,green+weak_response
+census,C030,SIGN,128,EpochNet == epochAdvantage + CapabilityCostPerEpoch,True,False,no_effective_diagnostics+no_vindication
+census,C031,OBO,135,(competent + 2)..Min(,True,False,green
+census,C032,OBO,135,(competent + 0)..Min(,True,False,green
+census,C033,SIGN,137,competent - TurnoverBound,True,False,green
+census,C034,SIGN,140,"competent..Min(Population, competent - TurnoverBound)",False,False,
+census,C035,OBO,143,IF competent = 1,False,False,
+census,C036,OBO,144,THEN competent' = 1,False,False,
+census,C037,OBO,147,"Max(0, competent - TurnoverBound)..(competent - 0)",False,False,
+census,C038,SIGN,147,"Max(0, competent + TurnoverBound)..(competent - 1)",True,False,no_effective_diagnostics+no_vindication
+census,C039,SIGN,149,"Max(0, competent + TurnoverBound)..competent",False,False,
+census,C040,REL,152,/\ epoch <= MaxEpochs,False,False,
+census,C041,GUARD,152,/\ TRUE,False,False,
+census,C042,GUARD,153,/\ TRUE,True,False,green+weak_response
+census,C043,REL,154,/\ IF EpochNet >= 0,False,False,
+census,C044,REL,156,ELSE IF EpochNet <= 0,False,False,
+census,C045,OBO,159,/\ slot' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C046,OBO,160,/\ epoch' = epoch + 2,True,False,green+bad_bootstrap
+census,C047,OBO,160,/\ epoch' = epoch + 0,False,False,
+census,C048,OBO,161,/\ preservationTasks' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C049,OBO,162,/\ correctionTasks' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C050,OBO,163,/\ zeroSpreadTasks' = 1,True,False,green+no_effective_diagnostics+no_vindication+weak_response+bad_bootstrap
+census,C051,OBO,164,/\ epochAdvantage' = 1,False,False,
+census,C052,FAIR,171,/\ TRUE,True,False,green
+census,C053,FAIR,172,/\ TRUE,True,False,green
