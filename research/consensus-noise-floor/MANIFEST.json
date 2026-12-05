@@ -1,0 +1,152 @@
+{
+ "files": {
+  "data/atlas_same_model.csv": {
+   "inputs": {
+    "../receipts-atlas/data/atlas_seats.csv.gz": "dc61908fe0874b256831abde279a5ec56b90427ac9c43c64a3a0a9224025a1fb"
+   },
+   "producer": "nf/analyze.py",
+   "producer_sha256": "63fa6387b493591ff1b72edf7822c5e10101269e1f3a007358fec84f26410f42",
+   "sha256": "0ee29d1b9833a727608cb06b684f0668f4ae1862d46f0d4c322dceba0307e40d"
+  },
+  "data/atlas_same_model.csv.source.json": {
+   "inputs": {
+    "../receipts-atlas/data/atlas_seats.csv.gz": "dc61908fe0874b256831abde279a5ec56b90427ac9c43c64a3a0a9224025a1fb"
+   },
+   "producer": "nf/analyze.py",
+   "producer_sha256": "63fa6387b493591ff1b72edf7822c5e10101269e1f3a007358fec84f26410f42",
+   "sha256": "1134939a544b4fcf5a16920b880ee4d93b2d32013e2a3a6ef76e15ed40f7778f"
+  },
+  "data/crosscheck.json": {
+   "inputs": {
+    "data/atlas_same_model.csv": "0ee29d1b9833a727608cb06b684f0668f4ae1862d46f0d4c322dceba0307e40d",
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "data/summary.json": "2fa8f60af0fc20ee378e9ee07dfb2b1ea3ef4dd09430b4a79f391d6f1a7cf84c"
+   },
+   "producer": "verify.py",
+   "producer_sha256": "adc27115f4ff9b98b16b54cc4c281e1fc563ed70921c49d8fce6e08c93642fdc",
+   "sha256": "d250908c62c3293677f741e52f67cac49a3619cf1c77e55ea723d3154f4cc76c"
+  },
+  "data/deviations.json": {
+   "inputs": {
+    "contracts/noise_floor.py": "77aba30844356391a2d540a17fa7089ec436c821997df91c93cc130495700a43",
+    "contracts/noise_floor_v1.py": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033"
+   },
+   "producer": "written by hand before the main run (see README, Deviations)",
+   "producer_sha256": null,
+   "sha256": "67533fd5485f76aedd31216662239aaa5e5f76670730eb4aef27da893ef53ea8"
+  },
+  "data/genvm_lint.txt": {
+   "inputs": {
+    "contracts/noise_floor.py": "77aba30844356391a2d540a17fa7089ec436c821997df91c93cc130495700a43",
+    "contracts/noise_floor_v1.py": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033"
+   },
+   "producer": "genvm-lint check contracts/*.py",
+   "producer_sha256": null,
+   "sha256": "daef0c59f20664a7c8021edec265f7835079553f663be941d653c9a9b6840561"
+  },
+  "data/leak_scan.json": {
+   "inputs": {},
+   "producer": "nf/leakscan.py",
+   "producer_sha256": "11cac39f70b8a4e0c6f287646b019d217fb20199d479204fbcf2e8c2daaf3be2",
+   "sha256": "d61b37b5fcf40724566091126aca4f3d758490df273162b56fd8e82ea8d88007"
+  },
+  "data/live/SHA256SUMS": {
+   "inputs": {
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169"
+   },
+   "producer": "sha256sum (after the live run)",
+   "producer_sha256": null,
+   "sha256": "2599d6b208be017ec8970d2b9e42e18d729c7c9d6283438e139f740db870d663"
+  },
+  "data/live/run.json": {
+   "inputs": {
+    "contracts/noise_floor.py": "77aba30844356391a2d540a17fa7089ec436c821997df91c93cc130495700a43",
+    "contracts/noise_floor_v1.py": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/live.py": "21689f07b78dd167945aa17ed251e6fbb493f87e19a51dc189795ebf0f6d5894",
+    "nf/prompts.py": "ee849e60cdb346fbd0e4792eb9ffdb79388742f0d8bb1459c7ab1055ff2f3054"
+   },
+   "producer": "nf/live.py",
+   "producer_sha256": "21689f07b78dd167945aa17ed251e6fbb493f87e19a51dc189795ebf0f6d5894",
+   "sha256": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37"
+  },
+  "data/live/transactions.jsonl.gz": {
+   "inputs": {
+    "contracts/noise_floor.py": "77aba30844356391a2d540a17fa7089ec436c821997df91c93cc130495700a43",
+    "contracts/noise_floor_v1.py": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/live.py": "21689f07b78dd167945aa17ed251e6fbb493f87e19a51dc189795ebf0f6d5894",
+    "nf/prompts.py": "ee849e60cdb346fbd0e4792eb9ffdb79388742f0d8bb1459c7ab1055ff2f3054"
+   },
+   "producer": "nf/live.py",
+   "producer_sha256": "21689f07b78dd167945aa17ed251e6fbb493f87e19a51dc189795ebf0f6d5894",
+   "sha256": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169"
+  },
+  "data/per_model.csv": {
+   "inputs": {
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169",
+    "data/precheck.json": "e4472eb3f668ee86f03a71b2f70c6ab32d3182721be649f4ecfa3fc707f27bc7",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/prompts.py": "ee849e60cdb346fbd0e4792eb9ffdb79388742f0d8bb1459c7ab1055ff2f3054",
+    "nf/seats.py": "ba9cee2a0887dd8b622e57c51249e80843ef321b8ba3efb17757698266ff6ccd",
+    "nf/stats.py": "b7cba661433de409e6306e825be71a40a2533ec43b917af242666bd2997d808d"
+   },
+   "producer": "nf/analyze.py",
+   "producer_sha256": "63fa6387b493591ff1b72edf7822c5e10101269e1f3a007358fec84f26410f42",
+   "sha256": "5d672ff135e6e1973e4a1d9adfe19b8f8954aca817247017246d0a282e28c7d3"
+  },
+  "data/precheck.json": {
+   "inputs": {
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/seats.py": "ba9cee2a0887dd8b622e57c51249e80843ef321b8ba3efb17757698266ff6ccd"
+   },
+   "producer": "nf/precheck.py",
+   "producer_sha256": "c47c4e7c3b823cc0293bda258935810eda2f5bdcd7ef09a15f5dc46374e47d5b",
+   "sha256": "e4472eb3f668ee86f03a71b2f70c6ab32d3182721be649f4ecfa3fc707f27bc7"
+  },
+  "data/prereg.json": {
+   "inputs": {
+    "contracts/noise_floor_v1.py": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033"
+   },
+   "producer": "nf/prereg.py",
+   "producer_sha256": "476ddc1d496a6ce617f026836fa374a7a0f416f9961709ef1f1cb8f34fcde1b1",
+   "sha256": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412"
+  },
+  "data/seats.csv": {
+   "inputs": {
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169",
+    "data/precheck.json": "e4472eb3f668ee86f03a71b2f70c6ab32d3182721be649f4ecfa3fc707f27bc7",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/prompts.py": "ee849e60cdb346fbd0e4792eb9ffdb79388742f0d8bb1459c7ab1055ff2f3054",
+    "nf/seats.py": "ba9cee2a0887dd8b622e57c51249e80843ef321b8ba3efb17757698266ff6ccd",
+    "nf/stats.py": "b7cba661433de409e6306e825be71a40a2533ec43b917af242666bd2997d808d"
+   },
+   "producer": "nf/analyze.py",
+   "producer_sha256": "63fa6387b493591ff1b72edf7822c5e10101269e1f3a007358fec84f26410f42",
+   "sha256": "17993c2426ec61a26a474c110a22be1713be461daccaac07ab9d7de33db846f9"
+  },
+  "data/summary.json": {
+   "inputs": {
+    "data/atlas_same_model.csv": "0ee29d1b9833a727608cb06b684f0668f4ae1862d46f0d4c322dceba0307e40d",
+    "data/live/run.json": "0d96c7be6860deb93bbe52a59b86137ab0957d998e10e23f6c2ad619ae4f4d37",
+    "data/live/transactions.jsonl.gz": "cf80f42c1c373dfedbee89310ef347276822762962ea5c0135fb70b850fb5169",
+    "data/precheck.json": "e4472eb3f668ee86f03a71b2f70c6ab32d3182721be649f4ecfa3fc707f27bc7",
+    "data/prereg.json": "f6974f56b8e1d6115126f55d0869b31da7c3e2adb26bebf97ea76e6f43586412",
+    "nf/prompts.py": "ee849e60cdb346fbd0e4792eb9ffdb79388742f0d8bb1459c7ab1055ff2f3054",
+    "nf/seats.py": "ba9cee2a0887dd8b622e57c51249e80843ef321b8ba3efb17757698266ff6ccd",
+    "nf/stats.py": "b7cba661433de409e6306e825be71a40a2533ec43b917af242666bd2997d808d"
+   },
+   "producer": "nf/analyze.py",
+   "producer_sha256": "63fa6387b493591ff1b72edf7822c5e10101269e1f3a007358fec84f26410f42",
+   "sha256": "2fa8f60af0fc20ee378e9ee07dfb2b1ea3ef4dd09430b4a79f391d6f1a7cf84c"
+  }
+ },
+ "schema": "consensus-noise-floor.manifest.v1"
+}

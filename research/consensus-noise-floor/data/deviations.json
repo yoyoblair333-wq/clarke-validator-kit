@@ -1,0 +1,16 @@
+{
+ "schema": "consensus-noise-floor.deviations.v1",
+ "deviations": [
+  {
+   "id": "D1",
+   "logged_at_utc": "2026-12-04T23:33:30Z",
+   "when": "after the 3 pre-check transactions, before any main-run transaction",
+   "what": "The main run uses contract v2 (contracts/noise_floor.py) instead of v1 (contracts/noise_floor_v1.py). v2 asks the same six prompts (tested) but prints, per seat, the SHA-256 and length of the full raw output plus its first 2000 characters, instead of the whole text.",
+   "why": "The pre-check showed that Studio keeps only the first 5000 characters of a seat's stdout: one v1 seat whose answer included long hidden reasoning was cut off, so its full output could not be compared. With v2 every pair of outputs can be compared exactly by hash.",
+   "effect_on_claims": "None. Claims, thresholds and definitions in data/prereg.json are unchanged; 'byte-identical' is decided by SHA-256 of the full output for v2 seats. The pre-check transactions (v1) stay in the main sample as pre-registered; a v1 pair that is cut off and equal on its common prefix is 'undetermined' and excluded, and the count is reported.",
+   "cost": "one extra deployment transaction (planned total 75 of 80)",
+   "v1_sha256": "1841866b3b0309c3334fc9f5eef4724da3b583abea769ff3c7db716a9f338033",
+   "v2_sha256": "77aba30844356391a2d540a17fa7089ec436c821997df91c93cc130495700a43"
+  }
+ ]
+}
