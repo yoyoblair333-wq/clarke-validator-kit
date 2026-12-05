@@ -2,8 +2,9 @@
 
 
 def run(ctx):
+    chain = ctx["chain"]
     import copy
 
-    chain = copy.copy(ctx["chain"])
-    chain.my_label = "studio"
-    return {"label": chain.my_label}
+    tagged = copy.copy(chain)
+    tagged.my_label = "studio"
+    return {"label": tagged.my_label}

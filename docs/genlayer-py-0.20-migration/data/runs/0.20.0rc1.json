@@ -1,0 +1,215 @@
+{
+ "label": "0.20.0rc1",
+ "live": {
+  "fund": {
+   "ok": true,
+   "at": "2026-12-05T09:58:40Z"
+  },
+  "deploy": {
+   "tx": "0xb29178fc9e74b6280d8ba618eb9ee9eee4fd57941b3c49fa93581c039b590fb8",
+   "sent_at": "2026-12-05T09:58:42Z",
+   "receipt": {
+    "status": "ACCEPTED",
+    "result_name": "MAJORITY_AGREE",
+    "exec": "FINISHED_WITH_RETURN",
+    "to": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57",
+    "contract_address": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57",
+    "waited_s": 6
+   },
+   "address": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57"
+  },
+  "read_note": {
+   "ok": true,
+   "type": "str",
+   "value": "genlayer-py 0.20.0rc1",
+   "at": "2026-12-05T09:58:49Z"
+  },
+  "write_bytearray": {
+   "tx": "0x0586c585466fad830541200dbde36d168e39923590571aa3683ef9b714a3b0d4",
+   "sent_at": "2026-12-05T09:58:51Z",
+   "receipt": {
+    "status": "ACCEPTED",
+    "result_name": "MAJORITY_AGREE",
+    "exec": "FINISHED_WITH_RETURN",
+    "to": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57",
+    "contract_address": null,
+    "waited_s": 6
+   }
+  },
+  "read_after_bytearray_write": {
+   "ok": true,
+   "type": "bytes",
+   "value": "0001ff",
+   "at": "2026-12-05T10:01:41Z"
+  },
+  "write_bytes": {
+   "tx": "0xbedd8238ef3e1fa755f20ffb766f4a9fb3019284ea4f234baff06fe55d8166ef",
+   "sent_at": "2026-12-05T09:58:59Z",
+   "receipt": {
+    "status": "ACCEPTED",
+    "result_name": "MAJORITY_AGREE",
+    "exec": "FINISHED_WITH_RETURN",
+    "to": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57",
+    "contract_address": null,
+    "waited_s": 6
+   }
+  },
+  "read_after_bytes_write": {
+   "ok": true,
+   "type": "bytes",
+   "value": "0001ff",
+   "at": "2026-12-05T10:01:41Z"
+  }
+ },
+ "snippets": {
+  "b01_asimov_after": {
+   "at": "2026-12-05T10:01:41Z",
+   "outcome": "pass",
+   "value": {
+    "bradbury": "Genlayer Bradbury Testnet",
+    "clarke": "Genlayer Clarke Testnet",
+    "clarke_consensus_main": "0xa44222E0beDaB12329557499ae6E555b1c9D02ee"
+   }
+  },
+  "b01_asimov_before": {
+   "at": "2026-12-05T10:01:41Z",
+   "outcome": "ImportError",
+   "message": "cannot import name 'testnet_asimov' from 'genlayer_py.chains' (/tmp/glmig/v20/lib/python3.13/site-packages/genlayer_py/chains/__init__.py)",
+   "where": "b01_asimov_before.py:5"
+  },
+  "b02_positional_only_after": {
+   "at": "2026-12-05T10:01:41Z",
+   "outcome": "pass",
+   "value": {
+    "hex": "0e016e09",
+    "text": "{\"n\":1}"
+   }
+  },
+  "b02_positional_only_before": {
+   "at": "2026-12-05T10:01:41Z",
+   "outcome": "TypeError",
+   "message": "encode() got some positional-only arguments passed as keyword arguments: 'x'",
+   "where": "b02_positional_only_before.py:7"
+  },
+  "b03_decode_bytes_after": {
+   "at": "2026-12-05T10:01:41Z",
+   "outcome": "pass",
+   "value": {
+    "type": "bytes",
+    "hex": "0001ff"
+   }
+  },
+  "b03_decode_bytes_before": {
+   "at": "2026-12-05T10:01:42Z",
+   "outcome": "AttributeError",
+   "message": "'bytes' object has no attribute 'tobytes'",
+   "where": "b03_decode_bytes_before.py:7"
+  },
+  "b04_bytearray_args_after": {
+   "at": "2026-12-05T10:01:42Z",
+   "outcome": "pass",
+   "value": {
+    "bytes(buf)": "bytes",
+    "list(buf)": "list"
+   }
+  },
+  "b04_bytearray_args_before": {
+   "at": "2026-12-05T10:01:43Z",
+   "outcome": "AssertionError",
+   "message": "contract received bytes",
+   "where": "b04_bytearray_args_before.py:7"
+  },
+  "b05_contract_method_after": {
+   "at": "2026-12-05T10:01:44Z",
+   "outcome": "pass",
+   "value": {
+    "is_method": true,
+    "readonly": true,
+    "ret": "bytes"
+   }
+  },
+  "b05_contract_method_before": {
+   "at": "2026-12-05T10:01:44Z",
+   "outcome": "TypeError",
+   "message": "TypedDict does not support instance and class checks",
+   "where": "typing.py:3261"
+  },
+  "b06_error_classes_after": {
+   "at": "2026-12-05T10:01:45Z",
+   "outcome": "pass",
+   "value": {
+    "caught": "EncodingError"
+   }
+  },
+  "b06_error_classes_before": {
+   "at": "2026-12-05T10:01:45Z",
+   "outcome": "AssertionError",
+   "message": "not calldata encodable 1.5: float",
+   "where": "b06_error_classes_before.py:13"
+  },
+  "b07_missing_account_after": {
+   "at": "2026-12-05T10:01:45Z",
+   "outcome": "pass",
+   "value": {
+    "caught": "GenLayerError"
+   }
+  },
+  "b07_missing_account_before": {
+   "at": "2026-12-05T10:01:45Z",
+   "outcome": "GenLayerError",
+   "message": "No account set. Configure the client with an account or pass an account to this function.",
+   "where": "actions.py:161"
+  },
+  "b08_rpc_no_result_after": {
+   "at": "2026-12-05T10:01:46Z",
+   "outcome": "pass",
+   "value": {
+    "caught": "GenLayerError"
+   }
+  },
+  "b08_rpc_no_result_before": {
+   "at": "2026-12-05T10:01:46Z",
+   "outcome": "GenLayerError",
+   "message": "RPC response has no result",
+   "where": "provider.py:14"
+  },
+  "n09_eth_methods_after": {
+   "at": "2026-12-05T10:01:46Z",
+   "outcome": "pass",
+   "value": {
+    "balance_wei": 99999764115999997531,
+    "block": 1796464907
+   }
+  },
+  "n09_eth_methods_before": {
+   "at": "2026-12-05T10:01:47Z",
+   "outcome": "pass",
+   "value": {
+    "balance_wei": 99999764115999997531,
+    "block": 1796464907
+   }
+  },
+  "n10_chain_slots_after": {
+   "at": "2026-12-05T10:01:47Z",
+   "outcome": "pass",
+   "value": {
+    "label": "studio"
+   }
+  },
+  "n10_chain_slots_before": {
+   "at": "2026-12-05T10:01:47Z",
+   "outcome": "pass",
+   "value": {
+    "label": "studio"
+   }
+  }
+ },
+ "genlayer_py": "0.20.0rc1",
+ "web3": "8.0.0",
+ "network": "studionet",
+ "rpc": "https://studio.genlayer.com/api",
+ "chain_id": 61999,
+ "sender": "0x8a10f12a84e6f318430b21d8cf32C92912ebadCc",
+ "contract": "0x03d5D39A422041Ad2f40d08B1D69f9B039a41E57",
+ "finished_at": "2026-12-05T10:01:47Z"
+}

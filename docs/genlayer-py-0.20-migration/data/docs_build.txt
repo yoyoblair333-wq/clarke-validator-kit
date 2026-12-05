@@ -1,0 +1,17 @@
+genlayer-docs @ 264e880 + upstream/genlayer-docs.patch (page sha256 57302282b58451dbca96ee2161326b3bbcb1311898110aa6cc62881ba4434156); npm ci; npm run build (Next.js 15.0.7, node v22.23.5); run 2026-12-05
+--- key lines from the build log ---
+> npm run check:protocol-docs && npm run check:v06-release-docs && npm run node-generate-all && npm run check:node-sync && node scripts/generate-full-docs.js && node scripts/check-llm-exports.js && next build
+> node scripts/check-protocol-docs.js
+check-protocol-docs: OK (27 concept pages, 14 transaction statuses)
+> node scripts/check-v06-release-docs.js
+check-v06-release-docs: OK (363 unique selectors and release-critical behavior anchors)
+> node scripts/check-node-sync.js
+check-node-sync: OK (12 sync types, 7 generated blocks verbatim)
+generate-full-docs: 229 pages -> full-documentation.txt, llms-full.txt (164 pages, CLI command pages only in api-references bundle), 4 section bundles, per-page .md mirrors, llms.txt
+check-llm-exports: OK (llms.txt: 229 pages, root bundle: 164, api bundle: 100)
+ ✓ Compiled successfully
+ ✓ Generating static pages (243/243)
+├ ○ /developers/genlayer-py-0-20-migration (785 ms)                                                                   20.3 kB         212 kB
+exit 0
+--- extra: check-v06-release-docs.js with the new page added to its releaseDocs list (scratch copy, not part of the patch) ---
+check-v06-release-docs: OK (363 unique selectors and release-critical behavior anchors)

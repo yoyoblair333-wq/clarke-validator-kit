@@ -7,6 +7,8 @@ def run(ctx):
 
     try:
         calldata.encode(1.5)
+        caught = None
     except GenLayerError as e:
-        return {"caught": type(e).__name__, "is_GenLayerError": True}
-    raise AssertionError("no error raised")
+        caught = type(e).__name__
+    assert caught is not None
+    return {"caught": caught}

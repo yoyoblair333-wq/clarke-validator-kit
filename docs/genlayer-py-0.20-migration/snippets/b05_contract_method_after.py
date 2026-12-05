@@ -2,7 +2,8 @@
 
 
 def run(ctx):
-    schema = ctx["client"].get_contract_schema(ctx["address"])
+    client, address = ctx["client"], ctx["address"]
+    schema = client.get_contract_schema(address)
     entry = schema["methods"]["get_blob"]
     is_method = isinstance(entry, dict) and "readonly" in entry and "ret" in entry
     assert is_method and entry["readonly"] is True

@@ -1,0 +1,789 @@
+{
+ "_note": "Every BREAKING row of the two machine diffs, mapped to the guide section that covers it or to a reason it is not a real break. Read by scripts/check.py.",
+ "0.19.2->0.20.0rc1": [
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.testnet_asimov",
+   "change": "name-removed",
+   "detail": "value",
+   "group": "b01_asimov",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.decode",
+   "change": "param-kind-changed",
+   "detail": "mem0: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.encode",
+   "change": "param-kind-changed",
+   "detail": "x: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.to_str",
+   "change": "param-kind-changed",
+   "detail": "d: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.decoder.decode",
+   "change": "param-kind-changed",
+   "detail": "mem0: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.encoder.encode",
+   "change": "param-kind-changed",
+   "detail": "x: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.abi.calldata.string.to_str",
+   "change": "param-kind-changed",
+   "detail": "d: POSITIONAL_OR_KEYWORD -> POSITIONAL_ONLY",
+   "group": "b02_positional_only",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains",
+   "change": "__all__-changed",
+   "detail": "6 -> 5 names",
+   "group": "b01_asimov",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains.testnet_asimov",
+   "change": "name-removed",
+   "detail": "value",
+   "group": "b01_asimov",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.chains.testnet_asimov",
+   "change": "module-removed",
+   "detail": "14 names",
+   "group": "b01_asimov",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "args (VAR_POSITIONAL)",
+   "group": "not-breaking",
+   "reason": "OperatorPublicKey is a type alias: typing.Tuple[int, int] became tuple[int, int]. The *args/**kwargs inspect reports for the old alias belong to typing internals, and calling the old alias raised TypeError (\"Type Tuple cannot be instantiated\"), so no working code can depend on it. Annotations using OperatorPublicKey are unaffected."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.staking.OperatorPublicKey",
+   "change": "param-removed",
+   "detail": "kwargs (VAR_KEYWORD)",
+   "group": "not-breaking",
+   "reason": "OperatorPublicKey is a type alias: typing.Tuple[int, int] became tuple[int, int]. The *args/**kwargs inspect reports for the old alias belong to typing internals, and calling the old alias raised TypeError (\"Type Tuple cannot be instantiated\"), so no working code can depend on it. Annotations using OperatorPublicKey are unaffected."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.contracts.ContractMethod",
+   "change": "bases-changed",
+   "detail": "['builtins.object'] -> ['builtins.dict']",
+   "group": "b05_contract_method",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.contracts.ContractMethod()",
+   "change": "signature-unavailable",
+   "detail": "True -> False",
+   "group": "b05_contract_method",
+   "reason": null
+  }
+ ],
+ "0.20.0rc1->main-38dc2be": [
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient",
+   "change": "bases-changed",
+   "detail": "['web3.eth.eth.Eth'] -> ['builtins.object']",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.account",
+   "change": "member-removed",
+   "detail": "Account",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.accounts",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.attach_methods",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.blob_base_fee",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.block_id_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.block_number",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.call",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.call_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.chain_id",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.codec",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.contract",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.create_access_list",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.create_access_list_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.default_account",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.default_block",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_gas",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.estimate_gas_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.fee_history",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.filter",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.filter_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.gas_price",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.generate_gas_price",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_balance",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_block",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_block_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_block_number",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_block_receipts",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_block_transaction_count",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_code",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_filter_changes",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_filter_logs",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_logs",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_proof",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_proof_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_raw_transaction",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_raw_transaction_by_block",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_storage_at",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_storage_at_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_transaction_by_block",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_transaction_count",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.get_transaction_receipt",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.icap_namereg",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.is_async",
+   "change": "member-removed",
+   "detail": "bool",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.max_priority_fee",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.modify_transaction",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.namereg",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.replace_transaction",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.send_raw_transaction",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.send_transaction",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.send_transaction_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_contract_factory",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.set_gas_price_strategy",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.sign",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.sign_munger",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.sign_transaction",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.sign_typed_data",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.simulate_v1",
+   "change": "member-removed",
+   "detail": "method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.syncing",
+   "change": "member-removed",
+   "detail": "property",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.uninstall_filter",
+   "change": "member-removed",
+   "detail": "Method",
+   "group": "n09_eth_methods",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_decision",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_decision",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_finalization",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_finalization",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_transaction_receipt",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.client.genlayer_client.GenLayerClient.wait_for_transaction_receipt",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_decision",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_decision",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_finalization",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_finalization",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_transaction_receipt",
+   "change": "param-default-changed",
+   "detail": "interval: 3000 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.transactions.actions.wait_for_transaction_receipt",
+   "change": "param-default-changed",
+   "detail": "retries: 10 -> None",
+   "group": "not-breaking",
+   "reason": "On main the default changed from 3000 / 10 to None, and None is resolved at call time from genlayer_py.config.transaction_config (still 3000 ms / 10 retries). Effective behaviour is unchanged unless you edit transaction_config, which main now honours."
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.chain.GenLayerChain.is_studio",
+   "change": "member-kind-changed",
+   "detail": "bool -> member_descriptor",
+   "group": "n10_chain_slots",
+   "reason": null
+  },
+  {
+   "class": "BREAKING",
+   "where": "genlayer_py.types.chain.GenLayerChain.is_studio",
+   "change": "member-value-changed",
+   "detail": "False -> None",
+   "group": "n10_chain_slots",
+   "reason": null
+  }
+ ],
+ "behaviour_only": {
+  "b03_decode_bytes": "data/probe_*.json roundtrip.bytes: memoryview -> bytes; live read_contract get_blob type memoryview -> bytes",
+  "b04_bytearray_args": "data/probe_*.json encode.bytearray / encode.memoryview: list-of-ints -> bytes; live write_bytearray FINISHED_WITH_ERROR on 0.19.2 vs FINISHED_WITH_RETURN on 0.20.0rc1",
+  "b06_error_classes": "data/probe_*.json: GenLayerError -> EncodingError/DecodingError (subclasses of GenLayerError); messages changed; encode(<class>) AssertionError -> EncodingError",
+  "b07_missing_account": "data/ast_body_diff.json contracts.actions:write_contract / deploy_contract / accounts.actions:get_current_nonce",
+  "b08_rpc_no_result": "data/ast_body_diff.json: response['result'] -> rpc_result(response) at 12 call sites (contracts.actions 10, transactions.actions 1, accounts.actions 1)"
+ },
+ "ast_body_review": {
+  "_note": "Every function whose code (not just annotations) changed between the 0.19.2 and 0.20.0rc1 wheels, read by hand and grouped.",
+  "changed": {
+   "calldata rewrite (sections 2, 3, 4, 6)": [
+    "abi.calldata.decoder:decode",
+    "abi.calldata.encoder:encode",
+    "abi.calldata.string:to_str"
+   ],
+   "Asimov removal (section 1)": [
+    "chains.actions:initialize_consensus_smart_contract"
+   ],
+   "account check first (section 7); also reads the reply via rpc_result": [
+    "accounts.actions:get_current_nonce",
+    "contracts.actions:write_contract",
+    "contracts.actions:deploy_contract",
+    "contracts.actions:read_contract",
+    "contracts.actions:simulate_write_contract",
+    "contracts.actions:estimate_transaction_fees_for_write"
+   ],
+   "reply read via rpc_result (section 8)": [
+    "accounts.actions:fund_account",
+    "contracts.actions:_send_consensus_call",
+    "contracts.actions:_send_transaction",
+    "contracts.actions:get_contract_schema",
+    "contracts.actions:get_contract_schema_for_code",
+    "contracts.actions:get_current_fee_policy",
+    "transactions.actions:get_transaction"
+   ],
+   "reply read via rpc_result (section 8); a block without baseFeePerGas now raises GenLayerError instead of KeyError": [
+    "contracts.actions:_prepare_transaction"
+   ],
+   "hardening: a missing or None field now gives GenLayerError / False instead of KeyError or TypeError": [
+    "transactions.actions:_decode_triggered_txs",
+    "contracts.actions:can_appeal",
+    "transactions.actions:_wait_for_transaction",
+    "assertions:tx_execution_succeeded",
+    "transactions.actions:_decode_localnet_transaction"
+   ],
+   "bug fix, no action needed": [
+    "types.transactions:GenLayerRawTransaction._decode_input_data",
+    "transactions.fees:build_estimated_fees_distribution"
+   ],
+   "no runtime effect (HexStr()/Wei()/cast wrappers, helper extraction, f-string or import changes)": [
+    "consensus.abi.__init__:_load_abi",
+    "consensus.consensus_main.decoder:decode_add_transaction_data",
+    "consensus.consensus_main.decoder:decode_tx_data_call",
+    "consensus.consensus_main.decoder:decode_tx_data_deploy",
+    "consensus.consensus_main.encoder:encode_add_transaction_data",
+    "consensus.consensus_main.encoder:encode_tx_data_call",
+    "consensus.consensus_main.encoder:encode_tx_data_deploy",
+    "contracts.actions:_encode_add_transaction_data",
+    "contracts.actions:_encode_fee_management_data",
+    "contracts.actions:_encode_submit_appeal_data",
+    "contracts.actions:_to_bytes32",
+    "contracts.actions:get_appeal_quote",
+    "transactions.actions:get_transaction_lifecycle",
+    "transactions.actions:_simplify_transaction_receipt",
+    "transactions.fees:_normalize_hex_bytes",
+    "transactions.fees:build_add_transaction_params_tuple",
+    "transactions.fees:build_estimated_fees_options_from_simulation",
+    "transactions.fees:transaction_fee_estimate_from_studio_estimate",
+    "staking.actions:_build",
+    "vesting.actions:_build",
+    "types.calldata:CalldataAddress.__repr__",
+    "provider.provider:GenLayerProvider.make_request"
+   ]
+  },
+  "removed": {
+   "contracts.utils:make_calldata_object": "moved to genlayer_py.abi.calldata.calldata_object and still re-exported from contracts.utils; probe shows identical output on both versions"
+  }
+ }
+}

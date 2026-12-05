@@ -7,7 +7,8 @@ def run(ctx):
 
     try:
         calldata.encode(1.5)
+        message = None
     except GenLayerError as e:
-        assert str(e) == "invalid type <class 'float'>", str(e)
-        return {"caught": type(e).__name__, "message": str(e)}
-    raise AssertionError("no error raised")
+        message = str(e)
+    assert message == "invalid type <class 'float'>", message
+    return {"message": message}
