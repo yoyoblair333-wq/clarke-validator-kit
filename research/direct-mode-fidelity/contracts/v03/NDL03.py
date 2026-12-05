@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case NDL03: exec_prompt outside any nondet block
+"""Direct Mode fidelity suite, case NDL03: exec_prompt outside any nondet block"""
 import genlayer as gl
 from genlayer import *
 

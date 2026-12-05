@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case MSG01: emit_transfer more than the contract holds
+"""Direct Mode fidelity suite, case MSG01: emit_transfer more than the contract holds"""
 import genlayer as gl
 from genlayer import *
 

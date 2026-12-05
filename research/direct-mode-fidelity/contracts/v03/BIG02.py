@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case BIG02: allocate 1 GiB then return its length
+"""Direct Mode fidelity suite, case BIG02: allocate 1 GiB then return its length"""
 import genlayer as gl
 from genlayer import *
 

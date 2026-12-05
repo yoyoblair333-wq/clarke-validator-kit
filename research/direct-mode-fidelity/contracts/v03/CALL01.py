@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case CALL01: 2**256+5 passed to a u256 parameter
+"""Direct Mode fidelity suite, case CALL01: 2**256+5 passed to a u256 parameter"""
 import genlayer as gl
 from genlayer import *
 

@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case CTL09: unicode string echo
+"""Direct Mode fidelity suite, case CTL09: unicode string echo"""
 import genlayer as gl
 from genlayer import *
 

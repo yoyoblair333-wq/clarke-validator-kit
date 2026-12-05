@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh" }
-# Direct Mode fidelity suite, case CALL03: too many positional arguments
+"""Direct Mode fidelity suite, case CALL03: too many positional arguments"""
 import genlayer as gl
 from genlayer import *
 

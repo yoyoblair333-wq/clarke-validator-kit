@@ -23,7 +23,7 @@ RUNNER_V02 = "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
 RUNNER_V03 = "1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh"
 
 TEMPLATE = '''# {{ "Depends": "py-genlayer:{runner}" }}
-# Direct Mode fidelity suite, case {id}: {title}
+"""Direct Mode fidelity suite, case {id}: {title}"""
 from genlayer import *
 {imports}
 
