@@ -1,0 +1,46 @@
+{
+ "study": "research/gen-tokenomics",
+ "frozen": "2026-12-05",
+ "pins": {
+  "research": "9ffae92cf4d102a8527a074eafbbd830af2ea721",
+  "genlayer-docs": "a171ba9e26f3210f72cc38c4e4e29db06c4fd519",
+  "genlayer-networks": "f1f0c92ab7503eb127c1b55d8e300359a08a9242"
+ },
+ "baseline": {"curve": "C", "E": 365, "years": 10, "sigma": 0.6, "omega": 0.3, "phi0": 0.001, "g": 0.0,
+              "n_idle": 0.0, "n_fraud": 0.0, "m": 1.0, "base": "fixed", "kappa": 1.0},
+ "grid": {"curve": ["C", "L4", "L8", "X2", "F9", "F4"], "sigma": [0.2, 0.4, 0.6, 0.8, 1.0], "phi0": [0.0, 0.001, 0.01, 0.05]},
+ "oat": {
+  "curve": ["L4", "L8", "X2", "F9", "F4"],
+  "E": [360, 300],
+  "sigma": [0.2, 0.4, 0.8, 1.0],
+  "omega": [0.1, 0.5],
+  "phi0": [0.0, 0.01, 0.05],
+  "g": [0.5],
+  "n_idle": [1.0, 4.0],
+  "n_fraud": [0.1],
+  "m": [0.5],
+  "base": ["supply"],
+  "kappa": [0.0]
+ },
+ "sensitivity_metrics": ["delegator_nominal_y1", "delegator_real_y1", "owner_nominal_y1", "delegator_real_total",
+                          "nonstaker_dilution_total", "supply_growth_total"],
+ "crosscheck_scope": {"curve": ["C", "F9", "F4", "Z"], "base": "fixed", "set": "every grid and OAT scenario in scope, plus the controls"},
+ "tolerances": {
+  "NC5_closed_form_vs_bytecode_rel": 1e-9,
+  "NC6_bradbury_100_epochs_GEN": [99650000, 99750000],
+  "NC2_flat_share": [0.165, 0.169],
+  "NC3_aggregate_real_abs": 1e-12,
+  "crosscheck_yield_abs": 2e-4,
+  "crosscheck_supply_rel_no_slash": 1e-6,
+  "crosscheck_supply_rel_slash": 2e-5,
+  "conservation_rel": 1e-9
+ },
+ "predictions": [
+  {"id": "P1", "text": "The tokenomics paper's issuance schedule is a logistic (sigmoid) in epochs with start asymptote 9%, floor 4%, midpoint 1440 epochs and steepness 0.003 per epoch, i.e. the Clarke bytecode constants.",
+   "pass": "all four values stated and equal", "fail": "any of the four stated with a different value, or a different functional form", "unscorable": "the paper gives no functional form or constants"},
+  {"id": "P2", "text": "The paper defines issuance on a fixed 4.2B GEN base (INFLATION_BASE), not as a percentage of the current or circulating supply.",
+   "pass": "rate applied to a fixed base equal to genesis supply", "fail": "rate applied to current/circulating/total supply", "unscorable": "base not stated"},
+  {"id": "P3", "text": "The paper does not claim that 9.0% of genesis supply is minted in year one; any first-year issuance figure it gives is at least 8.0% and below 9.0% of 4.2B GEN.",
+   "pass": "first-year figure in [8.0%, 9.0%)", "fail": "first-year figure of 9.0% or more, or below 8.0%", "unscorable": "no first-year figure"}
+ ]
+}
