@@ -1,0 +1,30 @@
+{
+  "study": "replicate-genvm-rc17",
+  "releases": {
+    "primary": {"tag": "v0.6.0-rc17", "commit": "56341a442a7d2926b54650389f6288768b5d45fb",
+      "submodules": {"executors/v0.2.x": "eb7488dff1f1be4146880a9c2bd10454b7d72e62", "executors/v0.3.x": "09f6d4f7aea07992f5f61ab08177ef1593b5f4c3",
+                     "executors/v0.4.x": "441e574520f7a179048293f93e90be90f62168bf", "libs/unhardcoded-engine": "74512eb180f76ba82d84f2d836ea78b19a06cadd"},
+      "assets": {"genvm-amd64-linux.tar.xz": {"bytes": 157951316, "sha256": "e30667132e3d40cae641d48efcb196b48942cd95889ff7a6a9d080b0095e24d9"},
+                 "genvm-universal.tar.xz": {"bytes": 325591336, "sha256": "b786dafec89555cf45aad64e2634031898a65c7c02796689dead6a39aa5901f7"}}},
+    "comparison": {"tag": "v0.6.0-rc19", "commit": "40eef3fdf288a7d7e5096bcf372884f7b5222412",
+      "assets": {"genvm-amd64-linux.tar.xz": {"bytes": 109349852}, "genvm-universal.tar.xz": {"bytes": 325578860}}}
+  },
+  "filter": "integration & stable & !bench",
+  "runner_argv": ["genvm-tool", "test", "run", "--ci", "--filter-tag", "integration & stable & !bench"],
+  "fallback_option": "--no-manager with a hand-started manager, only if the manager service fails for want of LLM keys",
+  "toolchain": {"python": "3.12.13 venv, pip install ./support/tools/genvm-tool", "wabt": "1.0.34", "wasm32-wasip1": "unavailable (static.rust-lang.org blocked)"},
+  "planned_steps_rc17": 3576,
+  "planned_by_area_rc17": {"executors/v0.2.x": 704, "executors/v0.3.x": 1347, "executors/v0.4.x": 1422,
+    "tests/system/cross-major": 61, "tests/system/cross-major-observability": 23, "tests/system/manager-socket": 17,
+    "tests/system/permits": 1, "tests/system/check-install": 1},
+  "thresholds": {"H1_pass_fraction": 0.98, "H3_runs": 3},
+  "negative_control_case": "executors/v0.4.x/tests/integration/nasty-determinism/hash_random",
+  "frozen_file_sha256_rc17": {
+    "tests/presets/release.txt": "379c458ff48928f952b4a63ee2a3427b15b81590631c2e841e2f487b92bab1ae",
+    "support/ci/pipelines/release.py": "a843bf82c5a913813d5b4a1437fd7237fe308b2e0cd623554a46a0a421950175",
+    "tests/system/cross-major/test.py": "bfe86739780d21ae6e94647c3e4bbd36b710a3d74c2705f893b6776d2cbbb65d",
+    "tests/system/permits/test.py": "95284a0284103ba968fedb2d26cc05a0fb0609761dd4e74069f7009d2bcf2049",
+    "tests/runner/genvm_tool_plugins/integration.py": "aa32976f9aabaeefb6b2a941d53b188d7fe0a4ae8fe599b72886b592a9d60307"
+  },
+  "studionet_transactions": 0
+}
