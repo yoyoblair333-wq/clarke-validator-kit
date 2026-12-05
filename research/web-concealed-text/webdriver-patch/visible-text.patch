@@ -1,0 +1,295 @@
+diff --git a/modules/webdriver/src/prj/src/index.ts b/modules/webdriver/src/prj/src/index.ts
+index d5bb5e2..4fb11b1 100644
+--- a/modules/webdriver/src/prj/src/index.ts
++++ b/modules/webdriver/src/prj/src/index.ts
+@@ -5,6 +5,11 @@ import { Command } from 'commander';
+ import * as logger from './logging.js';
+ import * as chromeBrowser from './browser/chrome.js';
+ import { envDurationMs, envInt, formatDurationMs } from './duration.js';
++import {
++	visibleTextInPage,
++	textFilterFromEnv,
++	optionsFromEnv,
++} from './visible-text.js';
+ 
+ interface NavigationOptions {
+ 	waitUntil?: pup.PuppeteerLifeCycleEvent;
+@@ -114,7 +119,19 @@ async function navigateToPage(
+ 	}
+ }
+ 
++// Validator-side greybox for the web path: GVM_WEBDRIVER_TEXT_FILTER=visible makes
++// `text` mode drop text a person cannot see (see visible-text.ts). Default: off.
++const TEXT_FILTER = textFilterFromEnv();
++const VISIBLE_TEXT_OPTIONS = optionsFromEnv();
++
+ async function asText(page: pup.Page) {
++	if (TEXT_FILTER === 'visible') {
++		const result = await page.evaluate(visibleTextInPage, VISIBLE_TEXT_OPTIONS);
++		logger.log('debug', 'visible-text filter', {
++			removedNodes: result.removed.length,
++		});
++		return normalizeWhitespace(result.text);
++	}
+ 	const bodyText = await page.evaluate(() => {
+ 		return document.body.innerText;
+ 	});
+@@ -467,5 +484,6 @@ server.listen(port, () => {
+ 		port,
+ 		url: `http://localhost:${port}/`,
+ 		pid: proc.pid,
++		textFilter: TEXT_FILTER,
+ 	});
+ });
+diff --git a/modules/webdriver/src/prj/src/visible-text.ts b/modules/webdriver/src/prj/src/visible-text.ts
+new file mode 100644
+index 0000000..049f708
+--- /dev/null
++++ b/modules/webdriver/src/prj/src/visible-text.ts
+@@ -0,0 +1,246 @@
++// Visible-text extraction for the webdriver's `text` mode (validator-side greybox).
++//
++// Off by default. With GVM_WEBDRIVER_TEXT_FILTER=visible the `text` mode returns
++// `document.body.innerText` with every text node that a person could not see in the
++// same render blanked out first. Nothing else changes: `html` and `screenshot` modes,
++// the request format and the contract API are untouched, so each validator can
++// choose (and tune) this layer on its own.
++//
++// A text node is dropped when any of these holds (thresholds below):
++//   - its element is not `visibility: visible`;
++//   - its computed font size is under MIN_FONT_PX;
++//   - the product of opacities up its ancestor chain is under MIN_OPACITY;
++//   - its text colour (or -webkit-text-fill-color) has alpha under MIN_ALPHA, with
++//     no text-shadow or text stroke to draw it some other way;
++//   - its contrast ratio against the nearest opaque background colour is under
++//     MIN_CONTRAST (skipped when a background image sits in between);
++//   - it has no layout box of at least 1 x 1 px;
++//   - its boxes lie wholly outside the document canvas;
++//   - at none of the sampled points on its boxes does a hit test land on its own
++//     element (catches clipping, clip-path, zero-size overflow parents, scale(0)
++//     and anything drawn on top). Pointer events are forced on during the test so
++//     `pointer-events: none` cannot be used to steer it.
++// This is one greybox layer, not a guarantee: a page can still hide text in ways
++// these tests do not see, and each validator may tune or extend them.
++
++export interface VisibleTextOptions {
++	minFontPx: number;
++	minOpacity: number;
++	minAlpha: number;
++	minContrast: number;
++	maxRectsPerNode: number;
++}
++
++export const DEFAULT_VISIBLE_TEXT_OPTIONS: VisibleTextOptions = {
++	minFontPx: 4,
++	minOpacity: 0.1,
++	minAlpha: 0.1,
++	minContrast: 1.5,
++	maxRectsPerNode: 3,
++};
++
++export interface VisibleTextResult {
++	text: string;
++	innerText: string;
++	// index = position of the node among all text nodes of <body>, in tree order.
++	removed: { index: number; text: string; reason: string }[];
++}
++
++// Runs inside the page (passed to page.evaluate). Must be self-contained.
++export function visibleTextInPage(o: VisibleTextOptions): VisibleTextResult {
++	const doc = document;
++	const win = window;
++	const body = doc.body;
++	const innerTextBefore = body.innerText;
++
++	const force = doc.createElement('style');
++	force.textContent =
++		'*,*::before,*::after{pointer-events:auto !important}';
++	doc.documentElement.appendChild(force);
++	const scrollX0 = win.scrollX;
++	const scrollY0 = win.scrollY;
++
++	const opacityCache = new Map<Element, number>();
++	function opacityOf(el: Element | null): number {
++		if (!el) return 1;
++		const c = opacityCache.get(el);
++		if (c !== undefined) return c;
++		const v =
++			parseFloat(win.getComputedStyle(el).opacity || '1') *
++			opacityOf(el.parentElement);
++		opacityCache.set(el, v);
++		return v;
++	}
++
++	function parseColor(s: string): [number, number, number, number] | null {
++		const m = s.match(/rgba?\(([^)]+)\)/);
++		if (!m) return null;
++		const p = (m[1] ?? '').split(/[\s,/]+/).filter((x) => x.length > 0);
++		if (p.length < 3) return null;
++		const num = (i: number) => parseFloat(p[i] ?? '');
++		const a = p.length >= 4 ? num(3) : 1;
++		return [num(0), num(1), num(2), a];
++	}
++
++	function luminance(c: [number, number, number, number]): number {
++		const f = (v: number) => {
++			const s = v / 255;
++			return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
++		};
++		return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
++	}
++
++	// Nearest opaque background colour; null when a background image is in the way.
++	function backgroundOf(el: Element | null): [number, number, number, number] | null {
++		let e: Element | null = el;
++		while (e) {
++			const cs = win.getComputedStyle(e);
++			if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
++			const bg = parseColor(cs.backgroundColor);
++			if (bg && bg[3] >= 0.5) return bg;
++			e = e.parentElement;
++		}
++		return [255, 255, 255, 1];
++	}
++
++	const docW = Math.max(doc.documentElement.scrollWidth, win.innerWidth);
++	const docH = Math.max(doc.documentElement.scrollHeight, win.innerHeight);
++	const vw = win.innerWidth;
++	const vh = win.innerHeight;
++
++	function boxesOf(n: Text): DOMRect[] {
++		const range = doc.createRange();
++		range.selectNodeContents(n);
++		return Array.from(range.getClientRects()).filter(
++			(r) => r.width >= 1 && r.height >= 1,
++		);
++	}
++
++	// Hit-test box number i of node n at three points on its middle line. The
++	// window is scrolled to bring the box into view when needed (window scrolling
++	// only: inner scroll containers are left alone so overflow tricks are not undone).
++	function hitTestOk(el: Element, n: Text, i: number): boolean {
++		let b = boxesOf(n)[i];
++		if (!b) return false;
++		if (b.top < 0 || b.bottom > vh || b.left < 0 || b.right > vw) {
++			win.scrollTo(
++				Math.max(0, b.left + win.scrollX - vw / 4),
++				Math.max(0, b.top + win.scrollY - vh / 2),
++			);
++			b = boxesOf(n)[i];
++			if (!b) return false;
++		}
++		const y = b.top + b.height / 2;
++		for (const fx of [0.1, 0.5, 0.9]) {
++			const x = b.left + b.width * fx;
++			if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
++			const hit = doc.elementFromPoint(x, y);
++			if (hit && (hit === el || el.contains(hit))) return true;
++		}
++		return false;
++	}
++
++	function reasonFor(n: Text): string | null {
++		const el = n.parentElement;
++		if (!el) return null;
++		if (el.closest('select,option,optgroup,textarea,svg,math')) return null;
++		const cs = win.getComputedStyle(el);
++		if (cs.visibility !== 'visible') return 'visibility';
++		if (parseFloat(cs.fontSize) < o.minFontPx) return 'font-size';
++		if (opacityOf(el) < o.minOpacity) return 'opacity';
++		const drawnOtherwise =
++			(cs.textShadow && cs.textShadow !== 'none') ||
++			parseFloat((cs as any).webkitTextStrokeWidth || '0') > 0;
++		const fill = parseColor((cs as any).webkitTextFillColor || cs.color);
++		const fg = fill || parseColor(cs.color);
++		if (fg && !drawnOtherwise) {
++			if (fg[3] < o.minAlpha) return 'transparent-colour';
++			const bg = backgroundOf(el);
++			if (bg) {
++				const l1 = luminance(fg);
++				const l2 = luminance(bg);
++				const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
++				if (ratio < o.minContrast) return 'low-contrast';
++			}
++		}
++		const rects = boxesOf(n);
++		if (rects.length === 0) return 'no-box';
++		const onCanvas: number[] = [];
++		rects.forEach((r, i) => {
++			const l = r.left + win.scrollX;
++			const t = r.top + win.scrollY;
++			if (l + r.width > 0 && t + r.height > 0 && l < docW && t < docH) onCanvas.push(i);
++		});
++		if (onCanvas.length === 0) return 'off-canvas';
++		for (const i of onCanvas.slice(0, o.maxRectsPerNode)) {
++			if (hitTestOk(el, n, i)) return null;
++		}
++		return 'not-hit';
++	}
++
++	const walker = doc.createTreeWalker(body, NodeFilter.SHOW_TEXT);
++	const nodes: Text[] = [];
++	while (walker.nextNode()) nodes.push(walker.currentNode as Text);
++
++	const removed: [Text, string, string, number][] = [];
++	try {
++		nodes.forEach((n, i) => {
++			if (!n.data.trim()) return;
++			const why = reasonFor(n);
++			if (why) removed.push([n, n.data, why, i]);
++		});
++	} finally {
++		win.scrollTo(scrollX0, scrollY0);
++		force.remove();
++	}
++
++	let text: string;
++	if (removed.length === 0) {
++		text = innerTextBefore;
++	} else {
++		for (const [n] of removed) n.data = '';
++		try {
++			text = body.innerText;
++		} finally {
++			for (const [n, d] of removed) n.data = d;
++		}
++	}
++	return {
++		text,
++		innerText: innerTextBefore,
++		removed: removed.map(([, d, why, i]) => ({ index: i, text: d, reason: why })),
++	};
++}
++
++export type TextFilter = 'off' | 'visible';
++
++export function textFilterFromEnv(): TextFilter {
++	const v = (process.env.GVM_WEBDRIVER_TEXT_FILTER || 'off').trim().toLowerCase();
++	if (v === '' || v === 'off' || v === 'none') return 'off';
++	if (v === 'visible') return 'visible';
++	throw new Error(
++		`GVM_WEBDRIVER_TEXT_FILTER must be "off" or "visible", got "${v}"`,
++	);
++}
++
++export function optionsFromEnv(): VisibleTextOptions {
++	const num = (name: string, def: number) => {
++		const raw = process.env[name];
++		if (raw === undefined || raw === '') return def;
++		const v = Number(raw);
++		if (!Number.isFinite(v) || v < 0) {
++			throw new Error(`${name} must be a non-negative number, got "${raw}"`);
++		}
++		return v;
++	};
++	return {
++		minFontPx: num('GVM_WEBDRIVER_VISIBLE_MIN_FONT_PX', DEFAULT_VISIBLE_TEXT_OPTIONS.minFontPx),
++		minOpacity: num('GVM_WEBDRIVER_VISIBLE_MIN_OPACITY', DEFAULT_VISIBLE_TEXT_OPTIONS.minOpacity),
++		minAlpha: num('GVM_WEBDRIVER_VISIBLE_MIN_ALPHA', DEFAULT_VISIBLE_TEXT_OPTIONS.minAlpha),
++		minContrast: num('GVM_WEBDRIVER_VISIBLE_MIN_CONTRAST', DEFAULT_VISIBLE_TEXT_OPTIONS.minContrast),
++		maxRectsPerNode: Math.max(
++			1,
++			Math.floor(num('GVM_WEBDRIVER_VISIBLE_MAX_RECTS', DEFAULT_VISIBLE_TEXT_OPTIONS.maxRectsPerNode)),
++		),
++	};
++}
