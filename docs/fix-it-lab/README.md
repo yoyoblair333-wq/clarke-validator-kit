@@ -11,24 +11,25 @@ storage, a view that writes, a missing decorator, `strict_eq` on free text, a me
 a fee budget, and so on). They are not security bugs.
 
 Checked: on the untouched lab the grader prints **0/12 solved**; on the reference fixes it prints
-**12/12 solved**. `python3 verify.py` re-checks that, plus every citation and every hash:
-**22/22 checks pass**.
+**12/12 solved**. `python3 -I verify.py` re-checks that, plus every citation and every hash
+(see [Verify](#verify)).
 
 ## Set up (5 minutes)
 
-You need Python 3.12 or newer.
+You need Python 3.12 or newer, `curl` and `sha256sum`.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install genlayer-test==0.29.2 pytest
 cd docs/fix-it-lab
-../../.venv/bin/python grade.py
+bash setup_env.sh
+~/.cache/fix-it-lab/venv/bin/python grade.py
 ```
 
-The first run downloads the GenVM release that holds the runner the contracts ask for
-(`py-genlayer:1jb45aa8…`) from the genvm GitHub releases into `~/.cache/gltest-direct/`; later
-runs work offline.
-You should see twelve lines marked `not yet` and `0/12 solved`.
+`setup_env.sh` makes a virtual environment with genlayer-test 0.29.2 in
+`~/.cache/fix-it-lab/venv` and, if it is not there yet, downloads the GenVM v0.2.16 release (about
+217 MB, checked against its sha256) into `~/.cache/gltest-direct/`. That release holds the runner
+the contracts pin (`py-genlayer:1jb45aa8…`); the lab always uses it, even if a newer release is
+also cached. After that everything works offline. You should see twelve lines marked `not yet`
+and `0/12 solved`. Below, `python` means `~/.cache/fix-it-lab/venv/bin/python`.
 
 ## How to work an exercise
 
@@ -139,14 +140,25 @@ pair.
 ## Verify
 
 ```bash
-FIL_PY=../../.venv/bin/python python3 verify.py
+cd docs/fix-it-lab
+bash setup_env.sh
+python3 -I verify.py
 ```
+
+`verify.py` needs only the standard library. It runs the tests with `FIL_PY` if set, otherwise
+with `~/.cache/fix-it-lab/venv/bin/python` (made by `setup_env.sh`). Without that toolchain, the
+eight checks that run tests are reported as SKIP with the reason; they never count as passed.
+
+With the toolchain, in a git checkout: **21/21 checks pass, 1 skipped** (the line count of the
+docs' messages page needs a genlayer-docs clone). Set `FIL_DOCS_REPO`, `FIL_GENVM_REPO` and
+`FIL_STUDIO_REPO` to clones of genlayer-docs, genvm and genlayer-studio and it is **22/22**; the
+cited upstream lines are then re-read from source instead of checked by their stored hash. In a
+`git archive` copy the history checks are skipped (one SKIP line).
 
 It checks the pre-registration hash and history, the manifest, the four grader runs against the
 saved results in `data/`, the controls with the rules on and off, every citation against its
-pinned line (set `FIL_DOCS_REPO`, `FIL_GENVM_REPO`, `FIL_STUDIO_REPO` to clones of genlayer-docs,
-genvm and genlayer-studio to re-read those from source; otherwise their stored text is checked by
-hash), that every studionet transaction named here is in a saved record, and the folder's wording.
+pinned line, that every studionet transaction named here is in a saved record, and the folder's
+wording.
 
 Pinned versions: genlayer-test 0.29.2; runner `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`
 (std library = genvm `v0.2.16`, `387e1a66`); genlayer-docs `a171ba9`; genlayer-studio `41c7366`.
@@ -161,4 +173,5 @@ Pinned versions: genlayer-test 0.29.2; runner `py-genlayer:1jb45aa8ynh2a9c9xn3b7
 | `controls/` | negative controls: a correct contract, and a probe for each rule |
 | `citations.json`, `tools/pin_citations.py` | every cited line with its exact text, and the script that pinned them |
 | `data/` | saved grader results for the four modes |
+| `setup_env.sh` | makes the toolchain (genlayer-test 0.29.2, GenVM v0.2.16) |
 | `verify.py`, `MANIFEST.sha256` | re-checks everything; hashes of every file |

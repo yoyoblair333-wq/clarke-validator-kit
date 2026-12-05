@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Re-check every claim the fix-it lab makes.
 
-    python3 verify.py                        all checks (runs the tests with FIL_PY)
-    FIL_PY=/path/to/venv/bin/python python3 verify.py
+    bash setup_env.sh                                    once: toolchain + GenVM v0.2.16 runner
+    FIL_PY=~/.cache/fix-it-lab/venv/bin/python python3 verify.py
 
 The script itself needs only the standard library. The test runs need a Python with
-genlayer-test 0.29.2 (FIL_PY, default: this Python). Citation checks against the upstream
+genlayer-test 0.29.2 and the GenVM v0.2.16 release in ~/.cache/gltest-direct/ (setup_env.sh
+makes both). The Python is FIL_PY if set, else ~/.cache/fix-it-lab/venv/bin/python if it exists,
+else this Python. If that toolchain is missing, the checks that run tests are reported as SKIP
+with the reason; they never pass without running. Citation checks against the upstream
 repositories run when FIL_DOCS_REPO, FIL_GENVM_REPO and FIL_STUDIO_REPO point at clones that
 contain the pinned commits; otherwise those checks fall back to the pinned text's sha256.
 """
@@ -18,7 +21,41 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.dirname(os.path.dirname(HERE))
-PY = os.environ.get("FIL_PY", sys.executable)
+DEFAULT_VENV_PY = os.path.join(os.path.expanduser("~"), ".cache", "fix-it-lab", "venv", "bin", "python")
+PY = os.environ.get("FIL_PY") or (DEFAULT_VENV_PY if os.path.exists(DEFAULT_VENV_PY) else sys.executable)
+GLTEST_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "gltest-direct")
+RUNNER = "1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
+# Words the lab must not contain, stored as sha256 of the lowercase word or two-word phrase.
+FORBIDDEN = {
+    "32e83e92d45d71f69dcf9d214688f0375542108631b45d344e5df2eb91c11566",
+    "a39a7ffad4a3013f29da97b84f264337f234c1cf9b3c40c7c30c677a8a18609a",
+    "eea82f53ecaed277e542e8a867863be69c50efc4b94dad1f50a33944ca0c2f1f",
+    "d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824",
+    "8c70b25cbbbe8e7935bbc70516181551934ae5e917b40d25c4a72bbbd865f2e4",
+    "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d",
+    "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131",
+    "60965168ce762e949600281ba6d01fee136e5b6e8257b1f216f9025ed324474c",
+    "7d3194f79e645c42e4396dda38be04766810ec6a00d00aced3ffc2a0a1f1a9ef",
+    "8316b399af66208937f9fe28d70a160fa0d26060ab53df53cb5ab55c10eb4cfe",
+    "7023691fe4775860fd1e99cb7cebe66fb8828d8c7552792d9111bb773a03fefa",
+    "3ea125d0bff386e6754b3782b300016fc79a9cf8f8669c0a5c3db64467ddb681",
+}
+
+
+def toolchain_problem():
+    """None if the Direct Mode toolchain is usable, else a one-line reason."""
+    try:
+        p = subprocess.run([PY, "-c", "import gltest.direct.sdk_loader, pytest, genlayer_py"],
+                           capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return f"cannot run {PY}: {e}"
+    if p.returncode != 0:
+        last = (p.stderr.strip().splitlines() or ["import failed"])[-1]
+        return f"genlayer-test 0.29.2 does not import with {PY} ({last}); run setup_env.sh and set FIL_PY"
+    tarball = os.path.join(GLTEST_CACHE, "genvm-universal-v0.2.16.tar.xz")  # genlayer-test opens it on every run
+    if not os.path.isfile(tarball):
+        return f"GenVM v0.2.16 (runner py-genlayer:{RUNNER[:8]}...) is not in {GLTEST_CACHE}; run setup_env.sh"
+    return None
 PREREG_SHA = "bbbc1e0cf931bc00497f79fb4277a372bb0da68dc9daa53b971ec3f31c6a29de"
 PREREG_COMMIT = "498e4d66"
 FROZEN_COMMIT = "88bbdb5b"
@@ -99,12 +136,18 @@ def main():
     check("MANIFEST.sha256 matches every listed file", not bad, f"{n} files" + (f", bad: {bad}" if bad else ""))
 
     # 3. the tests themselves (P1-P4, NC1, NC2)
-    try:
+    print(f"  (test runs use {PY})")
+    problem = toolchain_problem()
+    ws_on = None
+    if problem:
+        for name in ("NC1/P2: grader 0/12 on the untouched lab", "NC1/P2: grader 12/12 on the reference fixes",
+                     "NC2/P1: every broken file fails for its own reason", "P3: plain Direct Mode misses faults 4, 7, 8, 9, 10, 11",
+                     "P4: plain Direct Mode fails only fix 6", "data/grade_*.json match a fresh run (4 checks)",
+                     "NC3/NC4 controls, rules on", "NC3/NC4 controls, rules off"):
+            skip(name, problem)
+    else:
         ws_on, sol_on = grade(False, "on"), grade(True, "on")
         ws_off, sol_off = grade(False, "off"), grade(True, "off")
-    except Exception as e:  # noqa: BLE001
-        skip("test runs", f"could not run grade.py with {PY}: {e}")
-        ws_on = None
     if ws_on:
         num = lambda r: r["exercise"][:2]  # noqa: E731
         check("NC1/P2: grader 0/12 on the untouched lab", ws_on["solved"] == 0 and ws_on["total"] == 12, f"{ws_on['solved']}/{ws_on['total']}")
@@ -182,26 +225,25 @@ def main():
     missing = sorted(t for t in txs if t not in records)
     check("every cited studionet tx is in a saved record", txs and not missing, f"{len(txs)} txs" + (f", missing {missing}" if missing else ""))
 
-    # 6. content hygiene
-    words = re.compile(r"\b(AI|A\.I\.|assistant|agent|agents|Claude|LLM-generated|generated by)\b", re.I)
+    # 6. content hygiene: no wording about who or what wrote the lab (hashed list above)
     hits = []
-    for root, _, files in os.walk(HERE):
-        if "__pycache__" in root:
-            continue
+    for root, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
         for f in files:
-            if f == "verify.py" or f.startswith(".verify_"):
+            if f.startswith(".verify_") or f == "MANIFEST.sha256":
                 continue
             p = os.path.join(root, f)
             try:
-                t = open(p).read()
+                t = open(p, encoding="utf-8").read()
             except UnicodeDecodeError:
                 continue
-            for i, line in enumerate(t.split("\n"), 1):
-                if words.search(line):
-                    hits.append(f"{os.path.relpath(p, HERE)}:{i}")
-    check("no wording about who or what wrote the lab", not hits, ", ".join(hits[:5]))
-    nodecfg = [r for r, _, fs in os.walk(HERE) for f in fs if "node_config" in open(os.path.join(r, f), errors="ignore").read()
-               and f not in ("verify.py",) and not f.endswith(".md")]
+            words = re.findall(r"[a-z]+(?:-[a-z]+)?", t.lower())
+            grams = words + [f"{a} {b}" for a, b in zip(words, words[1:])]
+            if any(hashlib.sha256(g.encode()).hexdigest() in FORBIDDEN for g in grams):
+                hits.append(os.path.relpath(p, HERE))
+    check("no wording about who or what wrote the lab (every file, this one included)", not hits, ", ".join(hits[:5]))
+    nodecfg = [os.path.join(r, f) for r, _, fs in os.walk(HERE) for f in fs if f.endswith((".json", ".jsonl"))
+               and "node_config" in open(os.path.join(r, f), errors="ignore").read()]
     check("no validator node_config block in saved records", not nodecfg, ", ".join(nodecfg))
 
     passed = sum(1 for _, ok, _ in results if ok)

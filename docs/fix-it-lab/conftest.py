@@ -19,6 +19,16 @@ from lab.fees import LabClient  # noqa: E402
 
 TARGET = os.environ.get("FIL_TARGET", "workspace")
 
+# The contracts pin runner py-genlayer:1jb45aa8..., which ships in the GenVM v0.2.16 release.
+# genlayer-test picks the newest release in ~/.cache/gltest-direct/, which may be a later one
+# that does not contain this runner, so the lab always asks for v0.2.16.
+GENVM_RELEASE = "v0.2.16"
+try:
+    from gltest.direct import sdk_loader as _sdk_loader
+    _sdk_loader.list_cached_versions = lambda: [GENVM_RELEASE]
+except ImportError:  # pragma: no cover - the toolchain check in verify.py reports this
+    pass
+
 
 class Lab:
     def __init__(self, vm, folder, monkeypatch):
