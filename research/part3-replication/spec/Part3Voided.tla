@@ -293,6 +293,9 @@ S5x == (status = "Accepted" /\ result = "MajorityAgree" /\ ~flag)
 CR2s == restoredBy = "sweep" => CR2
 S3s  == restoredBy = "sweep" => S3
 S5s  == restoredBy = "sweep" => S5
+\* D5: the same, restricted to a voided round with a nonempty (partial) commit set
+CR2p == (restoredBy = "sweep" /\ commits[round] # {}) => CR2
+S5p  == (restoredBy = "sweep" /\ commits[round] # {}) => S5
 
 \* S6, current target: successor rounds reset ballots, identities may be reused.
 S6State == \A r \in R : commits[r] \subseteq cmt[r] /\ Revealed(r) \subseteq commits[r]

@@ -19,6 +19,8 @@ RUNS = {
  "Hotfix_CR2s":     ("Hotfix", ["CR2s"], [], "violated"),
  "Hotfix_S3s":      ("Hotfix", ["S3s"], [], "violated"),
  "Hotfix_S5s":      ("Hotfix", ["S5s"], [], "violated"),
+ "Hotfix_CR2p":     ("Hotfix", ["CR2p"], [], "violated"),   # D5
+ "Hotfix_S5p":      ("Hotfix", ["S5p"], [], "violated"),    # D5
  "Race_witness":    ("Race", ["RaceBothEnabled"], ["HangOutcomes"], "hold"),
  "Race_NoHanging":  ("Race", ["NoHanging"], [], "violated"),
  "Race_NoSweep":    ("Race", ["NoSweepOutcome"], [], "violated"),

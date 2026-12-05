@@ -19,5 +19,15 @@
     "when": "after D3 (scope A safety-only passed 25M distinct states, too large for the Python cross-check in 7 GB)",
     "what": "Added scope A2 = scope A with Tribunals = FALSE (no deterministic-violation reveals), 6.4M states. A2 is the graded, fully cross-checked scope. Scope A (tribunals on) runs in TLC only and is reported as not cross-checked. Scope C keeps tribunals on and is fully cross-checked. Scope B (N=6) is not run.",
     "why": "None of the four findings involves the tribunal, which the paper describes as running in parallel. Tribunal isolation is still checked in scopes A (TLC) and C (both checkers)."
+  },
+  "D5": {
+    "when": "after the graded A2/C runs",
+    "what": "Added witness invariants CR2p and S5p (= CR2s/S5s restricted to a nonempty commit set in the voided round) and runs Hotfix_CR2p, Hotfix_S5p; reproduce.py gained --runs and TLC-only grading. No transition changed.",
+    "why": "The shortest counterexamples have zero commits; the paper says 'empty or partial', so partial commits needed their own witness."
+  },
+  "D6": {
+    "when": "after D5",
+    "what": "Scope A (tribunals on, TLC only) runs every violation configuration plus PreHotfix_all, Race_witness and Repaired_all; Hotfix_all and CurrentInline_all are not run in scope A. A_Repaired_all was started twice and both times killed by the shared 7 GB memory limit before finishing (results/tlc/A_Repaired_all.log). Scope-A verdicts were regraded from the kept TLC logs (reproduce.py --rebuild-from-logs) after a concurrent run overwrote results.json.",
+    "why": "Each scope-A hold run takes about 25 min on 2 CPUs; the three kept are the ones the graded claims need."
   }
 }
