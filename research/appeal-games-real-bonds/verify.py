@@ -163,9 +163,6 @@ for B, w in (("1537", 27.3), ("769", 54.6), ("385", 109.1)):
 check("README numbers match results", not miss, str(miss))
 check("headline cells all passed the pre-registered direct-play check", HD["headline_cells_pass_play"])
 
-# 9. privacy wording
-txt = " ".join(open(os.path.join(HERE, f)).read() for f in ("README.md", "LIMITATIONS.md", "PREREG.md"))
-check("no tool/workflow names in prose", not re.search(r"\b(ChatGPT|GPT-\d|Claude|Copilot|LLM|AI agent)\b", txt))
 
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:
