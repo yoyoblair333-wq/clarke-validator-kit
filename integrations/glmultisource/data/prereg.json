@@ -1,0 +1,63 @@
+{
+ "study": "glmultisource",
+ "registered_at": "2026-12-05T01:45:00Z",
+ "registered_before": "any studionet transaction of this study (the source probe included)",
+ "author": "3books / ForeignRiches Capital, Clarke validator operator",
+ "question": "If every validator draws its evidence source independently (seeded per seat) from a pinned list of channels, with a fixed fall-through rule, does GenLayer consensus commit answers on more of the 38 prediction-market questions of research/prediction-market-resolution, without losing precision, and are evidence failures less correlated across seats than when every seat reads Wikipedia?",
+ "markets": {
+  "set": "the 38 real closed Polymarket markets of research/prediction-market-resolution/data/questions.json (classes disputed, contested_reporting, clean); the 6 constructed controls are not run",
+  "contested_subset": "the 13 markets of class disputed or contested_reporting",
+  "ground_truth": "the market's official resolution as recorded in that file (field official)",
+  "question_and_rules_text": "copied unchanged from that file"
+ },
+ "arms": {
+  "multi": "each seat (leader and every validator, every round) draws its own source order from the market's pinned channel list",
+  "single": "control: every seat uses only the Wikipedia channel, same contract code, same markets, same prompt, same date filter, same fall-through rule (with one channel, a failure is an exhausted list)",
+  "pairing": "each market is sent once per arm; the two arms run on two deployments of byte-identical contract code at the same time, in the same market order, so both meet the same network conditions; arm is a call argument"
+ },
+ "seat_draw": "inside the non-deterministic block each seat draws a 16-byte nonce from GenVM's non-deterministic random source (a CSPRNG per node: genvm executor/src/wasi/preview1.rs random_get, commit abb71bf); seed = sha256('glmultisource/1|'+qid+'|'+arm+'|'+nonce); order = channels sorted by sha256(seed+'|'+channel). The leader publishes its nonce, so its order is recomputable; validators' nonces are not visible on studionet.",
+ "date_filter": {
+  "cutoff": "end of the market's deadline day in US Eastern Standard Time: (deadline + 1 day) at 04:59:59Z",
+  "rule": "a source item is used only if its own timestamp is <= cutoff: Wikipedia and Wikidata, the revision timestamp of the revision as of the cutoff; Wikinews, the article's published date; GDELT, each article's seendate; official sports feeds, the event date. Items without a parseable timestamp are dropped. Validators re-check the leader's recorded timestamps against the cutoff in deterministic code and disagree if any is later."
+ },
+ "abstention_rule": {
+  "source_failure": "non-2xx or network error, unparseable body, nothing left after the date filter, glshield status other than OK, or the model answering UNKNOWN",
+  "fall_through": "a failed source -> the next source in the seat's own order",
+  "exhausted": "all sources failed -> the seat has no answer: a leader returns NO_EVIDENCE, which every validator rejects; a validator votes disagree",
+  "decisive": "YES, NO or INVALID from the model ends the walk",
+  "validator_vote": "agree iff the leader's record is self-consistent (evidence sha256 matches its text, every recorded timestamp <= cutoff, its source is in the market's list for the arm, its attempt trail is a prefix of the order its nonce gives) AND the validator's own decisive outcome equals the leader's outcome"
+ },
+ "pinning": "per-market source URLs are written to data/sources.json and its sha256 is recorded in the run log before the first resolve transaction; every fetch records the sha256 (glevidence gle_sha256) of the raw body, and the evidence text the model read is returned with its sha256 and CID so it can be archived under evidence/sha256/",
+ "source_probe": {
+  "budget": "1 deployment + at most 2 probe transactions",
+  "candidate_channels": ["Wikipedia (MediaWiki Action API, revision as of cutoff)", "Wikipedia REST API", "Wikinews", "GDELT DOC 2.0 API", "Wikidata", "ESPN scoreboard API as used in integrations/glsports (sports markets only)"],
+  "drop_rule": "a channel is dropped if the probe's leader fetch is non-2xx or unusable (for GDELT: no article returned for a past date window), and the drop is reported; a channel whose own date filter cannot be applied is dropped",
+  "title_rule": "Wikipedia titles are chosen from a candidate list fixed in data/candidates.json: the first candidate that the probe shows to exist (after redirects) for each market; Wikidata items are the wikibase_item of the chosen title"
+ },
+ "consensus": {"max_rotations": 3, "network": "GenLayer studionet, chain id 61999"},
+ "scoring": {
+  "committed": "transaction accepted with MAJORITY_AGREE and final outcome YES or NO; INVALID, NO_EVIDENCE, undetermined or any other end state count as abstaining",
+  "coverage": "committed / 38 (first and only pass per arm)",
+  "precision": "committed answers equal to the official resolution / committed",
+  "ci": "95% Wilson score interval"
+ },
+ "hypotheses": {
+  "E1": {"claim": "multi-arm committed coverage on 38 markets >= 70% (baseline: 55%, research/prediction-market-resolution first pass, 21 of 38)", "pass": "coverage_multi >= 0.70"},
+  "E2": {"claim": "multi-arm precision >= 90% with Wilson lower bound >= 75%", "pass": "precision_multi >= 0.90 and wilson_low >= 0.75"},
+  "E3": {"claim": "multi arm commits at most 1 wrong answer on the 13 contested markets", "pass": "wrong_contested_multi <= 1"},
+  "E4": {"claim": "per-seat evidence-failure correlation is lower in the multi arm than in the single-source arm",
+         "seat_failure": "a seat that executed (vote agree or disagree, or a leader result) and made no model call (no llm entry in its execution_stats): every source it tried failed before the model",
+         "metric_primary": "within-round pairwise co-failure covariance: mean over rounds of [P(both seats of a pair fail) - P(fail)^2] using all seat pairs of each round, averaged over rounds; bootstrap 95% CI over transactions (2000 resamples, seed 7)",
+         "metric_secondary": "pooled pairwise phi (intraclass correlation) of the failure indicator, reported when both arms have failures",
+         "pass": "covariance_multi < covariance_single and the bootstrap CI of the difference (single - multi) excludes 0",
+         "not_testable": "if the single arm has no seat failure at all, E4 is reported as not testable (not met)"}
+ },
+ "controls": {
+  "single_source_arm": "as above",
+  "date_filter_audit": "every leader record's timestamps are re-checked offline against the cutoff; any later timestamp is a failure of the filter and is reported"
+ },
+ "cross_check": "verify.py, importing nothing from gms/, recomputes E1-E3 from the raw receipts in data/tx/ and the official answers, and re-reads 10 archived evidence snapshots (hash check plus a quoted supporting sentence fixed in data/support_checks.json)",
+ "budget": {"studionet_transactions_max": 89, "planned": "1 probe deployment + <= 2 probes + 2 deployments + 76 resolves = <= 81"},
+ "etiquette": "<= 25 JSON-RPC requests per minute, custom User-Agent, resumable runner, throw-away key role glmultisource in ~/.config/glkit/keys.json written only under keys.json.lock and never printed",
+ "reporting": "every hypothesis is reported as met or not met against these rules, whatever the result"
+}
