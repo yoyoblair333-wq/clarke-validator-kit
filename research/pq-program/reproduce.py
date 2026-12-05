@@ -1,6 +1,6 @@
 """One command: python3 reproduce.py
 Rebuilds data/claims_index.json from the sibling studies' data files, runs verify.py (every cited value re-read
-and matched, every README number covered), the leak and wording scan, then rewrites and re-checks MANIFEST.json.
+and matched, every README number covered), the key-material leak scan, then rewrites and re-checks MANIFEST.json.
 No network, no transactions."""
 import os
 import subprocess
