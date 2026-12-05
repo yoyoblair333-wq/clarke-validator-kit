@@ -1,0 +1,94 @@
+--- a/install/config/genvm-web-default.lua
++++ b/install/config/genvm-web-default.lua
+@@ -5,13 +5,38 @@
+ 	return status >= 200 and status < 300 or status == 304
+ end
+ 
+--- The sidecar was unreachable or answered with a 5xx. Anything else, such as a
+--- page over the size limit or a rejected query, would fail the same way on
+--- another one, and a timeout would cost a second full client timeout
+-local function is_retryable_sidecar_failure(err)
+-	if err == nil or err.ctx.timed_out then
++-- With more than one sidecar, a render's time is split: the first sidecar gets
++-- FIRST_S of the TOTAL_S budget and a retry gets what is left, so a sidecar that
++-- hangs (frozen, or alive but too slow) costs part of the budget instead of the
++-- render. TOTAL_S is the module's HTTP client timeout
++-- (implementation/src/common/mod.rs, `base_client_builder`), so the worst case
++-- is unchanged. With one sidecar nothing is split and nothing changes.
++-- `meta.webdriver_total_timeout_s` / `meta.webdriver_first_attempt_timeout_s`
++-- in the web module config override the two numbers.
++local DEFAULT_TOTAL_S = 300
++local DEFAULT_FIRST_S = 150
++
++local function render_budget()
++	local total, first = DEFAULT_TOTAL_S, DEFAULT_FIRST_S
++	local meta = web.rs.config.meta
++	if type(meta) == "table" then
++		total = tonumber(meta.webdriver_total_timeout_s) or total
++		first = tonumber(meta.webdriver_first_attempt_timeout_s) or first
++	end
++	return total, math.min(first, total)
++end
++
++-- The sidecar was unreachable or answered with a 5xx, or (only when the budget
++-- is split) it did not answer within its share. Anything else, such as a page
++-- over the size limit or a rejected query, would fail the same way on another
++-- one
++local function is_retryable_sidecar_failure(err, retry_timeouts)
++	if err == nil then
+ 		return false
+ 	end
++	if err.ctx.timed_out then
++		return retry_timeouts
++	end
+ 	for _, cause in ipairs(err.causes) do
+ 		if cause == "SENDING_REQUEST" then
+ 			return true
+@@ -49,7 +74,7 @@
+ 	--
+ 	-- A sidecar failure is retried once, on the next configured sidecar, so a
+ 	-- single one being restarted costs no render.
+-	local function render_on(host)
++	local function render_on(host, timeout)
+ 		return pcall(lib.rs.request, ctx, {
+ 			method = "GET",
+ 			url = host .. "/render" .. url_params,
+@@ -57,16 +82,25 @@
+ 			error_on_status = true,
+ 			response_body_max_size = payload.size_limit,
+ 			unfiltered = true,
++			timeout = timeout,
+ 		})
+ 	end
+ 
+ 	local hosts = web.rs.config.webdriver_host
+ 	local first = math.floor(lib.rs.random_float() * #hosts) + 1
+-	local success, result = render_on(hosts[first])
++	local split = #hosts > 1
++	local total_s, first_s = render_budget()
++	local started_ms = lib.rs.monotonic_ms()
++	local success, result = render_on(hosts[first], split and first_s or nil)
+ 
+ 	local failure = not success and lib.rs.as_user_error(result) or nil
+-	if is_retryable_sidecar_failure(failure) then
++	if is_retryable_sidecar_failure(failure, split) then
+ 		local next_host = hosts[first % #hosts + 1]
++		local timeout = nil
++		if split then
++			local left_s = total_s - (lib.rs.monotonic_ms() - started_ms) / 1000
++			timeout = math.max(left_s, 1)
++		end
+ 		lib.log {
+ 			level = "warning",
+ 			audience = "operator",
+@@ -74,8 +108,9 @@
+ 			host = hosts[first],
+ 			next_host = next_host,
+ 			error = failure,
++			timeout_s = timeout,
+ 		}
+-		success, result = render_on(next_host)
++		success, result = render_on(next_host, timeout)
+ 	end
+ 
+ 	if not success then

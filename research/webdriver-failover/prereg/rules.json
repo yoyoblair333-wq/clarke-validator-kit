@@ -1,0 +1,113 @@
+{
+ "F6": {
+  "cells": [
+   "R-F6-n2",
+   "P-F6-n2"
+  ],
+  "claim": "with every sidecar down every render abstains, quickly",
+  "supported_if": "abstain == 200 and median seconds < 5 in each"
+ },
+ "H1": {
+  "cells": [
+   "R-F1-n2",
+   "R-F2-n2",
+   "R-F3-n2"
+  ],
+  "claim": "with two sidecars, F1-F3 cost no render",
+  "supported_if": "abstain == 0 and ok == 200 in each of the three cells"
+ },
+ "H2": {
+  "cells": [
+   "R-F4-n2",
+   "R-F5-n2"
+  ],
+  "claim": "with two sidecars, F4 and F5 still cost about half the renders",
+  "supported_if": "in each cell the Wilson 95% interval of abstain/200 contains 0.5"
+ },
+ "H3": {
+  "cells": [
+   "R-F4-n2",
+   "R-F4-n3"
+  ],
+  "claim": "a frozen sidecar stays in the pick list; abstention under F4 equals 1/n",
+  "not_tested_here": "the restart by the kit's watchdog (needs Docker health checks; Docker Hub is not reachable from the build machine)",
+  "supported_if": "for n=2 and n=3 the Wilson 95% interval of abstain/200 contains 1/n, and abstentions occur in each quarter of the issue order (i 0-49, 50-99, 100-149, 150-199)"
+ },
+ "NC1": {
+  "cells": [
+   "R-C0-n1",
+   "R-C0-n2",
+   "R-C0-n3",
+   "P-C0-n1",
+   "P-C0-n2"
+  ],
+  "control": "no fault: every configuration succeeds 200 of 200",
+  "passes_if": "ok == 200 in each"
+ },
+ "NC2": {
+  "cells": [
+   "R-F1-n1"
+  ],
+  "control": "one sidecar and F1: every render abstains",
+  "passes_if": "abstain == 200"
+ },
+ "NC3": {
+  "control": "the patch leaves no-fault, F1-F3 (two sidecars) and the lone-sidecar case unchanged",
+  "pairs": [
+   [
+    "R-C0-n2",
+    "P-C0-n2"
+   ],
+   [
+    "R-F1-n2",
+    "P-F1-n2"
+   ],
+   [
+    "R-F2-n2",
+    "P-F2-n2"
+   ],
+   [
+    "R-F3-n2",
+    "P-F3-n2"
+   ],
+   [
+    "R-F4-n1",
+    "P-F4-n1"
+   ]
+  ],
+  "passes_if": "ok and abstain counts are equal within each pair"
+ },
+ "PATCH": {
+  "cells": [
+   "P-F4-n2",
+   "P-F4-n3",
+   "P-F5-n2"
+  ],
+  "claim": "with the patch, F4 and F5 cost no render on two or three sidecars, and answer within the split budget",
+  "supported_if": "abstain == 0 and ok == 200 in each; every render the module log shows as retried after a timeout answers in 150-165 s"
+ },
+ "harness": {
+  "rule": "records with outcome harness_error are reported, never counted as ok or abstain; a cell with more than 2 is re-run once and both runs kept (amendment)"
+ },
+ "lone": {
+  "cells": [
+   "R-F1-n1",
+   "R-F2-n1",
+   "R-F3-n1",
+   "R-F4-n1",
+   "R-F5-n1"
+  ],
+  "claim": "with one sidecar every fault costs every render",
+  "supported_if": "abstain == 200 in each; F2 rounds included"
+ },
+ "timeout": {
+  "cells": [
+   "R-F4-n1",
+   "R-F4-n2",
+   "R-F5-n1",
+   "R-F5-n2"
+  ],
+  "claim": "a render on a frozen or slow sidecar ends at the 300 s client timeout",
+  "supported_if": "every abstention in these cells has 300 <= seconds <= 310 and is marked timed_out"
+ }
+}

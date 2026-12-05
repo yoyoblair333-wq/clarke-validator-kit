@@ -1,0 +1,209 @@
+{
+ "cells": [
+  {
+   "arm": "release",
+   "fault": "C0",
+   "id": "R-C0-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "C0",
+   "id": "R-C0-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "C0",
+   "id": "R-C0-n3",
+   "n": 3
+  },
+  {
+   "arm": "release",
+   "fault": "F1",
+   "id": "R-F1-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "F1",
+   "id": "R-F1-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "F1",
+   "id": "R-F1-n3",
+   "n": 3
+  },
+  {
+   "arm": "release",
+   "fault": "F2",
+   "id": "R-F2-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "F2",
+   "id": "R-F2-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "F3",
+   "id": "R-F3-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "F3",
+   "id": "R-F3-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "F4",
+   "id": "R-F4-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "F4",
+   "id": "R-F4-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "F4",
+   "id": "R-F4-n3",
+   "n": 3
+  },
+  {
+   "arm": "release",
+   "fault": "F5",
+   "id": "R-F5-n1",
+   "n": 1
+  },
+  {
+   "arm": "release",
+   "fault": "F5",
+   "id": "R-F5-n2",
+   "n": 2
+  },
+  {
+   "arm": "release",
+   "fault": "F6",
+   "id": "R-F6-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "C0",
+   "id": "P-C0-n1",
+   "n": 1
+  },
+  {
+   "arm": "patched",
+   "fault": "C0",
+   "id": "P-C0-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F1",
+   "id": "P-F1-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F2",
+   "id": "P-F2-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F3",
+   "id": "P-F3-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F4",
+   "id": "P-F4-n1",
+   "n": 1
+  },
+  {
+   "arm": "patched",
+   "fault": "F4",
+   "id": "P-F4-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F4",
+   "id": "P-F4-n3",
+   "n": 3
+  },
+  {
+   "arm": "patched",
+   "fault": "F5",
+   "id": "P-F5-n2",
+   "n": 2
+  },
+  {
+   "arm": "patched",
+   "fault": "F6",
+   "id": "P-F6-n2",
+   "n": 2
+  }
+ ],
+ "ci": "Wilson score interval, 95% (z=1.959964); median time with a distribution-free 95% order-statistic interval",
+ "client_timeout_s": 300,
+ "client_timeout_source": "implementation/src/common/mod.rs:715-718 base_client_builder (compiled in; not in the release config)",
+ "faulted_sidecar": "A = webdriver_host[1] (port 4444); F6: all",
+ "faults": {
+  "C0": {
+   "what": "no fault"
+  },
+  "F1": {
+   "what": "sidecar A stopped: SIGTERM to its process tree, SIGKILL after 10 s, before the cell starts"
+  },
+  "F2": {
+   "issue_spacing_s": 0.05,
+   "kill_after_s": 0.75,
+   "renders_per_round": 10,
+   "what": "sidecar A SIGKILLed mid-render, in rounds; restarted between rounds"
+  },
+  "F3": {
+   "what": "sidecar A's port answers every request with HTTP 500"
+  },
+  "F4": {
+   "what": "sidecar A frozen: SIGSTOP to every process of its tree (docker pause equivalent), after a warm-up render"
+  },
+  "F5": {
+   "delay_factor": 1.5,
+   "what": "sidecar A alive but slow: each request held delay_factor x client timeout, then forwarded to a real sidecar"
+  },
+  "F6": {
+   "what": "every sidecar stopped"
+  }
+ },
+ "issue_interval_s": 0.5,
+ "outcomes": {
+  "abstain": "FatalError containing WEBDRIVER_UNAVAILABLE",
+  "ok": "Ok answer whose text equals page_marker",
+  "other": "anything else, reported separately"
+ },
+ "page_delay_s": 1.0,
+ "page_marker": "webdriver failover control page v1",
+ "page_url": "http://192.88.99.75/control.html",
+ "pins": {
+  "genvm_manager_source": "81ffbf09c33744cd95134f830efe23b7a4cbf790",
+  "release": "v0.6.0-rc19 (40eef3f)",
+  "release_asset": "genvm-amd64-linux.tar.xz",
+  "release_asset_sha256": "76bd5554894106688471c944ce3bfce6b7e1a629bed55cbe89c351bf6563eed6",
+  "release_lua_sha256": "54c8d3c20f2759b640829a1ef3db8cc5ef739ec14b80ba2580dbf4892bfd32ef",
+  "webdriver": "genvm-manager 81ffbf0 webdriver/src/prj, built with npm ci && tsc, /usr/bin/chromium"
+ },
+ "renders_per_cell": 200
+}
