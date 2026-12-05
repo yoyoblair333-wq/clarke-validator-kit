@@ -1,0 +1,200 @@
+{
+ "checks": [
+  {
+   "check": "transactions sent <= 40 (budget)",
+   "result": "PASS",
+   "observed": 31,
+   "expected": "<= 40"
+  },
+  {
+   "check": "every sent transaction has a raw FINALIZED receipt",
+   "result": "PASS",
+   "observed": 31,
+   "expected": 31
+  },
+  {
+   "check": "pre-registration timestamp precedes the first transaction",
+   "result": "PASS",
+   "observed": "2026-12-05T00:41:06Z",
+   "expected": "< 2026-12-05T00:42:20.914Z"
+  },
+  {
+   "check": "C1 fee follows the receipt-bytes formula (share)",
+   "result": "PASS",
+   "observed": 1.0,
+   "expected": 1.0
+  },
+  {
+   "check": "C1 attempts == rounds in every transaction",
+   "result": "PASS",
+   "observed": null,
+   "expected": null
+  },
+  {
+   "check": "C2 bill ratio largest / 1k",
+   "result": "PASS",
+   "observed": 85.24761526232115,
+   "expected": 85.24761526232115
+  },
+  {
+   "check": "C2 verdict (>= 20)",
+   "result": "PASS",
+   "observed": true,
+   "expected": true
+  },
+  {
+   "check": "C3 tokens per gas ratio largest / 1k",
+   "result": "PASS",
+   "observed": 85.24761526232115,
+   "expected": 85.24761526232115
+  },
+  {
+   "check": "C3 verdict (>= 100)",
+   "result": "PASS",
+   "observed": false,
+   "expected": false
+  },
+  {
+   "check": "C4 bill ratio amb_8k / clear_8k",
+   "result": "PASS",
+   "observed": 5.276188685793614,
+   "expected": 5.276188685793614
+  },
+  {
+   "check": "C4 verdict (>= 3)",
+   "result": "PASS",
+   "observed": true,
+   "expected": true
+  },
+  {
+   "check": "C4 fee ratio amb_8k / clear_8k",
+   "result": "PASS",
+   "observed": 3.9999999999932925,
+   "expected": 3.9999999999932925
+  },
+  {
+   "check": "control: deterministic cells have no token bill",
+   "result": "PASS",
+   "observed": 0,
+   "expected": 0
+  },
+  {
+   "check": "control: deterministic fee == noop fee (gas)",
+   "result": "PASS",
+   "observed": [
+    314512
+   ],
+   "expected": [
+    314512
+   ]
+  },
+  {
+   "check": "fixed output: one receipt size across every LLM size cell",
+   "result": "PASS",
+   "observed": [
+    1036
+   ],
+   "expected": null
+  },
+  {
+   "check": "fixed output: one gas value across every LLM size cell",
+   "result": "PASS",
+   "observed": [
+    314576
+   ],
+   "expected": null
+  },
+  {
+   "check": "cell amb_8k: median bill",
+   "result": "PASS",
+   "observed": 182429.5,
+   "expected": 182429.5
+  },
+  {
+   "check": "cell base: median bill",
+   "result": "PASS",
+   "observed": 0.0,
+   "expected": 0
+  },
+  {
+   "check": "cell clear_100k: median bill",
+   "result": "PASS",
+   "observed": 428966.0,
+   "expected": 428966.0
+  },
+  {
+   "check": "cell clear_1k: median bill",
+   "result": "PASS",
+   "observed": 5032.0,
+   "expected": 5032
+  },
+  {
+   "check": "cell clear_32k: median bill",
+   "result": "PASS",
+   "observed": 147164.0,
+   "expected": 147164
+  },
+  {
+   "check": "cell clear_8k: median bill",
+   "result": "PASS",
+   "observed": 34576.0,
+   "expected": 34576
+  },
+  {
+   "check": "cell det_100k: median bill",
+   "result": "PASS",
+   "observed": 0.0,
+   "expected": 0
+  },
+  {
+   "check": "cell det_1k: median bill",
+   "result": "PASS",
+   "observed": 0.0,
+   "expected": 0
+  },
+  {
+   "check": "cell det_32k: median bill",
+   "result": "PASS",
+   "observed": 0.0,
+   "expected": 0
+  },
+  {
+   "check": "cell det_8k: median bill",
+   "result": "PASS",
+   "observed": 0.0,
+   "expected": 0
+  },
+  {
+   "check": "tokenizer cross-check o200k: share within +-30%",
+   "result": "PASS",
+   "observed": 0.8175675675675675,
+   "expected": 0.8175675675675675
+  },
+  {
+   "check": "tokenizer cross-check cl100k: share within +-30%",
+   "result": "PASS",
+   "observed": 0.8175675675675675,
+   "expected": 0.8175675675675675
+  },
+  {
+   "check": "atlas: token-billed verdicts",
+   "result": "PASS",
+   "observed": 434,
+   "expected": 434
+  },
+  {
+   "check": "atlas: cross-subsidy of the flat fee",
+   "result": "PASS",
+   "observed": 0.3719,
+   "expected": 0.3719
+  },
+  {
+   "check": "atlas: cross-subsidy, revenue-neutral 50% token term",
+   "result": "PASS",
+   "observed": 0.1859,
+   "expected": 0.1859
+  }
+ ],
+ "passed": 31,
+ "total": 31
+}
