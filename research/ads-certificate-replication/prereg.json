@@ -1,0 +1,201 @@
+{
+ "registered_at_utc": "2026-12-05T09:17:32Z",
+ "note": "sha256 is over json.dumps(registration, sort_keys=True, separators=(',',':'), ensure_ascii=False). Written and committed before any simulation or real-data computation; reproduce.py and verify.py refuse to run if it changes.",
+ "registration": {
+  "title": "Independent replication of the finite-panel certificate in 'Aggregate Disambiguation Systems' (GenLayer research series, Part 1)",
+  "author": "3books / ForeignRiches Capital, Clarke validator operator",
+  "paper": {
+   "file": "genlayerlabs/research papers/part-1-aggregate-disambiguation-systems.pdf",
+   "repo_commit": "9ffae92cf4d102a8527a074eafbbd830af2ea721",
+   "sha256": "411048271c9c1a31fca4d65fc12efda038d60b5933c7311203e092d3e22cb48d",
+   "arxiv": "2608.30805",
+   "sections_used": [
+    "2.4 (eq. 2, Theorem 2.1)",
+    "3.2 and Table 2",
+    "E.2-E.4 (Definitions E.1-E.5, Lemma E.6, Theorem E.7, proof of Theorem 2.1, Corollaries E.8-E.9, sizing rule)",
+    "S3 and Table S1",
+    "S4 (synthetic design parameters)",
+    "S6 (q_K = ceil(tau K), two-sided Clopper-Pearson from beta quantiles)"
+   ]
+  },
+  "independence": "The certificate, exact tails, Clopper-Pearson intervals and the Monte Carlo design are re-implemented from the paper text only. The authors' companion code (github.com/genlayerlabs/prob-bft-paper, script operational_monte_carlo.py) is NOT opened before every pre-registered result below is computed and written. After that it may be used only as a separate, labelled cross-check and as the source of the pilot ledger for test T6.",
+  "design_as_read_from_paper": {
+   "latent_means": [
+    0.3,
+    0.4,
+    0.46,
+    0.49,
+    0.51,
+    0.54,
+    0.6,
+    0.7
+   ],
+   "weights": [
+    0.15,
+    0.2,
+    0.05,
+    0.1,
+    0.1,
+    0.05,
+    0.2,
+    0.15
+   ],
+   "tau": 0.5,
+   "tie_rule": "inclusive: accept iff count >= q_K = ceil(tau*K)",
+   "delta": 0.05,
+   "beta": 0.4,
+   "eta_E": 0.025,
+   "eta_G": 0.025,
+   "xi_E": 0.05,
+   "K_grid": [
+    21,
+    41,
+    61,
+    81,
+    101,
+    151,
+    201,
+    301
+   ],
+   "configs": [
+    {
+     "name": "baseline_rho0",
+     "A": 500,
+     "M": 1500,
+     "rho": 0.0
+    },
+    {
+     "name": "baseline_rho0.9",
+     "A": 500,
+     "M": 1500,
+     "rho": 0.9
+    },
+    {
+     "name": "powered_rho0",
+     "A": 2000,
+     "M": 3000,
+     "rho": 0.0
+    },
+    {
+     "name": "powered_rho0.9",
+     "A": 2000,
+     "M": 3000,
+     "rho": 0.9
+    }
+   ],
+   "reps_per_config": 2000,
+   "certificate": "Theorem 2.1 (mass-controlled): per column two-sided Clopper-Pearson interval at miscoverage alpha = eta_E*xi_E; Cert_{K,delta}(I)=1 iff (L>=tau and P(Bin(K,L)<q_K)<=delta) or (U<tau and P(Bin(K,U)>=q_K)<=delta); bound = max(0, mean certified - xi_E - sqrt(log(|K|/eta_G)/(2A))).",
+   "generator_sampling": "A columns drawn i.i.d. from the 8-point law (categorical with the stated weights).",
+   "shared_rows": "Each of M rows, independently with probability rho, uses one common Uniform(0,1) for every column (Y=1[U<=p_a]); otherwise independent uniforms per cell.",
+   "known_coverage": "R_K = sum_i w_i 1[e_K(p_i) <= delta], e_K the exact binomial panel error against the population decision 1[p>=tau].",
+   "violation": "a run violates if its bound exceeds R_K at any K in the grid.",
+   "target_certified": "PRIMARY reading: share of runs with bound at K=301 >= 1-beta = 0.60. Sensitivity reading (reported, not tested): share with bound >= 0.60 at any K.",
+   "mean_bound": "mean over runs of the bound at K=301."
+  },
+  "seeds": {
+   "master": 20261205,
+   "scheme": "numpy SeedSequence(master).spawn(n_streams); stream j used for config j; within a config, one Generator(PCG64) per stream drawn sequentially",
+   "extended_master": 20261206,
+   "extended_reps_per_config": 20000,
+   "verify_master": 777013
+  },
+  "tests": [
+   {
+    "id": "T1",
+    "claim": "Exact coverage on the grid is 0.30 for K<=61 and 0.70 for K>=81 (paper S4).",
+    "pass": "Our exact R_K equals 0.30 for K in {21,41,61} and 0.70 for K in {81,...,301} to 1e-12, in both reproduce.py and verify.py."
+   },
+   {
+    "id": "T2",
+    "claim": "Table 2: 0/2000 violations in each of the four configurations (0/8000 in total).",
+    "pass": "Primary: for every configuration, a two-sided Fisher exact test of our count/2000 against the paper's 0/2000 gives p >= 0.05 (the 'within binomial bound' rule). Reported in addition: whether our count is exactly 0, and the 95% Clopper-Pearson upper limit of the per-run violation rate, which must not exceed the theorem's 1-confidence budget eta_E+eta_G=0.05."
+   },
+   {
+    "id": "T3",
+    "claim": "Table 2 'Target certified' (power at K=301): 0.00%, 2.85%, 83.75%, 85.65%.",
+    "pass": "Primary (as written in the backlog entry): each paper value lies inside our 95% Clopper-Pearson interval from 2000 runs. Because the paper's value is itself a 2000-run Monte Carlo estimate, a primary miss is classified as a discrepancy only if a two-sided two-proportion test (Fisher exact) of ours vs the paper's x/2000 also gives p < 0.05; otherwise it is labelled 'Monte Carlo noise'. The 20000-run extended estimate is reported beside it."
+   },
+   {
+    "id": "T4",
+    "claim": "Table 2 'Mean bound' at K=301: 0.497, 0.496, 0.610, 0.610.",
+    "pass": "Paper value lies inside our 95% t-interval for the mean (2000 runs) widened by +/-0.0005 for the paper's 3-decimal rounding."
+   },
+   {
+    "id": "T5",
+    "claim": "Deterministic statements: sizing rule gives A>=513 for (beta,xi_E)=(0.10,0.025) and A>=1803 for (0.05,0.01) with |K|=8, eta_G=0.025; Table S1 / S3 lower-bound statistics 0.5735 (K=23, 44/50 certified), 0.6135 (K=47, 46/50), 0.6335 (K>=95, 47/50) follow from eq. 2 with A=50, |K|=18, eta_G=0.025, xi_E=0.05; Corollary E.8 example 0.01+0.99*0.40=0.406.",
+    "pass": "Every number reproduced to the printed digits."
+   },
+   {
+    "id": "T6",
+    "claim": "Table S1 certificate rows recomputed from the authors' released 50x40 binary ledger (global_verdicts.csv at companion commit 2ca2b85) with our implementation: 0 columns certify at K=5 and K=7; first crossing of 0.60 at K=47 with 46/50 certified and bound 0.6135; 47/50 and 0.6335 for K>=95; 9/13 underdetermined units certified at K=47 if stratum labels are released.",
+    "pass": "Every listed number reproduced exactly. CONDITIONAL: if the ledger is not publicly obtainable, T6 is reported as NOT RUN (never as pass)."
+   },
+   {
+    "id": "N0",
+    "claim": "Null control, threshold case: all 8 latent means set to 0.50 (powered design, rho=0.9, 500 runs). True coverage is 0 at every K.",
+    "pass": "Certificate behaves correctly if the bound is exactly 0 at every K in every run (no violations, no power)."
+   },
+   {
+    "id": "N1",
+    "claim": "Negative control, broken certificate: plug-in point estimate as the interval (L=U=C/M), no xi_E and no eps_G charge, baseline rho=0 design, 500 runs.",
+    "pass": "Control succeeds (harness can see violations) if the 95% Clopper-Pearson LOWER limit of the violation rate exceeds 0.05."
+   },
+   {
+    "id": "N2",
+    "claim": "Negative control, broken sampling assumption: evaluator rows drawn from a polarized law (each latent mean moved 0.10 away from 1/2) while coverage is judged against the declared law; powered rho=0 design, 500 runs, correct certificate.",
+    "pass": "Control succeeds (the theorem's marginal-sampling assumption is load-bearing) if the 95% Clopper-Pearson lower limit of the violation rate exceeds 0.05."
+   },
+   {
+    "id": "S1",
+    "claim": "Secondary (not a paper claim): the familywise Theorem E.7 certificate (alpha=eta_E/A, no xi_E charge) on the same runs.",
+    "pass": "Reported only: violations must be 0 if the implementation is sound in the same sense as T2; power reported."
+   }
+  ],
+  "real_data": {
+   "purpose": "Apply the certificate to GenLayer verdict panels already saved in this repository. Inputs only; nothing re-sent.",
+   "inputs": [
+    {
+     "path": "research/jury-vs-single/data/seats.jsonl",
+     "sha256": "52fe0023933fe948edadbcfc1a211a90a735c095d8ca6785bffc79bcdd1da3d4"
+    },
+    {
+     "path": "research/consensus-noise-floor/data/seats.csv",
+     "sha256": "17993c2426ec61a26a474c110a22be1713be461daccaac07ab9d7de33db846f9"
+    }
+   ],
+   "R1": "jury-vs-single: rows with arm=='jury' and role in {leader, validator} and answer in {yes,no}; column = item id; Y=1 iff answer=='yes'; families = item type (rule, clause, nli, merger) and all items pooled.",
+   "R2": "consensus-noise-floor: rows with arm=='main' and vote in {agree, disagree} (validator and leader_recheck seats; idle/timeout/leader rows excluded); column = prompt id (pid); Y=1 iff vote=='agree'; families = class (copy, short, long) and all six prompts pooled.",
+   "certificate": "Corollary E.9 (finite generator catalogue, equal weight over the family's columns, no generator correction): two-sided Clopper-Pearson at alpha = eta_E/A_family with eta_E = 0.05; lower bound = mean over columns of Cert_{K,delta}.",
+   "parameters": {
+    "tau": 0.5,
+    "tie_rule": "inclusive",
+    "delta": 0.05,
+    "beta": 0.1,
+    "eta_E": 0.05,
+    "K_grid": [
+     5,
+     7,
+     11,
+     13,
+     23,
+     25,
+     47,
+     49,
+     95,
+     97,
+     191,
+     193,
+     383,
+     385,
+     767,
+     769,
+     1535,
+     1537
+    ]
+   },
+   "decision_rule": "Certified K for a family = smallest K in the grid whose lower bound >= 1-beta = 0.90. If none: 'underpowered' when even a unanimous column at that family's median per-column M could not certify K=5 at the same alpha; otherwise 'not certified'. The full curve is reported either way, and the minimum unanimous M needed to certify K=5 is reported.",
+   "scope": "Relative to the declared evaluator population 'a vote-casting studionet seat in that measurement window', which is not an i.i.d. draw from a fixed law (same validators recur). Results are a diagnostic of the certificate on real verdict data, not a security claim about Clarke."
+  }
+ },
+ "sha256": "bde785a1989573f5e7a85f93cf29927703d9bf93f7e0f9087621bdd1ecf8e45f"
+}
