@@ -1,0 +1,646 @@
+{
+ "live_controls_match": {
+  "S06r": true,
+  "S07r": true
+ },
+ "scenarios": {
+  "D1": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 1400,
+     "network_payout": 0,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0
+    },
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 2200,
+     "network_payout": 5500,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "match": false,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "D1_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 700,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 700,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 2500,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": false,
+     "network": 2500,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 2,
+   "sequence": {
+    "network": [
+     700,
+     2800,
+     1000,
+     2500
+    ],
+    "sim": [
+     700,
+     2800,
+     1000,
+     2500
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "D1_try1"
+   ],
+   "tx": "0xa7e81f86cea324fb8f49f92f7677c39ebce85ac8712798a71735fba29e7d18fa"
+  },
+  "D2": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 1400,
+     "network_payout": 0,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0
+    },
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 2200,
+     "network_payout": 0,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Failed"
+   ],
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL"
+   ],
+   "match": false,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "D2_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 900,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 900,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 3800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 3800,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 3,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 4,
+   "rounds_matching": 2,
+   "sequence": {
+    "network": [
+     900,
+     2800,
+     3800
+    ],
+    "sim": [
+     900,
+     2800,
+     3800
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "D2_try1"
+   ],
+   "tx": "0x0ddf0622a548dcc7ba2c878255576c85bd7a6ff3a81236a4c53e92a1651554b3"
+  },
+  "D3": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-funder-a",
+     "network_bond": 2300,
+     "network_payout": 5750,
+     "sim_bond": 2300,
+     "sim_label": "APPEAL_LEADER_SUCCESSFUL",
+     "sim_payout": 5750
+    },
+    {
+     "appealer_role": "deep-appeal-funder-b",
+     "network_bond": 2600,
+     "network_payout": 6500,
+     "sim_bond": 2600,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 6500
+    }
+   ],
+   "attempts": [
+    "Undetermined",
+    "Leader Appeal Successful",
+    "Validator Timeout Appeal Successful",
+    "Accepted"
+   ],
+   "h2": {
+    "all": false,
+    "bond_rule": true,
+    "jury_label_is_validator_jury": true,
+    "network_bond": 2600,
+    "payout_rule": true,
+    "rounds_rule": false,
+    "scheduled_jury_bond": 2600,
+    "sim_bond": 2600
+   },
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_LEADER_SUCCESSFUL",
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "match": false,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "D3_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 0,
+     "network_rule": "leader_appeal",
+     "round": 1,
+     "sim": 0,
+     "sim_label": "APPEAL_LEADER_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 2300,
+     "network_rule": "leader_appeal_replay",
+     "round": 2,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 4,
+   "sequence": {
+    "network": [
+     0,
+     0,
+     2300,
+     1000,
+     2300
+    ],
+    "sim": [
+     0,
+     0,
+     0,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": false,
+   "tries": [
+    "D3_try1"
+   ],
+   "tx": "0x63dca5bc07c766a5ddd934d5f9de271ab899e2c4639a08b64b71a3ac1b7f23e2"
+  },
+  "D4": {
+   "note": "not produced in 3 tries (all tries recorded)",
+   "produced": false,
+   "qualifying_try": null,
+   "tries": [
+    "D4_try1",
+    "D4_try2",
+    "D4_try3"
+   ]
+  },
+  "D5": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-funder-a",
+     "network_bond": 1400,
+     "network_payout": 0,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0
+    },
+    {
+     "appealer_role": "deep-appeal-funder-b",
+     "network_bond": 2200,
+     "network_payout": 5500,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "funders": {
+    "error": null,
+    "match": false,
+    "rows": [
+     {
+      "fee_refunds": 1882,
+      "funding": 1882,
+      "match": true,
+      "net": 0,
+      "network_net": 0,
+      "payer_role": "funder1",
+      "sim_consumed": 0
+     },
+     {
+      "fee_refunds": 50000000000009770,
+      "funding": 50000000000009770,
+      "match": false,
+      "net": 0,
+      "network_net": 0,
+      "payer_role": "funder2",
+      "sim_consumed": 78652000005182
+     }
+    ]
+   },
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "match": false,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "D5_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 900,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 900,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": false,
+     "network": 2300,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 2,
+   "sequence": {
+    "network": [
+     900,
+     2800,
+     1000,
+     2300
+    ],
+    "sim": [
+     900,
+     2800,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "D5_try1"
+   ],
+   "tx": "0x3ef7e25f0c6caa9ad1bdb58fccf7f9dfac35e3d7d005fe9aee2772b9a9cd1f65"
+  },
+  "P1": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 1400,
+     "network_payout": 3500,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "match": true,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "P1_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 1,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_rule": "normal",
+     "round": 2,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 3,
+   "rounds_matching": 3,
+   "sequence": {
+    "network": [
+     0,
+     1000,
+     2300
+    ],
+    "sim": [
+     0,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "P1_try1"
+   ],
+   "tx": "0xaca16c51f6c769a2381596cb5842f076d007278fc394ca491bdd7ef54ff05826"
+  },
+  "S06r": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 1400,
+     "network_payout": 0,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed"
+   ],
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL"
+   ],
+   "match": true,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "S06r_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 700,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 700,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    }
+   ],
+   "rounds_compared": 2,
+   "rounds_matching": 2,
+   "sequence": {
+    "network": [
+     700,
+     2800
+    ],
+    "sim": [
+     700,
+     2800
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "S06r_try1"
+   ],
+   "tx": "0xb12d66f9aeebd8181e956a250ec5d13ebbea3c1dc403d3331b8ba8bc8a1ba38d"
+  },
+  "S07r": {
+   "appeals": [
+    {
+     "appealer_role": "deep-appeal-sender",
+     "network_bond": 1400,
+     "network_payout": 3500,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "match": true,
+   "note": null,
+   "produced": true,
+   "qualifying_try": "S07r_try2",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 800,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 1,
+     "sim": 800,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_rule": "normal",
+     "round": 2,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 3,
+   "rounds_matching": 3,
+   "sequence": {
+    "network": [
+     0,
+     800,
+     2300
+    ],
+    "sim": [
+     0,
+     800,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "tries": [
+    "S07r_try1",
+    "S07r_try2"
+   ],
+   "tx": "0x4358c1f1e12bc945b9902c1c58a76c3af84a5dd38f0fad8f542f9bc6642be616"
+  }
+ },
+ "verdicts": {
+  "H1": "not supported",
+  "H2": "not supported",
+  "H3": "not supported"
+ }
+}

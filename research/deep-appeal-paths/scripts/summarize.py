@@ -18,6 +18,8 @@ VPR = (5, 7, 11, 13, 23, 25, 47, 49, 95, 97, 191, 193, 383, 385, 767, 769)
 
 def summarize():
     to_sim = import_to_sim()
+    runs = json.load(open(os.path.join(ROOT, "data", "runs.json"))) if os.path.exists(os.path.join(ROOT, "data", "runs.json")) else {}
+    role_of = {v.lower(): k for k, v in (runs.get("accounts") or {}).items()}
     rows = {}
     for spec in PLAN["scenarios"]:
         name = spec["name"]
@@ -36,7 +38,10 @@ def summarize():
                         "rounds_compared": c.get("rounds_compared"), "rounds_matching": c.get("rounds_matching"),
                         "appeals": [{"network_bond": (a["network"] or {}).get("bond"), "sim_bond": a["sim_bond"],
                                      "network_payout": (a["network"] or {}).get("payout"), "sim_payout": a["sim_payout"],
-                                     "sim_label": a["sim_label"], "appealer_role": None} for a in c.get("appeals", [])],
+                                     "sim_label": a["sim_label"], "appealer_role": role_of.get((a["network"] or {}).get("appealer", ""))}
+                                    for a in c.get("appeals", [])],
+                        "sequence_match": c.get("sequence_match"), "sequence": c.get("sequence"),
+                        "rounds": [{k: x[k] for k in ("round", "network", "network_rule", "sim", "sim_label", "match")} for x in c.get("rounds", [])],
                         "labels": c.get("labels")})
             if name == "D5":
                 f = compare_deep.funders(tx, to_sim)

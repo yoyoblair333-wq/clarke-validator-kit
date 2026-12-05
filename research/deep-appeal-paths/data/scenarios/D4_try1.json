@@ -1,0 +1,66 @@
+{
+ "scenario": "D4: a leader timeout, then a leader-timeout appeal sent later (8 s after the decision, once the surviving committee is stored) with one funded rotation per round",
+ "try": 1,
+ "contract": "lab_timeouts",
+ "timeline": [
+  [
+   "2026-12-05T22:40:52Z",
+   "switch D4 parity 0"
+  ],
+  [
+   "2026-12-05T22:40:54Z",
+   "sent"
+  ],
+  [
+   "2026-12-05T22:50:55Z",
+   "status LEADER_TIMEOUT"
+  ],
+  [
+   "2026-12-05T22:50:56Z",
+   "switch D4 parity 1"
+  ],
+  [
+   "2026-12-05T22:51:05Z",
+   "leader_timeout_validators 4"
+  ],
+  [
+   "2026-12-05T22:51:06Z",
+   "appeal submitted"
+  ]
+ ],
+ "args": [
+  "0xbF200ebF7EBe35c4Eb41d1BceE4E95FAFBBA2847"
+ ],
+ "leader_timeout_validators_before_appeal": 4,
+ "appeals": [
+  {
+   "submitted": "0xd668ba3036994b438f813574af5c2dc8821ec5bb3709e484d61acd8db4b18db9",
+   "role": "deep-appeal-sender",
+   "appealer": "0xA0a95f1D99EFD719425fb279d3543cAFC758643A",
+   "decision_id": 1,
+   "value": 20000,
+   "seconds": 1.3,
+   "at": "2026-12-05T22:51:06Z",
+   "quote_used": null
+  }
+ ],
+ "name": "D4_try1",
+ "tx": "0xd668ba3036994b438f813574af5c2dc8821ec5bb3709e484d61acd8db4b18db9",
+ "recorded_at": "2026-12-05T22:51:26Z",
+ "status": "FINALIZED",
+ "result_name": "TIMEOUT",
+ "rounds": [
+  "Leader Timeout"
+ ],
+ "settlement_rounds": [
+  {
+   "rule": "leader_timeout",
+   "round": 0,
+   "outcome": "Leader Timeout",
+   "rotations": 0,
+   "timeUnitAmount": 50
+  }
+ ],
+ "appeal_bond_settlements": [],
+ "qualified": false
+}

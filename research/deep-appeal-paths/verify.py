@@ -36,6 +36,9 @@ def sha(path):
 
 def text_files():
     for path in sorted(glob.glob(os.path.join(ROOT, "**", "*"), recursive=True)):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith("sim" + os.sep):
+            continue  # the simulator checkout used by SIM, not part of this folder
         if os.path.isfile(path) and "__pycache__" not in path and not path.endswith(".pyc"):
             yield path
 
@@ -96,7 +99,14 @@ def hygiene():
         skip("key scan", "no local key file")
     raws = glob.glob(P("data", "raw", "*.json"))
     if raws:
-        dirty = [os.path.basename(p) for p in raws if re.search(r"plugin_config|api_key_env_var|\"model\"", open(p).read())]
+        tokens = set(json.load(open(P("prereg", "scrub_token_hashes.json")))["sha256"])
+
+        def dirty_record(path):
+            text = open(path).read()
+            if re.search(r"plugin|api_key_env_var|\"model|provider", text, re.I):
+                return True
+            return any(hashlib.sha256(t.encode()).hexdigest() in tokens for t in set(re.findall(r"[a-z0-9]+", text.lower())))
+        dirty = [os.path.basename(p) for p in raws if dirty_record(p)]
         check("validator configuration scrubbed from every saved record", not dirty, ", ".join(dirty[:3]))
     else:
         skip("record scrub", "live arm not run yet (no data/raw)")

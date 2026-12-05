@@ -1,0 +1,57 @@
+Settled studionet transactions compared: 11
+Exact match (every round and every appeal), leader vote as recorded: 7/11
+DIFF  D1_try1                            0xa7e81f86ce attempts=['Accepted', 'Validator Appeal Failed', 'Validator Appeal Successful', 'Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      round 1: network 2800 (validator_appeal_failed_redistribution)  sim 2800 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      round 2: network 0 (empty_round)  sim 1000 (APPEAL_VALIDATOR_SUCCESSFUL)   <-- differs
+      round 3: network 1000 (validator_appeal_success_with_vindication)  sim 2500 (NORMAL_ROUND)   <-- differs
+      round 4: network 2500 (normal)  sim 0 (None)   <-- differs
+      appeal 0: bond 1400/1400 payout 0/0 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      appeal 1: bond 2200/2200 payout 5500/3500 (APPEAL_VALIDATOR_SUCCESSFUL)   <-- differs
+DIFF  D2_try1                            0x0ddf0622a5 attempts=['Accepted', 'Validator Appeal Failed', 'Validator Appeal Failed']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      round 1: network 2800 (validator_appeal_failed_redistribution)  sim 2800 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      round 2: network 0 (empty_round)  sim 3800 (APPEAL_VALIDATOR_UNSUCCESSFUL)   <-- differs
+      round 3: network 3800 (validator_appeal_failed_redistribution)  sim 0 (None)   <-- differs
+      appeal 0: bond 1400/1400 payout 0/0 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      appeal 1: bond 2200/2200 payout 0/0 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+DIFF  D3_try1                            0x63dca5bc07 attempts=['Undetermined', 'Leader Appeal Successful', 'Validator Timeout Appeal Successful', 'Accepted']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 0 (leader_appeal)  sim 0 (APPEAL_LEADER_SUCCESSFUL)
+      round 2: network 2300 (leader_appeal_replay)  sim 0 (SKIP_ROUND)   <-- differs
+      round 3: network 1000 (validator_appeal_success_with_vindication)  sim 1000 (APPEAL_VALIDATOR_SUCCESSFUL)
+      round 4: network 2300 (normal)  sim 2300 (NORMAL_ROUND)
+      appeal 0: bond 2300/2300 payout 5750/5750 (APPEAL_LEADER_SUCCESSFUL)
+      appeal 1: bond 2600/2600 payout 6500/6500 (APPEAL_VALIDATOR_SUCCESSFUL)
+MATCH D4_try1                            0xd668ba3036 attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+MATCH D4_try2                            0xead24af791 attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+MATCH D4_try3                            0xd9e254845c attempts=['Leader Timeout']
+      round 0: network 50 (leader_timeout)  sim 50 (LEADER_TIMEOUT_50_PERCENT)
+DIFF  D5_try1                            0x3ef7e25f0c attempts=['Accepted', 'Validator Appeal Failed', 'Validator Appeal Successful', 'Accepted']
+      round 0: network 900 (normal)  sim 900 (NORMAL_ROUND)
+      round 1: network 2800 (validator_appeal_failed_redistribution)  sim 2800 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      round 2: network 0 (empty_round)  sim 1000 (APPEAL_VALIDATOR_SUCCESSFUL)   <-- differs
+      round 3: network 1000 (validator_appeal_success_with_vindication)  sim 2300 (NORMAL_ROUND)   <-- differs
+      round 4: network 2300 (normal)  sim 0 (None)   <-- differs
+      appeal 0: bond 1400/1400 payout 0/0 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      appeal 1: bond 2200/2200 payout 5500/3500 (APPEAL_VALIDATOR_SUCCESSFUL)   <-- differs
+      funder1: network net 0  ledger 0
+      funder2: network net 0  ledger 78652000005182   <-- differs
+MATCH P1_try1                            0xaca16c51f6 attempts=['Accepted', 'Validator Appeal Successful', 'Accepted']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 1000 (validator_appeal_success_with_vindication)  sim 1000 (APPEAL_VALIDATOR_SUCCESSFUL)
+      round 2: network 2300 (normal)  sim 2300 (NORMAL_ROUND)
+      appeal 0: bond 1400/1400 payout 3500/3500 (APPEAL_VALIDATOR_SUCCESSFUL)
+MATCH S06r_try1                          0xb12d66f9ae attempts=['Accepted', 'Validator Appeal Failed']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+      round 1: network 2800 (validator_appeal_failed_redistribution)  sim 2800 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+      appeal 0: bond 1400/1400 payout 0/0 (APPEAL_VALIDATOR_UNSUCCESSFUL)
+MATCH S07r_try1                          0xbc3f18018d attempts=['Accepted']
+      round 0: network 700 (normal)  sim 700 (NORMAL_ROUND)
+MATCH S07r_try2                          0x4358c1f1e1 attempts=['Accepted', 'Validator Appeal Successful', 'Accepted']
+      round 0: network 0 (successful_appeal_skip)  sim 0 (SKIP_ROUND)
+      round 1: network 800 (validator_appeal_success_with_vindication)  sim 800 (APPEAL_VALIDATOR_SUCCESSFUL)
+      round 2: network 2300 (normal)  sim 2300 (NORMAL_ROUND)
+      appeal 0: bond 1400/1400 payout 3500/3500 (APPEAL_VALIDATOR_SUCCESSFUL)

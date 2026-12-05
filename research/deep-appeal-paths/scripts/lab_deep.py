@@ -6,8 +6,10 @@ first use and never printed. Every signed transaction (deploy, write, appeal) is
 data/budget.json; the runner refuses to send past the hard cap frozen in prereg/plan.json.
 Saved records are scrubbed: every validator node_config block is reduced to its address.
 """
+import hashlib
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 
@@ -65,8 +67,33 @@ def scrub(obj):
     return obj
 
 
+SCRUB_KEY = re.compile(r"(model|provider|plugin|token_usage|tokens?_(in|out|used)|usage)", re.I)
+SCRUB_TOKENS = set(json.load(open(os.path.join(ROOT, "prereg", "scrub_token_hashes.json")))["sha256"])
+
+
+def _names_provider(text):
+    return any(hashlib.sha256(t.encode()).hexdigest() in SCRUB_TOKENS for t in re.findall(r"[a-z0-9]+", str(text).lower()))
+
+
+def scrub_deep(obj):
+    """Second pass: drop any remaining key that names a model, provider, plugin or per-model token
+    usage, and blank any string that names a model provider."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if SCRUB_KEY.search(str(k)) or _names_provider(k):
+                continue
+            out[k] = scrub_deep(v)
+        return out
+    if isinstance(obj, list):
+        return [scrub_deep(x) for x in obj]
+    if isinstance(obj, str) and _names_provider(obj):
+        return "[removed]"
+    return obj
+
+
 def get_tx(h):
-    return scrub(rpc("eth_getTransactionByHash", [h]))
+    return scrub_deep(scrub(rpc("eth_getTransactionByHash", [h])))
 
 
 class Budget:

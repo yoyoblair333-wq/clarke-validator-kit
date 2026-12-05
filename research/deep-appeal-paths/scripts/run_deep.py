@@ -25,6 +25,27 @@ from lab_deep import PLAN, ROOT, SCEN, Lab, now  # noqa: E402
 FINAL = ("FINALIZED", "CANCELED")
 DECIDED = ("ACCEPTED", "UNDETERMINED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
 SRC = os.path.join(ROOT, "contracts", "fee_lab_deep.py")
+STUCK_AFTER = 1500  # seconds without the awaited status: 2.5 x Studio's 600 s deadline (amendment A2)
+
+
+def contract_for(lab, name):
+    """Current copy of a contract (amendment A2: a stuck transaction blocks its contract's queue,
+    so later scenarios move to a fresh byte-identical copy)."""
+    return lab.runs.get("alias", {}).get(name, name)
+
+
+def retire(lab, name, reason):
+    k = 2
+    base = name
+    while f"{base}_copy{k}" in lab.runs.get("contracts", {}):
+        k += 1
+    new = f"{base}_copy{k}"
+    old = contract_for(lab, base)
+    lab.deploy(new, SRC)
+    lab.runs.setdefault("alias", {})[base] = new
+    lab.runs.setdefault("retired", []).append({"contract": old, "replaced_by": new,
+                                                "reason": reason, "at": now()})
+    lab.save()
 
 
 def qualifies(spec, tx, log):
@@ -59,7 +80,7 @@ def run_steps(lab, spec, contract, log):
             log["args"] = args
             tl.append([now(), "sent"])
         elif op == "await":
-            st = lab.wait(h, tuple(step["statuses"]) + FINAL, full=False, every=0.5, timeout=3600)["status"]
+            st = lab.wait(h, tuple(step["statuses"]) + FINAL, full=False, every=0.5, timeout=STUCK_AFTER)["status"]
             tl.append([now(), f"status {st}"])
             if st in FINAL and st not in step["statuses"]:
                 log["stopped"] = f"finalized while waiting for {step['statuses']}"
@@ -109,8 +130,8 @@ def scenario(lab, spec):
     name = spec["name"]
     if lab.done(name):
         return
-    contract = lab.runs["contracts"][spec["contract"]]["address"]
     for i in range(spec["max_tries"]):
+        contract = lab.runs["contracts"][contract_for(lab, spec["contract"])]["address"]
         nm = f"{name}_try{i + 1}"
         if lab.done(nm):
             prev = lab.done(nm)
@@ -118,9 +139,13 @@ def scenario(lab, spec):
                 json.dump({"name": name, "qualifying_try": nm, "tx": prev["tx"]}, open(os.path.join(SCEN, f"{name}.json"), "w"), indent=1)
                 return
             continue
-        log = {"scenario": spec["description"], "try": i + 1}
-        h = run_steps(lab, spec, contract, log)
-        lab.wait(h, FINAL, timeout=5400, every=3, full=False)
+        log = {"scenario": spec["description"], "try": i + 1, "contract": contract_for(lab, spec["contract"])}
+        try:
+            h = run_steps(lab, spec, contract, log)
+            lab.wait(h, FINAL, timeout=STUCK_AFTER if "stopped" in log else 5400, every=3, full=False)
+        except TimeoutError as e:
+            stuck(lab, spec, nm, log, str(e))
+            continue
         tx, _ = lab.record(nm, h, log)
         log["qualified"] = qualifies(spec, tx, log)
         p = os.path.join(SCEN, f"{nm}.json")
@@ -134,12 +159,25 @@ def scenario(lab, spec):
               open(os.path.join(SCEN, f"{name}.json"), "w"), indent=1)
 
 
+def stuck(lab, spec, nm, log, why):
+    """A try whose transaction never settled: kept as a stub (no record exists), counted, and its
+    contract retired so the queue behind it does not block later scenarios."""
+    h = why.split()[0] if why.startswith("0x") else None
+    stub = {**log, "name": nm, "tx": h, "status": "stuck", "stuck": why, "qualified": False, "recorded_at": now()}
+    os.makedirs(SCEN, exist_ok=True)
+    json.dump(stub, open(os.path.join(SCEN, f"{nm}.json"), "w"), indent=1)
+    print(nm, "STUCK:", why, flush=True)
+    retire(lab, spec["contract"], f"{nm} stuck: {why}")
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
     lab = Lab()
     if mode in ("deploy", "all"):
         for c in PLAN["contracts"]:
             lab.deploy(c, SRC)
+    for target in lab.runs.get("alias", {}).values():  # copies named by a retirement
+        lab.deploy(target, SRC)
     for group in (("fast",) if mode == "fast" else ("slow",) if mode == "slow" else ("fast", "slow") if mode == "all" else ()):
         for spec in PLAN["scenarios"]:
             if spec["group"] == group:

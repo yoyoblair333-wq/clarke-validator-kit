@@ -1,0 +1,1365 @@
+{
+ "results": [
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Failed",
+      "outcomeRound": 1,
+      "payout": 0,
+      "status": "forfeited"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0,
+     "sim_round": 1
+    },
+    {
+     "bond_match": true,
+     "k": 1,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 2200,
+      "bondIndex": 1,
+      "outcome": "Validator Appeal Successful",
+      "outcomeRound": 3,
+      "payout": 5500,
+      "status": "successful"
+     },
+     "payout_match": false,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500,
+     "sim_round": 2
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": false,
+   "match": false,
+   "name": "D1_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 700,
+     "network_bond_units": 0,
+     "network_fee_units": 700,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 700,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_bond_units": 1400,
+     "network_fee_units": 1400,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 1000,
+     "network_bond_units": 0,
+     "network_fee_units": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 2500,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": false,
+     "network": 2500,
+     "network_bond_units": 0,
+     "network_fee_units": 2500,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 2,
+   "scenario": "D1: chained validator appeals, the first fails and the second, on the same result, succeeds",
+   "sequence": {
+    "network": [
+     700,
+     2800,
+     1000,
+     2500
+    ],
+    "sim": [
+     700,
+     2800,
+     1000,
+     2500
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "0": 400,
+    "1": 600,
+    "2": 600,
+    "3": 1400
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Failed",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Successful",
+     1
+    ],
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0xa7e81f86cea324fb8f49f92f7677c39ebce85ac8712798a71735fba29e7d18fa"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Failed",
+      "outcomeRound": 1,
+      "payout": 0,
+      "status": "forfeited"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0,
+     "sim_round": 1
+    },
+    {
+     "bond_match": true,
+     "k": 1,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 2200,
+      "bondIndex": 1,
+      "outcome": "Validator Appeal Failed",
+      "outcomeRound": 3,
+      "payout": 0,
+      "status": "forfeited"
+     },
+     "payout_match": true,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0,
+     "sim_round": 2
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Failed"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL"
+   ],
+   "leader_forced_agree_match": false,
+   "match": false,
+   "name": "D2_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 900,
+     "network_bond_units": 0,
+     "network_fee_units": 900,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 900,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_bond_units": 1400,
+     "network_fee_units": 1400,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 3800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 3800,
+     "network_bond_units": 2200,
+     "network_fee_units": 1600,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 3,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 4,
+   "rounds_matching": 2,
+   "scenario": "D2: chained validator appeals, the first fails and the second, on the same result, fails",
+   "sequence": {
+    "network": [
+     900,
+     2800,
+     3800
+    ],
+    "sim": [
+     900,
+     2800,
+     3800
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "0": 200,
+    "1": 400,
+    "2": 600
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Failed",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Failed",
+     1
+    ]
+   ],
+   "tx": "0x0ddf0622a548dcc7ba2c878255576c85bd7a6ff3a81236a4c53e92a1651554b3"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0x80885fa78d27322cfba5baaff791078ffa049431",
+      "bond": 2300,
+      "bondIndex": 0,
+      "outcome": "Leader Appeal Successful",
+      "outcomeRound": 2,
+      "payout": 5750,
+      "status": "successful"
+     },
+     "payout_match": true,
+     "sim_bond": 2300,
+     "sim_label": "APPEAL_LEADER_SUCCESSFUL",
+     "sim_payout": 5750,
+     "sim_round": 1
+    },
+    {
+     "bond_match": true,
+     "k": 1,
+     "network": {
+      "appealer": "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096",
+      "bond": 2600,
+      "bondIndex": 1,
+      "outcome": "Validator Timeout Appeal Successful",
+      "outcomeRound": 3,
+      "payout": 6500,
+      "status": "successful"
+     },
+     "payout_match": true,
+     "sim_bond": 2600,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 6500,
+     "sim_round": 3
+    }
+   ],
+   "attempts": [
+    "Undetermined",
+    "Leader Appeal Successful",
+    "Validator Timeout Appeal Successful",
+    "Accepted"
+   ],
+   "funders": {
+    "error": "ValueError: actual overlay exceeds taxable-work gross-up",
+    "match": false,
+    "network": {
+     "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096": {
+      "fee_refunds": 0,
+      "funding": 0,
+      "net": 0
+     },
+     "0x80885fa78d27322cfba5baaff791078ffa049431": {
+      "fee_refunds": 0,
+      "funding": 0,
+      "net": 0
+     }
+    }
+   },
+   "invariants": "pass",
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_LEADER_SUCCESSFUL",
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": false,
+   "match": false,
+   "name": "D3_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "leader_appeal",
+     "round": 1,
+     "sim": 0,
+     "sim_label": "APPEAL_LEADER_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 2300,
+     "network_bond_units": 0,
+     "network_fee_units": 2300,
+     "network_rule": "leader_appeal_replay",
+     "round": 2,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 1000,
+     "network_bond_units": 0,
+     "network_fee_units": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_bond_units": 0,
+     "network_fee_units": 2300,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 4,
+   "scenario": "D3: Undetermined, a leader appeal whose replay ends in a validators timeout, then a validator jury appeal on that timeout",
+   "sequence": {
+    "network": [
+     0,
+     0,
+     2300,
+     1000,
+     2300
+    ],
+    "sim": [
+     0,
+     0,
+     0,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": false,
+   "sim_burned_by_round": {
+    "3": 600,
+    "4": 1400
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Undetermined",
+     1
+    ],
+    [
+     "appeal",
+     "Leader Appeal Successful (appeal bookkeeping)",
+     1
+    ],
+    [
+     "normal",
+     "Leader Appeal Successful (replay)",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Timeout Appeal Successful",
+     1
+    ],
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0x63dca5bc07c766a5ddd934d5f9de271ab899e2c4639a08b64b71a3ac1b7f23e2"
+  },
+  {
+   "appeals": [],
+   "attempts": [
+    "Leader Timeout"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "LEADER_TIMEOUT_50_PERCENT"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "D4_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 50,
+     "network_bond_units": 0,
+     "network_fee_units": 50,
+     "network_rule": "leader_timeout",
+     "round": 0,
+     "sim": 50,
+     "sim_label": "LEADER_TIMEOUT_50_PERCENT"
+    }
+   ],
+   "rounds_compared": 1,
+   "rounds_matching": 1,
+   "scenario": "D4: a leader timeout, then a leader-timeout appeal sent later (8 s after the decision, once the surviving committee is stored) with one funded rotation per round",
+   "sequence": {
+    "network": [
+     50
+    ],
+    "sim": [
+     50
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {},
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Leader Timeout",
+     1
+    ]
+   ],
+   "tx": "0xd668ba3036994b438f813574af5c2dc8821ec5bb3709e484d61acd8db4b18db9"
+  },
+  {
+   "appeals": [],
+   "attempts": [
+    "Leader Timeout"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "LEADER_TIMEOUT_50_PERCENT"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "D4_try2",
+   "rounds": [
+    {
+     "match": true,
+     "network": 50,
+     "network_bond_units": 0,
+     "network_fee_units": 50,
+     "network_rule": "leader_timeout",
+     "round": 0,
+     "sim": 50,
+     "sim_label": "LEADER_TIMEOUT_50_PERCENT"
+    }
+   ],
+   "rounds_compared": 1,
+   "rounds_matching": 1,
+   "scenario": "D4: a leader timeout, then a leader-timeout appeal sent later (8 s after the decision, once the surviving committee is stored) with one funded rotation per round",
+   "sequence": {
+    "network": [
+     50
+    ],
+    "sim": [
+     50
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {},
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Leader Timeout",
+     1
+    ]
+   ],
+   "tx": "0xead24af791dd15acbf92405916fdb1eaefec1802770c5e32166ef935842eb15f"
+  },
+  {
+   "appeals": [],
+   "attempts": [
+    "Leader Timeout"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "LEADER_TIMEOUT_50_PERCENT"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "D4_try3",
+   "rounds": [
+    {
+     "match": true,
+     "network": 50,
+     "network_bond_units": 0,
+     "network_fee_units": 50,
+     "network_rule": "leader_timeout",
+     "round": 0,
+     "sim": 50,
+     "sim_label": "LEADER_TIMEOUT_50_PERCENT"
+    }
+   ],
+   "rounds_compared": 1,
+   "rounds_matching": 1,
+   "scenario": "D4: a leader timeout, then a leader-timeout appeal sent later (8 s after the decision, once the surviving committee is stored) with one funded rotation per round",
+   "sequence": {
+    "network": [
+     50
+    ],
+    "sim": [
+     50
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {},
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Leader Timeout",
+     1
+    ]
+   ],
+   "tx": "0xd9e254845c7d064e1a5004f67e175f4cce71750e5cbb482a6e7ff8792f861763"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0x80885fa78d27322cfba5baaff791078ffa049431",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Failed",
+      "outcomeRound": 1,
+      "payout": 0,
+      "status": "forfeited"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0,
+     "sim_round": 1
+    },
+    {
+     "bond_match": true,
+     "k": 1,
+     "network": {
+      "appealer": "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096",
+      "bond": 2200,
+      "bondIndex": 1,
+      "outcome": "Validator Appeal Successful",
+      "outcomeRound": 3,
+      "payout": 5500,
+      "status": "successful"
+     },
+     "payout_match": false,
+     "sim_bond": 2200,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500,
+     "sim_round": 2
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "funders": {
+    "case": {
+     "actualOverlayRouted": {
+      "dao": 0,
+      "developer": 988
+     },
+     "admissions": [
+      {
+       "bondPrincipal": 1400,
+       "bookRound": 1,
+       "generation": 0,
+       "id": "appeal-0",
+       "payer": "0x80885fa78d27322cfba5baaff791078ffa049431",
+       "prepaidScheduledBase": 2300,
+       "quotaKind": "inQuota",
+       "reserve": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 282,
+        "taxableWork": 1600
+       },
+       "result": "unsuccessful"
+      },
+      {
+       "bondPrincipal": 2200,
+       "bookRound": 3,
+       "generation": 0,
+       "id": "appeal-1",
+       "payer": "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096",
+       "quotaKind": "beyondQuota",
+       "reserve": {
+        "appellantProfit": 3300,
+        "executionBacking": 50000000000000000,
+        "overlay": 970,
+        "taxableWork": 5500
+       },
+       "result": "successful"
+      }
+     ],
+     "charges": [
+      {
+       "amount": 900,
+       "kind": "taxableWork",
+       "sourceFundingId": "ordinary"
+      },
+      {
+       "amount": 1400,
+       "kind": "taxableWork",
+       "sourceFundingId": "ordinary"
+      },
+      {
+       "amount": 1000,
+       "bookRound": 3,
+       "generation": 0,
+       "kind": "taxableWork",
+       "sourceFundingId": "appeal-1",
+       "workKind": "jury"
+      },
+      {
+       "amount": 2300,
+       "bookRound": 3,
+       "generation": 0,
+       "kind": "taxableWork",
+       "sourceFundingId": "appeal-1",
+       "workKind": "replacement"
+      },
+      {
+       "amount": 1300,
+       "bookRound": 3,
+       "generation": 0,
+       "kind": "appellantProfit",
+       "sourceFundingId": "appeal-1"
+      },
+      {
+       "amount": 78652000000000,
+       "bookRound": 3,
+       "generation": 0,
+       "kind": "executionBacking",
+       "sourceFundingId": "appeal-1"
+      }
+     ],
+     "ordinaryFunding": [
+      {
+       "id": "ordinary-sender",
+       "payer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+       "reserve": {
+        "overlay": 2764,
+        "primary": 75000000000015665
+       }
+      }
+     ],
+     "overlayBps": 1500,
+     "rescueFunding": []
+    },
+    "ledger": {
+     "byFunding": [
+      {
+       "consumed": {
+        "overlay": 406,
+        "primary": 2300
+       },
+       "id": "ordinary-sender",
+       "payer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+       "refunded": {
+        "overlay": 2358,
+        "primary": 75000000000013365
+       }
+      },
+      {
+       "consumed": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 0,
+        "taxableWork": 0
+       },
+       "id": "appeal-0",
+       "payer": "0x80885fa78d27322cfba5baaff791078ffa049431",
+       "refunded": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 282,
+        "taxableWork": 1600
+       }
+      },
+      {
+       "consumed": {
+        "appellantProfit": 1300,
+        "executionBacking": 78652000000000,
+        "overlay": 582,
+        "taxableWork": 3300
+       },
+       "id": "appeal-1",
+       "payer": "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096",
+       "refunded": {
+        "appellantProfit": 2000,
+        "executionBacking": 49921348000000000,
+        "overlay": 388,
+        "taxableWork": 2200
+       }
+      }
+     ],
+     "byPayer": [
+      {
+       "consumed": {
+        "appellantProfit": 1300,
+        "executionBacking": 78652000000000,
+        "overlay": 582,
+        "primary": 0,
+        "taxableWork": 3300
+       },
+       "deposited": {
+        "appellantProfit": 3300,
+        "executionBacking": 50000000000000000,
+        "overlay": 970,
+        "primary": 0,
+        "taxableWork": 5500
+       },
+       "payer": "0x63db22a793e2e77344a74ee5ce6ba9def5d1e096",
+       "refunded": {
+        "appellantProfit": 2000,
+        "executionBacking": 49921348000000000,
+        "overlay": 388,
+        "primary": 0,
+        "taxableWork": 2200
+       }
+      },
+      {
+       "consumed": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 0,
+        "primary": 0,
+        "taxableWork": 0
+       },
+       "deposited": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 282,
+        "primary": 0,
+        "taxableWork": 1600
+       },
+       "payer": "0x80885fa78d27322cfba5baaff791078ffa049431",
+       "refunded": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 282,
+        "primary": 0,
+        "taxableWork": 1600
+       }
+      },
+      {
+       "consumed": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 406,
+        "primary": 2300,
+        "taxableWork": 0
+       },
+       "deposited": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 2764,
+        "primary": 75000000000015665,
+        "taxableWork": 0
+       },
+       "payer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+       "refunded": {
+        "appellantProfit": 0,
+        "executionBacking": 0,
+        "overlay": 2358,
+        "primary": 75000000000013365,
+        "taxableWork": 0
+       }
+      }
+     ],
+     "overlayRouted": 988,
+     "taxableWork": 5600,
+     "totalConsumed": 78652000007888,
+     "totalDeposited": 125000000000030081,
+     "totalRefunded": 124921348000022193
+    },
+    "match": false,
+    "rows": [
+     {
+      "fee_refunds": 1882,
+      "funding": 1882,
+      "match": true,
+      "net": 0,
+      "network_net": 0,
+      "payer_role": "funder1",
+      "sim_consumed": 0
+     },
+     {
+      "fee_refunds": 50000000000009770,
+      "funding": 50000000000009770,
+      "match": false,
+      "net": 0,
+      "network_net": 0,
+      "payer_role": "funder2",
+      "sim_consumed": 78652000005182
+     }
+    ]
+   },
+   "invariants": "pass",
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": false,
+   "match": false,
+   "name": "D5_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 900,
+     "network_bond_units": 0,
+     "network_fee_units": 900,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 900,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_bond_units": 1400,
+     "network_fee_units": 1400,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "empty_round",
+     "round": 2,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": false,
+     "network": 1000,
+     "network_bond_units": 0,
+     "network_fee_units": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 3,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": false,
+     "network": 2300,
+     "network_bond_units": 0,
+     "network_fee_units": 2300,
+     "network_rule": "normal",
+     "round": 4,
+     "sim": 0,
+     "sim_label": null
+    }
+   ],
+   "rounds_compared": 5,
+   "rounds_matching": 2,
+   "scenario": "D5: the D1 chain with the first appeal funded by funder A (inside the sender's one funded appeal round) and the second by funder B (beyond it)",
+   "sequence": {
+    "network": [
+     900,
+     2800,
+     1000,
+     2300
+    ],
+    "sim": [
+     900,
+     2800,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "0": 200,
+    "1": 600,
+    "2": 600,
+    "3": 1600
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Failed",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Successful",
+     1
+    ],
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0x3ef7e25f0c6caa9ad1bdb58fccf7f9dfac35e3d7d005fe9aee2772b9a9cd1f65"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Successful",
+      "outcomeRound": 1,
+      "payout": 3500,
+      "status": "successful"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500,
+     "sim_round": 1
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "P1_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 1000,
+     "network_bond_units": 0,
+     "network_fee_units": 1000,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 1,
+     "sim": 1000,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_bond_units": 0,
+     "network_fee_units": 2300,
+     "network_rule": "normal",
+     "round": 2,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 3,
+   "rounds_matching": 3,
+   "scenario": "P1: the spec's literal D1 order (a successful validator appeal, then a second appeal on the recomputed result); both stacks forbid it, so the expected result is a refusal",
+   "sequence": {
+    "network": [
+     0,
+     1000,
+     2300
+    ],
+    "sim": [
+     0,
+     1000,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "1": 400,
+    "2": 1600
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Successful",
+     1
+    ],
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0xaca16c51f6c769a2381596cb5842f076d007278fc394ca491bdd7ef54ff05826"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Failed",
+      "outcomeRound": 1,
+      "payout": 0,
+      "status": "forfeited"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL",
+     "sim_payout": 0,
+     "sim_round": 1
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Failed"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "NORMAL_ROUND",
+    "APPEAL_VALIDATOR_UNSUCCESSFUL"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "S06r_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 700,
+     "network_bond_units": 0,
+     "network_fee_units": 700,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 700,
+     "sim_label": "NORMAL_ROUND"
+    },
+    {
+     "match": true,
+     "network": 2800,
+     "network_bond_units": 1400,
+     "network_fee_units": 1400,
+     "network_rule": "validator_appeal_failed_redistribution",
+     "round": 1,
+     "sim": 2800,
+     "sim_label": "APPEAL_VALIDATOR_UNSUCCESSFUL"
+    }
+   ],
+   "rounds_compared": 2,
+   "rounds_matching": 2,
+   "scenario": "negative control: re-run of S06 (validator appeal, outcome kept)",
+   "sequence": {
+    "network": [
+     700,
+     2800
+    ],
+    "sim": [
+     700,
+     2800
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "0": 400,
+    "1": 600
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Failed",
+     1
+    ]
+   ],
+   "tx": "0xb12d66f9aeebd8181e956a250ec5d13ebbea3c1dc403d3331b8ba8bc8a1ba38d"
+  },
+  {
+   "appeals": [],
+   "attempts": [
+    "Accepted"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "S07r_try1",
+   "rounds": [
+    {
+     "match": true,
+     "network": 700,
+     "network_bond_units": 0,
+     "network_fee_units": 700,
+     "network_rule": "normal",
+     "round": 0,
+     "sim": 700,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 1,
+   "rounds_matching": 1,
+   "scenario": "negative control: re-run of S07 (validator appeal, outcome flipped)",
+   "sequence": {
+    "network": [
+     700
+    ],
+    "sim": [
+     700
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "0": 400
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0xbc3f18018d0f0752de78bc96200f3800087180992959091597cd1acc151de596"
+  },
+  {
+   "appeals": [
+    {
+     "bond_match": true,
+     "k": 0,
+     "network": {
+      "appealer": "0xa0a95f1d99efd719425fb279d3543cafc758643a",
+      "bond": 1400,
+      "bondIndex": 0,
+      "outcome": "Validator Appeal Successful",
+      "outcomeRound": 1,
+      "payout": 3500,
+      "status": "successful"
+     },
+     "payout_match": true,
+     "sim_bond": 1400,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL",
+     "sim_payout": 3500,
+     "sim_round": 1
+    }
+   ],
+   "attempts": [
+    "Accepted",
+    "Validator Appeal Successful",
+    "Accepted"
+   ],
+   "invariants": "pass",
+   "labels": [
+    "SKIP_ROUND",
+    "APPEAL_VALIDATOR_SUCCESSFUL",
+    "NORMAL_ROUND"
+   ],
+   "leader_forced_agree_match": true,
+   "match": true,
+   "name": "S07r_try2",
+   "rounds": [
+    {
+     "match": true,
+     "network": 0,
+     "network_bond_units": 0,
+     "network_fee_units": 0,
+     "network_rule": "successful_appeal_skip",
+     "round": 0,
+     "sim": 0,
+     "sim_label": "SKIP_ROUND"
+    },
+    {
+     "match": true,
+     "network": 800,
+     "network_bond_units": 0,
+     "network_fee_units": 800,
+     "network_rule": "validator_appeal_success_with_vindication",
+     "round": 1,
+     "sim": 800,
+     "sim_label": "APPEAL_VALIDATOR_SUCCESSFUL"
+    },
+    {
+     "match": true,
+     "network": 2300,
+     "network_bond_units": 0,
+     "network_fee_units": 2300,
+     "network_rule": "normal",
+     "round": 2,
+     "sim": 2300,
+     "sim_label": "NORMAL_ROUND"
+    }
+   ],
+   "rounds_compared": 3,
+   "rounds_matching": 3,
+   "scenario": "negative control: re-run of S07 (validator appeal, outcome flipped)",
+   "sequence": {
+    "network": [
+     0,
+     800,
+     2300
+    ],
+    "sim": [
+     0,
+     800,
+     2300
+    ]
+   },
+   "sequence_match": true,
+   "sim_burned_by_round": {
+    "1": 600,
+    "2": 1600
+   },
+   "status": "FINALIZED",
+   "structure": [
+    [
+     "normal",
+     "Accepted",
+     1
+    ],
+    [
+     "appeal",
+     "Validator Appeal Successful",
+     1
+    ],
+    [
+     "normal",
+     "Accepted",
+     1
+    ]
+   ],
+   "tx": "0x4358c1f1e12bc945b9902c1c58a76c3af84a5dd38f0fad8f542f9bc6642be616"
+  }
+ ]
+}

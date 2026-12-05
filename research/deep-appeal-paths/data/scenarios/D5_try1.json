@@ -1,0 +1,148 @@
+{
+ "scenario": "D5: the D1 chain with the first appeal funded by funder A (inside the sender's one funded appeal round) and the second by funder B (beyond it)",
+ "try": 1,
+ "contract": "lab_fast_copy2",
+ "timeline": [
+  [
+   "2026-12-05T22:28:24Z",
+   "switch D5 parity 0"
+  ],
+  [
+   "2026-12-05T22:28:26Z",
+   "sent"
+  ],
+  [
+   "2026-12-05T22:28:28Z",
+   "status ACCEPTED"
+  ],
+  [
+   "2026-12-05T22:28:29Z",
+   "appeal submitted"
+  ],
+  [
+   "2026-12-05T22:28:33Z",
+   "decision 2 appealable"
+  ],
+  [
+   "2026-12-05T22:28:34Z",
+   "switch D5 parity 1"
+  ],
+  [
+   "2026-12-05T22:28:35Z",
+   "appeal submitted"
+  ]
+ ],
+ "args": [
+  "0xA35fe415203481D78d57EC0490398D8eefAe0456"
+ ],
+ "appeals": [
+  {
+   "submitted": "0x3ef7e25f0c6caa9ad1bdb58fccf7f9dfac35e3d7d005fe9aee2772b9a9cd1f65",
+   "role": "deep-appeal-funder-a",
+   "appealer": "0x80885Fa78D27322cfBA5bAaff791078ffa049431",
+   "decision_id": 1,
+   "value": 20000,
+   "seconds": 1.2,
+   "at": "2026-12-05T22:28:29Z",
+   "quote_used": null
+  },
+  {
+   "submitted": "0x3ef7e25f0c6caa9ad1bdb58fccf7f9dfac35e3d7d005fe9aee2772b9a9cd1f65",
+   "role": "deep-appeal-funder-b",
+   "appealer": "0x63Db22a793e2e77344a74ee5CE6Ba9def5d1e096",
+   "decision_id": 2,
+   "value": 200000000000000000,
+   "seconds": 1.3,
+   "at": "2026-12-05T22:28:35Z",
+   "quote_used": {
+    "decisionId": "2",
+    "bond": "2200",
+    "funding": "50000000000009770",
+    "appealDeadline": "1796509735"
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "decisionId": "2",
+   "bond": "2200",
+   "funding": "50000000000009770",
+   "appealDeadline": "1796509735"
+  }
+ ],
+ "name": "D5_try1",
+ "tx": "0x3ef7e25f0c6caa9ad1bdb58fccf7f9dfac35e3d7d005fe9aee2772b9a9cd1f65",
+ "recorded_at": "2026-12-05T22:29:16Z",
+ "status": "FINALIZED",
+ "result_name": "MAJORITY_AGREE",
+ "rounds": [
+  "Accepted",
+  "Validator Appeal Failed",
+  "Validator Appeal Successful",
+  "Accepted"
+ ],
+ "settlement_rounds": [
+  {
+   "rule": "normal",
+   "round": 0,
+   "outcome": "Accepted",
+   "rotations": 0,
+   "timeUnitAmount": 900
+  },
+  {
+   "rule": "validator_appeal_failed_redistribution",
+   "round": 1,
+   "outcome": "Validator Appeal Failed",
+   "rotations": 0,
+   "timeUnitAmount": 1400
+  },
+  {
+   "rule": "empty_round",
+   "round": 2,
+   "outcome": "",
+   "rotations": 0,
+   "timeUnitAmount": 0
+  },
+  {
+   "rule": "validator_appeal_success_with_vindication",
+   "round": 3,
+   "outcome": "Validator Appeal Successful",
+   "rotations": 0,
+   "timeUnitAmount": 1000
+  },
+  {
+   "rule": "normal",
+   "round": 4,
+   "outcome": "Accepted",
+   "rotations": 0,
+   "timeUnitAmount": 2300,
+   "alignmentResult": "agree"
+  }
+ ],
+ "appeal_bond_settlements": [
+  {
+   "round": 0,
+   "amount": 1400,
+   "payout": 0,
+   "status": "forfeited",
+   "outcome": "Validator Appeal Failed",
+   "appealer": "0x80885Fa78D27322cfBA5bAaff791078ffa049431",
+   "bondIndex": 0,
+   "distribution": "appeal-validators",
+   "outcomeRound": 1,
+   "bond_forfeited": 1400,
+   "bondDistributed": 1400
+  },
+  {
+   "round": 1,
+   "amount": 2200,
+   "payout": 5500,
+   "status": "successful",
+   "outcome": "Validator Appeal Successful",
+   "appealer": "0x63Db22a793e2e77344a74ee5CE6Ba9def5d1e096",
+   "bondIndex": 1,
+   "outcomeRound": 3
+  }
+ ],
+ "qualified": true
+}

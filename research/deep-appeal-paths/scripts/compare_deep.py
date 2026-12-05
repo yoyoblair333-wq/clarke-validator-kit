@@ -84,6 +84,14 @@ def compare_record(tx, to_sim, leader_mode="own"):
         row["payout_match"] = bool(n and m and n["payout"] == m[1][1])
         aps.append(row)
         ok &= row["bond_match"] and row["payout_match"]
+    # Secondary view (amendment A3, added after the data): Studio numbers a chained validator appeal
+    # one logical round later, leaving an "empty_round" with no fee between the two appeals. Drop
+    # those empty rounds and compare the remaining amounts in order.
+    seq_net = [net[r] + bond_units.get(r, 0) for r in sorted(net)
+               if not (net[r] == 0 and next((x.get("rule") for x in fa.get("settlement_rounds") or [] if int(x["round"]) == r), None) == "empty_round")]
+    seq_sim = [int(s["paid_by_round"].get(r, 0)) for r in range(len(labels))]
+    out["sequence_match"] = seq_net == seq_sim
+    out["sequence"] = {"network": seq_net, "sim": seq_sim}
     out.update({"labels": [str(x) for x in labels], "structure": s["structure"], "invariants": s["invariants"],
                 "rounds": rows, "appeals": aps, "match": bool(ok),
                 "rounds_compared": len(rows), "rounds_matching": sum(r["match"] for r in rows),
@@ -96,7 +104,11 @@ def funders(tx, to_sim):
     import attribution_case
     fa = tx["data"]["fee_accounting"]
     sender = tx["from_address"].lower()
-    appealers = sorted({str(b.get("appealer") or "").lower() for b in fa.get("appeal_bonds") or []} - {sender, ""})
+    appealers = []
+    for b in sorted(fa.get("appeal_bonds") or [], key=lambda x: int(x.get("appealRound", 0))):
+        a = str(b.get("appealer") or "").lower()
+        if a and a != sender and a not in appealers:
+            appealers.append(a)  # in appeal order: funder1 paid the first appeal
     if not appealers:
         return None
     net = {}
