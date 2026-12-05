@@ -1,7 +1,8 @@
 """Paced, logged, read-only HTTP access to the studionet explorer and RPC.
 
 Every request is appended to data/requests.log (UTC time, method, target, status, bytes) and
-counted against a hard budget. Requests are spaced at least MIN_GAP seconds apart. Only reads
+counted against a hard budget. Amendment 2: a caller may pass `tag` (an address label such as
+A0123) so that third-party contract addresses stay out of the committed log. Requests are spaced at least MIN_GAP seconds apart. Only reads
 are issued: GET on the explorer API and the read-only JSON-RPC methods listed in READ_METHODS.
 """
 import json
@@ -53,12 +54,12 @@ def get(path):
         raise
 
 
-def rpc(method, params):
+def rpc(method, params, tag=None):
     assert method in READ_METHODS, method
     _pace()
     data = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     req = urllib.request.Request(RPC, data=data, headers={"Content-Type": "application/json", "User-Agent": "dmw-research/1.0"})
     with urllib.request.urlopen(req, timeout=120) as r:
         body = r.read()
-        _log("RPC", f"{method}:{params[0] if params else ''}", r.status, len(body))
+        _log("RPC", f"{method}:{tag or (params[0] if params else '')}", r.status, len(body))
         return json.loads(body)
