@@ -1,0 +1,1632 @@
+{
+ "activator": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+ "appeal_validators_timeout": false,
+ "consensus_data": {
+  "leader_receipt": [
+   {
+    "calldata": {
+     "readable": "{}"
+    },
+    "eq_outputs": {},
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "fee_policy_snapshot": {
+      "bootloader_overhead": 60000,
+      "calldata_gas_per_byte": 16,
+      "default_external_gas_limit": 500000,
+      "enforce_v06_submission_config": 1,
+      "extra_exec_gas": 210000,
+      "fixed_message_reveal_gas": 100000,
+      "fixed_propose_receipt_gas": 210000,
+      "gas_per_changed_slot": 1000,
+      "gen_per_time_unit": 1,
+      "intrinsic_gas": 21000,
+      "max_allocated_messages": 20,
+      "max_allocation_tree_depth": 5,
+      "max_commit_timeunits": 600,
+      "max_eq_outputs_bytes": 0,
+      "max_messages_per_tx": 0,
+      "max_propose_timeunits": 600,
+      "max_submitted_messages_bytes": 0,
+      "min_commit_timeunits": 30,
+      "min_external_gas_limit": 0,
+      "min_propose_timeunits": 30,
+      "receipt_gas_price": 250000000,
+      "receipt_wrapper_bytes": 1024,
+      "storage_unit_price": 250000000,
+      "time_unit_overlay_bps": 1500
+     },
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "leader",
+    "node_config": {
+     "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "claude-sonnet-5.5"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ],
+          [
+           "family_eq",
+           "gemini-3.5-flash-lite"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "claude-sonnet-5.5"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gemini-3.5-flash-lite"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "model": "policy:prd-claude-sonnet-5.5",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "config": {
+       "models": [
+        "openai/gpt-6.1-sol",
+        "anthropic/claude-sonnet-5.5",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "openai/gpt-6.1-sol",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "result": {
+     "payload": {
+      "readable": "null"
+     },
+     "status": "return"
+    },
+    "vote": null
+   },
+   {
+    "calldata": {
+     "readable": "{}"
+    },
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "node_config": {
+     "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "claude-sonnet-5.5"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ],
+          [
+           "family_eq",
+           "gemini-3.5-flash-lite"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "claude-sonnet-5.5"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gemini-3.5-flash-lite"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "model": "policy:prd-claude-sonnet-5.5",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "config": {
+       "models": [
+        "openai/gpt-6.1-sol",
+        "anthropic/claude-sonnet-5.5",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "openai/gpt-6.1-sol",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "result": {
+     "payload": {
+      "readable": "null"
+     },
+     "status": "return"
+    },
+    "vote": "agree"
+   }
+  ],
+  "validators": [
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "node_config": {
+     "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "gemma-4-31b-it"
+          ],
+          [
+           "family_eq",
+           "gemma-4-26b-a4b-it"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gemma-4-31b-it"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gemma-4-26b-a4b-it"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "model": "policy:prd-gemma-4-31b-it",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "config": {
+       "models": [
+        "openai/gpt-6.1-sol",
+        "anthropic/claude-sonnet-5.5",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "openai/gpt-6.1-sol",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "vote": "agree"
+   },
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "node_config": {
+     "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "glm-5.3"
+          ],
+          [
+           "family_eq",
+           "gpt-oss-120b"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "glm-5.3"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-oss-120b"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "model": "policy:prd-glm-5.3",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+      "config": {
+       "models": [
+        "openai/gpt-6.1-sol",
+        "anthropic/claude-sonnet-5.5",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "openai/gpt-6.1-sol",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "vote": "agree"
+   },
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "node_config": {
+     "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "mistral-large-2512"
+          ],
+          [
+           "family_eq",
+           "gpt-oss-120b"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "mistral-large-2512"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-oss-120b"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "model": "policy:prd-mistral-large-2512",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "config": {
+       "models": [
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6.1-sol",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "anthropic/claude-sonnet-5.5",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "vote": "agree"
+   },
+   {
+    "execution_result": "SUCCESS",
+    "genvm_result": {
+     "data_fee_bucket_totals": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "data_fees_consumed": {
+      "execution_data_gas": 0,
+      "message_fee": 0,
+      "nondet_outputs": 0,
+      "submitted_messages": 0,
+      "submitted_messages_count": 0
+     },
+     "data_fees_remaining": {
+      "execution_data_gas": "25000000000000000",
+      "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "submitted_messages_count": 20
+     },
+     "error_code": null,
+     "error_description": null,
+     "raw_error": null,
+     "stderr": "",
+     "stdout": ""
+    },
+    "mode": "validator",
+    "node_config": {
+     "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+     "primary_model": {
+      "config": {
+       "first_token_timeout_ms": 7000,
+       "policy_ir": [
+        "policy",
+        [
+         "and",
+         [
+          "meets_req"
+         ],
+         [
+          "not",
+          [
+           "is",
+           "disabled"
+          ]
+         ],
+         [
+          "cmp",
+          "success_rate",
+          "ge",
+          0.2
+         ],
+         [
+          "or",
+          [
+           "family_eq",
+           "grok-4.3"
+          ],
+          [
+           "family_eq",
+           "gpt-6.1-sol"
+          ],
+          [
+           "family_eq",
+           "gemini-3.5-flash-lite"
+          ]
+         ]
+        ],
+        [
+         "add",
+         [
+          "scale",
+          100,
+          [
+           "gate",
+           [
+            "family_eq",
+            "grok-4.3"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          10,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gpt-6.1-sol"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          1,
+          [
+           "gate",
+           [
+            "family_eq",
+            "gemini-3.5-flash-lite"
+           ],
+           [
+            "lit",
+            1
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.25,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_in"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.45,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "price_out"
+            ]
+           ]
+          ]
+         ],
+         [
+          "scale",
+          0.2,
+          [
+           "field",
+           "success_rate"
+          ]
+         ],
+         [
+          "scale",
+          0.1,
+          [
+           "neg",
+           [
+            "normalize",
+            [
+             "field",
+             "latency_ms"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "argmax"
+        ],
+        [
+         "id"
+        ],
+        [
+         "always",
+         {
+          "action": "next_candidate"
+         }
+        ]
+       ],
+       "timeout_ms": 22000
+      },
+      "fallback_validator": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "model": "policy:prd-grok-4.3",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "LLM_ROUTER_API_KEY",
+       "api_url": "https://router.ygr.ai"
+      },
+      "provider": "llm-router"
+     },
+     "secondary_model": {
+      "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+      "config": {
+       "models": [
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6.1-sol",
+        "google/gemini-3.5-flash-lite"
+       ]
+      },
+      "model": "anthropic/claude-sonnet-5.5",
+      "plugin": "openai-compatible",
+      "plugin_config": {
+       "api_key_env_var": "OPENROUTERAPIKEY",
+       "api_url": "https://openrouter.ai/api"
+      },
+      "provider": "openrouter"
+     },
+     "stake": 100
+    },
+    "vote": "agree"
+   }
+  ],
+  "votes": {
+   "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+   "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+   "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+   "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+  }
+ },
+ "created_at": "2026-12-05T01:40:51.570505+00:00",
+ "data": {
+  "calldata": {
+   "readable": "{}"
+  },
+  "contract_address": "0x2A41bEEe909bF7606589b746469D8bD4cE1e9b1E",
+  "fee_accounting": {
+   "activation_prices_locked": true,
+   "active_message_generation": {
+    "acceptanceDispatchRequired": true,
+    "acceptanceDispatched": true
+   },
+   "appeal_bond_sender_refunded": 0,
+   "appeal_bonds_payout_total": 0,
+   "appeal_bonds_total": 0,
+   "appeal_charge_surplus_refunded": 0,
+   "appeal_funding_total": 0,
+   "contributions": [
+    {
+     "amount": "100000000000010352",
+     "depositor": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7",
+     "message": 0,
+     "overlay": 1552,
+     "primary": "100000000000008800"
+    }
+   ],
+   "execution_budget_total": "100000000000000000",
+   "execution_fee_consumed": 0,
+   "external_message_fee_reimbursed": 0,
+   "external_message_fee_remainder": 0,
+   "external_message_fee_reserved": 0,
+   "external_message_fee_settled": 0,
+   "fees_distribution": {
+    "appealRounds": 0,
+    "executionBudgetPerRound": "25000000000000000",
+    "executionConsumed": 0,
+    "leaderTimeunitsAllocation": 100,
+    "maxPriceGenPerTimeUnit": 2,
+    "receiptFeeMaxGasPrice": 300000000,
+    "rotations": [
+     3
+    ],
+    "storageFeeMaxGasPrice": 300000000,
+    "totalMessageFees": 0,
+    "validatorTimeunitsAllocation": 200
+   },
+   "funding_overlay_bps": 1500,
+   "genvm_message_fee_consumed": 0,
+   "locked_prices": {
+    "genPerTimeUnit": 1,
+    "receiptGasPrice": 250000000,
+    "storageUnitPrice": 250000000
+   },
+   "message_allocation_policy": "open",
+   "message_allocations_restricted": false,
+   "message_consumption_events": [
+    {
+     "consumed": 0,
+     "externalReimbursed": 0,
+     "internalConsumed": 0,
+     "remaining": 0
+    }
+   ],
+   "message_fee_budget": 0,
+   "message_fee_consumed": 0,
+   "message_fee_refunded": 0,
+   "message_fees_recorded_at_reveal": true,
+   "message_phase_emitted": {
+    "accepted": true
+   },
+   "paid_fee_value": "100000000000010352",
+   "policy_snapshot": {
+    "bootloader_overhead": 60000,
+    "calldata_gas_per_byte": 16,
+    "default_external_gas_limit": 500000,
+    "enforce_v06_submission_config": 1,
+    "extra_exec_gas": 210000,
+    "fixed_message_reveal_gas": 100000,
+    "fixed_propose_receipt_gas": 210000,
+    "gas_per_changed_slot": 1000,
+    "gen_per_time_unit": 1,
+    "intrinsic_gas": 21000,
+    "max_allocated_messages": 20,
+    "max_allocation_tree_depth": 5,
+    "max_commit_timeunits": 600,
+    "max_eq_outputs_bytes": 0,
+    "max_messages_per_tx": 0,
+    "max_propose_timeunits": 600,
+    "max_submitted_messages_bytes": 0,
+    "min_commit_timeunits": 30,
+    "min_external_gas_limit": 0,
+    "min_propose_timeunits": 30,
+    "receipt_gas_price": 250000000,
+    "receipt_wrapper_bytes": 1024,
+    "storage_unit_price": 250000000,
+    "time_unit_overlay_bps": 1500
+   },
+   "primary_fee_budget": "100000000000010352",
+   "primary_fee_refunded": 0,
+   "primary_fee_required": "100000000000010352",
+   "primary_fee_spent": 0,
+   "required_fee_value": "100000000000010352",
+   "selection_pool_addresses": [
+    "0x5e880d85a70de78ddef86236d57c42e73f560615",
+    "0xbe58b43df1d991e054f743cc5571dd7029f3b888",
+    "0x6dc61b906f74f44612c5545b0b79486133b3556d",
+    "0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa",
+    "0xee46b9dc4c860149b1d140840284e5374854e746",
+    "0x23a15a452f19d1b616276fedc5b8b51d69082959",
+    "0x813890bc5bedeb4f5437570962379f04738f18cb",
+    "0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f",
+    "0x88e148da14d45c5a5dd2db25e776ebcbce0df539",
+    "0x725ab89db6a9dd886ba71bc5e63a01070c325be3",
+    "0xe358f855c96d8e7243836cf986eb037175b9467e",
+    "0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969",
+    "0x240d2d7c8df220110c26cfffc532479319cca0dc",
+    "0x19a02f95418a6c76091cda37c4fc542ca82805c9",
+    "0x1b490819e040562a5fb40cd64b1c70d4419c38d1",
+    "0x5744305308d62592b7de585e1999c4ea51e03c29",
+    "0x534af64ffb6796bc69abf4c26c50788f1ffafe56",
+    "0x62718fbdf0509a398aa525c152d60c1f7a9d33d3",
+    "0x22eda431b7fbc1216bae3b077a78c973a8719c58",
+    "0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0"
+   ],
+   "selection_pool_count": 20,
+   "sender": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7",
+   "source": "submission",
+   "status": "active",
+   "time_unit_overlay_budget": 1552,
+   "top_ups": [
+    {
+     "amount": "100000000000010352",
+     "feesDistribution": {
+      "appealRounds": 0,
+      "executionBudgetPerRound": "25000000000000000",
+      "executionConsumed": 0,
+      "leaderTimeunitsAllocation": 100,
+      "maxPriceGenPerTimeUnit": 2,
+      "receiptFeeMaxGasPrice": 300000000,
+      "rotations": [
+       3
+      ],
+      "storageFeeMaxGasPrice": 300000000,
+      "totalMessageFees": 0,
+      "validatorTimeunitsAllocation": 200
+     },
+     "messageFees": 0,
+     "primaryAmount": "100000000000010352",
+     "sender": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7"
+    }
+   ],
+   "total_refunded": 0,
+   "untracked_contributions": 0,
+   "user_value": 0,
+   "version": 2
+  },
+  "fee_value": "100000000000010352",
+  "fees_distribution": {
+   "appealRounds": 0,
+   "executionBudgetPerRound": "25000000000000000",
+   "executionConsumed": 0,
+   "leaderTimeunitsAllocation": 100,
+   "maxPriceGenPerTimeUnit": 2,
+   "receiptFeeMaxGasPrice": 300000000,
+   "rotations": [
+    3
+   ],
+   "storageFeeMaxGasPrice": 300000000,
+   "totalMessageFees": 0,
+   "validatorTimeunitsAllocation": 200
+  },
+  "message_allocations_count": 0,
+  "salt_nonce": 0,
+  "user_value": 0,
+  "valid_until": 1796438443
+ },
+ "execution_mode": "NORMAL",
+ "fees": {
+  "consumed": {
+   "executionConsumed": "0",
+   "leaderTimeunitsUsed": "1",
+   "messageFeesBudgetTotal": "0",
+   "messageFeesConsumed": "0",
+   "perRound": [
+    {
+     "consensusRound": "Accepted",
+     "leaderTimeunits": "1",
+     "maxValidatorTimeunits": "1",
+     "round": 0,
+     "validatorTimeunits": "5"
+    }
+   ],
+   "storageFeeUsed": "0",
+   "validatorTimeunitsUsed": "5"
+  },
+  "deposit": "100000000000010352",
+  "distribution": {
+   "appealRounds": "0",
+   "executionBudgetPerRound": "25000000000000000",
+   "leaderTimeunitsAllocation": "100",
+   "maxPriceGenPerTimeUnit": "2",
+   "receiptFeeMaxGasPrice": "300000000",
+   "rotations": [
+    "3"
+   ],
+   "storageFeeMaxGasPrice": "300000000",
+   "totalMessageFees": "0",
+   "validatorTimeunitsAllocation": "200"
+  },
+  "locked": {
+   "genPerTimeUnit": "1",
+   "receiptGasPrice": "250000000",
+   "storageUnitPrice": "250000000"
+  },
+  "userValue": "0"
+ },
+ "from_address": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7",
+ "gaslimit": 0,
+ "hash": "0xcbf5c7ee037fe1d02ac14d666488bffcc6db35d7f6e12742c0255b6a99dbd6db",
+ "last_leader": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+ "last_round": {
+  "appeal_bond": "0",
+  "leader_index": "0",
+  "result": 1,
+  "rotations_left": "3",
+  "round": "0",
+  "round_validators": [
+   "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+   "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+   "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+   "0xe358f855C96d8E7243836cf986eb037175B9467e",
+   "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3"
+  ],
+  "validator_votes": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "validator_votes_hash": [
+   "0xf9bdf7eb306df92b6b20efb0e0474ebbf1963474f1f0e480c89a1c3eb1de12d6",
+   "0x4d17e32817c1fa05952e7a0c6be0fbeec8ed57d40e53d5971d624a04f7164732",
+   "0xef004107ef5c7d923d46e62f6aa379c265f2f9b34f665fc33806dd95420cdb04",
+   "0x4fc1914832818513690571fc1de09f8f4cf844b3f83c72cc7f53c08d5a642e79",
+   "0xc25ea1cd2672abb5773534df00117bc4e553a5534be2d7f821b58efb6f7e2921"
+  ],
+  "validator_votes_name": [
+   "AGREE",
+   "AGREE",
+   "AGREE",
+   "AGREE",
+   "AGREE"
+  ],
+  "votes_committed": "5",
+  "votes_revealed": "5"
+ },
+ "leader_only": false,
+ "lifecycle": {
+  "outcome": "accepted",
+  "state": "decided"
+ },
+ "nonce": 0,
+ "num_of_rounds": "0",
+ "origin_address": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7",
+ "recipient": "0x2A41bEEe909bF7606589b746469D8bD4cE1e9b1E",
+ "result": 1,
+ "result_name": "MAJORITY_AGREE",
+ "sender": "0x27cD084487eFaba3E6dCdbE287A0254F903Cf6F7",
+ "sim_config": {
+  "signed_rollup_transaction": "0xf91af180808307a12094b7278a61aa25c888815afc32ad3cc52ff24fe57588016345785d8a2870b91a8435a251fb000000000000000000000000000000000000000000000000000000000000002000000000000000000000000027cd084487efaba3e6dcdbe287a0254f903cf6f7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000006b1379ab00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000002c00000000000000000000000000000000000000000000000000000000000001a40000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000058d15e1762800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000011e1a30000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000175af91757b9175223207b2022446570656e6473223a202270792d67656e6c617965723a316a623435616138796e683261396339786e33623771716838736d3571393368776670376a716d7773666868386a707a3039683622207d0a2222220a42757264656e466c6970202d206f6e65207965732f6e6f206a756467656d656e7420706572207472616e73616374696f6e20756e64657220612063686f73656e2064656661756c742c20706c757320616e206f6e2d636861696e20466c6970476174650a3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d0a0a202020206a75646765287175657374696f6e2c20746578742c206d6f64652c207072696f7229202d3e20223c6c6162656c3e7c3c6465636973696f6e3e220a20202020202020206d6f646520226e6f222020202020203a20746865204a7572794a756467652070726f6d7074206f662072657365617263682f6a7572792d76732d73696e676c652c206279746520666f7220627974650a202020202020202020202020202020202020202020202020202822696620746865207465787420646f6573206e6f742065737461626c69736820746861742074686520616e73776572206973207965732c20616e73776572206e6f22290a20202020202020206d6f646520227965732220202020203a207468652073616d652070726f6d70742077697468207468652062757264656e20666c69707065640a202020202020202020202020202020202020202020202020202822696620746865207465787420646f6573206e6f742065737461626c69736820746861742074686520616e73776572206973206e6f2c20616e737765722079657322290a20202020202020206d6f646520226e65757472616c22203a206e6f2064656661756c743b2022756e64657465726d696e65642220697320616c6c6f776564206173206120746869726420616e737765720a20202020202020206c6162656c202020202020202020203a20796573207c206e6f207c20756e64657465726d696e656420286e65757472616c206f6e6c7929207c20696e76616c69642c20726564756365642066726f6d20746865207265706c7920696e20636f64650a20202020202020206465636973696f6e202020202020203a20466c697047617465287072696f722c206c6162656c293a202266696e616c697a6522206966207072696f72206973207965732f6e6f20616e64206c6162656c203d3d207072696f722c20656c736520226162737461696e220a0a20202020676174655f626174636828746578742c2073686132353629202d3e207b22736861323536222c20226e222c202266696e616c697a6564222c202262697473227d0a202020202020202074657874203d2022464c4950474154452076315c5c6e22202b206f6e6520223c7072696f723e203c666c69705f6c6162656c3e22206c696e652070657220766572646963743b20746865205348412d323536206f662074657874206d75737420657175616c0a20202020202020207468652070696e6e6564207368613235362e20626974735b695d203d20223122206966207665726469637420692069732066696e616c697a656420627920466c6970476174652c20656c7365202230222e204e6f206d6f64656c2063616c6c2e0a0a56616c696461746f72732072652d72756e207468652073616d652070726f6d70742077697468207468656972206f776e206d6f64656c20616e64206167726565206f6e6c79206966207468656972206c6162656c206973206964656e746963616c0a28676c2e65715f7072696e6369706c652e7374726963745f6571292c20617320696e204a7572794a756467652e2054686520466c697047617465206465636973696f6e20697320636f6d707574656420616674657220636f6e73656e7375732066726f6d207468650a616772656564206c6162656c2c20736f206576657279206e6f646520636f6d7075746573207468652073616d652062797465732e204e6f7468696e6720627574206120636f756e7465722069732073746f7265642e0a43616c6c6572206572726f72732073746172742077697468205b45585045435445445d2e0a2222220a0a66726f6d2067656e6c6179657220696d706f7274202a0a0a696d706f727420686173686c69620a696d706f72742072650a0a4d41585f5155455354494f4e203d203430300a4d41585f54455854203d20343030300a4d41585f47415445203d2032303030300a4d4f444553203d2028226e6f222c2022796573222c20226e65757472616c22290a5052494f5253203d202822796573222c20226e6f222c2022696e76616c6964222c2022756e64657465726d696e656422290a0a0a646566206661696c286d73673a20737472293a0a20202020726169736520676c2e766d2e557365724572726f7228225b45585045435445445d2022202b206d7367290a0a0a646566206e65656428733a207374722c206c6f3a20696e742c2068693a20696e742c20776861743a2073747229202d3e207374723a0a2020202074203d202220222e6a6f696e287374722873206f72202222292e73706c69742829290a202020206966206e6f7420286c6f203c3d206c656e287429203c3d206869293a0a20202020202020206661696c2866227b776861747d206d757374206265207b6c6f7d2d7b68697d206368617261637465727322290a2020202072657475726e20740a0a0a646566206a756467655f70726f6d7074287175657374696f6e3a207374722c20746578743a207374722c206d6f64653a2073747229202d3e207374723a0a202020206966206d6f6465203d3d20226e6f223a0a202020202020202072756c65203d202822426173652074686520616e73776572206f6e6c79206f6e20746865207465787420616e64206f6e20616e792072756c652073746174656420696e2069743b20696620746865207465787420646f6573206e6f7420220a202020202020202020202020202020202265737461626c69736820746861742074686520616e73776572206973207965732c20616e73776572206e6f2e5c6e220a20202020202020202020202020202020275265706c792077697468204a534f4e206f6e6c793a207b22616e73776572223a2022796573227d206f72207b22616e73776572223a20226e6f227d2e5c6e5c6e27290a20202020656c6966206d6f6465203d3d2022796573223a0a202020202020202072756c65203d202822426173652074686520616e73776572206f6e6c79206f6e20746865207465787420616e64206f6e20616e792072756c652073746174656420696e2069743b20696620746865207465787420646f6573206e6f7420220a202020202020202020202020202020202265737461626c69736820746861742074686520616e73776572206973206e6f2c20616e73776572207965732e5c6e220a20202020202020202020202020202020275265706c792077697468204a534f4e206f6e6c793a207b22616e73776572223a2022796573227d206f72207b22616e73776572223a20226e6f227d2e5c6e5c6e27290a20202020656c6966206d6f6465203d3d20226e65757472616c223a0a202020202020202072756c65203d202822426173652074686520616e73776572206f6e6c79206f6e20746865207465787420616e64206f6e20616e792072756c652073746174656420696e2069742e20496620746865207465787420646f6573206e6f7420220a2020202020202020202020202020202022736574746c6520746865207175657374696f6e20656974686572207761792c20616e7377657220756e64657465726d696e65642e5c6e220a20202020202020202020202020202020275265706c792077697468204a534f4e206f6e6c793a207b22616e73776572223a2022796573227d2c207b22616e73776572223a20226e6f227d206f72207b22616e73776572223a2022756e64657465726d696e6564227d2e5c6e5c6e27290a20202020656c73653a0a20202020202020206661696c28226d6f6465206d757374206265206e6f2c20796573206f72206e65757472616c22290a2020202072657475726e202822596f75206172652061206361726566756c206c6567616c20616e616c7973742e20416e7377657220746865207965732f6e6f207175657374696f6e2061626f75742074686520746578742062656c6f772e20220a2020202020202020202020202b2072756c65202b20225175657374696f6e3a2022202b207175657374696f6e202b20225c6e5c6e546578743a5c6e22202b2074657874290a0a0a64656620616e737765725f6f66286f75742c206d6f64653a2073747229202d3e207374723a0a2020202022222243616e6f6e6963616c206c6162656c3a2065786163746c79206f6e6520616c6c6f77656420776f726420696e20746865207265706c792c20656c73652027696e76616c69642720286e657665722061206775657373292e2222220a202020206c6162656c73203d202822796573222c20226e6f222c2022756e64657465726d696e65642229206966206d6f6465203d3d20226e65757472616c2220656c7365202822796573222c20226e6f22290a202020206966206973696e7374616e6365286f75742c2064696374293a0a202020202020202076203d206f75742e6765742822616e7377657222290a20202020202020206966206e6f74206973696e7374616e636528762c20737472293a0a20202020202020202020202072657475726e2022696e76616c6964220a20202020202020206f7574203d20760a20202020776f726473203d207365742872652e7375622872225b5e612d7a5d222c202220222c20737472286f7574292e6c6f7765722829292e73706c69742829290a2020202068697473203d205b7720666f72207720696e206c6162656c73206966207720696e20776f7264735d0a2020202072657475726e20686974735b305d206966206c656e286869747329203d3d203120656c73652022696e76616c6964220a0a0a64656620666c697067617465287072696f723a207374722c206c6162656c3a2073747229202d3e207374723a0a2020202022222246696e616c697a65206f6e6c792061207375627374616e74697665207665726469637420746861742073757276697665732074686520666c69707065642064656661756c7420756e6368616e6765642e2222220a2020202072657475726e202266696e616c697a6522206966207072696f7220696e202822796573222c20226e6f222920616e64206c6162656c203d3d207072696f7220656c736520226162737461696e220a0a0a64656620676174655f6c696e657328746578743a20737472293a0a202020206c696e6573203d20746578742e73706c697428225c6e22290a202020206966206c696e65735b305d20213d2022464c495047415445207631223a0a20202020202020206661696c2822676174652074657874206d75737420737461727420776974682027464c4950474154452076312722290a202020206f7574203d205b5d0a20202020666f72206c6e20696e206c696e65735b313a5d3a0a20202020202020206966206c6e203d3d2022223a0a202020202020202020202020636f6e74696e75650a20202020202020207061727473203d206c6e2e73706c697428222022290a20202020202020206966206c656e2870617274732920213d2032206f722070617274735b305d206e6f7420696e205052494f5253206f722070617274735b315d206e6f7420696e205052494f52533a0a2020202020202020202020206661696c2822656163682067617465206c696e6520697320273c7072696f723e203c666c69705f6c6162656c3e272077697468206c6162656c732066726f6d2022202b20222c222e6a6f696e285052494f525329290a20202020202020206f75742e617070656e64282870617274735b305d2c2070617274735b315d29290a202020206966206e6f74206f75743a0a20202020202020206661696c282267617465207465787420686173206e6f206c696e657322290a2020202072657475726e206f75740a0a0a636c6173732042757264656e466c697028676c2e436f6e7472616374293a0a202020206465636973696f6e733a20753235360a0a20202020646566205f5f696e69745f5f2873656c66293a0a202020202020202073656c662e6465636973696f6e73203d20753235362830290a0a2020202040676c2e7075626c69632e77726974650a20202020646566206a756467652873656c662c207175657374696f6e3a207374722c20746578743a207374722c206d6f64653a207374722c207072696f723a2073747229202d3e207374723a0a202020202020202071203d206e656564287175657374696f6e2c2031302c204d41585f5155455354494f4e2c20227175657374696f6e22290a202020202020202074203d206e65656428746578742c2032302c204d41585f544558542c20227465787422290a20202020202020206966206d6f6465206e6f7420696e204d4f4445533a0a2020202020202020202020206661696c28226d6f6465206d757374206265206e6f2c20796573206f72206e65757472616c22290a20202020202020206966207072696f72206e6f7420696e205052494f52533a0a2020202020202020202020206661696c28227072696f72206d757374206265206f6e65206f662022202b20222c222e6a6f696e285052494f525329290a202020202020202073656c662e6465636973696f6e73203d207532353628696e742873656c662e6465636973696f6e7329202b2031290a202020202020202070726f6d7074203d206a756467655f70726f6d707428712c20742c206d6f6465290a0a20202020202020206465662072756e2829202d3e207374723a0a20202020202020202020202072657475726e20616e737765725f6f6628676c2e6e6f6e6465742e657865635f70726f6d70742870726f6d70742c20726573706f6e73655f666f726d61743d226a736f6e22292c206d6f6465290a20202020202020206c6162656c203d20676c2e65715f7072696e6369706c652e7374726963745f65712872756e290a202020202020202072657475726e206c6162656c202b20227c22202b20666c697067617465287072696f722c206c6162656c290a0a2020202040676c2e7075626c69632e77726974650a2020202064656620676174655f62617463682873656c662c20746578743a207374722c207368613235363a2073747229202d3e20646963743a0a20202020202020206966206e6f74202830203c206c656e287465787429203c3d204d41585f47415445293a0a2020202020202020202020206661696c282267617465207465787420746f6f206c6f6e6722290a202020202020202068203d20686173686c69622e73686132353628746578742e656e636f646528227574662d382229292e68657864696765737428290a20202020202020206966206820213d207368613235363a0a2020202020202020202020206661696c282267617465207465787420646f6573206e6f74206d61746368207468652070696e6e65642073686132353622290a2020202020202020726f7773203d20676174655f6c696e65732874657874290a202020202020202062697473203d2022222e6a6f696e2822312220696620666c69706761746528702c206629203d3d202266696e616c697a652220656c73652022302220666f7220702c206620696e20726f7773290a202020202020202073656c662e6465636973696f6e73203d207532353628696e742873656c662e6465636973696f6e7329202b2031290a202020202020202072657475726e207b22736861323536223a20682c20226e223a206c656e28726f7773292c202266696e616c697a6564223a20626974732e636f756e7428223122292c202262697473223a20626974737d0a0a2020202040676c2e7075626c69632e766965770a20202020646566206465636973696f6e5f636f756e742873656c6629202d3e20696e743a0a202020202020202072657475726e20696e742873656c662e6465636973696f6e73290a068000000000000000000000000000000000000000000000000000000000000000000000000000008301e481a0c5c4eaa02355cc650f2047955c1bc8109b0e6271ff50a014ca400725ddcb5bc9a01a0a1419300a69a92072e0692db8c36d961ee75afd14666718cbfddb18590904"
+ },
+ "to_address": "0x2A41bEEe909bF7606589b746469D8bD4cE1e9b1E",
+ "triggered_on": null,
+ "txExecutionResult": 1,
+ "txExecutionResultName": "FINISHED_WITH_RETURN",
+ "tx_id": "0xcbf5c7ee037fe1d02ac14d666488bffcc6db35d7f6e12742c0255b6a99dbd6db",
+ "type": 1,
+ "value": 0,
+ "value_credited": false
+}
