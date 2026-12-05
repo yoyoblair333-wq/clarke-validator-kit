@@ -45,4 +45,6 @@ The backlog's success test has two parts: the checker (C1 to C13 above) and at l
 
 ## Changes after pre-registration
 
-None yet.
+- No check or pass rule changed.
+- Added after the editions were written: `negative_controls.py`, which plants ten deliberate errors and confirms that the matching checks fail. It adds evidence; it does not change C1 to C13.
+- `verify.py` reads the pinned sources from `sources/` by default, filled by `fetch_sources.sh`.
