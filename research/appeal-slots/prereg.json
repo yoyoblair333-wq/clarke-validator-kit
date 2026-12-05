@@ -1,0 +1,437 @@
+{
+ "study": "appeal-slots",
+ "written": "2026-12-05, before any TLC run, before any run of the explicit-state cross-check and before any sizing computation",
+ "tlc": {
+  "jvm": [
+   "-Xmx2g",
+   "-XX:+UseParallelGC"
+  ],
+  "args": [
+   "-workers",
+   "2",
+   "-cleanup"
+  ],
+  "deadlock_check": true,
+  "rule": "TLC stops at the first violated invariant. The runner records it, removes it from the list and runs again, until every listed invariant has a verdict. Every configuration also gets one count-only run (no invariants, deadlock check on) whose distinct-state count is the number compared with the cross-check."
+ },
+ "slot_appeal_base": {
+  "Guard": true,
+  "PayoutRule": "dust",
+  "C1": 1,
+  "C2": 2,
+  "ZN": 3,
+  "ZD": 2
+ },
+ "slot_appeal_invariants": [
+  "TypeOK",
+  "P1a",
+  "P1b",
+  "P2",
+  "P2s",
+  "P4a",
+  "P4b",
+  "P4c"
+ ],
+ "slot_seed_invariants": [
+  "TypeOK",
+  "P3",
+  "P3r"
+ ],
+ "runs": [
+  {
+   "id": "A01",
+   "module": "SlotAppeal",
+   "role": "design, base",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 2,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "A02",
+   "module": "SlotAppeal",
+   "role": "design, four actors",
+   "config": {
+    "K": 4,
+    "F": 3,
+    "L": 2,
+    "W": 8,
+    "MaxLat": 1,
+    "MaxAbsent": 3,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "A03",
+   "module": "SlotAppeal",
+   "role": "window too short for the last slot",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 4,
+    "MaxLat": 1,
+    "MaxAbsent": 1,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": [
+     "P1a"
+    ]
+   }
+  },
+  {
+   "id": "A04",
+   "module": "SlotAppeal",
+   "role": "latency reaches the slot length",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 2,
+    "MaxAbsent": 0,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": [
+     "P1a",
+     "P1b",
+     "P2s"
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "module": "SlotAppeal",
+   "role": "NEGATIVE CONTROL NC1: F = 0 with one absent holder",
+   "config": {
+    "K": 3,
+    "F": 0,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 1,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": [
+     "P1a",
+     "P1b"
+    ]
+   }
+  },
+  {
+   "id": "A06",
+   "module": "SlotAppeal",
+   "role": "fallbacks cover the absent but not every actor",
+   "config": {
+    "K": 3,
+    "F": 1,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 1,
+    "Rule": "excl"
+   },
+   "predict": {
+    "violated": [
+     "P1a"
+    ]
+   }
+  },
+  {
+   "id": "A07",
+   "module": "SlotAppeal",
+   "role": "cumulative rule, latency reaches the stagger",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 7,
+    "MaxLat": 2,
+    "MaxAbsent": 2,
+    "Rule": "cum"
+   },
+   "predict": {
+    "violated": [
+     "P2s"
+    ]
+   }
+  },
+  {
+   "id": "A08",
+   "module": "SlotAppeal",
+   "role": "cumulative rule, latency below the stagger",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 2,
+    "Rule": "cum"
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "A09",
+   "module": "SlotAppeal",
+   "role": "NEGATIVE CONTROL NC-race: today's open first-valid-wins rule",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 2,
+    "Rule": "open"
+   },
+   "predict": {
+    "violated": [
+     "P2s"
+    ]
+   }
+  },
+  {
+   "id": "A10",
+   "module": "SlotAppeal",
+   "role": "NEGATIVE CONTROL NC-guard: open rule without the admit-once guard",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 2,
+    "Rule": "open",
+    "Guard": false
+   },
+   "predict": {
+    "violated": [
+     "P2"
+    ]
+   }
+  },
+  {
+   "id": "A11",
+   "module": "SlotAppeal",
+   "role": "NEGATIVE CONTROL NC3: pooled payout with no rounding-remainder rule",
+   "config": {
+    "K": 3,
+    "F": 2,
+    "L": 2,
+    "W": 6,
+    "MaxLat": 1,
+    "MaxAbsent": 2,
+    "Rule": "excl",
+    "PayoutRule": "floor"
+   },
+   "predict": {
+    "violated": [
+     "P4b"
+    ]
+   }
+  },
+  {
+   "id": "A12",
+   "module": "SlotAppeal",
+   "role": "cumulative rule, four actors",
+   "config": {
+    "K": 4,
+    "F": 3,
+    "L": 2,
+    "W": 8,
+    "MaxLat": 1,
+    "MaxAbsent": 3,
+    "Rule": "cum"
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "B01",
+   "module": "SlotSeed",
+   "role": "design, one withholder",
+   "config": {
+    "N": 2,
+    "M": 12,
+    "K": 3,
+    "S": 2,
+    "AdvN": 1,
+    "Design": "commit",
+    "GuardBug": false
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "B02",
+   "module": "SlotSeed",
+   "role": "design, two colluding withholders",
+   "config": {
+    "N": 3,
+    "M": 12,
+    "K": 3,
+    "S": 2,
+    "AdvN": 2,
+    "Design": "commit",
+    "GuardBug": false
+   },
+   "predict": {
+    "violated": []
+   }
+  },
+  {
+   "id": "B03",
+   "module": "SlotSeed",
+   "role": "NEGATIVE CONTROL NC2: the last revealer's value is not committed",
+   "config": {
+    "N": 2,
+    "M": 12,
+    "K": 3,
+    "S": 0,
+    "AdvN": 1,
+    "Design": "free",
+    "GuardBug": false
+   },
+   "predict": {
+    "violated": [
+     "P3",
+     "P3r"
+    ]
+   }
+  },
+  {
+   "id": "B04",
+   "module": "SlotSeed",
+   "role": "NEGATIVE CONTROL NC4: registration open during reveals (selection manipulation)",
+   "config": {
+    "N": 2,
+    "M": 12,
+    "K": 3,
+    "S": 2,
+    "AdvN": 1,
+    "Design": "late",
+    "GuardBug": false
+   },
+   "predict": {
+    "violated": [
+     "P3",
+     "P3r"
+    ]
+   }
+  },
+  {
+   "id": "B05",
+   "module": "SlotSeed",
+   "role": "MUTANT: commit design with the registration guard left out",
+   "config": {
+    "N": 2,
+    "M": 12,
+    "K": 3,
+    "S": 2,
+    "AdvN": 1,
+    "Design": "commit",
+    "GuardBug": true
+   },
+   "predict": {
+    "violated": [
+     "P3",
+     "P3r"
+    ]
+   }
+  },
+  {
+   "id": "B06",
+   "module": "SlotSeed",
+   "role": "design, three revealers, one withholder",
+   "config": {
+    "N": 3,
+    "M": 12,
+    "K": 3,
+    "S": 2,
+    "AdvN": 1,
+    "Design": "commit",
+    "GuardBug": false
+   },
+   "predict": {
+    "violated": []
+   }
+  }
+ ],
+ "design_theorems": {
+  "T1_excl": "Rule excl, Guard, F >= K-1, MaxLat <= L-1, K*L <= W  =>  P1a, P1b, P2, P2s, P4a-c",
+  "T2_cum": "Rule cum, Guard, F >= K-1, (K-1)*L + MaxLat <= W-1  =>  P1a, P1b, P2, P4a-c; P2s needs MaxLat <= L-1 as well",
+  "T3_absent": "Rule excl, Guard, all actors willing, at most A absent, F >= A, MaxLat <= L-1, (A+1)*L <= W  =>  P1b",
+  "T4_seed": "commit design, c withholders: at most 2^c slot-1 holders reachable, and P(adversary can make e slot 1) / P(e is slot 1 honestly) <= 2^c for every e"
+ },
+ "crosscheck": {
+  "bfs": "scripts/xcheck_bfs.py re-implements both modules' Init and Next in Python and explores the same state graphs. Pass: for every run, its distinct-state count equals TLC's count-only run, and its invariant verdicts equal TLC's.",
+  "reference": "scripts/slots_ref.py is a concrete protocol (SHA-256 lottery over an eligibility snapshot, integer ledger, pool escrow) written separately from the model. Pass: on every A-run's constants, exhaustive enumeration of lottery orders, willing and absent sets, per-actor latencies 0..MaxLat, two same-tick schedules (landings first, submissions first) and both outcomes gives the same violated/held verdict as TLC for each property; and on every B-run's constants, the same P3 verdict.",
+  "property_tests": "scripts/test_slots_ref.py (Hypothesis, derandomized): 100,000 random configurations for T1-T3 and the ledger properties, plus seed tests. Pass: no counterexample."
+ },
+ "sizing": {
+  "unit": "seconds; one TLA+ tick = one second",
+  "k": 5,
+  "headline_rung_W": 97,
+  "a_source": "data/inputs/willingness_k5.json (97W, k = 5: a = 0.4892, full-fallback missed 3.477%)",
+  "target": "missed <= full-fallback missed + 0.005 absolute (97W, k = 5: <= 3.977%)",
+  "window_primary_s": 30,
+  "window_bradbury_s": 1800,
+  "latency_primary": "pooled: the 26 Bradbury validator-appeal filing delays of at most 30 s (appeal_window_stats.json, validator_appeals) and the 2 studionet latencies (studionet_timing.json)",
+  "latency_sensitivity": [
+   "Bradbury only (26 values)",
+   "studionet only (2 values)",
+   "public-RPC worst case: 17 s every time (gas-simulator-scenarios README edge case 10)"
+  ],
+  "rule": "a submission sent at a slot's start (time s) is admitted iff it lands at s + d with d < L (exclusive rule) and s + d < W; latencies are whole seconds",
+  "grid": {
+   "L": "1..30",
+   "F": "0..4",
+   "W_search": "30..300 in 1 s steps"
+  },
+  "formulas": {
+   "excl_missed": "prod_{j=1..min(F+1,k)} (1 - a*P(d < min(L, W - (j-1)L))); a slot that opens at or after W contributes 1",
+   "excl_wasted": "sum_{j=1..min(F+1,k), (j-1)L < W} a*prod_{i<j}(1 - a*P(d < min(L, W - (i-1)L)))  -  (1 - missed)",
+   "cum_missed": "prod_{j=1..min(F+1,k)} (1 - a*P(d < W - (j-1)L)), slots opening at or after W contribute 1",
+   "cum_wasted": "sum_j a*prod_{i<j}(1 - a*P(d < (j-i)L))  -  (1 - missed)"
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "statement": "With exclusive slots (Rule excl), no (L, F) keeps the missed rate within the target inside a 30-second window at k = 5 (97W).",
+   "test": "min over L in 1..30, F in 0..4 of excl_missed at W = 30 > target",
+   "prediction": "holds; best exclusive missed rate between 10% and 25%"
+  },
+  "H2": {
+   "statement": "The smallest window in which exclusive slots meet the target at k = 5 (97W) is set by the slowest measured latency, not by the typical one.",
+   "test": "W* = smallest W in 30..300 for which some (L, F) meets the target",
+   "prediction": "W* between 50 and 65 s on the pooled sample (5 slots of about max latency + 1 = 13 s; a shorter last slot may save a few seconds)"
+  },
+  "H3": {
+   "statement": "A cumulative-right rule (slot j opens at (j-1)L and stays open to W) meets the target inside 30 s at k = 5 (97W).",
+   "prediction": "holds for L in 1..4 with F = 4, missed = 3.477%, at a cost of some wasted submissions"
+  },
+  "H4": {
+   "statement": "Under the commit design one withholder at most doubles any actor's chance of slot 1 (T4 with c = 1) on the B01 universe.",
+   "prediction": "max ratio <= 2"
+  }
+ },
+ "decision_rule": "If H1 holds, the report states which change -- the window (H2) or the slot rule (H3) -- meets the target at lower cost, cost being extra seconds of window for H2 and expected wasted submissions per decision for H3, each compared with today's race (1.45 duplicates per appeal at 97W, k = 5, from appeal-games-real-bonds)."
+}
