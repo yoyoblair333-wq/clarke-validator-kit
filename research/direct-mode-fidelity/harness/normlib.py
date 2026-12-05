@@ -145,6 +145,82 @@ def from_readable(s):
     return v
 
 
+def from_calldata(b):
+    """Decode GenVM calldata bytes (genlayer-py-std calldata.decode format) into the normal form."""
+    mem, pos = bytes(b), [0]
+
+    def take(n):
+        if pos[0] + n > len(mem):
+            raise ValueError("unexpected end of calldata")
+        out = mem[pos[0]:pos[0] + n]
+        pos[0] += n
+        return out
+
+    def uleb():
+        r, off = 0, 0
+        while True:
+            m = take(1)[0]
+            r |= (m & 0x7F) << off
+            if not m & 0x80:
+                return r
+            off += 7
+
+    def impl():
+        code = uleb()
+        typ = code & 7
+        if typ == 0:
+            sp = {0: {"t": "null"}, 8: {"t": "bool", "v": False}, 16: {"t": "bool", "v": True}}
+            if code in sp:
+                return sp[code]
+            if code == 24:
+                return {"t": "addr", "v": take(20).hex()}
+            raise ValueError(f"unknown special {code}")
+        n = code >> 3
+        if typ == 1:
+            return {"t": "int", "v": str(n)}
+        if typ == 2:
+            return {"t": "int", "v": str(-n - 1)}
+        if typ == 3:
+            return _blob("bytes", take(n))
+        if typ == 4:
+            t = take(n).decode("utf-8")
+            return _blob("str", t.encode("utf-8"), t)
+        if typ == 5:
+            return {"t": "list", "v": [impl() for _ in range(n)]}
+        if typ == 6:
+            d = {}
+            for _ in range(n):
+                k = take(uleb()).decode("utf-8")
+                d[k] = impl()
+            return {"t": "dict", "v": d}
+        raise ValueError(f"invalid type {typ}")
+
+    v = impl()
+    if pos[0] != len(mem):
+        raise ValueError("trailing calldata")
+    return v
+
+
+def leader_result(lr):
+    """Studionet reports a leader result either as {status, payload} or, for some values,
+    as base64 of the raw result (1 code byte: 0 return, 1 user error, 2 VM error; then data).
+    Return (status, normal-form value or None, message or None) with status in return/rollback/other."""
+    import base64
+    if isinstance(lr, dict):
+        st = lr.get("status")
+        if st == "return":
+            return "return", from_readable((lr.get("payload") or {}).get("readable")), None
+        if st == "rollback":
+            return "rollback", None, lr.get("payload")
+        return "other", None, str(lr.get("payload"))
+    raw = base64.b64decode(lr)
+    code, data = raw[0], raw[1:]
+    if code == 0:
+        return "return", from_calldata(data), None
+    msg = data.decode("utf-8", errors="replace")
+    return ("rollback" if code == 1 else "other"), None, msg
+
+
 def canon(n):
     """Canonical string of a normal-form value (dict key order ignored, like ==)."""
     return json.dumps(n, sort_keys=True, separators=(",", ":"))
