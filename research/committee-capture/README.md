@@ -206,7 +206,7 @@ These are of three kinds. Recommendations 5, 6 and 7 ask for publication and fol
 
 ## How this was reviewed
 
-Drafted from the files in `data/`, then reviewed by an independent Claude instance with access to the repository and the cited pages. That review re-ran `capture.py` and got byte-identical outputs; recomputed the hypergeometric cases exactly; recomputed the weighted cases with a different algorithm and seed at 1,000,000 draws (5.23% against 5.26% for the 10% entrant); traced the 885 of 3,503 count to `consensus-timing/data/stats.json`; and opened the GenLayer docs pages, the ethresear.ch thread and the Sharding FAQ mirror. It found no number in the text that disagreed with the data files. It required 17 changes, which were made. The substantive ones:
+Drafted from the files in `data/`, then reviewed by an independent reviewer with access to the repository and the cited pages. That review re-ran `capture.py` and got byte-identical outputs; recomputed the hypergeometric cases exactly; recomputed the weighted cases with a different algorithm and seed at 1,000,000 draws (5.23% against 5.26% for the 10% entrant); traced the 885 of 3,503 count to `consensus-timing/data/stats.json`; and opened the GenLayer docs pages, the ethresear.ch thread and the Sharding FAQ mirror. It found no number in the text that disagreed with the data files. It required 17 changes, which were made. The substantive ones:
 
 - The lead now says the 3,503 rounds are timed ordinary rounds of epochs 4 to 10, and the filter is listed as a limit.
 - Open entry and no cap on the active set are stated as an assumption; the staking page says a cap is configurable.
@@ -218,7 +218,7 @@ Drafted from the files in `data/`, then reviewed by an independent Claude instan
 
 The exponent 0.4 and 0.6 make-up models and the count of three-seat majorities were added to the script at the reviewer's request. The Algorand, OmniLedger, Kleros and Budish figures were not re-opened in that review.
 
-ChatGPT review (December 3, 2026): it opened the published README and asked for a major revision; I applied all 10 of its points, three of them with a correction noted below:
+Reviewer A (December 3, 2026): it opened the published README and asked for a major revision; I applied all 10 of its points, three of them with a correction noted below:
 
 - Holding a majority, getting a wrong result accepted and getting it finalized are now separated after the lead and in the recommendations.
 - The appeal ladder is relabelled a consecutive-committee stress test, with the two documented routes (survives one appeal; overturned and recomputed) described first.
@@ -231,7 +231,7 @@ ChatGPT review (December 3, 2026): it opened the published README and asked for 
 
 Corrections to its points: for 0 of 200,000 draws I quote the two bounds the files and the rule of three give, 0.0019% (two-sided Wilson) and 0.0015% (one-sided), not the review's rounded figure. It said the Sharding FAQ was described with two thresholds; the two-thirds figure is the ethresear.ch thread's, and the text now says which source uses which. It said a table still shows probabilities falling beyond 31%; the single-committee table at 33% rises with size, and the falling figures are for several committees in a row, so the text now states both. I did not adopt: none. No number in the data files changed.
 
-Gemini review (December 3, 2026, given the full text): 8 points; applied 7:
+Reviewer B (December 3, 2026, given the full text): 8 points; applied 7:
 
 - The honest-agreement table and the Limits now say its independent draws understate clustering and are a baseline, not a prediction.
 - The two bounds for zero-hit cells are named: 0.0015% one-sided (rule of three) and 0.0019% two-sided Wilson.

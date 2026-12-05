@@ -222,7 +222,7 @@ I cannot tell which of these explains it: the retired contracts did not remove u
 
 ## How this was reviewed
 
-An independent reviewer with access to the data files and the docs recomputed every figure in the first draft and found no arithmetic errors, but required thirteen changes to the claims, and a second pass on the revised draft required fifteen more, mostly to soften what the simulation can show and to flag the delegator total. ChatGPT reviewed the reasoning and the prior-research section. Both objected that the draft called deferred slashes "never charged" without testing whether they still existed, treated an undecoded event as irrelevant, and cited an out-of-date Ethereum figure. The simulation, the full scan of priming calls, the balance check on all 123 transactions and the decoding of the incentive event were added in response. Gemini could not open the file.
+An independent reviewer with access to the data files and the docs recomputed every figure in the first draft and found no arithmetic errors, but required thirteen changes to the claims, and a second pass on the revised draft required fifteen more, mostly to soften what the simulation can show and to flag the delegator total. A second reviewer checked the reasoning and the prior-research section. Both objected that the draft called deferred slashes "never charged" without testing whether they still existed, treated an undecoded event as irrelevant, and cited an out-of-date Ethereum figure. The simulation, the full scan of priming calls, the balance check on all 123 transactions and the decoding of the incentive event were added in response. A third reviewer could not open the file.
 
 ## Sources
 
