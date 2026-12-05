@@ -50,16 +50,21 @@ def tlc(jar, states, run, tag, invariants, trace):
     open(cfg, "w").write(cfg_text(run, invariants))
     log = os.path.join(HERE, "data", "tlc", f"{run['id']}.{tag}.log")
     meta = os.path.join(states, f"{run['id']}.{tag}")
-    cmd = ["java"] + P["tlc"]["jvm"] + ["-cp", jar, "tlc2.TLC"] + P["tlc"]["args"] + [
+    cmd = ["java"] + P["tlc"]["jvm"] + ["-cp", jar, "tlc2.TLC"] + P["tlc"]["args"] + ["-noGenerateSpecTE",
         "-metadir", meta, "-config", cfg]
     if trace:
         cmd += ["-dumpTrace", "json", trace]
     cmd.append(os.path.join(HERE, "model", run["module"] + ".tla"))
     t0 = time.time()
-    with open(log, "w") as fh:
-        subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=os.path.join(HERE, "model"))
+    env = {k: v for k, v in os.environ.items() if k != "JAVA_TOOL_OPTIONS"}
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=os.path.join(HERE, "model"),
+                         env=env, text=True)
     shutil.rmtree(meta, ignore_errors=True)
-    text = open(log).read()
+    # keep logs machine-independent: drop JVM option echoes, replace local paths with placeholders
+    text = "\n".join(l for l in res.stdout.splitlines() if not l.startswith("Picked up "))
+    text = (text.replace(os.path.dirname(os.path.abspath(jar)), "<tla2tools dir>")
+                .replace(os.path.abspath(states), "<states dir>").replace(HERE, "<study dir>")) + "\n"
+    open(log, "w").write(text)
     m = re.search(r"(\d[\d,]*) states generated, (\d[\d,]*) distinct states found", text)
     viol = re.search(r"Error: Invariant (\w+) is violated", text)
     ok = "Model checking completed. No error has been found." in text
