@@ -144,7 +144,7 @@ claim); arms below 5 are reported as incomplete.
 
 ## Amendments
 
-### Amendment 1 (5 Dec 2026, 11:52 UTC; after the pilot and 1 scored A0 parent, before any other scored parent)
+### Amendment 1 (5 Dec 2026, committed 11:47 UTC; after the pilot and 1 scored A0 parent, before any other scored parent)
 
 - **What happened.** For the first A1 parent the targeted fee estimate
   (`estimate_transaction_fees_for_write`) returned "execution failed"; the runner fell back to the

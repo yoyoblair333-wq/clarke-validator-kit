@@ -56,11 +56,11 @@ def main():
     txlog = [json.loads(x) for x in open(os.path.join(ROOT, "data", "txlog.jsonl"))]
     logged = {t["hash"] for t in txlog}
     ps = [p for p in runs["parents"] if "final_status" in p]
-    ok = all(p["tx"] in logged and os.path.exists(os.path.join(ROOT, "data", "raw", f"parent_{p['tx']}.json"))
+    ok = all(p["tx"] in logged and analyze.jexists(os.path.join(ROOT, "data", "raw", f"parent_{p['tx']}.json"))
              for p in ps)
     check("every parent logged and recorded", ok, f"{len(ps)} parents, {len(txlog)} txlog lines")
     kids = [h for row in rows for h in row["children_hashes"]]
-    ok = all(os.path.exists(os.path.join(ROOT, "data", "raw", "children", f"{h}.json")) for h in kids)
+    ok = all(analyze.jexists(os.path.join(ROOT, "data", "raw", "children", f"{h}.json")) for h in kids)
     check("every child recorded", ok, f"{len(kids)} children")
     check("hashes well-formed", all(hx.match(h) for h in list(logged) + kids))
     # 5
