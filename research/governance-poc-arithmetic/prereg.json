@@ -1,0 +1,294 @@
+{
+ "study": "governance-poc-arithmetic",
+ "written": "2026-12-05",
+ "before_first_run": true,
+ "sut": {
+  "repo": "genlayerlabs/genlayer-consensus-governance",
+  "commit": "7267ca99752529753a4ddf503d0118563acee68d",
+  "file": "src/lib/governance.ts"
+ },
+ "rule_sources": {
+  "readme": "POC README at the pinned commit",
+  "abi": "genlayer-networks@f1f0c92ab7503eb127c1b55d8e300359a08a9242 clarke/abi/governance (release genlayer-consensus@02d00d1d0f1524d5622d93d6759968ee42460d18)",
+  "docs": "genlayer-docs@264e880c4b432e29166db62d8d6d6266b65ebfd5 (no governance arithmetic stated)"
+ },
+ "tooling": {
+  "runner": "vitest 4 (repo's own config)",
+  "pbt": "fast-check 4.11.0",
+  "seed": 20261205,
+  "node": "22"
+ },
+ "properties": [
+  {
+   "id": "V1",
+   "statement": "voteChecks quorum equals exactly one C1xC2 reading on every case",
+   "cases": 1000000,
+   "rules": [
+    "R1",
+    "R3"
+   ]
+  },
+  {
+   "id": "V2",
+   "statement": "voteChecks For floor equals exactly one C3 reading on every case",
+   "cases": 1000000,
+   "rules": [
+    "R1",
+    "R3"
+   ]
+  },
+  {
+   "id": "V3",
+   "statement": "voteChecks approval equals exactly one C4xC5xC6 reading on every case",
+   "cases": 1000000,
+   "rules": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "id": "V4",
+   "statement": "monotone in For: adding For never turns quorum, floor or approval from true to false",
+   "cases": 1000000,
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "V5",
+   "statement": "monotone in Against: adding Against never turns approval from false to true",
+   "cases": 1000000,
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "id": "V6",
+   "statement": "monotone in GES: raising GES never turns quorum or floor from false to true",
+   "cases": 1000000,
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "id": "V7",
+   "statement": "no exception for any uint256 tally/GES, zero GES, abstain-only tallies, uint16 bps and num, den>=1",
+   "cases": 1000000,
+   "rules": [
+    "R3"
+   ]
+  },
+  {
+   "id": "V8",
+   "statement": "voteVerdict pass/fail claim agrees with the three checks (R4) for Active and post-vote states",
+   "cases": 1000000,
+   "rules": [
+    "R4"
+   ]
+  },
+  {
+   "id": "V9",
+   "statement": "scale invariance: multiplying tally and GES by k (staying in uint256) never changes a check under the exact readings",
+   "cases": 1000000,
+   "rules": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "id": "P1",
+   "statement": "formatPercent(n,d,k) within one unit of the last shown digit of 100*n/d, all n<=d<2^256, k in 0..4",
+   "cases": 1000000,
+   "rules": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "id": "P2",
+   "statement": "formatPercent shows 100 for n<d or 0 for n>0 only when correct rounding gives it (observation)",
+   "cases": 1000000,
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "id": "C1",
+   "statement": "actionThreshold follows R5 on the six determined cases",
+   "cases": 1000000,
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "id": "C2",
+   "statement": "actionThreshold always returns one of the four configured thresholds (no undefined/NaN) for types 0..6",
+   "cases": 1000000,
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "id": "C3",
+   "statement": "encodeActionData then freezeKindOf round-trips the freeze kind; non-Freeze types give no kind",
+   "cases": 1000000,
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "id": "C4",
+   "statement": "encodeActionData then actionProposalId round-trips every proposal id up to 2^256-1 for the four proposal actions",
+   "cases": 1000000,
+   "rules": [
+    "R5",
+    "R3"
+   ]
+  },
+  {
+   "id": "C5",
+   "statement": "isStaleRoster follows R6 (versions up to 2^64-1, undefined allowed)",
+   "cases": 1000000,
+   "rules": [
+    "R6"
+   ]
+  },
+  {
+   "id": "E1",
+   "statement": "electionCranks offers at most one crank for every input (exhaustive: 9 states x 2 x 2)",
+   "cases": 36,
+   "rules": [
+    "R7"
+   ]
+  },
+  {
+   "id": "E2",
+   "statement": "the four phase-to-crank pairs of R7 (exhaustive)",
+   "cases": 36,
+   "rules": [
+    "R7"
+   ]
+  },
+  {
+   "id": "E3",
+   "statement": "no crank in Scheduled, Failed or Settled (exhaustive)",
+   "cases": 36,
+   "rules": [
+    "R7"
+   ]
+  },
+  {
+   "id": "E4",
+   "statement": "electionQuorumMet(t,b,g) == (t >= electionQuorumRequired(b,g)) for every input",
+   "cases": 1000000,
+   "rules": [
+    "R9"
+   ]
+  },
+  {
+   "id": "E5",
+   "statement": "electionQuorumMet equals one C10 reading on every case",
+   "cases": 1000000,
+   "rules": [
+    "R9"
+   ]
+  },
+  {
+   "id": "E6",
+   "statement": "electionBounds shift by exactly d when frozenTotalNow grows by d",
+   "cases": 1000000,
+   "rules": [
+    "R8"
+   ]
+  },
+  {
+   "id": "E7",
+   "statement": "electionStateOf is non-decreasing in elapsed time for fixed flags and ordered offsets",
+   "cases": 1000000,
+   "rules": [
+    "R8"
+   ]
+  },
+  {
+   "id": "E8",
+   "statement": "electionVerdict agrees with E4 when GES is known; unknown when not",
+   "cases": 1000000,
+   "rules": [
+    "R9"
+   ]
+  },
+  {
+   "id": "N1",
+   "statement": "nominationCost: bond + fees == total, all exact in uint256",
+   "cases": 1000000,
+   "rules": [
+    "R10"
+   ]
+  },
+  {
+   "id": "N2",
+   "statement": "nominationCost storage term matches one C11 reading (free allowance F); manifestoWithinLimit is a threshold in bytes",
+   "cases": 1000000,
+   "rules": [
+    "R10"
+   ]
+  },
+  {
+   "id": "H1",
+   "statement": "descriptionHash(s) == keccak256(utf8(s)) for arbitrary JS strings incl. astral and lone surrogates",
+   "cases": 1000000,
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "H2",
+   "statement": "payloadHash equals exactly one C12 reading on every case (0..8 operations, args 0..300 bytes, value up to 2^256-1)",
+   "cases": 1000000,
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "H3",
+   "statement": "stdlib Python Keccak + ABI encoder re-derive a frozen sample of H1/H2 vectors (verify.py)",
+   "cases": 10000,
+   "rules": [
+    "R11"
+   ]
+  },
+  {
+   "id": "D1",
+   "statement": "normalizeCore/normalizeRules/normalizeVotes are lossless at every ABI bound",
+   "cases": 1000000,
+   "rules": [
+    "R12"
+   ]
+  }
+ ],
+ "open_choices": [
+  "C1 quorum basis",
+  "C2 quorum comparison",
+  "C3 For-floor comparison",
+  "C4 approval denominator",
+  "C5 approval comparison",
+  "C6 zero-denominator approval",
+  "C7 Unfreeze / unknown freeze kind threshold",
+  "C8 stale-check exempt types",
+  "C9 boundary convention",
+  "C10 election quorum comparison",
+  "C11 manifesto free allowance and cap",
+  "C12 payloadHash encoding"
+ ],
+ "predicted_readings": {
+  "C1": "FAA",
+  "C2": "exact",
+  "C3": "exact",
+  "C4": "FA",
+  "C5": "ge",
+  "C12": "abi.encode(Operation[])"
+ },
+ "expected": "all properties hold; P1 uncertain (Number() precision above 2^53)",
+ "finding_rule": "fails + reproduces as failing vitest case on unmodified repo + broken rule is stated (R1..R12)"
+}
