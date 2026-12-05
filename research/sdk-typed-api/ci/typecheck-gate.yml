@@ -1,0 +1,27 @@
+# Drop-in GitHub Actions job for genlayer-py (and, with the package name changed, genlayer-testing-suite).
+# It builds the wheel, installs it in a clean venv, and fails the PR when:
+#   - the wheel does not contain py.typed,
+#   - pyright --verifytypes completeness falls below the floor,
+#   - the fixed client corpus (correct usage) gets any mypy --strict error.
+# Pins match the measurements in research/sdk-typed-api (pyright 1.1.414, mypy 2.3.1).
+name: typecheck-gate
+on: [pull_request]
+jobs:
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m pip install build pyright==1.1.414 mypy==2.3.1
+      - run: python -m build --wheel -o dist
+      - name: py.typed ships in the wheel
+        run: unzip -l dist/*.whl | grep -q 'genlayer_py/py.typed'
+      - run: python -m venv /tmp/consumer && /tmp/consumer/bin/pip install dist/*.whl
+      - name: type completeness floor
+        run: |
+          cd /tmp && VIRTUAL_ENV=/tmp/consumer PATH=/tmp/consumer/bin:$PATH \
+            pyright --verifytypes genlayer_py --ignoreexternal --outputjson > vt.json || true
+          python3 $GITHUB_WORKSPACE/ci/verifytypes_gate.py /tmp/vt.json --min 99.0
+      - name: consumer corpus is clean under mypy --strict
+        run: mypy --strict --python-executable /tmp/consumer/bin/python ci/client_ok.py

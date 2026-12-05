@@ -1,0 +1,105 @@
+diff --git a/genlayer_py/abi/calldata/encoder.py b/genlayer_py/abi/calldata/encoder.py
+index cb2a166..83ea234 100644
+--- a/genlayer_py/abi/calldata/encoder.py
++++ b/genlayer_py/abi/calldata/encoder.py
+@@ -59,6 +59,8 @@ class Raw:
+ 
+     __slots__ = ("data",)
+ 
++    data: bytes
++
+     def __init__(self, data: bytes):
+         self.data = data
+ 
+@@ -95,7 +97,8 @@ Type that can be encoded into calldata, provided ``default`` function ``T -> Enc
+ """
+ 
+ 
+-def encode_default_parameter(b, /):
++def encode_default_parameter(b: typing.Any, /) -> typing.Any:
++    """Default ``default`` hook for :func:`encode`: turns dataclass instances into dicts."""
+     if isinstance(b, CalldataEncodable):
+         return b
+     if not dataclasses.is_dataclass(b):
+diff --git a/genlayer_py/client/genlayer_client.py b/genlayer_py/client/genlayer_client.py
+index 09f1994..0ef8b75 100644
+--- a/genlayer_py/client/genlayer_client.py
++++ b/genlayer_py/client/genlayer_client.py
+@@ -111,8 +111,8 @@ class GenLayerClient:
+         self.chain = chain_config
+         self.local_account = account
+         url = chain_config.rpc_urls["default"]["http"][0]
+-        self.provider = GenLayerProvider(url)
+-        self.w3 = Web3(provider=self.provider)
++        self.provider: GenLayerProvider = GenLayerProvider(url)
++        self.w3: Web3 = Web3(provider=self.provider)
+ 
+     ## Account actions
+     def fund_account(
+diff --git a/genlayer_py/config/transactions.py b/genlayer_py/config/transactions.py
+index 8e583a4..b1b0519 100644
+--- a/genlayer_py/config/transactions.py
++++ b/genlayer_py/config/transactions.py
+@@ -7,7 +7,7 @@ class TransactionConfig:
+     retries: int
+ 
+ 
+-transaction_config = TransactionConfig(
++transaction_config: TransactionConfig = TransactionConfig(
+     wait_interval=3000,
+     retries=10,
+ )
+diff --git a/genlayer_py/contracts/actions.py b/genlayer_py/contracts/actions.py
+index eab9ebf..a520a9d 100644
+--- a/genlayer_py/contracts/actions.py
++++ b/genlayer_py/contracts/actions.py
+@@ -736,7 +736,7 @@ def _encode_fee_management_data(
+     return HexStr("0x" + function_selector + params.hex())
+ 
+ 
+-FEE_MANAGER_CALCULATE_ROUND_FEES_ABI = [
++FEE_MANAGER_CALCULATE_ROUND_FEES_ABI: list[dict[str, Any]] = [
+     {
+         "type": "function",
+         "name": "GENPerTimeUnit",
+diff --git a/genlayer_py/logging.py b/genlayer_py/logging.py
+index 18d1b82..79e09fd 100644
+--- a/genlayer_py/logging.py
++++ b/genlayer_py/logging.py
+@@ -14,6 +14,6 @@ def setup_logger() -> logging.Logger:
+     return logger
+ 
+ 
+-logger = setup_logger()
++logger: logging.Logger = setup_logger()
+ 
+ __all__ = ["logger"]
+diff --git a/genlayer_py/types/chain.py b/genlayer_py/types/chain.py
+index b6a3a5f..dd34d98 100644
+--- a/genlayer_py/types/chain.py
++++ b/genlayer_py/types/chain.py
+@@ -13,9 +13,9 @@ class NativeCurrency:
+ class Chain:
+     id: int
+     name: str
+-    rpc_urls: dict
++    rpc_urls: dict[str, Any]
+     native_currency: NativeCurrency
+-    block_explorers: dict
++    block_explorers: dict[str, Any]
+     testnet: bool
+ 
+ 
+diff --git a/genlayer_py/types/transactions.py b/genlayer_py/types/transactions.py
+index 81babbd..501c249 100644
+--- a/genlayer_py/types/transactions.py
++++ b/genlayer_py/types/transactions.py
+@@ -465,7 +465,7 @@ class GenLayerRawTransaction:
+ 
+         @classmethod
+         def from_transaction_data(
+-            cls, tx_data: tuple
++            cls, tx_data: tuple[Any, ...]
+         ) -> "GenLayerRawTransaction.ReadStateBlockRange":
+             return cls(
+                 activation_block=tx_data[0],
