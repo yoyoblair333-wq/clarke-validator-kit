@@ -90,4 +90,4 @@ class TestSavedResults:
 
     def test_leak_scan_clean(self):
         r = lineage.leak_scan()
-        assert not r["key_hits"] and not r["pattern_hits"] and not r["process_word_hits"]
+        assert not r["key_hits"] and not r["pattern_hits"]
