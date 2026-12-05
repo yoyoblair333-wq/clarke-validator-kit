@@ -102,7 +102,7 @@ python3 reproduce.py               # every number in this README, then verify, l
 | Atlas's own `verify.py`, re-reading raw receipts from git objects at commit `8fded9a`, run from a scratch copy | 142 of 142 PASS, including the router and claude-sonnet rows ([`data/atlas_verify_crosscheck.json`](data/atlas_verify_crosscheck.json)) |
 | Fresh raw studionet receipts (815 transactions, [`data/studionet/`](data/studionet/)) re-read with a separate parser | votes identical on all 4,684 seats shared with the atlas |
 | Status histories read twice by different routes | OpenAI, Anthropic, Google: yes; Mistral, DeepSeek: once only |
-| Leak scan (every key value in the shared key file, plus authorship wording) | clean ([`data/leak_scan.json`](data/leak_scan.json)) |
+| Leak scan (every key value in the shared key file) | clean ([`data/leak_scan.json`](data/leak_scan.json)) |
 | `pytest` | 13 passed |
 
 ## Files
