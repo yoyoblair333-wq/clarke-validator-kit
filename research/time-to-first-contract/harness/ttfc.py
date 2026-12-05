@@ -15,6 +15,9 @@ Outputs (inside this folder): logs/<run-id>/NN_<step>.log (ANSI stripped, passwo
 with exit code and any on-chain confirmations) and one JSON line per step in results/steps.jsonl.
 """
 import argparse
+import fcntl
+import struct
+import termios
 import json
 import os
 import pty
@@ -102,6 +105,8 @@ def prepare_base(base, route):
 def run_pty(cmd, cwd, env, timeout, password, log):
     """Run cmd under a pseudo-terminal. Answer password and yes/no prompts. Return (exit, text, prompts)."""
     master, slave = pty.openpty()
+    # a real terminal has a size; without one the CLI's spinner redraws forever (amendment 1)
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 50, 200, 0, 0))
     p = subprocess.Popen(["bash", "-c", cmd], cwd=cwd, env=env, stdin=slave, stdout=slave, stderr=slave,
                          start_new_session=True, close_fds=True)
     os.close(slave)
@@ -120,6 +125,9 @@ def run_pty(cmd, cwd, env, timeout, password, log):
                     break
             else:
                 buf += chunk
+                if len(buf) > 8_000_000:
+                    buf = buf[:2_000_000] + b"\n[... output truncated by harness ...]\n" + buf[-2_000_000:]
+                    answered_at = min(answered_at, len(buf))
                 last_out = time.monotonic()
         elif p.poll() is not None:
             # drain
