@@ -1,0 +1,2931 @@
+{
+  "components": {},
+  "info": {
+    "description": "Generated from the GenLayer Node API reference. The node is closed source, so every schema here is only as true as the reference: it is marked \"from the reference\". eth_* methods are proxied to the GenLayer Chain and follow the Ethereum JSON-RPC specification; zks_* forwarding is optional. Neither is specified here.",
+    "license": {
+      "name": "CC-BY-4.0 (reference text) / MIT (tooling)"
+    },
+    "title": "GenLayer Node JSON-RPC (gen_* and gen_dbg_*)",
+    "version": "docs-a171ba9",
+    "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx"
+  },
+  "methods": [
+    {
+      "description": "Executes a new message call immediately without creating a transaction on the blockchain. This method supports read operations, write operations, and contract deployments.",
+      "errors": [
+        {
+          "code": -32001,
+          "message": "Resource not found"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Example - Deploy Call (docs line 52)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "data": "0xf9023db90223232076302e312e300a23207b2022446570656e6473223a202270792d67656e6c617965723a3135716669766a7679383038303072683939387063786d64326d38766131777132717a71687a3835306e3867676372346939713022207d0a0a66726f6d2067656e6c6179657220696d706f7274202a0a0a0a2320636f6e747261637420636c6173730a636c6173732053746f7261676528676c2e436f6e7472616374293a0a2020202073746f726167653a207374720a0a202020202320636f6e7374727563746f720a20202020646566205f5f696e69745f5f2873656c662c20696e697469616c5f73746f726167653a20737472293a0a202020202020202073656c662e73746f72616765203d20696e697469616c5f73746f726167650a0a20202020232072656164206d6574686f6473206d75737420626520616e6e6f7461746564207769746820766965770a2020202040676c2e7075626c69632e766965770a20202020646566206765745f73746f726167652873656c6629202d3e207374723a0a202020202020202072657475726e2073656c662e73746f726167650a0a2020202023207772697465206d6574686f640a2020202040676c2e7075626c69632e77726974650a20202020646566207570646174655f73746f726167652873656c662c206e65775f73746f726167653a2073747229202d3e204e6f6e653a0a202020202020202073656c662e73746f72616765203d206e65775f73746f726167650a950e04617267730d6c696e697469616c2076616c756500",
+                "from": "0xf6A60752C24Cd3BFcAf8d387a5EB62d3746F44EE",
+                "status": "finalized",
+                "to": "0x0000000000000000000000000000000000000000",
+                "type": "deploy"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "data": "00",
+              "events": [],
+              "leaderPublicData": "0e076e645f6f75747305",
+              "logs": [
+                {
+                  "file": "common/src/lib.rs:111",
+                  "level": "info",
+                  "message": "logging initialized",
+                  "target": "genvm_common",
+                  "ts": "1770221913210",
+                  "version": "v0.2.11-aarch64-macos-release"
+                },
+                {
+                  "file": "src/exe/run.rs:150",
+                  "genvm_id": "1",
+                  "level": "info",
+                  "message": "genvm id",
+                  "target": "genvm::exe::run",
+                  "ts": "1770221913212"
+                },
+                {
+                  "file": "src/lib.rs:299",
+                  "level": "info",
+                  "message": "metrics",
+                  "metrics": {
+                    "gvm": {
+                      "host": {
+                        "time": 654
+                      },
+                      "llm_module": {
+                        "calls": 0,
+                        "time": 0
+                      },
+                      "supervisor": {
+                        "compilation_time": 0,
+                        "compiled_modules": 0,
+                        "precompile_hits": 2
+                      },
+                      "web_module": {
+                        "calls": 0,
+                        "time": 0
+                      }
+                    },
+                    "llm": null,
+                    "web": null
+                  },
+                  "target": "genvm",
+                  "ts": "1770221913590"
+                }
+              ],
+              "messages": [],
+              "nondetDisagreementCallNo": null,
+              "status": {
+                "code": 0,
+                "message": "success"
+              },
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "x-response-line": 71
+        },
+        {
+          "name": "Example - Write Call (docs line 168)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "data": "0xa9059cbb000000000000000000000000742d35cc6634c0532925a3b8d4c9db96c4b4d8b6",
+                "from": "0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6",
+                "gas": "0x5208",
+                "to": "0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6",
+                "type": "write",
+                "value": "0x0"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "data": "00",
+              "events": [],
+              "leaderPublicData": "0e076e645f6f75747305",
+              "logs": [
+                {
+                  "file": "src/lib.rs:299",
+                  "level": "info",
+                  "message": "metrics",
+                  "target": "genvm",
+                  "ts": "1770225770000"
+                }
+              ],
+              "messages": [
+                {
+                  "data": "0xf86eb86a16046172677331d4023078393164463338654243623930384335643635...",
+                  "messageType": 1,
+                  "onAcceptance": false,
+                  "recipient": "0xc346f80c86adf1d71accfc4ef6efe7482b25be40",
+                  "saltNonce": "0x0",
+                  "value": "0x0"
+                },
+                {
+                  "data": "0xf86eb86a16046172677331d4023078333738653339374533316346383538333630...",
+                  "messageType": 1,
+                  "onAcceptance": false,
+                  "recipient": "0xad26513a4315b0ea8a5c800322b35092a83dfd3d",
+                  "saltNonce": "0x0",
+                  "value": "0x0"
+                }
+              ],
+              "nondetDisagreementCallNo": null,
+              "status": {
+                "code": 0,
+                "message": "success"
+              },
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "x-response-line": 190
+        }
+      ],
+      "name": "gen_call",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The contract call request parameters",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "blockNumber": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/blockSelector"
+                  }
+                ],
+                "description": "The block number to query at (hex-encoded). If not provided, uses latest block"
+              },
+              "data": {
+                "description": "The encoded function call data",
+                "type": "string"
+              },
+              "from": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  }
+                ],
+                "description": "The address making the call"
+              },
+              "leader_public_data": {
+                "anyOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hexData"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Hex-encoded data returned by a previous leader execution. Its encoding is defined by the GenVM specification. When provided, GenVM runs in validator mode; when omitted or null, GenVM runs in leader mode"
+              },
+              "status": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/stateStatus"
+                  }
+                ],
+                "description": "The transaction status filter (`\"finalized\"` or `\"decided\"`). If not provided, uses decided state"
+              },
+              "to": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  }
+                ],
+                "description": "The contract address to call"
+              },
+              "type": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/callType"
+                  }
+                ],
+                "description": "The type of call (`\"read\"`, `\"write\"`, or `\"deploy\"`)"
+              },
+              "value": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hexData"
+                  }
+                ],
+                "description": "The value to send with the call (hex-encoded)"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "data",
+              "type"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "A structured JSON object containing execution results and debug information",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded return value from contract execution"
+            },
+            "events": {
+              "description": "Contract events emitted during execution",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "allOf": [
+                      {
+                        "$ref": "shared.schema.json#/$defs/hexData"
+                      }
+                    ],
+                    "description": "Event data as hex-encoded string"
+                  },
+                  "topics": {
+                    "description": "Event topics as hex-encoded strings",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "topics",
+                  "data"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "leaderPublicData": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded leader data whose encoding is defined by the GenVM specification. Populated in leader mode; empty in validator mode"
+            },
+            "logs": {
+              "description": "GenVM log entries, each as a JSON object with fields like `level`, `message`, `target`, `file`, `ts`",
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "messages": {
+              "description": "Messages emitted by the contract",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "allOf": [
+                      {
+                        "$ref": "shared.schema.json#/$defs/hexData"
+                      }
+                    ],
+                    "description": "Message data as hex-encoded string"
+                  },
+                  "messageType": {
+                    "description": "Type identifier for the message",
+                    "type": "number"
+                  },
+                  "onAcceptance": {
+                    "description": "Whether message is sent on acceptance. Always `false` for an external message (`messageType` 0): external messages on acceptance are not supported yet",
+                    "type": "boolean"
+                  },
+                  "recipient": {
+                    "description": "Recipient address",
+                    "type": "string"
+                  },
+                  "saltNonce": {
+                    "allOf": [
+                      {
+                        "$ref": "shared.schema.json#/$defs/hexData"
+                      }
+                    ],
+                    "description": "Salt nonce in hex format"
+                  },
+                  "value": {
+                    "allOf": [
+                      {
+                        "$ref": "shared.schema.json#/$defs/hexData"
+                      }
+                    ],
+                    "description": "Value in hex format"
+                  }
+                },
+                "required": [
+                  "messageType",
+                  "recipient",
+                  "value",
+                  "data",
+                  "onAcceptance",
+                  "saltNonce"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "nondetDisagreementCallNo": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When running in validator mode (with `leader_public_data`), indicates which `run_nondet` call the validator disagreed on. Null when there is no disagreement or when running in leader mode"
+            },
+            "status": {
+              "additionalProperties": false,
+              "description": "Execution status",
+              "properties": {
+                "code": {
+                  "description": "Status code (0=success, 1=user error, 2=vm error, 3=internal error)",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "message": {
+                  "description": "Human-readable status message",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "type": "object"
+            },
+            "stderr": {
+              "description": "Standard error captured during execution",
+              "type": "string"
+            },
+            "stdout": {
+              "description": "Standard output captured during execution",
+              "type": "string"
+            },
+            "syncedBlock": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded block number that GenVM has synced to. Indicates data freshness — responses are based on state up to this block"
+            }
+          },
+          "required": [
+            "data",
+            "leaderPublicData",
+            "status",
+            "stdout",
+            "stderr",
+            "logs",
+            "events",
+            "messages",
+            "nondetDisagreementCallNo",
+            "syncedBlock"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Executes a new message call immediately without creating a transaction on the blockchain. This method supports read operations, write operations, and contract deployments.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L7"
+    },
+    {
+      "description": "Retrieve the schema/interface of a GenLayer contract to understand its available methods and properties.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example (docs line 277)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "code": "IyB7ICJEZXBlbmRzIjogInB5LWdlbmxheWVyOnRlc3QiIH0KCmZyb20gZ2VubGF5ZXIgaW1wb3J0ICoKCgojIGNvbnRyYWN0IGNsYXNzCmNsYXNzIFN0b3JhZ2UoZ2wuQ29udHJhY3QpOgogICAgc3RvcmFnZTogc3RyCgogICAgIyBjb25zdHJ1Y3RvcgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGluaXRpYWxfc3RvcmFnZTogc3RyKToKICAgICAgICBzZWxmLnN0b3JhZ2UgPSBpbml0aWFsX3N0b3JhZ2UKCiAgICAjIHJlYWQgbWV0aG9kcyBtdXN0IGJlIGFubm90YXRlZCB3aXRoIHZpZXcKICAgIEBnbC5wdWJsaWMudmlldwogICAgZGVmIGdldF9zdG9yYWdlKHNlbGYpIC0+IHN0cjoKICAgICAgICByZXR1cm4gc2VsZi5zdG9yYWdlCgogICAgIyB3cml0ZSBtZXRob2QKICAgIEBnbC5wdWJsaWMud3JpdGUKICAgIGRlZiB1cGRhdGVfc3RvcmFnZShzZWxmLCBuZXdfc3RvcmFnZTogc3RyKSAtPiBOb25lOgogICAgICAgIHNlbGYuc3RvcmFnZSA9IG5ld19zdG9yYWdlCg=="
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "ctor": {
+                "kwparams": {},
+                "params": [
+                  [
+                    "initial_storage",
+                    "string"
+                  ]
+                ]
+              },
+              "methods": {
+                "get_storage": {
+                  "kwparams": {},
+                  "params": [],
+                  "readonly": true,
+                  "ret": "string"
+                },
+                "update_storage": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "new_storage",
+                      "string"
+                    ]
+                  ],
+                  "payable": false,
+                  "readonly": false,
+                  "ret": "null"
+                }
+              }
+            }
+          },
+          "x-response-line": 292
+        }
+      ],
+      "name": "gen_getContractSchema",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The contract schema request",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/base64"
+                  }
+                ],
+                "description": "Base64-encoded contract code"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Contract schema object with methods and properties ```json { \"ctor\": { // constructor info \"kwparams\": {}, // dict \"params\": [[\"value\", \"type\"]] // list of tuples }, \"methods\": { // dict from method name to method info \"method_name\": { \"kwparams\": {}, // dict \"params\": [[\"value\", \"type\"]], // list of tuples \"payable\": false, // bool \"readonly\": false, // bool \"ret\": \"null\" // string }, } } ```",
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/contractSchema"
+        }
+      },
+      "summary": "Retrieve the schema/interface of a GenLayer contract to understand its available methods and properties.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L244"
+    },
+    {
+      "description": "Retrieves the current state of a GenLayer intelligent contract at a specific block height and transaction status.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request - Specific Block and Status (docs line 360)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "address": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+                "blockNumber": "0x151ec5",
+                "status": "decided"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "0xd9960e0773746f726167656c6e757064617465642074657374207374"
+          },
+          "x-response-line": 377
+        }
+      ],
+      "name": "gen_getContractState",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The contract state request parameters",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  }
+                ],
+                "description": "The contract address to query"
+              },
+              "blockNumber": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/blockSelector"
+                  }
+                ],
+                "description": "The block number to query at (hex-encoded). If not provided, uses latest block"
+              },
+              "status": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/stateStatus"
+                  }
+                ],
+                "description": "The transaction status filter (`\"finalized\"` or `\"decided\"`). If not provided, uses decided state"
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Hex-encoded contract state data",
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexData0x",
+          "description": "Hex-encoded contract state with a 0x prefix; empty state is \"0x\"."
+        }
+      },
+      "summary": "Retrieves the current state of a GenLayer intelligent contract at a specific block height and transaction status.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L320"
+    },
+    {
+      "description": "Retrieves the code of a deployed GenLayer intelligent contract at a specific block height and transaction status.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request - Specific Block and Status (docs line 463)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "address": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+                "blockNumber": "0x151ec5",
+                "status": "finalized"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "IyB7ICJEZXBlbmRzIjogInB5LWdlbmxheWVyOnRlc3QiIH0KCmZyb20gZ2VubGF5ZXIgaW1wb3J0ICoKCgpjbGFzcyBTdG9yYWdlKGdsLkNvbnRyYWN0KToKICAgIHN0b3JhZ2U6IHN0cgoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBpbml0aWFsX3N0b3JhZ2U6IHN0cik6CiAgICAgICAgc2VsZi5zdG9yYWdlID0gaW5pdGlhbF9zdG9yYWdlCgogICAgQGdsLnB1YmxpYy52aWV3CiAgICBkZWYgZ2V0X3N0b3JhZ2Uoc2VsZikgLT4gc3RyOgogICAgICAgIHJldHVybiBzZWxmLnN0b3JhZ2UKCiAgICBAZ2wucHVibGljLndyaXRlCiAgICBkZWYgdXBkYXRlX3N0b3JhZ2Uoc2VsZiwgbmV3X3N0b3JhZ2U6IHN0cikgLT4gTm9uZToKICAgICAgICBzZWxmLnN0b3JhZ2UgPSBuZXdfc3RvcmFnZQo="
+          },
+          "x-response-line": 480
+        }
+      ],
+      "name": "gen_getContractCode",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The contract code request parameters",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  }
+                ],
+                "description": "The contract address to query"
+              },
+              "blockNumber": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/blockSelector"
+                  }
+                ],
+                "description": "The block number to query at (hex-encoded). If not provided, uses latest block"
+              },
+              "status": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/stateStatus"
+                  }
+                ],
+                "description": "The transaction status filter (`\"finalized\"` or `\"decided\"`). If not provided, uses decided state"
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Base64-encoded contract code",
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/base64",
+          "description": "Base64-encoded contract code."
+        }
+      },
+      "summary": "Retrieves the code of a deployed GenLayer intelligent contract at a specific block height and transaction status.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L423"
+    },
+    {
+      "description": "Retrieves the transaction receipt for a given transaction ID. This endpoint is a proxy to the underlying consensus layer's `getTransactionAllData` function, providing detailed information about a transaction that has been processed.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request (docs line 638)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "txId": "0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "activator": "0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a",
+              "epoch": 12,
+              "eqBlocksOutputs": "c0",
+              "fees": {
+                "allocationPolicy": "open",
+                "allocations": [],
+                "consumed": {
+                  "executionConsumed": "0",
+                  "messageFeesBudgetTotal": "0",
+                  "messageFeesConsumed": "0",
+                  "storageFeeUsed": "250"
+                },
+                "deposit": "1234500000000000",
+                "distribution": {
+                  "appealRounds": "0",
+                  "executionBudgetPerRound": "20000000000000000",
+                  "leaderTimeunitsAllocation": "100",
+                  "maxPriceGenPerTimeUnit": "1200000000000000",
+                  "receiptFeeMaxGasPrice": "300000000",
+                  "rotations": [
+                    "0"
+                  ],
+                  "storageFeeMaxGasPrice": "12",
+                  "totalMessageFees": "0",
+                  "validatorTimeunitsAllocation": "200"
+                },
+                "hasAllocations": false,
+                "locked": {
+                  "genPerTimeUnit": "0",
+                  "receiptGasPrice": "250000000",
+                  "storageUnitPrice": "10"
+                },
+                "userValue": "0"
+              },
+              "id": "0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49",
+              "initialRotations": 1,
+              "numOfInitialValidators": 5,
+              "previousStatus": null,
+              "randomSeed": "0x3d0bdff63bce1cf84b155f1557bb15e303b903b1b559325b6492794a5e498954",
+              "readStateBlockRanges": [
+                {
+                  "ActivationBlock": 1377797,
+                  "ProcessingBlock": 1377797,
+                  "ProposalBlock": 1377798
+                }
+              ],
+              "recipient": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+              "result": 0,
+              "resultHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "roundData": [
+                {
+                  "appealBond": 0,
+                  "leaderIndex": 3,
+                  "result": 0,
+                  "rotationsLeft": 1,
+                  "round": 0,
+                  "roundValidators": [
+                    "0xa707a1d9dd946242f921f0ad62f61e1b7df30c85",
+                    "0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a",
+                    "0xf3738216c3208d77a9db79a1d31824e5133083c4",
+                    "0x56394354538bff1e0ee5021c2b6d3522fce30257",
+                    "0xcfdbac032f82f388d9eca76efa6610b98e7f59fe"
+                  ],
+                  "validatorResultHash": [
+                    "0000000000000000000000000000000000000000000000000000000000000000",
+                    "0000000000000000000000000000000000000000000000000000000000000000",
+                    "0000000000000000000000000000000000000000000000000000000000000000",
+                    "0000000000000000000000000000000000000000000000000000000000000000",
+                    "0000000000000000000000000000000000000000000000000000000000000000"
+                  ],
+                  "validatorVotes": "AAAAAAA=",
+                  "validatorVotesHash": [
+                    "54e3478b02dfb009a35d46b19ac7c967b65416430a33d3860e9301a0f2b19d57",
+                    "f74a48e7283c91757bf2c612e40f8a9eb69ea0f02cf5e6b89c3c9b6ad629a3c1",
+                    "2f51c3b1d9ff35140260fb42330fbed12303a9915b8da786c9b8ed060983fa6c",
+                    "730127e27167fcf2450fe506250b85d916fbf07dd874b7f0c69a2f8ceb9e44a6",
+                    "473d57953f7e7c1a6fb1d2335618f21088025e02bd9fa30d6f85f20a55c24d15"
+                  ],
+                  "votesCommitted": 5,
+                  "votesRevealed": 0
+                }
+              ],
+              "sender": "0x5b70759760a85d92bf972b67ee8558e8e8da87d4",
+              "status": 13,
+              "statusName": "LeaderRevealing",
+              "timestamps": {
+                "Activated": 1750774781,
+                "AppealSubmitted": 0,
+                "Committed": 1750774791,
+                "Created": 1750774777,
+                "LastVote": 0,
+                "LeaderRevealed": 0,
+                "Pending": 1750774777,
+                "Proposed": 1750774786
+              },
+              "txCallData": "f5b31604617267730da4017570646174656420746573742073746f72616765066d6574686f64747570646174655f73746f7261676500",
+              "txExecutionHash": "0x76744dc491b1725eb2ba08cf516855c14aac310e36711368c04442fd39d61853",
+              "txExecutionResult": 3,
+              "txExecutionResultName": "Timeout",
+              "txOrigin": "0x5b70759760a85d92bf972b67ee8558e8e8da87d4",
+              "txSlot": 1,
+              "validUntil": 0
+            }
+          },
+          "x-response-line": 653
+        }
+      ],
+      "name": "gen_getTransactionReceipt",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "txId": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "The 32-byte transaction hash as a hexadecimal string with a `0x` prefix."
+              }
+            },
+            "required": [
+              "txId"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "A `Transaction` object which contains the details of the transaction. The structure is based on `ITransactionsTransaction` from the consensus contracts. The object has the following fields: from `ITransactions.Transaction` (26 → 25 tuple components), so the node has nothing to report. It is `null` rather than `0` because `0` decodes as `Uninitialized`, which would be a wrong answer rather than an absent one. The field is removed in a v2 receipt. | `allocationPolicy` | `hasAllocations` | `allocations` | Meaning | | --- | --- | --- | --- | | `\"open\"` | `false` | `[]` | Nothing is pinned. Messages draw from the open bucket. | | `\"pinned\"` | `true` | internal and external nodes | A message must match one of the listed allocations. | | `\"closed\"` | `true` | `[]` | Allocations are pinned to an empty allowed set. The transaction runs and can fund a message from its own contract balance; the chain rejects every other message it emits. | The field is omitted when the node could not read the allocation tree or the policy, or when the chain returns a policy this node version does not know; the node logs it. A receipt never states a policy it did not read. The values are read at the chain head. The chain deletes the allocation marker when it refunds a transaction's fee budget, so such a transaction reads `\"open\"` (and `hasAllocations: false`) whatever it was before. That applies to a cancelled transaction, to one that expired by idleness, and to one finalized through recovery; ordinary finalization keeps the policy. For those transactions `\"open\"` does not show that the transaction ran as an open bucket.",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "activator": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The address of the validator that activated the transaction."
+            },
+            "epoch": {
+              "description": "The epoch the transaction belongs to.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "eqBlocksOutputs": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The equivalent blocks outputs as a hex string."
+            },
+            "fees": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "allocationPolicy": {
+                      "description": "How the chain classifies the transaction's message allocations. It is read from the chain's own policy, not derived from `hasAllocations` and `allocations`; read it to tell a closed transaction from the other two.",
+                      "enum": [
+                        "open",
+                        "pinned",
+                        "closed"
+                      ]
+                    },
+                    "allocations": {
+                      "description": "The pinned per-message fee allocation tree, one entry per locked allocation, internal and external (empty for an open bucket and for a closed transaction). Budget comes from the on-chain allocation tree; `consumed` is read from the separate `allocationConsumed(txId, key)` mapping, keyed by `keccak256(abi.encode(messageType, recipient, callKey))`. Each entry:",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "budget": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/decimalString"
+                              }
+                            ],
+                            "description": "Maximum message-fee budget locked for this allocation."
+                          },
+                          "callKey": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/hexData"
+                              }
+                            ],
+                            "description": "32-byte call key (hex) the allocation matches, or the `keccak256(\"\")` call-key wildcard."
+                          },
+                          "consumed": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/decimalString"
+                              }
+                            ],
+                            "description": "Amount consumed against this allocation so far."
+                          },
+                          "feeParams": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/hexData"
+                              }
+                            ],
+                            "description": "ABI-encoded per-message fee params (hex), decoded per `messageType`."
+                          },
+                          "messageType": {
+                            "description": "`0` = external, `1` = internal.",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          },
+                          "onAcceptance": {
+                            "description": "Emission phase the allocation is pinned to (`true` = on acceptance, `false` = on finalization).",
+                            "type": "boolean"
+                          },
+                          "parentIndex": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/decimalString"
+                              }
+                            ],
+                            "description": "Index of the parent allocation in the flat tree, or the root sentinel (`2^256 - 1`) for a root-layer allocation."
+                          },
+                          "recipient": {
+                            "allOf": [
+                              {
+                                "$ref": "shared.schema.json#/$defs/address"
+                              }
+                            ],
+                            "description": "Target contract address the allocation funds. There is no recipient wildcard: the zero address is a concrete recipient."
+                          }
+                        },
+                        "required": [
+                          "messageType",
+                          "onAcceptance",
+                          "parentIndex",
+                          "recipient",
+                          "callKey",
+                          "budget",
+                          "consumed",
+                          "feeParams"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "consumed": {
+                      "additionalProperties": false,
+                      "description": "On-chain consumption counters:",
+                      "properties": {
+                        "executionConsumed": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "messageFeesBudgetTotal": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "messageFeesConsumed": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "storageFeeUsed": {
+                          "allOf": [
+                            {
+                              "$ref": "shared.schema.json#/$defs/decimalString"
+                            }
+                          ],
+                          "description": "Storage fee charged on-chain for the transaction, equal to the storage pages it consumed multiplied by the locked `storageUnitPrice`."
+                        }
+                      },
+                      "required": [
+                        "executionConsumed",
+                        "storageFeeUsed",
+                        "messageFeesConsumed",
+                        "messageFeesBudgetTotal"
+                      ],
+                      "type": "object"
+                    },
+                    "deposit": {
+                      "allOf": [
+                        {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        }
+                      ],
+                      "description": "Submission-time fee custody sum, from `transactionFeesBudget(txId) + transactionDeveloperFeesBudget(txId)`."
+                    },
+                    "distribution": {
+                      "additionalProperties": false,
+                      "description": "Effective fee distribution for the transaction:",
+                      "properties": {
+                        "appealRounds": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "executionBudgetPerRound": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "leaderTimeunitsAllocation": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "maxPriceGenPerTimeUnit": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "receiptFeeMaxGasPrice": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "rotations": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "storageFeeMaxGasPrice": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "totalMessageFees": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        },
+                        "validatorTimeunitsAllocation": {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        }
+                      },
+                      "required": [
+                        "leaderTimeunitsAllocation",
+                        "validatorTimeunitsAllocation",
+                        "appealRounds",
+                        "executionBudgetPerRound",
+                        "totalMessageFees",
+                        "rotations",
+                        "maxPriceGenPerTimeUnit",
+                        "storageFeeMaxGasPrice",
+                        "receiptFeeMaxGasPrice"
+                      ],
+                      "type": "object"
+                    },
+                    "hasAllocations": {
+                      "description": "`true` when the chain pinned the transaction's message allocations: a pinned per-message fee allocation tree, or a closed transaction, whose allowed set is empty. `false` for an open bucket (global message-fee bucket) or fee-less transactions. It is also `false` when the tree cannot be read, so that a receipt query still answers; the node logs the read failure.",
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "genPerTimeUnit": {
+                              "$ref": "shared.schema.json#/$defs/decimalString"
+                            },
+                            "receiptGasPrice": {
+                              "$ref": "shared.schema.json#/$defs/decimalString"
+                            },
+                            "storageUnitPrice": {
+                              "$ref": "shared.schema.json#/$defs/decimalString"
+                            }
+                          },
+                          "required": [
+                            "genPerTimeUnit",
+                            "storageUnitPrice",
+                            "receiptGasPrice"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Activation-locked prices, or `null` before activation when no locked prices exist:"
+                    },
+                    "userValue": {
+                      "allOf": [
+                        {
+                          "$ref": "shared.schema.json#/$defs/decimalString"
+                        }
+                      ],
+                      "description": "User value carried by the transaction."
+                    }
+                  },
+                  "required": [
+                    "deposit",
+                    "userValue",
+                    "distribution",
+                    "locked",
+                    "consumed",
+                    "hasAllocations",
+                    "allocations"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fee accounting echo. `null` when fee accounting is disabled or the FeeManager binding/address is not available. All numeric values in this object are decimal strings."
+            },
+            "id": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The transaction ID as a hex string."
+            },
+            "initialRotations": {
+              "description": "The initial number of rotations.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "numOfInitialValidators": {
+              "description": "The number of initial validators.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "previousStatus": {
+              "description": "**Always null.** The contract dropped this field",
+              "type": "null"
+            },
+            "randomSeed": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The random seed used for the transaction as a hex string."
+            },
+            "readStateBlockRanges": {
+              "description": "Array of block range objects, each containing:",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "ActivationBlock": {
+                    "description": "The activation block number.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "ProcessingBlock": {
+                    "description": "The processing block number.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "ProposalBlock": {
+                    "description": "The proposal block number.",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ActivationBlock",
+                  "ProcessingBlock",
+                  "ProposalBlock"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "recipient": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The destination address of the transaction."
+            },
+            "result": {
+              "description": "The result of the transaction execution.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "resultHash": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The transaction result hash as a hex string."
+            },
+            "roundData": {
+              "description": "Array of round data objects containing:",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "appealBond": {
+                    "description": "The appeal bond amount.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "leaderIndex": {
+                    "description": "Index of the round leader.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "result": {
+                    "description": "The round result.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "rotationsLeft": {
+                    "description": "Number of rotations remaining.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "round": {
+                    "description": "The round number.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "roundValidators": {
+                    "description": "Array of validator addresses for this round.",
+                    "items": {
+                      "$ref": "shared.schema.json#/$defs/address"
+                    },
+                    "type": "array"
+                  },
+                  "validatorResultHash": {
+                    "description": "Array of result hashes as hex strings.",
+                    "items": {
+                      "$ref": "shared.schema.json#/$defs/hexData"
+                    },
+                    "type": "array"
+                  },
+                  "validatorVotes": {
+                    "allOf": [
+                      {
+                        "$ref": "shared.schema.json#/$defs/base64"
+                      }
+                    ],
+                    "description": "Base64-encoded validator votes."
+                  },
+                  "validatorVotesHash": {
+                    "description": "Array of vote hashes as hex strings.",
+                    "items": {
+                      "$ref": "shared.schema.json#/$defs/hexData"
+                    },
+                    "type": "array"
+                  },
+                  "votesCommitted": {
+                    "description": "Number of votes committed.",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "votesRevealed": {
+                    "description": "Number of votes revealed.",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "round",
+                  "leaderIndex",
+                  "votesCommitted",
+                  "votesRevealed",
+                  "appealBond",
+                  "rotationsLeft",
+                  "result",
+                  "roundValidators",
+                  "validatorVotes",
+                  "validatorVotesHash",
+                  "validatorResultHash"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "sender": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The address of the sender."
+            },
+            "status": {
+              "description": "The current status of the transaction.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "statusName": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusName"
+                }
+              ],
+              "description": "The ABI transaction status name for `status` (`Uninitialized`, `Pending`, `Proposing`, `Committing`, `Revealing`, `Accepted`, `Undetermined`, `Finalized`, `Canceled`, `AppealRevealing`, `AppealCommitting`, `ValidatorsTimeout`, `LeaderTimeout`, or `LeaderRevealing`)."
+            },
+            "timestamps": {
+              "additionalProperties": false,
+              "description": "Object containing various timestamps:",
+              "properties": {
+                "Activated": {
+                  "description": "When the transaction was activated.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "AppealSubmitted": {
+                  "description": "When an appeal was submitted.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Committed": {
+                  "description": "When the transaction was committed.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Created": {
+                  "description": "When the transaction was created.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "LastVote": {
+                  "description": "When the last vote was cast.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "LeaderRevealed": {
+                  "description": "When the leader was revealed.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Pending": {
+                  "description": "When the transaction became pending.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Proposed": {
+                  "description": "When the transaction was proposed.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Created",
+                "Pending",
+                "Activated",
+                "Proposed",
+                "Committed",
+                "LastVote",
+                "AppealSubmitted",
+                "LeaderRevealed"
+              ],
+              "type": "object"
+            },
+            "txCallData": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The transaction call data as a hex string."
+            },
+            "txExecutionHash": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The execution hash of the transaction as a hex string."
+            },
+            "txExecutionResult": {
+              "description": "The leader execution vote result (`0` NotVoted, `1` FinishedWithReturn, `2` FinishedWithError, `3` Timeout, `4` NondetDisagree, `5` DeterministicViolation).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "txExecutionResultName": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/voteTypeName"
+                }
+              ],
+              "description": "The ABI vote type name for `txExecutionResult`."
+            },
+            "txOrigin": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The original address that initiated the transaction."
+            },
+            "txSlot": {
+              "description": "The transaction slot number.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "validUntil": {
+              "description": "The timestamp until which the transaction is valid.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "txOrigin",
+            "sender",
+            "recipient",
+            "activator",
+            "status",
+            "statusName",
+            "previousStatus",
+            "txSlot",
+            "initialRotations",
+            "numOfInitialValidators",
+            "randomSeed",
+            "txExecutionHash",
+            "txCallData",
+            "eqBlocksOutputs",
+            "timestamps",
+            "result",
+            "txExecutionResult",
+            "txExecutionResultName",
+            "epoch",
+            "resultHash",
+            "validUntil",
+            "fees",
+            "readStateBlockRanges",
+            "roundData"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Retrieves the transaction receipt for a given transaction ID. This endpoint is a proxy to the underlying consensus layer's `getTransactionAllData` function, providing detailed information about a tran",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L527"
+    },
+    {
+      "description": "Returns the transaction's current materialized consensus status. This is the lightweight polling surface: it does not project deadlines or turn protocol actions into synthetic statuses.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request (docs line 803)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "txId": "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "status": "Finalized",
+              "statusCode": 7
+            }
+          },
+          "x-response-line": 818
+        }
+      ],
+      "name": "gen_getTransactionStatus",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "txId": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "The transaction hash (hex-encoded with `0x` prefix)"
+              }
+            },
+            "required": [
+              "txId"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Object with status string and numeric code",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusName"
+                }
+              ],
+              "description": "Human-readable status name (e.g., \"Finalized\", \"Accepted\", \"Pending\")"
+            },
+            "statusCode": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusCode"
+                }
+              ],
+              "description": "Numeric status code"
+            }
+          },
+          "required": [
+            "status",
+            "statusCode"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Returns the transaction's current materialized consensus status. This is the lightweight polling surface: it does not project deadlines or turn protocol actions into synthetic statuses.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L762"
+    },
+    {
+      "description": "Returns one advanced protocol lifecycle snapshot for a transaction. This endpoint is intended for explorers, operator tooling, and debugging; ordinary applications should prefer `gen_getTransactionStatus` or their SDK's simplified lifecycle model.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request (docs line 868)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "timestamp": 1787868000,
+                "txId": "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "decisionActive": true,
+              "decisionId": "42",
+              "evaluatedAt": 1787868000,
+              "executionGeneration": "3",
+              "projectedStatus": "Accepted",
+              "projectedStatusCode": 5,
+              "resolutionAction": "Finalize",
+              "resolutionActionCode": 6,
+              "resolutionSource": "FullReveal",
+              "resolutionSourceCode": 6,
+              "storedStatus": "Accepted",
+              "storedStatusCode": 5
+            }
+          },
+          "x-response-line": 884
+        }
+      ],
+      "name": "gen_getTransactionLifecycle",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "timestamp": {
+                "description": "Unix timestamp used for projection. Defaults to the node clock.",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txId": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "The transaction hash (hex-encoded with `0x` prefix)"
+              }
+            },
+            "required": [
+              "txId"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "The stored state, its projection at `evaluatedAt`, and the resolution kernel's next action from one contract read.",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "decisionActive": {
+              "description": "Whether `decisionId` still identifies the active decision",
+              "type": "boolean"
+            },
+            "decisionId": {
+              "anyOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/decimalString"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Decimal decision identity used by decision-scoped protocol commands"
+            },
+            "evaluatedAt": {
+              "description": "Unix timestamp used for the projection",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "executionGeneration": {
+              "anyOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/decimalString"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Current execution generation as a decimal string from the same snapshot; independent of retained decision provenance. Null when unavailable in a synthetic response."
+            },
+            "projectedStatus": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusName"
+                }
+              ],
+              "description": "Status projected at `evaluatedAt`; projection does not write state"
+            },
+            "projectedStatusCode": {
+              "description": "Projected status code",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "resolutionAction": {
+              "description": "Kernel action available from this snapshot, such as `NoOp`, `ResolveAppeal`, or `Finalize`",
+              "type": "string"
+            },
+            "resolutionActionCode": {
+              "description": "Resolution action code",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "resolutionSource": {
+              "description": "Resolution-plan source/reason",
+              "type": "string"
+            },
+            "resolutionSourceCode": {
+              "description": "Resolution source code",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "storedStatus": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusName"
+                }
+              ],
+              "description": "Materialized on-chain status"
+            },
+            "storedStatusCode": {
+              "description": "Materialized status code",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "storedStatus",
+            "storedStatusCode",
+            "projectedStatus",
+            "projectedStatusCode",
+            "resolutionAction",
+            "resolutionActionCode",
+            "resolutionSource",
+            "resolutionSourceCode",
+            "decisionId",
+            "decisionActive",
+            "executionGeneration",
+            "evaluatedAt"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Returns one advanced protocol lifecycle snapshot for a transaction. This endpoint is intended for explorers, operator tooling, and debugging; ordinary applications should prefer `gen_getTransactionSta",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L835"
+    },
+    {
+      "description": "Returns the GenVM sync status, indicating how far the node's local GenVM state is behind the chain tip.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example Request (docs line 932)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": {
+              "blocksBehind": 0,
+              "latestBlock": "0x151ec5",
+              "syncedBlock": "0x151ec5"
+            }
+          },
+          "x-response-line": 943
+        },
+        {
+          "name": "Example Request (docs line 932)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": {
+              "blocksBehind": 197,
+              "latestBlock": "0x151ec5",
+              "syncedBlock": "0x151e00"
+            }
+          },
+          "x-response-line": 957
+        }
+      ],
+      "name": "gen_syncing",
+      "paramStructure": "by-position",
+      "params": [],
+      "result": {
+        "description": "Object with sync status information",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "blocksBehind": {
+              "description": "Number of blocks GenVM is behind the chain tip (0 = fully synced)",
+              "type": "number"
+            },
+            "latestBlock": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexQuantity"
+                }
+              ],
+              "description": "Hex-encoded latest block number on the chain"
+            },
+            "syncedBlock": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexQuantity"
+                }
+              ],
+              "description": "Hex-encoded block number that GenVM has synced to"
+            }
+          },
+          "required": [
+            "syncedBlock",
+            "latestBlock",
+            "blocksBehind"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Returns the GenVM sync status, indicating how far the node's local GenVM state is behind the chain tip.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L912"
+    },
+    {
+      "description": "Reserved for estimating gas for a GenLayer transaction. **Not implemented** — the method is registered and reachable, but every call returns an error.",
+      "errors": [
+        {
+          "code": -32004,
+          "message": "Method not supported"
+        }
+      ],
+      "examples": [],
+      "name": "gen_estimateGas",
+      "paramStructure": "by-position",
+      "params": [],
+      "result": {
+        "description": "Nothing. The call always fails with JSON-RPC error code `-32004`",
+        "name": "result",
+        "schema": {
+          "description": "Never returned: the method always fails with -32004.",
+          "not": {}
+        }
+      },
+      "summary": "Reserved for estimating gas for a GenLayer transaction. **Not implemented** — the method is registered and reachable, but every call returns an error.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L988"
+    },
+    {
+      "description": "Queries GenLayer contract-emitted events, mirroring `eth_getLogs` semantics under the `gen_` namespace. Events are produced by intelligent contracts (`gl.chain.Event` subclasses calling `.emit()`), persisted by the node while syncing accepted blocks, and indexed by contract address and topics.",
+      "errors": [
+        {
+          "code": -32000,
+          "message": "Internal error or limit"
+        },
+        {
+          "code": -32001,
+          "message": "Resource not found"
+        },
+        {
+          "code": -32005,
+          "message": "Query exceeds limits"
+        },
+        {
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Example Request (docs line 1104)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "address": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+                "fromBlock": "0x14e300",
+                "toBlock": "0x14e400",
+                "topics": [
+                  "0x9f6dbb5f0f942152b8b254e69610e1c65e33a1bb61bd8f4bd88f0ec7bbe15c2f",
+                  null
+                ]
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": [
+              {
+                "address": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+                "blockNumber": "0x14e309",
+                "data": "0x261674696d657374616d70014996d2c96e",
+                "logIndex": "0x0",
+                "removed": false,
+                "round": 0,
+                "status": "finalized",
+                "topics": [
+                  "0x9f6dbb5f0f942152b8b254e69610e1c65e33a1bb61bd8f4bd88f0ec7bbe15c2f",
+                  "0x2a00000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "transactionHash": "0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49"
+              }
+            ]
+          },
+          "x-response-line": 1125
+        }
+      ],
+      "name": "gen_getLogs",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "filter",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "anyOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  },
+                  {
+                    "items": {
+                      "$ref": "shared.schema.json#/$defs/address"
+                    },
+                    "type": "array"
+                  }
+                ],
+                "description": "Restrict to events emitted by this contract address (or any of these addresses). Empty matches all addresses."
+              },
+              "blockHash": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "32-byte rollup block hash selecting exactly one block (EIP-234). Mutually exclusive with `fromBlock`/`toBlock`. The node resolves the hash through the rollup RPC; an unknown hash returns error `-32001`."
+              },
+              "fromBlock": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/blockSelector"
+                  }
+                ],
+                "description": "First block of the range (inclusive), as a hex (`0x…`), decimal string, or `\"latest\"`. Block numbers are rollup (L2) block numbers — the same numbering `gen_syncing` reports. Defaults to the latest GenVM-synced block."
+              },
+              "status": {
+                "description": "Lifecycle stages to return, any of `\"accepted\"`, `\"finalized\"`, `\"cancelled\"`. Filters on the emitting transaction's **current** stage, not on the stage it held at `blockNumber`. Defaults to `[\"accepted\", \"finalized\"]` — every event whose emitting round still stands. An unknown value returns error `-32602`.",
+                "items": {
+                  "$ref": "shared.schema.json#/$defs/logStatus"
+                },
+                "type": "array"
+              },
+              "toBlock": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/blockSelector"
+                  }
+                ],
+                "description": "Last block of the range (inclusive). Same format and default as `fromBlock`."
+              },
+              "topics": {
+                "description": "Positional topic filters, at most 4 entries. Each position is `null` (wildcard), a 32-byte hex topic, or an array of topics (OR within the position). Positions match `eth_getLogs` semantics: an event matches when every constrained position matches; an event with fewer topics than a constrained position does not match.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "shared.schema.json#/$defs/hash32"
+                    },
+                    {
+                      "items": {
+                        "$ref": "shared.schema.json#/$defs/hash32"
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "maxItems": 4,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "An array of log objects, ordered by block number, then transaction, then per-transaction event index: `blockHash` and `transactionIndex` are omitted (not indexed node-side).",
+        "name": "result",
+        "schema": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/address"
+                  }
+                ],
+                "description": "Address of the emitting contract."
+              },
+              "blockNumber": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hexQuantity"
+                  }
+                ],
+                "description": "Rollup block number (hex) of the block whose sync recorded the event."
+              },
+              "data": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hexData"
+                  }
+                ],
+                "description": "Hex of the event payload. **Deviation from eth:** this is the GenVM **calldata** encoding of the event's keyword-argument map, not ABI encoding — decode it with a GenLayer SDK calldata codec."
+              },
+              "logIndex": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hexQuantity"
+                  }
+                ],
+                "description": "**Deviation from eth:** index of the event **within its transaction** (hex), not within the block."
+              },
+              "removed": {
+                "description": "Carries eth's meaning — the log is no longer part of the canonical set. `true` exactly when `status` is `\"cancelled\"`.",
+                "type": "boolean"
+              },
+              "round": {
+                "description": "GenLayer extra — the consensus round of the executed result that emitted the event.",
+                "type": "number"
+              },
+              "status": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/logStatus"
+                  }
+                ],
+                "description": "GenLayer extra — the emitting transaction's current lifecycle stage: `\"accepted\"`, `\"finalized\"`, or `\"cancelled\"`. **Not** the `gen_getTransactionStatus` vocabulary: that method's `\"Canceled\"` means a transaction cancelled before execution, whereas a `\"cancelled\"` log belongs to a transaction whose acceptance an appeal overturned and which is re-executed on a later round."
+              },
+              "topics": {
+                "description": "The emitted topics, each a 32-byte hex string. `topics[0]` is the event signature topic: `keccak256` of the UTF-8 string `EventName(sortedIndexedFieldNames)` — GenLayer hashes the **sorted indexed field names without types**, unlike Solidity's typed signature. Remaining topics are the indexed field values (calldata-encoded, right-padded to 32 bytes, or keccak-hashed when longer).",
+                "items": {
+                  "$ref": "shared.schema.json#/$defs/hash32"
+                },
+                "type": "array"
+              },
+              "transactionHash": {
+                "description": "32-byte GenLayer transaction ID.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "address",
+              "topics",
+              "data",
+              "blockNumber",
+              "transactionHash",
+              "logIndex",
+              "round",
+              "status",
+              "removed"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "summary": "Queries GenLayer contract-emitted events, mirroring `eth_getLogs` semantics under the `gen_` namespace. Events are produced by intelligent contracts (`gl.chain.Event` subclasses calling `.emit()`), pe",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1042"
+    },
+    {
+      "description": "Retrieves the on-chain transaction data for one round together with the contract execution outputs (`returnData`, `leaderPublicData`) recovered from the node's local trace store. If the node has no local trace (it did not execute the transaction, restarted, or pruned the trace), the on-chain fields are still returned with `returnData: null` — the transaction is never replayed.",
+      "errors": [
+        {
+          "code": -32001,
+          "message": "Resource not found"
+        },
+        {
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Example Request (docs line 1192)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "txId": "0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "activator": "0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a",
+              "eqBlocksOutputs": "c0",
+              "id": "0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49",
+              "leaderPublicData": "0x0e076e645f6f7574730d1b01aabb",
+              "recipient": "0x73ca5a2b51edf506ceaf110a41780ec51294d89f",
+              "result": 1,
+              "resultName": "MajorityAgree",
+              "returnData": "0x00",
+              "round": 0,
+              "sender": "0x5b70759760a85d92bf972b67ee8558e8e8da87d4",
+              "status": 7,
+              "statusName": "Finalized",
+              "timestamps": {
+                "Activated": 1750774781,
+                "AppealSubmitted": 0,
+                "Committed": 1750774791,
+                "Created": 1750774777,
+                "LastVote": 1750774795,
+                "LeaderRevealed": 0,
+                "Pending": 1750774777,
+                "Proposed": 1750774786
+              },
+              "txCallData": "f5b31604617267730da4017570646174656420746573742073746f72616765066d6574686f64747570646174655f73746f7261676500",
+              "txExecutionHash": "0x76744dc491b1725eb2ba08cf516855c14aac310e36711368c04442fd39d61853",
+              "txExecutionResult": 1,
+              "txExecutionResultName": "FinishedWithReturn"
+            }
+          },
+          "x-response-line": 1207
+        }
+      ],
+      "name": "gen_getTransactionData",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "round": {
+                "description": "The consensus round whose execution outputs to return. Defaults to the latest round.",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txId": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "The 32-byte transaction hash as a hexadecimal string with a `0x` prefix."
+              }
+            },
+            "required": [
+              "txId"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "An object with the on-chain transaction fields for the selected round plus the locally stored execution outputs:",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "activator": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The address of the validator that activated the transaction."
+            },
+            "eqBlocksOutputs": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The equivalent blocks outputs as a hex string."
+            },
+            "id": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The transaction ID as a hex string."
+            },
+            "leaderPublicData": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData0x"
+                }
+              ],
+              "description": "Leader data as a `0x`-prefixed hex string from the stored trace. Its encoding is defined by the GenVM specification. `0x` when no trace is available."
+            },
+            "recipient": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The destination address of the transaction."
+            },
+            "result": {
+              "description": "The consensus result of the transaction (`0` Idle, `1` MajorityAgree, `2` MajorityDisagree, `3` MajorityTimeout, `4` DeterministicViolation, `5` NoMajority).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "resultName": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/resultName"
+                }
+              ],
+              "description": "The ABI result name for `result`."
+            },
+            "returnData": {
+              "anyOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData0x"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The contract's return data as a `0x`-prefixed hex string, from the node's locally stored execution trace. `null` when the node holds no trace for the round — clients must handle `null` explicitly."
+            },
+            "round": {
+              "description": "The round the execution outputs belong to (the requested round, or the latest round when omitted).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sender": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/address"
+                }
+              ],
+              "description": "The address of the sender."
+            },
+            "status": {
+              "description": "The current status of the transaction.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "statusName": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/txStatusName"
+                }
+              ],
+              "description": "The ABI transaction status name for `status` (`Uninitialized`, `Pending`, `Proposing`, `Committing`, `Revealing`, `Accepted`, `Undetermined`, `Finalized`, `Canceled`, `AppealRevealing`, `AppealCommitting`, `ValidatorsTimeout`, `LeaderTimeout`, or `LeaderRevealing`)."
+            },
+            "timestamps": {
+              "additionalProperties": false,
+              "description": "Object containing various timestamps:",
+              "properties": {
+                "Activated": {
+                  "description": "When the transaction was activated.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "AppealSubmitted": {
+                  "description": "When an appeal was submitted.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Committed": {
+                  "description": "When the transaction was committed.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Created": {
+                  "description": "When the transaction was created.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "LastVote": {
+                  "description": "When the last vote was cast.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "LeaderRevealed": {
+                  "description": "When the leader was revealed.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Pending": {
+                  "description": "When the transaction became pending.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "Proposed": {
+                  "description": "When the transaction was proposed.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Created",
+                "Pending",
+                "Activated",
+                "Proposed",
+                "Committed",
+                "LastVote",
+                "AppealSubmitted",
+                "LeaderRevealed"
+              ],
+              "type": "object"
+            },
+            "txCallData": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The transaction call data as a hex string."
+            },
+            "txExecutionHash": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "The execution hash of the transaction as a hex string."
+            },
+            "txExecutionResult": {
+              "description": "The leader execution vote result (`0` NotVoted, `1` FinishedWithReturn, `2` FinishedWithError, `3` Timeout, `4` NondetDisagree, `5` DeterministicViolation).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "txExecutionResultName": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/voteTypeName"
+                }
+              ],
+              "description": "The ABI vote type name for `txExecutionResult`."
+            }
+          },
+          "required": [
+            "id",
+            "sender",
+            "recipient",
+            "activator",
+            "status",
+            "statusName",
+            "result",
+            "resultName",
+            "txExecutionResult",
+            "txExecutionResultName",
+            "txCallData",
+            "txExecutionHash",
+            "eqBlocksOutputs",
+            "timestamps",
+            "round",
+            "returnData",
+            "leaderPublicData"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Retrieves the on-chain transaction data for one round together with the contract execution outputs (`returnData`, `leaderPublicData`) recovered from the node's local trace store. If the node has no lo",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1148"
+    },
+    {
+      "description": "Reserved for reporting the GenLayer protocol version. **Not implemented** — the method is registered and reachable, but every call returns an error.",
+      "errors": [
+        {
+          "code": -32004,
+          "message": "Method not supported"
+        }
+      ],
+      "examples": [],
+      "name": "gen_protocolVersion",
+      "paramStructure": "by-position",
+      "params": [],
+      "result": {
+        "description": "Nothing. The call always fails with JSON-RPC error code `-32004`",
+        "name": "result",
+        "schema": {
+          "description": "Never returned: the method always fails with -32004.",
+          "not": {}
+        }
+      },
+      "summary": "Reserved for reporting the GenLayer protocol version. **Not implemented** — the method is registered and reachable, but every call returns an error.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1281"
+    },
+    {
+      "description": "Opens a subscription to a stream of GenLayer consensus events over the node's inbound WebSocket endpoint. Notifications are pushed as they occur, removing the need to poll `gen_getTransactionStatus`.",
+      "errors": [
+        {
+          "code": -32000,
+          "message": "Internal error or limit"
+        },
+        {
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Example Request (docs line 1368)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "transactions"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "b3f1c2de-9a44-4c1e-8f77-2b0a5d6e1c33"
+          },
+          "x-response-line": 1381
+        }
+      ],
+      "name": "gen_subscribe",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The event stream to subscribe to. One of `transactions`, `leadership`, `epochs`, `newHeads`.",
+          "name": "stream",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/subscriptionStream"
+          }
+        }
+      ],
+      "result": {
+        "description": "A subscription id (UUID v4 string) used to correlate notifications and to cancel via `gen_unsubscribe`",
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/uuid",
+          "description": "Subscription id (UUID v4)."
+        }
+      },
+      "summary": "Opens a subscription to a stream of GenLayer consensus events over the node's inbound WebSocket endpoint. Notifications are pushed as they occur, removing the need to poll `gen_getTransactionStatus`.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-notification": {
+        "method": "gen_subscription",
+        "params": {
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "additionalProperties": false,
+              "properties": {
+                "event": {
+                  "additionalProperties": true,
+                  "description": "The decoded event payload. `bytes32` values are 0x-prefixed hex; field names are camelCase",
+                  "properties": {
+                    "raw": {
+                      "description": "For log-derived events, the originating chain log (block hash, transaction hash, topics), for reconciling against `gen_getLogs`. Not present on `NewHeader` events",
+                      "type": "object"
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                },
+                "kind": {
+                  "description": "The event name, matching the consensus contract's ABI event (e.g. `TransactionAccepted`)",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "event"
+              ],
+              "type": "object"
+            },
+            "subscription": {
+              "$ref": "shared.schema.json#/$defs/uuid"
+            }
+          },
+          "required": [
+            "subscription",
+            "result"
+          ],
+          "type": "object"
+        }
+      },
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1335",
+      "x-transport": "websocket"
+    },
+    {
+      "description": "Cancels a subscription previously opened with `gen_subscribe`. The node stops sending notifications for that subscription and releases the resources backing it.",
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      ],
+      "examples": [
+        {
+          "name": "Example Request (docs line 1453)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "b3f1c2de-9a44-4c1e-8f77-2b0a5d6e1c33"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": true
+          },
+          "x-response-line": 1466
+        }
+      ],
+      "name": "gen_unsubscribe",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The id returned by `gen_subscribe`",
+          "name": "subscriptionId",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "description": "Boolean — `true` when a matching subscription was cancelled, `false` when the id is unknown on this connection",
+        "name": "result",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "summary": "Cancels a subscription previously opened with `gen_subscribe`. The node stops sending notifications for that subscription and releases the resources backing it.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1437",
+      "x-transport": "websocket"
+    },
+    {
+      "description": "Simple connectivity test method that returns a \"pong\" response.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example (docs line 1516)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "pong"
+          },
+          "x-response-line": 1527
+        }
+      ],
+      "name": "gen_dbg_ping",
+      "paramStructure": "by-position",
+      "params": [],
+      "result": {
+        "description": "\"pong\" string",
+        "name": "result",
+        "schema": {
+          "const": "pong"
+        }
+      },
+      "summary": "Simple connectivity test method that returns a \"pong\" response.",
+      "tags": [
+        {
+          "name": "debug"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1504"
+    },
+    {
+      "description": "Get trie information for debugging node internal DB state.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example (docs line 1551)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "round": 0,
+                "txID": "0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6742d35Cc6634C0532925a3b8"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "graph TD\nnode0@{label: \"br  seq=1\"}\nnode1@{label: \"ext seq=1 0x00000000000000000000000000000000000000000000000000000000000000000000000\"}\nnode1 --> data2@{label: \"seq=1\n[21 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]\"}\nnode0 -->|0| node1\nnode3@{label: \"ext seq=1 0x72d46c3ada9f897c74d349bbfe0e450c798167c9f580f8daf85def57e96c3ea00000000\"}\nnode3 --> data4@{label: \"seq=1\n[105 110 105 116 105 97 108 32 115 116 111 114 97 103 101 32 118 97 108 117 101 0 0 0 0 0 0 0 0 0 0 0]\"}\nnode0 -->|3| node3\n"
+          },
+          "x-response-line": 1567
+        }
+      ],
+      "name": "gen_dbg_trie",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "The trie debug request",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "round": {
+                "description": "Round number",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txID": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "Transaction ID (hex-encoded)"
+              }
+            },
+            "required": [
+              "txID",
+              "round"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Trie debug information string",
+        "name": "result",
+        "schema": {
+          "description": "Trie debug information (a Mermaid graph).",
+          "type": "string"
+        }
+      },
+      "summary": "Get trie information for debugging node internal DB state.",
+      "tags": [
+        {
+          "name": "debug"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1535"
+    },
+    {
+      "description": "Retrieves the full execution trace for a transaction, including the return data, stdout/stderr, GenVM logs, and the exact error if execution failed.",
+      "errors": [],
+      "examples": [
+        {
+          "name": "Example (docs line 1606)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "round": 0,
+                "txID": "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "genvm_log": [
+                {
+                  "error": {
+                    "causes": [
+                      "VMError(invalid_contract absent_runner_comment)"
+                    ]
+                  },
+                  "file": "src/lib.rs:82",
+                  "level": "error",
+                  "message": "vm error"
+                }
+              ],
+              "leader_public_data": "0x0e076e645f6f75747305",
+              "result_code": 2,
+              "return_data": "0x2e0464617461b402696e76616c69645f636f6e7472616374...",
+              "run_time": "0s",
+              "stderr": "",
+              "stdout": "",
+              "storage_proof": "0x99ff0d9125e1fc9531a11262e15aeb2c60509a078c4cc4c64cefdfb06ff68647",
+              "transaction_id": "0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890"
+            }
+          },
+          "x-response-line": 1617
+        }
+      ],
+      "name": "gen_dbg_traceTransaction",
+      "paramStructure": "by-position",
+      "params": [
+        {
+          "description": "",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "round": {
+                "description": "Consensus round number (default: 0)",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txID": {
+                "allOf": [
+                  {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                ],
+                "description": "Transaction ID (hex-encoded with `0x` prefix)"
+              }
+            },
+            "required": [
+              "txID"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "description": "Transaction execution trace object",
+        "name": "result",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "genvm_log": {
+              "description": "Detailed GenVM execution log entries",
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "leader_public_data": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded leader data; its encoding is defined by the GenVM specification"
+            },
+            "result_code": {
+              "description": "0=success, 1=user error, 2=VM error, 3=internal error",
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "return_data": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded contract return data"
+            },
+            "run_time": {
+              "description": "Execution duration",
+              "type": "string"
+            },
+            "stderr": {
+              "description": "Standard error captured during execution",
+              "type": "string"
+            },
+            "stdout": {
+              "description": "Standard output captured during execution",
+              "type": "string"
+            },
+            "storage_proof": {
+              "allOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/hexData"
+                }
+              ],
+              "description": "Hex-encoded storage proof hash"
+            },
+            "stored_at": {
+              "description": "ISO 8601 timestamp of when the trace was stored; omitted when not available",
+              "type": "string"
+            },
+            "transaction_id": {
+              "description": "Transaction hash",
+              "type": "string"
+            }
+          },
+          "required": [
+            "transaction_id",
+            "result_code",
+            "return_data",
+            "stdout",
+            "stderr",
+            "genvm_log",
+            "storage_proof",
+            "run_time",
+            "leader_public_data"
+          ],
+          "type": "object"
+        }
+      },
+      "summary": "Retrieves the full execution trace for a transaction, including the return data, stdout/stderr, GenVM logs, and the exact error if execution failed.",
+      "tags": [
+        {
+          "name": "debug"
+        }
+      ],
+      "x-schema-origin": "from the reference",
+      "x-source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx#L1575"
+    }
+  ],
+  "openrpc": "1.3.2",
+  "servers": [
+    {
+      "name": "local node",
+      "url": "http://localhost:9151"
+    },
+    {
+      "name": "local node (WebSocket)",
+      "url": "ws://localhost:9151/ws"
+    }
+  ],
+  "x-ops-endpoints": {
+    "GET /balance": {
+      "200": {
+        "additionalProperties": false,
+        "properties": {
+          "balance_gen": {
+            "pattern": "^[0-9]+\\.[0-9]{3}$",
+            "type": "string"
+          },
+          "balance_hex": {
+            "$ref": "shared.schema.json#/$defs/hexData0x"
+          },
+          "balance_wei": {
+            "$ref": "shared.schema.json#/$defs/decimalString"
+          }
+        },
+        "required": [
+          "balance_hex",
+          "balance_wei",
+          "balance_gen"
+        ],
+        "type": "object"
+      },
+      "503": {
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      }
+    },
+    "GET /health": {
+      "200": {
+        "additionalProperties": false,
+        "properties": {
+          "conditions": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "consecutive_failures": {
+                  "type": "integer"
+                },
+                "details": {
+                  "type": "object"
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "last_ok": {
+                  "type": "string"
+                },
+                "occurrences": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": "string"
+                },
+                "state": {
+                  "$ref": "shared.schema.json#/$defs/healthState"
+                },
+                "updated_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "occurrences",
+                "consecutive_failures"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "genvm_version": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "node_version": {
+            "type": "string"
+          },
+          "protocol_version": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "shared.schema.json#/$defs/healthState"
+          },
+          "validator_address": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "validator_moniker": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "network",
+          "node_version",
+          "protocol_version",
+          "genvm_version",
+          "conditions"
+        ],
+        "type": "object"
+      }
+    },
+    "note": "HTTP GET endpoints on the ops port (default 9153), not JSON-RPC. Kept so every JSON block of the reference is checked."
+  },
+  "x-proxied-methods": {
+    "named_in_reference": [
+      "eth_blockNumber",
+      "eth_getBalance",
+      "eth_sendRawTransaction",
+      "eth_call"
+    ],
+    "prefix": "eth_",
+    "spec": "https://ethereum.org/en/developers/docs/apis/json-rpc/"
+  }
+}

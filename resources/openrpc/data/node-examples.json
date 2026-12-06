@@ -1,0 +1,356 @@
+{
+  "blocks": [
+    {
+      "heading": "gen_call",
+      "label": "Example - Deploy Call",
+      "line": 52,
+      "sha256": "86ae67cf2a5023c56e46469bf5e20a0d07ab1271f56363b99baec86d7e6975d6",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_call\",\n  \"params\": [\n    {\n      \"type\": \"deploy\",\n      \"data\": \"0xf9023db90223232076302e312e300a23207b2022446570656e6473223a202270792d67656e6c617965723a3135716669766a7679383038303072683939387063786d64326d38766131777132717a71687a3835306e3867676372346939713022207d0a0a66726f6d2067656e6c6179657220696d706f7274202a0a0a0a2320636f6e747261637420636c6173730a636c6173732053746f7261676528676c2e436f6e7472616374293a0a2020202073746f726167653a207374720a0a202020202320636f6e7374727563746f720a20202020646566205f5f696e69745f5f2873656c662c20696e697469616c5f73746f726167653a20737472293a0a202020202020202073656c662e73746f72616765203d20696e697469616c5f73746f726167650a0a20202020232072656164206d6574686f6473206d75737420626520616e6e6f7461746564207769746820766965770a2020202040676c2e7075626c69632e766965770a20202020646566206765745f73746f726167652873656c6629202d3e207374723a0a202020202020202072657475726e2073656c662e73746f726167650a0a2020202023207772697465206d6574686f640a2020202040676c2e7075626c69632e77726974650a20202020646566207570646174655f73746f726167652873656c662c206e65775f73746f726167653a2073747229202d3e204e6f6e653a0a202020202020202073656c662e73746f72616765203d206e65775f73746f726167650a950e04617267730d6c696e697469616c2076616c756500\",\n      \"from\": \"0xf6A60752C24Cd3BFcAf8d387a5EB62d3746F44EE\",\n      \"to\": \"0x0000000000000000000000000000000000000000\",\n      \"status\": \"finalized\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_call",
+      "label": "Example Response (Deploy Success)",
+      "line": 71,
+      "sha256": "0dede4898356b39be19de6c8df94db6b26c4823e25aa7e19a8e7242623ead6aa",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"data\": \"00\",\n    \"leaderPublicData\": \"0e076e645f6f75747305\",\n    \"status\": {\n      \"code\": 0,\n      \"message\": \"success\"\n    },\n    \"stdout\": \"\",\n    \"stderr\": \"\",\n    \"logs\": [\n      {\n        \"file\": \"common/src/lib.rs:111\",\n        \"level\": \"info\",\n        \"message\": \"logging initialized\",\n        \"target\": \"genvm_common\",\n        \"ts\": \"1770221913210\",\n        \"version\": \"v0.2.11-aarch64-macos-release\"\n      },\n      {\n        \"file\": \"src/exe/run.rs:150\",\n        \"genvm_id\": \"1\",\n        \"level\": \"info\",\n        \"message\": \"genvm id\",\n        \"target\": \"genvm::exe::run\",\n        \"ts\": \"1770221913212\"\n      },\n      {\n        \"file\": \"src/lib.rs:299\",\n        \"level\": \"info\",\n        \"message\": \"metrics\",\n        \"metrics\": {\n          \"gvm\": {\n            \"host\": { \"time\": 654 },\n            \"llm_module\": { \"calls\": 0, \"time\": 0 },\n            \"supervisor\": { \"compilation_time\": 0, \"compiled_modules\": 0, \"precompile_hits\": 2 },\n            \"web_module\": { \"calls\": 0, \"time\": 0 }\n          },\n          \"llm\": null,\n          \"web\": null\n        },\n        \"target\": \"genvm\",\n        \"ts\": \"1770221913590\"\n      }\n    ],\n    \"events\": [],\n    \"messages\": [],\n    \"nondetDisagreementCallNo\": null\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_call",
+      "label": "Example - Read Call (Latest Decided State)",
+      "line": 128,
+      "sha256": "248bbc4064a936c9e7d053f54635328543997886de855929ef6115101a46d537",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_call\",\n  \"params\": [\n    {\n      \"type\": \"read\",\n      \"data\": \"0xd8960e066d6574686f646c6765745f686176655f636f696e00\",\n      \"from\": \"0xf6A60752C24Cd3BFcAf8d387a5EB62d3746F44EE\",\n      \"to\": \"0xCe5712E63fd5475288aB1B7c0a368B9417357b81\",\n      \"gas\": \"0x5208\",\n      \"value\": \"0x0\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_call",
+      "label": "Example - Read Call with Specific Block and Status",
+      "line": 148,
+      "sha256": "8cebe860dc9764143e23fda213c1748605b2c73455f81699616d74a2ce040239",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_call\",\n  \"params\": [\n    {\n      \"type\": \"read\",\n      \"data\": \"0xd8960e066d6574686f646c6765745f686176655f636f696e00\",\n      \"from\": \"0xf6A60752C24Cd3BFcAf8d387a5EB62d3746F44EE\",\n      \"to\": \"0xCe5712E63fd5475288aB1B7c0a368B9417357b81\",\n      \"blockNumber\": \"0x151ec5\",\n      \"status\": \"decided\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_call",
+      "label": "Example - Write Call",
+      "line": 168,
+      "sha256": "ba36d56f35a70131382ec741df6aa83dfbcf30909425a0d5cf3a8c5bc4451b3f",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_call\",\n  \"params\": [\n    {\n      \"from\": \"0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6\",\n      \"to\":   \"0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6\",\n      \"data\": \"0xa9059cbb000000000000000000000000742d35cc6634c0532925a3b8d4c9db96c4b4d8b6\",\n      \"type\": \"write\",\n      \"gas\":  \"0x5208\",\n      \"value\":\"0x0\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_call",
+      "label": "Example Response with Messages (Router Forward Call)",
+      "line": 190,
+      "sha256": "0bfbb1f973eaf28b7ea4e730a8d0cc06ac2404651c0af89436fdf2f50912b8ea",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"data\": \"00\",\n    \"leaderPublicData\": \"0e076e645f6f75747305\",\n    \"status\": {\n      \"code\": 0,\n      \"message\": \"success\"\n    },\n    \"stdout\": \"\",\n    \"stderr\": \"\",\n    \"logs\": [\n      {\n        \"file\": \"src/lib.rs:299\",\n        \"level\": \"info\",\n        \"message\": \"metrics\",\n        \"target\": \"genvm\",\n        \"ts\": \"1770225770000\"\n      }\n    ],\n    \"events\": [],\n    \"messages\": [\n      {\n        \"messageType\": 1,\n        \"recipient\": \"0xc346f80c86adf1d71accfc4ef6efe7482b25be40\",\n        \"value\": \"0x0\",\n        \"data\": \"0xf86eb86a16046172677331d4023078393164463338654243623930384335643635...\",\n        \"onAcceptance\": false,\n        \"saltNonce\": \"0x0\"\n      },\n      {\n        \"messageType\": 1,\n        \"recipient\": \"0xad26513a4315b0ea8a5c800322b35092a83dfd3d\",\n        \"value\": \"0x0\",\n        \"data\": \"0xf86eb86a16046172677331d4023078333738653339374533316346383538333630...\",\n        \"onAcceptance\": false,\n        \"saltNonce\": \"0x0\"\n      }\n    ],\n    \"nondetDisagreementCallNo\": null\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractSchema",
+      "label": "Returns",
+      "line": 257,
+      "sha256": "8305cc70f572c42523d1cc94e8c444c0fcac0dfbe4a687a2563021247426f96e",
+      "text": "{\n  \"ctor\": { // constructor info\n    \"kwparams\": {}, // dict\n    \"params\": [[\"value\", \"type\"]] // list of tuples\n  },\n  \"methods\": { // dict from method name to method info\n    \"method_name\": {\n      \"kwparams\": {}, // dict\n      \"params\": [[\"value\", \"type\"]], // list of tuples\n      \"payable\": false, // bool\n      \"readonly\": false, // bool\n      \"ret\": \"null\" // string\n    },\n  }\n}"
+    },
+    {
+      "heading": "gen_getContractSchema",
+      "label": "Example",
+      "line": 277,
+      "sha256": "02b6f8beff61ca0dd94154ba8fb4bfbd0f1f137ae0ec64711ce432f6df80cc64",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getContractSchema\",\n  \"params\": [\n    {\n      \"code\": \"IyB7ICJEZXBlbmRzIjogInB5LWdlbmxheWVyOnRlc3QiIH0KCmZyb20gZ2VubGF5ZXIgaW1wb3J0ICoKCgojIGNvbnRyYWN0IGNsYXNzCmNsYXNzIFN0b3JhZ2UoZ2wuQ29udHJhY3QpOgogICAgc3RvcmFnZTogc3RyCgogICAgIyBjb25zdHJ1Y3RvcgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGluaXRpYWxfc3RvcmFnZTogc3RyKToKICAgICAgICBzZWxmLnN0b3JhZ2UgPSBpbml0aWFsX3N0b3JhZ2UKCiAgICAjIHJlYWQgbWV0aG9kcyBtdXN0IGJlIGFubm90YXRlZCB3aXRoIHZpZXcKICAgIEBnbC5wdWJsaWMudmlldwogICAgZGVmIGdldF9zdG9yYWdlKHNlbGYpIC0+IHN0cjoKICAgICAgICByZXR1cm4gc2VsZi5zdG9yYWdlCgogICAgIyB3cml0ZSBtZXRob2QKICAgIEBnbC5wdWJsaWMud3JpdGUKICAgIGRlZiB1cGRhdGVfc3RvcmFnZShzZWxmLCBuZXdfc3RvcmFnZTogc3RyKSAtPiBOb25lOgogICAgICAgIHNlbGYuc3RvcmFnZSA9IG5ld19zdG9yYWdlCg==\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractSchema",
+      "label": "Response",
+      "line": 292,
+      "sha256": "7a66c8425ed3e33d29790ea7b6086b4e48c496bf92fad4317504fa10139c794c",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"ctor\": {\n      \"kwparams\": {},\n      \"params\": [[\"initial_storage\", \"string\"]]\n    },\n    \"methods\": {\n      \"get_storage\": {\n        \"kwparams\": {},\n        \"params\": [],\n        \"readonly\": true,\n        \"ret\": \"string\"\n      },\n      \"update_storage\": {\n        \"kwparams\": {},\n        \"params\": [[\"new_storage\", \"string\"]],\n        \"payable\": false,\n        \"readonly\": false,\n        \"ret\": \"null\"\n      }\n    }\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractState",
+      "label": "Example Request - Latest Decided State",
+      "line": 345,
+      "sha256": "c16d89a267bac706c01e61c49a65f6c6ee7e2f91cef5d5ce5f2f82f980598655",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getContractState\",\n  \"params\": [\n    {\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractState",
+      "label": "Example Request - Specific Block and Status",
+      "line": 360,
+      "sha256": "9811a19723738d2f4bf742c158aa8b54c002a878ea57d80ef44a729d56b845bb",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getContractState\",\n  \"params\": [\n    {\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n      \"blockNumber\": \"0x151ec5\",\n      \"status\": \"decided\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractState",
+      "label": "Example Response",
+      "line": 377,
+      "sha256": "9f81d744fd27458e788417e087af2a4a33431ac09baa9eeef22badaab7f89a13",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": \"0xd9960e0773746f726167656c6e757064617465642074657374207374\",\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractCode",
+      "label": "Example Request - Latest Decided State",
+      "line": 448,
+      "sha256": "a8967209dd6248640a860e25503a2743c3a71b52b435261c427a04878c841539",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getContractCode\",\n  \"params\": [\n    {\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractCode",
+      "label": "Example Request - Specific Block and Status",
+      "line": 463,
+      "sha256": "f140e7ed64b0e7fad8f8255a7f3360caf4e231c1a0497a5f8b4bc963d04ef41d",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getContractCode\",\n  \"params\": [\n    {\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n      \"blockNumber\": \"0x151ec5\",\n      \"status\": \"finalized\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getContractCode",
+      "label": "Example Response",
+      "line": 480,
+      "sha256": "2df891d0cf7d84185c12c99f9b39391e33beafd3fc867cda304ab4d47f597da7",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": \"IyB7ICJEZXBlbmRzIjogInB5LWdlbmxheWVyOnRlc3QiIH0KCmZyb20gZ2VubGF5ZXIgaW1wb3J0ICoKCgpjbGFzcyBTdG9yYWdlKGdsLkNvbnRyYWN0KToKICAgIHN0b3JhZ2U6IHN0cgoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCBpbml0aWFsX3N0b3JhZ2U6IHN0cik6CiAgICAgICAgc2VsZi5zdG9yYWdlID0gaW5pdGlhbF9zdG9yYWdlCgogICAgQGdsLnB1YmxpYy52aWV3CiAgICBkZWYgZ2V0X3N0b3JhZ2Uoc2VsZikgLT4gc3RyOgogICAgICAgIHJldHVybiBzZWxmLnN0b3JhZ2UKCiAgICBAZ2wucHVibGljLndyaXRlCiAgICBkZWYgdXBkYXRlX3N0b3JhZ2Uoc2VsZiwgbmV3X3N0b3JhZ2U6IHN0cikgLT4gTm9uZToKICAgICAgICBzZWxmLnN0b3JhZ2UgPSBuZXdfc3RvcmFnZQo=\",\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionReceipt",
+      "label": "Example Request",
+      "line": 638,
+      "sha256": "88f60be787605596357d8c5f5c0296aae99cca330daf00b577f36cce44e82046",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getTransactionReceipt\",\n  \"params\": [\n    {\n      \"txId\": \"0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionReceipt",
+      "label": "Example Response",
+      "line": 653,
+      "sha256": "3038d16ab4f6604559a554cb65c50536a9a880c7c488282579052950bac32443",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": {\n    \"id\": \"0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49\",\n    \"txOrigin\": \"0x5b70759760a85d92bf972b67ee8558e8e8da87d4\",\n    \"sender\": \"0x5b70759760a85d92bf972b67ee8558e8e8da87d4\",\n    \"recipient\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n    \"activator\": \"0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a\",\n    \"status\": 13,\n    \"statusName\": \"LeaderRevealing\",\n    \"previousStatus\": null,\n    \"txSlot\": 1,\n    \"initialRotations\": 1,\n    \"numOfInitialValidators\": 5,\n    \"randomSeed\": \"0x3d0bdff63bce1cf84b155f1557bb15e303b903b1b559325b6492794a5e498954\",\n    \"txExecutionHash\": \"0x76744dc491b1725eb2ba08cf516855c14aac310e36711368c04442fd39d61853\",\n    \"txCallData\": \"f5b31604617267730da4017570646174656420746573742073746f72616765066d6574686f64747570646174655f73746f7261676500\",\n    \"eqBlocksOutputs\": \"c0\",\n    \"timestamps\": {\n      \"Created\": 1750774777,\n      \"Pending\": 1750774777,\n      \"Activated\": 1750774781,\n      \"Proposed\": 1750774786,\n      \"Committed\": 1750774791,\n      \"LastVote\": 0,\n      \"AppealSubmitted\": 0,\n      \"LeaderRevealed\": 0\n    },\n    \"result\": 0,\n    \"txExecutionResult\": 3,\n    \"txExecutionResultName\": \"Timeout\",\n    \"epoch\": 12,\n    \"resultHash\": \"0x0000000000000000000000000000000000000000000000000000000000000000\",\n    \"validUntil\": 0,\n    \"fees\": {\n      \"deposit\": \"1234500000000000\",\n      \"userValue\": \"0\",\n      \"distribution\": {\n        \"leaderTimeunitsAllocation\": \"100\",\n        \"validatorTimeunitsAllocation\": \"200\",\n        \"appealRounds\": \"0\",\n        \"executionBudgetPerRound\": \"20000000000000000\",\n        \"totalMessageFees\": \"0\",\n        \"rotations\": [\"0\"],\n        \"maxPriceGenPerTimeUnit\": \"1200000000000000\",\n        \"storageFeeMaxGasPrice\": \"12\",\n        \"receiptFeeMaxGasPrice\": \"300000000\"\n      },\n      \"locked\": {\n        \"genPerTimeUnit\": \"0\",\n        \"storageUnitPrice\": \"10\",\n        \"receiptGasPrice\": \"250000000\"\n      },\n      \"consumed\": {\n        \"executionConsumed\": \"0\",\n        \"storageFeeUsed\": \"250\",\n        \"messageFeesConsumed\": \"0\",\n        \"messageFeesBudgetTotal\": \"0\"\n      },\n      \"hasAllocations\": false,\n      \"allocations\": [],\n      \"allocationPolicy\": \"open\"\n    },\n    \"readStateBlockRanges\": [\n      {\n        \"ActivationBlock\": 1377797,\n        \"ProcessingBlock\": 1377797,\n        \"ProposalBlock\": 1377798\n      }\n    ],\n    \"roundData\": [\n      {\n        \"round\": 0,\n        \"leaderIndex\": 3,\n        \"votesCommitted\": 5,\n        \"votesRevealed\": 0,\n        \"appealBond\": 0,\n        \"rotationsLeft\": 1,\n        \"result\": 0,\n        \"roundValidators\": [\n          \"0xa707a1d9dd946242f921f0ad62f61e1b7df30c85\",\n          \"0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a\",\n          \"0xf3738216c3208d77a9db79a1d31824e5133083c4\",\n          \"0x56394354538bff1e0ee5021c2b6d3522fce30257\",\n          \"0xcfdbac032f82f388d9eca76efa6610b98e7f59fe\"\n        ],\n        \"validatorVotes\": \"AAAAAAA=\",\n        \"validatorVotesHash\": [\n          \"54e3478b02dfb009a35d46b19ac7c967b65416430a33d3860e9301a0f2b19d57\",\n          \"f74a48e7283c91757bf2c612e40f8a9eb69ea0f02cf5e6b89c3c9b6ad629a3c1\",\n          \"2f51c3b1d9ff35140260fb42330fbed12303a9915b8da786c9b8ed060983fa6c\",\n          \"730127e27167fcf2450fe506250b85d916fbf07dd874b7f0c69a2f8ceb9e44a6\",\n          \"473d57953f7e7c1a6fb1d2335618f21088025e02bd9fa30d6f85f20a55c24d15\"\n        ],\n        \"validatorResultHash\": [\n          \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"0000000000000000000000000000000000000000000000000000000000000000\"\n        ]\n      }\n    ]\n  }\n}"
+    },
+    {
+      "heading": "gen_getTransactionStatus",
+      "label": "Example Request",
+      "line": 803,
+      "sha256": "02a10478d83fcb4177a1669a16adcafb2cd383176b44162c1dc46da829039c17",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getTransactionStatus\",\n  \"params\": [\n    {\n      \"txId\": \"0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionStatus",
+      "label": "Example Response",
+      "line": 818,
+      "sha256": "bfd09415fd24c0f345e7b53be85bf2f6169a4cfdee5b3263625dac06de2ebe4b",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"status\": \"Finalized\",\n    \"statusCode\": 7\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionLifecycle",
+      "label": "Example Request",
+      "line": 868,
+      "sha256": "950c60a9466015d979715c8c2fbe690d4327db5783bcd7e8cd7a5d256a4d3576",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getTransactionLifecycle\",\n  \"params\": [\n    {\n      \"txId\": \"0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890\",\n      \"timestamp\": 1787868000\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionLifecycle",
+      "label": "Example Response",
+      "line": 884,
+      "sha256": "01cadb19b955eaaa33b1b78bb66838c5dec7562057c6fd3e6fd81b82c279085d",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"storedStatus\": \"Accepted\",\n    \"storedStatusCode\": 5,\n    \"projectedStatus\": \"Accepted\",\n    \"projectedStatusCode\": 5,\n    \"resolutionAction\": \"Finalize\",\n    \"resolutionActionCode\": 6,\n    \"resolutionSource\": \"FullReveal\",\n    \"resolutionSourceCode\": 6,\n    \"decisionId\": \"42\",\n    \"decisionActive\": true,\n    \"executionGeneration\": \"3\",\n    \"evaluatedAt\": 1787868000\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_syncing",
+      "label": "Example Request",
+      "line": 932,
+      "sha256": "8e92e71244ded3b5422029ee58f3c8ddd3d43065c05a15ac4ec6720856a16547",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_syncing\",\n  \"params\": [],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_syncing",
+      "label": "Example Response (Synced)",
+      "line": 943,
+      "sha256": "5cabba076f2c3ff0e939666a706e7b891b731d9070ce16ff03827491cf704859",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"syncedBlock\": \"0x151ec5\",\n    \"latestBlock\": \"0x151ec5\",\n    \"blocksBehind\": 0\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_syncing",
+      "label": "Example Response (Behind)",
+      "line": 957,
+      "sha256": "0cf89ed8b6dd6bee92c9611979a899868483781dcf9636f824a8845501535264",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"syncedBlock\": \"0x151e00\",\n    \"latestBlock\": \"0x151ec5\",\n    \"blocksBehind\": 197\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_estimateGas",
+      "label": "Example Request",
+      "line": 1000,
+      "sha256": "6536b4f4135d8de7596a279c307e45dc8176d2141957838238a0d3bf325babf6",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_estimateGas\",\n  \"params\": [],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_estimateGas",
+      "label": "Example Response",
+      "line": 1011,
+      "sha256": "a2723d1a8e3f41bf30bbb114f10a3c8ea8e65af8f76be43f297401d4eba9c017",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"error\": {\n    \"code\": -32004,\n    \"message\": \"method not implemented: gen_estimateGas\"\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getLogs",
+      "label": "Example Request",
+      "line": 1104,
+      "sha256": "6557619bf5e633bbed603f5e4972be6c8766a1370dea93f471e24d7ed0a50330",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getLogs\",\n  \"params\": [\n    {\n      \"fromBlock\": \"0x14e300\",\n      \"toBlock\": \"0x14e400\",\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n      \"topics\": [\n        \"0x9f6dbb5f0f942152b8b254e69610e1c65e33a1bb61bd8f4bd88f0ec7bbe15c2f\",\n        null\n      ]\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getLogs",
+      "label": "Example Response",
+      "line": 1125,
+      "sha256": "58039789881bdb2573ab436a7783fe1f0bbde39335b7284a47fdf9763a81f0cc",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": [\n    {\n      \"address\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n      \"topics\": [\n        \"0x9f6dbb5f0f942152b8b254e69610e1c65e33a1bb61bd8f4bd88f0ec7bbe15c2f\",\n        \"0x2a00000000000000000000000000000000000000000000000000000000000000\"\n      ],\n      \"data\": \"0x261674696d657374616d70014996d2c96e\",\n      \"blockNumber\": \"0x14e309\",\n      \"transactionHash\": \"0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49\",\n      \"logIndex\": \"0x0\",\n      \"round\": 0,\n      \"status\": \"finalized\",\n      \"removed\": false\n    }\n  ]\n}"
+    },
+    {
+      "heading": "gen_getTransactionData",
+      "label": "Example Request",
+      "line": 1192,
+      "sha256": "dc4812bfacc136cba9ef55e386457f984c41e2abc4971ff100236cdc284636f7",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_getTransactionData\",\n  \"params\": [\n    {\n      \"txId\": \"0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49\"\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_getTransactionData",
+      "label": "Example Response",
+      "line": 1207,
+      "sha256": "4d2da0d6e09cb9d1b593359af70c2a096e42d4a7c0742ce824137b1603994773",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": {\n    \"id\": \"0x635060dd514082096d18c8eb64682cc6a944f9ce1ae6982febf7a71e9f656f49\",\n    \"sender\": \"0x5b70759760a85d92bf972b67ee8558e8e8da87d4\",\n    \"recipient\": \"0x73ca5a2b51edf506ceaf110a41780ec51294d89f\",\n    \"activator\": \"0xf27b07d36ff5b9dcd37fd3a09811d6456dd4483a\",\n    \"status\": 7,\n    \"statusName\": \"Finalized\",\n    \"result\": 1,\n    \"resultName\": \"MajorityAgree\",\n    \"txExecutionResult\": 1,\n    \"txExecutionResultName\": \"FinishedWithReturn\",\n    \"txCallData\": \"f5b31604617267730da4017570646174656420746573742073746f72616765066d6574686f64747570646174655f73746f7261676500\",\n    \"txExecutionHash\": \"0x76744dc491b1725eb2ba08cf516855c14aac310e36711368c04442fd39d61853\",\n    \"eqBlocksOutputs\": \"c0\",\n    \"timestamps\": {\n      \"Created\": 1750774777,\n      \"Pending\": 1750774777,\n      \"Activated\": 1750774781,\n      \"Proposed\": 1750774786,\n      \"Committed\": 1750774791,\n      \"LastVote\": 1750774795,\n      \"AppealSubmitted\": 0,\n      \"LeaderRevealed\": 0\n    },\n    \"round\": 0,\n    \"returnData\": \"0x00\",\n    \"leaderPublicData\": \"0x0e076e645f6f7574730d1b01aabb\"\n  }\n}"
+    },
+    {
+      "heading": "gen_protocolVersion",
+      "label": "Example Request",
+      "line": 1293,
+      "sha256": "35f1d5cac124e0cbcce292c8f1cda97caee8963a41b0b850cc265f457facd798",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_protocolVersion\",\n  \"params\": [],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_protocolVersion",
+      "label": "Example Response",
+      "line": 1304,
+      "sha256": "cca5363b7d2e579dbb0b159bc14ace683e7c0f4e7b55e8009c6da5dfadc20cb9",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"error\": {\n    \"code\": -32004,\n    \"message\": \"method not implemented: gen_protocolVersion\"\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_subscribe",
+      "label": "Example Request",
+      "line": 1368,
+      "sha256": "a3adb99608742ec258e234e918103f4f1ff857c57215308962c3509c55283030",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_subscribe\",\n  \"params\": [\n    \"transactions\"\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_subscribe",
+      "label": "Example Response",
+      "line": 1381,
+      "sha256": "cd7cada81a64017f477a689210975a38b5ec5bff8febe6f10eda4714ce3153fa",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": \"b3f1c2de-9a44-4c1e-8f77-2b0a5d6e1c33\",\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_subscribe",
+      "label": "Example Notification",
+      "line": 1391,
+      "sha256": "28a30ec5abcf2f947e8fc7a5f91943dbda41ee78e31d228ff11cf6a04c078ce7",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_subscription\",\n  \"params\": {\n    \"subscription\": \"b3f1c2de-9a44-4c1e-8f77-2b0a5d6e1c33\",\n    \"result\": {\n      \"kind\": \"TransactionAccepted\",\n      \"event\": {\n        \"txId\": \"0x9c1f3a7b8d2e4f5061728394a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e\",\n        \"raw\": {\n          \"address\": \"0x1234567890abcdef1234567890abcdef12345678\",\n          \"blockNumber\": \"0x151ec5\",\n          \"transactionHash\": \"0x4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c\"\n        }\n      }\n    }\n  }\n}"
+    },
+    {
+      "heading": "gen_unsubscribe",
+      "label": "Example Request",
+      "line": 1453,
+      "sha256": "eadf7dacc511cc45cc46e794c1d91a5d54fc919221075aeb8cd794bb8d04e8c0",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_unsubscribe\",\n  \"params\": [\n    \"b3f1c2de-9a44-4c1e-8f77-2b0a5d6e1c33\"\n  ],\n  \"id\": 2\n}"
+    },
+    {
+      "heading": "gen_unsubscribe",
+      "label": "Example Response",
+      "line": 1466,
+      "sha256": "1258d29a202e7501604244350ad91caabb941aaffaac8499df9f0f7fd6d67446",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": true,\n  \"id\": 2\n}"
+    },
+    {
+      "heading": "gen_dbg_ping",
+      "label": "Example",
+      "line": 1516,
+      "sha256": "76cabc77232f0934508eda5e77f77cbcb6d9183098401f0d924ae3886752160f",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_dbg_ping\",\n  \"params\": [],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_dbg_ping",
+      "label": "Response",
+      "line": 1527,
+      "sha256": "68aa2ea60ee9971597c709c6e330d38dbc3ae5831d8479c0749fb552f2407322",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": \"pong\",\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_dbg_trie",
+      "label": "Example",
+      "line": 1551,
+      "sha256": "b3427fa0fc5b8b4faa4d9288daad9abed6c7f457d03dc5bde6315f9ee8844897",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_dbg_trie\",\n  \"params\": [\n    {\n      \"txID\": \"0x742d35Cc6634C0532925a3b8D4C9db96c4b4d8b6742d35Cc6634C0532925a3b8\",\n      \"round\": 0\n    }\n  ],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_dbg_trie",
+      "label": "Response",
+      "line": 1567,
+      "sha256": "d9de5b690cd2fdf4bccaf81ee7a57334066118874c285e7f075d8f9517fcdca4",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": \"graph TD\\nnode0@{label: \\\"br  seq=1\\\"}\\nnode1@{label: \\\"ext seq=1 0x00000000000000000000000000000000000000000000000000000000000000000000000\\\"}\\nnode1 --\\u003e data2@{label: \\\"seq=1\\n[21 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]\\\"}\\nnode0 --\\u003e|0| node1\\nnode3@{label: \\\"ext seq=1 0x72d46c3ada9f897c74d349bbfe0e450c798167c9f580f8daf85def57e96c3ea00000000\\\"}\\nnode3 --\\u003e data4@{label: \\\"seq=1\\n[105 110 105 116 105 97 108 32 115 116 111 114 97 103 101 32 118 97 108 117 101 0 0 0 0 0 0 0 0 0 0 0]\\\"}\\nnode0 --\\u003e|3| node3\\n\",\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_dbg_traceTransaction",
+      "label": "Example",
+      "line": 1606,
+      "sha256": "2f76b1ca4e3c0a1cca83e5511a8ca988d319c25e12e0fe1dcbc1003b60ffcd36",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"gen_dbg_traceTransaction\",\n  \"params\": [{\"txID\": \"0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890\", \"round\": 0}],\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "gen_dbg_traceTransaction",
+      "label": "Response",
+      "line": 1617,
+      "sha256": "713763080228b959feb6fa21e664a597c60ffdff4d846d92c76d9dd5c51f490d",
+      "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"transaction_id\": \"0x563f046c187d711127c51213ca62e2e4fee52009a98f0989a73a0a0382d21890\",\n    \"result_code\": 2,\n    \"return_data\": \"0x2e0464617461b402696e76616c69645f636f6e7472616374...\",\n    \"stdout\": \"\",\n    \"stderr\": \"\",\n    \"genvm_log\": [\n      {\n        \"file\": \"src/lib.rs:82\",\n        \"level\": \"error\",\n        \"message\": \"vm error\",\n        \"error\": {\"causes\": [\"VMError(invalid_contract absent_runner_comment)\"]}\n      }\n    ],\n    \"storage_proof\": \"0x99ff0d9125e1fc9531a11262e15aeb2c60509a078c4cc4c64cefdfb06ff68647\",\n    \"run_time\": \"0s\",\n    \"leader_public_data\": \"0x0e076e645f6f75747305\"\n  },\n  \"id\": 1\n}"
+    },
+    {
+      "heading": "balance",
+      "label": "Example Response",
+      "line": 1757,
+      "sha256": "5c7249e053afb241f65109ce5b36312ca3df33e267883dcb74d7b56d306f81a8",
+      "text": "{\n  \"balance_hex\": \"0x0de0b6b3a7640000\",\n  \"balance_wei\": \"1000000000000000000\",\n  \"balance_gen\": \"1.000\"\n}"
+    },
+    {
+      "heading": "balance",
+      "label": "Example Response (Zero Balance)",
+      "line": 1783,
+      "sha256": "21063ae61e23016d3c28b51cb7ddf0630294588f834e8f7da1edd7e91443d00c",
+      "text": "{\n  \"balance_hex\": \"0x\",\n  \"balance_wei\": \"0\",\n  \"balance_gen\": \"0.000\"\n}"
+    },
+    {
+      "heading": "balance",
+      "label": "Example Response (Large Balance)",
+      "line": 1793,
+      "sha256": "da1d9eea95eb2e4066129b95c4021fe3439dcd7edceeeeb0c9eca5120ee80746",
+      "text": "{\n  \"balance_hex\": \"0x3635c9adc5dea00000\",\n  \"balance_wei\": \"1000000000000000000000\",\n  \"balance_gen\": \"1000.000\"\n}"
+    },
+    {
+      "heading": "balance",
+      "label": "Error Response (Not in Validator Mode)",
+      "line": 1803,
+      "sha256": "929a939a56393373b7434e151e9455361ba11ca3eab0da26f9909f3755815235",
+      "text": "{\n  \"message\": \"Balance endpoint not available in full mode\"\n}"
+    },
+    {
+      "heading": "health",
+      "label": "Example Response",
+      "line": 1837,
+      "sha256": "f6e427fd8c04b2de61acd211c5b217c90f6dd01a3853fabebab7409e9bcfdec3",
+      "text": "{\n  \"status\": \"healthy\",\n  \"network\": \"bradbury-phase3\",\n  \"node_version\": \"v0.6.0\",\n  \"protocol_version\": \"0.3.0\",\n  \"genvm_version\": \"v0.0.18\",\n  \"validator_address\": \"0x1234567890abcdef1234567890abcdef12345678\",\n  \"validator_moniker\": \"my-validator\",\n  \"conditions\": {\n    \"chain.rpc\":                { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"chain.sync\":               { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:02:14Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"events.delivery\":          { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:02:14Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"chain.websocket\":          { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"consensus.ban\":            { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"consensus.operator_funds\": { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"consensus.prime\":          { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:04:41Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"consensus.stake\":          { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"genvm.llm\":                { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:31Z\", \"updated_at\": \"2026-09-01T10:29:56Z\", \"last_ok\": \"2026-09-01T10:29:56Z\" },\n    \"genvm.web\":                { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:31Z\", \"updated_at\": \"2026-09-01T10:29:56Z\", \"last_ok\": \"2026-09-01T10:29:56Z\" },\n    \"node.disk\":                { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"node.snapshot_age\":        { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"submission.ledger\":        { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"submission.recovery\":      { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" },\n    \"webdriver.render\":         { \"state\": \"healthy\", \"occurrences\": 0, \"consecutive_failures\": 0, \"since\": \"2026-09-01T08:00:03Z\", \"updated_at\": \"2026-09-01T10:31:12Z\", \"last_ok\": \"2026-09-01T10:31:12Z\" }\n  }\n}"
+    },
+    {
+      "heading": "health",
+      "label": "Example: the LLM provider is dead — HTTP 200",
+      "line": 1965,
+      "sha256": "ff6579b69acb0f561da5bc4b0573c24e84b87df4be6fa090954a60cafa81f2e7",
+      "text": "{\n  \"status\": \"degraded\",\n  \"conditions\": {\n    \"genvm.llm\": {\n      \"state\": \"degraded\",\n      \"reason\": \"llm_request_failed\",\n      \"impact\": \"This validator cannot execute a transaction that needs an LLM. It votes Timeout, and the consensus contracts may penalize a Timeout vote.\",\n      \"action\": \"Check the affected LLM provider service and payment or billing status, restore access, or configure a working fallback. If credentials are changed through .env, restart the node.\",\n      \"occurrences\": 2,\n      \"consecutive_failures\": 2,\n      \"since\": \"2026-09-01T10:30:45Z\",\n      \"updated_at\": \"2026-09-01T10:31:12Z\",\n      \"last_ok\": \"2026-09-01T04:12:03Z\"\n    }\n  }\n}"
+    },
+    {
+      "heading": "health",
+      "label": "Example: the validator is banned — HTTP 200",
+      "line": 1986,
+      "sha256": "2f1d49ec464904ab1fbfe56c47b2db796d12a463c5cbe5452d9fd323f1c86005",
+      "text": "{\n  \"status\": \"warning\",\n  \"conditions\": {\n    \"consensus.ban\": {\n      \"state\": \"warning\",\n      \"reason\": \"validator_banned\",\n      \"impact\": \"The consensus contracts do not select this validator for a round. The node earns nothing.\",\n      \"action\": \"Wait for the stated epoch. If the ban is permanent, restake with a new validator.\",\n      \"details\": { \"until_epoch\": \"4182\", \"permanent\": \"false\" },\n      \"occurrences\": 1,\n      \"consecutive_failures\": 1,\n      \"since\": \"2026-09-01T09:14:02Z\",\n      \"updated_at\": \"2026-09-01T10:31:12Z\",\n      \"last_ok\": \"2026-09-01T09:13:52Z\"\n    }\n  }\n}"
+    }
+  ],
+  "count": 50,
+  "source": "https://github.com/genlayerlabs/genlayer-docs/blob/a171ba9e26f3210f72cc38c4e4e29db06c4fd519/pages/api-references/genlayer-node.mdx"
+}

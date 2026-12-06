@@ -1,0 +1,4736 @@
+{
+  "components": {},
+  "info": {
+    "description": "Generated from Studio's method registry. Parameter schemas come from the Python annotations of each handler (FastAPI Depends parameters are not user parameters); result schemas from the code that builds the value and from saved studionet responses. Params may be sent by position or by name. Result objects are open: they are taken from code and samples, not from a closed field list.",
+    "license": {
+      "name": "MIT"
+    },
+    "title": "GenLayer Studio JSON-RPC (gen_*, sim_*, and Ethereum-compatible methods)",
+    "version": "v0.123.6",
+    "x-registry-counts": {
+      "admin": 6,
+      "dev": 1,
+      "eth": 17,
+      "gen": 10,
+      "net": 1,
+      "ping": 1,
+      "sim": 35
+    },
+    "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py"
+  },
+  "methods": [
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 1 (2026-12-06T01:01:25Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "OK"
+          }
+        }
+      ],
+      "name": "ping",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.ping; studionet answers \"OK\")",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L36"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_clearDbTables",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "tables",
+          "required": true,
+          "schema": {
+            "type": "array"
+          },
+          "x-python-annotation": "list"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "null"
+        },
+        "x-python-annotation": "None"
+      },
+      "summary": "Clear all tables in the database",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L41"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_fundAccount",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "account_address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "amount",
+          "required": true,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "x-python-annotation": "int | str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L49"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_getProvidersAndModels",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "x-python-annotation": "list[dict]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L60"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_resetDefaultsLlmProviders",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "null"
+        },
+        "x-python-annotation": "None"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L71"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_addProvider",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "integer"
+        },
+        "x-python-annotation": "int"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L80"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_updateProvider",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "null"
+        },
+        "x-python-annotation": "None"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L88"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_deleteProvider",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "null"
+        },
+        "x-python-annotation": "None"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L97"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_createValidator",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "stake",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "provider",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "model",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        },
+        {
+          "name": "plugin",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str | None"
+        },
+        {
+          "name": "plugin_config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L105"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_replaceValidators",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "validator_configs",
+          "required": true,
+          "schema": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "x-python-annotation": "list[dict]"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "x-python-annotation": "list[dict]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L128"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_createRandomValidator",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "stake",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L141"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_createRandomValidators",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "count",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "min_stake",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "max_stake",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "limit_providers",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "list[str] | None"
+        },
+        {
+          "name": "limit_models",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "list[str] | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "x-python-annotation": "list[dict]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L156"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_updateValidator",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "validator_address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "stake",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "int | None"
+        },
+        {
+          "name": "provider",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str | None"
+        },
+        {
+          "name": "model",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str | None"
+        },
+        {
+          "name": "config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        },
+        {
+          "name": "plugin",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str | None"
+        },
+        {
+          "name": "plugin_config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L179"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_deleteValidator",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "validator_address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L204"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_deleteAllValidators",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "x-python-annotation": "list[dict]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L215"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_getAllValidators",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array"
+        },
+        "x-python-annotation": "list"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L223"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_getValidator",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "validator_address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L230"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 14 (2026-12-06T01:01:32Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": 20
+          }
+        }
+      ],
+      "name": "sim_countValidators",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "x-python-annotation": "int"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L241"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_upgradeContractCode",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "new_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "signature",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "admin_key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L248"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_cancelTransaction",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hash32"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "signature",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "admin_key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L265"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_getTransactionsForAddress",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "x-python-annotation": "list[dict]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L282"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_setFinalityWindowTime",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "seconds",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "null"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.set_finality_window_time returns None; the registry annotation says dict)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L295"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 13 (2026-12-06T01:01:31Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": 30
+          }
+        }
+      ],
+      "name": "sim_getFinalityWindowTime",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "integer"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_finality_window_time returns int; the registry annotation says dict)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L303"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 12 (2026-12-06T01:01:31Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": {
+              "capabilities": {
+                "messageFees": {
+                  "externalFinalization": {
+                    "accounting": true,
+                    "genvmExecution": true
+                  },
+                  "mode1": {
+                    "accounting": true,
+                    "genvmExecution": false
+                  },
+                  "mode2": {
+                    "accounting": true,
+                    "genvmExecution": true
+                  }
+                }
+              },
+              "defaultFees": {
+                "distribution": {
+                  "appealRounds": "0",
+                  "executionBudgetPerRound": "78852000000000",
+                  "executionConsumed": "0",
+                  "leaderTimeunitsAllocation": "100",
+                  "maxPriceGenPerTimeUnit": "2",
+                  "receiptFeeMaxGasPrice": "300000000",
+                  "rotations": [
+                    "0"
+                  ],
+                  "storageFeeMaxGasPrice": "300000000",
+                  "totalMessageFees": "0",
+                  "validatorTimeunitsAllocation": "200"
+                },
+                "feeValue": "78852000002588"
+              },
+              "enabled": true,
+              "policy": {
+                "bootloaderOverhead": "60000",
+                "calldataGasPerByte": "16",
+                "defaultExternalGasLimit": "500000",
+                "extraExecGas": "210000",
+                "fixedMessageRevealGas": "100000",
+                "fixedProposeReceiptGas": "210000",
+                "gasPerChangedSlot": "1000",
+                "genPerTimeUnit": "1",
+                "genvmStartBudgetFloor": "78852000000000",
+                "intrinsicGas": "21000",
+                "maxAllocatedMessages": "20",
+                "maxAllocationTreeDepth": "5",
+                "maxCommitTimeunits": "600",
+                "maxEqOutputsBytes": "0",
+                "maxMessagesPerTx": "0",
+                "maxProposeTimeunits": "600",
+                "maxSubmittedMessagesBytes": "0",
+                "messageFeeParamsBudgetFloor": "78852000000000",
+                "minCommitTimeunits": "30",
+                "minExternalGasLimit": "0",
+                "minProposeTimeunits": "30",
+                "receiptGasPrice": "250000000",
+                "receiptWrapperBytes": "1024",
+                "storageUnitPrice": "250000000",
+                "timeUnitOverlayBps": "1500"
+              }
+            }
+          }
+        }
+      ],
+      "name": "sim_getFeeConfig",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "required": [
+            "defaultFees"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_studio_fee_config + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L310"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_calculateRoundFees",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "fees_distribution",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        },
+        {
+          "name": "num_of_validators",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "x-default": 5,
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "round",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "x-default": 0,
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L315"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_minMessagePrimaryFees",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "fee_params",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L328"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_estimateProposeReceiptGas",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "eq_outputs_length",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "x-default": 0,
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "x-python-annotation": "dict[str, str]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L333"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_estimateMessageRevealGas",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "message_bytes",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "message_count",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "x-python-annotation": "dict[str, str]"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L338"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_getConsensusContract",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_name",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "Deprecated: consensus contract info is now provided by genlayer-js chain config.",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L346"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_createSnapshot",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "integer"
+        },
+        "x-python-annotation": "int"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L355"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_restoreSnapshot",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "snapshot_id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "boolean"
+        },
+        "x-python-annotation": "bool"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L362"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_deleteAllSnapshots",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L372"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 27 (2026-12-06T01:01:39Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "# { \"Depends\": \"py-genlayer:test\" }\n\nfrom genlayer import *\n\n\nclass Storage(gl.Contract):\n    storage: str\n\n    def __init__(self, initial_storage: str):\n        self.storage = initial_storage\n\n    @gl.public.view\n    def get_storage(self) -> str:\n        return self.storage\n\n    @gl.public.write\n    def update_storage(self, new_storage: str) -> None:\n        self.storage = new_storage\n"
+            },
+            {
+              "name": "p1",
+              "value": "storage.py"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "results": [],
+              "summary": {
+                "by_severity": {
+                  "error": 0,
+                  "info": 0,
+                  "warning": 0
+                },
+                "total": 0
+              }
+            }
+          }
+        }
+      ],
+      "name": "sim_lintContract",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "source_code",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "filename",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "contract.py",
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "properties": {
+            "results": {
+              "type": "array"
+            },
+            "summary": {
+              "required": [
+                "by_severity",
+                "total"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "results",
+            "summary"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.sim_lint_contract + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L379"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 16 (2026-12-06T01:01:33Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "ctor": {
+                "kwparams": {},
+                "params": []
+              },
+              "methods": {
+                "check_structure": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "source_text",
+                      "string"
+                    ],
+                    [
+                      "translation_text",
+                      "string"
+                    ]
+                  ],
+                  "readonly": true,
+                  "ret": "dict"
+                },
+                "create_job": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "source_url",
+                      "string"
+                    ],
+                    [
+                      "source_sha256",
+                      "string"
+                    ],
+                    [
+                      "target_lang",
+                      "string"
+                    ],
+                    [
+                      "deadline",
+                      "string"
+                    ],
+                    [
+                      "k",
+                      "int"
+                    ],
+                    [
+                      "partial_bps",
+                      "int"
+                    ],
+                    [
+                      "salt_hash",
+                      "string"
+                    ],
+                    [
+                      "reveal_hours",
+                      "int"
+                    ]
+                  ],
+                  "payable": true,
+                  "readonly": false,
+                  "ret": "int"
+                },
+                "evaluate": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "job_id",
+                      "int"
+                    ],
+                    [
+                      "salt",
+                      "string"
+                    ]
+                  ],
+                  "payable": false,
+                  "readonly": false,
+                  "ret": "dict"
+                },
+                "get_job": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "job_id",
+                      "int"
+                    ]
+                  ],
+                  "readonly": true,
+                  "ret": "dict"
+                },
+                "get_job_count": {
+                  "kwparams": {},
+                  "params": [],
+                  "readonly": true,
+                  "ret": "int"
+                },
+                "preview_sample": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "job_id",
+                      "int"
+                    ],
+                    [
+                      "salt",
+                      "string"
+                    ],
+                    [
+                      "translation_sha256",
+                      "string"
+                    ]
+                  ],
+                  "readonly": true,
+                  "ret": "array"
+                },
+                "refund_expired": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "job_id",
+                      "int"
+                    ]
+                  ],
+                  "payable": false,
+                  "readonly": false,
+                  "ret": "string"
+                },
+                "submit": {
+                  "kwparams": {},
+                  "params": [
+                    [
+                      "job_id",
+                      "int"
+                    ],
+                    [
+                      "translation_url",
+                      "string"
+                    ],
+                    [
+                      "translation_sha256",
+                      "string"
+                    ]
+                  ],
+                  "payable": false,
+                  "readonly": false,
+                  "ret": "dict"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "name": "gen_getContractSchema",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/contractSchemaStudio"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (GenVM schema output + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L392"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "gen_getContractSchemaForCode",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_code_hex",
+          "required": true,
+          "schema": {
+            "description": "Hex of the code; a non-hex string is read as UTF-8 source.",
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/contractSchemaStudio"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (GenVM schema output)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L407"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "gen_getContractCode",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/base64"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_contract_code returns the base64 string; the registry annotation says dict)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L420"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 17 (2026-12-06T01:01:34Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": 27
+          }
+        }
+      ],
+      "name": "gen_getContractNonce",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "contract_address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "x-python-annotation": "int"
+      },
+      "summary": "Get contract nonce (tx count TO contract) for upgrade signatures.",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L428"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 19 (2026-12-06T01:01:35Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "data": "0xd8960e066d6574686f646c6765745f6a6f625f636f756e7400",
+                "from": "0x0000000000000000000000000000000000000000",
+                "to": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C",
+                "transaction_hash_variant": "latest-nonfinal",
+                "type": "read"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "49"
+          }
+        }
+      ],
+      "name": "gen_call",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "description": "Studio reads keys with params.get(): unknown keys are ignored (object is open).",
+            "properties": {
+              "data": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              },
+              "fees": {
+                "type": "object"
+              },
+              "from": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "origin_address": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "saltNonce": {},
+              "salt_nonce": {},
+              "sim_config": {
+                "type": "object"
+              },
+              "status": {
+                "$ref": "shared.schema.json#/$defs/stateStatus"
+              },
+              "to": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "transaction_hash_variant": {
+                "$ref": "shared.schema.json#/$defs/transactionHashVariant"
+              },
+              "type": {
+                "$ref": "shared.schema.json#/$defs/callType"
+              },
+              "value": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              }
+            },
+            "required": [
+              "type",
+              "from",
+              "to",
+              "data"
+            ],
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "description": "Hex of the GenVM result payload without 0x and without the result-code byte (endpoints._execute_gen_call_with_admission).",
+          "pattern": "^[0-9a-fA-F]*$",
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints code + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L437"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_call",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "description": "Studio reads keys with params.get(): unknown keys are ignored (object is open).",
+            "properties": {
+              "data": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              },
+              "fees": {
+                "type": "object"
+              },
+              "from": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "origin_address": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "saltNonce": {},
+              "salt_nonce": {},
+              "sim_config": {
+                "type": "object"
+              },
+              "status": {
+                "$ref": "shared.schema.json#/$defs/stateStatus"
+              },
+              "to": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "transaction_hash_variant": {
+                "$ref": "shared.schema.json#/$defs/transactionHashVariant"
+              },
+              "type": {
+                "$ref": "shared.schema.json#/$defs/callType"
+              },
+              "value": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              }
+            },
+            "required": [
+              "type",
+              "from",
+              "to",
+              "data"
+            ],
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L458"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_estimateTransactionFees",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "description": "Studio reads keys with params.get(): unknown keys are ignored (object is open).",
+            "properties": {
+              "data": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              },
+              "fees": {
+                "type": "object"
+              },
+              "from": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "origin_address": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "saltNonce": {},
+              "salt_nonce": {},
+              "sim_config": {
+                "type": "object"
+              },
+              "status": {
+                "$ref": "shared.schema.json#/$defs/stateStatus"
+              },
+              "to": {
+                "$ref": "shared.schema.json#/$defs/address"
+              },
+              "transaction_hash_variant": {
+                "$ref": "shared.schema.json#/$defs/transactionHashVariant"
+              },
+              "type": {
+                "$ref": "shared.schema.json#/$defs/callType"
+              },
+              "value": {
+                "$ref": "shared.schema.json#/$defs/hexData"
+              }
+            },
+            "required": [
+              "type",
+              "from",
+              "to",
+              "data"
+            ],
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L479"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 8 (2026-12-06T01:01:29Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C"
+            },
+            {
+              "name": "p1",
+              "value": "latest"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "0x0"
+          }
+        }
+      ],
+      "name": "eth_getBalance",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "account_address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "block_tag",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "latest",
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "int"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_balance returns hex(balance); the registry annotation says int)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L505"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_getTransactionByHash",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hash32"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "sim_config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "required": [
+            "hash",
+            "status",
+            "from_address",
+            "to_address"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_transaction_by_hash + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L518"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 25 (2026-12-06T01:01:38Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997"
+            },
+            {
+              "name": "p1",
+              "value": false
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "appeal_failed": 0,
+              "appeal_leader_timeout": false,
+              "appeal_processing_time": 0,
+              "appeal_undetermined": false,
+              "appeal_validators_timeout": false,
+              "appealed": false,
+              "created_timestamp": "1796512835",
+              "execution_mode": "NORMAL",
+              "fees": {
+                "consumed": {
+                  "executionConsumed": "87660000000000",
+                  "leaderTimeunitsUsed": "1",
+                  "messageFeesBudgetTotal": "0",
+                  "messageFeesConsumed": "0",
+                  "perRound": [
+                    {
+                      "consensusRound": "Accepted",
+                      "leaderTimeunits": "1",
+                      "maxValidatorTimeunits": "2",
+                      "round": 0,
+                      "validatorTimeunits": "6"
+                    }
+                  ],
+                  "storageFeeUsed": "0",
+                  "validatorTimeunitsUsed": "6"
+                },
+                "deposit": "100000000000010352",
+                "distribution": {
+                  "appealRounds": "0",
+                  "executionBudgetPerRound": "25000000000000000",
+                  "leaderTimeunitsAllocation": "100",
+                  "maxPriceGenPerTimeUnit": "2",
+                  "receiptFeeMaxGasPrice": "300000000",
+                  "rotations": [
+                    "3"
+                  ],
+                  "storageFeeMaxGasPrice": "300000000",
+                  "totalMessageFees": "0",
+                  "validatorTimeunitsAllocation": "200"
+                },
+                "locked": {
+                  "genPerTimeUnit": "1",
+                  "receiptGasPrice": "250000000",
+                  "storageUnitPrice": "250000000"
+                },
+                "userValue": "1000000000000000"
+              },
+              "gaslimit": 1,
+              "initial_rotations": 3,
+              "last_vote_timestamp": "1796512839",
+              "leader_only": false,
+              "nonce": 1,
+              "num_of_initial_validators": 5,
+              "origin_address": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+              "r": null,
+              "recipient": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C",
+              "result": "",
+              "rotation_count": 0,
+              "s": null,
+              "sender": "0x67ffDe20Bfddcd053Ed4dE61121821Ff98B24CC8",
+              "status": "FINALIZED",
+              "timestamp_appeal": null,
+              "timestamp_awaiting_finalization": 1796512839,
+              "triggered_by": null,
+              "triggered_on": null,
+              "triggered_transactions": [],
+              "txExecutionResult": 1,
+              "txExecutionResultName": "FINISHED_WITH_RETURN",
+              "tx_id": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997",
+              "type": 2,
+              "v": null,
+              "value": 1000000000000000,
+              "value_credited": true
+            }
+          }
+        }
+      ],
+      "name": "gen_getStudioTransactionByHash",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hash32"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "full",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          },
+          "x-default": true,
+          "x-python-annotation": "bool"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "required": [
+            "tx_id",
+            "status",
+            "sender",
+            "recipient"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (transactions_processor.get_studio_transaction_by_hash renames hash->tx_id, from_address->sender, to_address->recipient; studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L531"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 20 (2026-12-06T01:01:35Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "FINALIZED"
+          }
+        },
+        {
+          "name": "studionet call 21 (2026-12-06T01:01:36Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "txId": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "status": "FINALIZED",
+              "statusCode": 7
+            }
+          }
+        }
+      ],
+      "name": "gen_getTransactionStatus",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "anyOf": [
+              {
+                "$ref": "shared.schema.json#/$defs/hash32"
+              },
+              {
+                "anyOf": [
+                  {
+                    "required": [
+                      "txId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tx_id"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "timestamp": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "txId": {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  },
+                  "tx_id": {
+                    "$ref": "shared.schema.json#/$defs/hash32"
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "x-python-annotation": "str | dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "$ref": "shared.schema.json#/$defs/studioTxStatusName"
+            },
+            {
+              "properties": {
+                "status": {
+                  "$ref": "shared.schema.json#/$defs/studioTxStatusName"
+                },
+                "statusCode": {
+                  "$ref": "shared.schema.json#/$defs/txStatusCode"
+                }
+              },
+              "required": [
+                "status",
+                "statusCode"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A bare status name when called with a hash string; {status, statusCode} when called with {txId}."
+        },
+        "x-python-annotation": "str | dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_transaction_status + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L544"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 22 (2026-12-06T01:01:36Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "status": "FINALIZED",
+              "statusCode": 7
+            }
+          }
+        }
+      ],
+      "name": "gen_getTransactionStatusDetails",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hash32"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "properties": {
+            "status": {
+              "$ref": "shared.schema.json#/$defs/studioTxStatusName"
+            },
+            "statusCode": {
+              "$ref": "shared.schema.json#/$defs/txStatusCode"
+            }
+          },
+          "required": [
+            "status",
+            "statusCode"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L555"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 23 (2026-12-06T01:01:37Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": {
+                "txId": "0x68197c44973e4bdab14d53143ab2f7259ceb7a50428effabf3a491bdfa38f997"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "decisionActive": false,
+              "decisionId": null,
+              "evaluatedAt": 1796518897,
+              "projectedStatus": "Finalized",
+              "projectedStatusCode": 7,
+              "resolutionAction": "NoOp",
+              "resolutionActionCode": 0,
+              "resolutionSource": "Unspecified",
+              "resolutionSourceCode": 0,
+              "storedStatus": "Finalized",
+              "storedStatusCode": 7
+            }
+          }
+        }
+      ],
+      "name": "gen_getTransactionLifecycle",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "anyOf": [
+              {
+                "required": [
+                  "txId"
+                ]
+              },
+              {
+                "required": [
+                  "tx_id"
+                ]
+              }
+            ],
+            "properties": {
+              "timestamp": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txId": {
+                "$ref": "shared.schema.json#/$defs/hash32"
+              },
+              "tx_id": {
+                "$ref": "shared.schema.json#/$defs/hash32"
+              }
+            },
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "properties": {
+            "decisionActive": {
+              "type": "boolean"
+            },
+            "decisionId": {
+              "anyOf": [
+                {
+                  "$ref": "shared.schema.json#/$defs/decimalString"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evaluatedAt": {
+              "type": "integer"
+            },
+            "projectedStatus": {
+              "$ref": "shared.schema.json#/$defs/txStatusName"
+            },
+            "projectedStatusCode": {
+              "$ref": "shared.schema.json#/$defs/txStatusCode"
+            },
+            "resolutionAction": {
+              "$ref": "shared.schema.json#/$defs/resolutionActionName"
+            },
+            "resolutionActionCode": {
+              "type": "integer"
+            },
+            "resolutionSource": {
+              "$ref": "shared.schema.json#/$defs/resolutionSourceName"
+            },
+            "resolutionSourceCode": {
+              "type": "integer"
+            },
+            "storedStatus": {
+              "$ref": "shared.schema.json#/$defs/txStatusName"
+            },
+            "storedStatusCode": {
+              "$ref": "shared.schema.json#/$defs/txStatusCode"
+            }
+          },
+          "required": [
+            "storedStatus",
+            "storedStatusCode",
+            "projectedStatus",
+            "projectedStatusCode",
+            "resolutionAction",
+            "resolutionActionCode",
+            "resolutionSource",
+            "resolutionSourceCode",
+            "decisionId",
+            "decisionActive",
+            "evaluatedAt"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_transaction_lifecycle + studionet)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L566"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "gen_estimateLatestAppealCharge",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "anyOf": [
+              {
+                "required": [
+                  "txId"
+                ]
+              },
+              {
+                "required": [
+                  "tx_id"
+                ]
+              }
+            ],
+            "properties": {
+              "timestamp": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "txId": {
+                "$ref": "shared.schema.json#/$defs/hash32"
+              },
+              "tx_id": {
+                "$ref": "shared.schema.json#/$defs/hash32"
+              }
+            },
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "properties": {
+            "appealDeadline": {
+              "$ref": "shared.schema.json#/$defs/decimalString"
+            },
+            "bond": {
+              "$ref": "shared.schema.json#/$defs/decimalString"
+            },
+            "decisionId": {
+              "$ref": "shared.schema.json#/$defs/decimalString"
+            },
+            "funding": {
+              "$ref": "shared.schema.json#/$defs/decimalString"
+            }
+          },
+          "required": [
+            "decisionId",
+            "bond",
+            "funding",
+            "appealDeadline"
+          ],
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "genlayer"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.estimate_latest_appeal_charge)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L577"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_call",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "params",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        },
+        {
+          "name": "block_tag",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "latest",
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "string"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L588"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_sendRawTransaction",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "signed_rollup_transaction",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hexData0x"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "sim_config",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "dict | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hash32"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (transaction id)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L613"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 9 (2026-12-06T01:01:29Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C"
+            },
+            {
+              "name": "p1",
+              "value": "latest"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "0x0"
+          }
+        }
+      ],
+      "name": "eth_getTransactionCount",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "address",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/address"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "block",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "latest",
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_transaction_count)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L634"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 2 (2026-12-06T01:01:26Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "0xf22f"
+          }
+        }
+      ],
+      "name": "eth_chainId",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_chain_id)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L647"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 3 (2026-12-06T01:01:27Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "61999"
+          }
+        }
+      ],
+      "name": "net_version",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/decimalString"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_net_version)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L652"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 4 (2026-12-06T01:01:27Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "0x6b14b3e7"
+          }
+        }
+      ],
+      "name": "eth_blockNumber",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_block_number)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L657"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 11 (2026-12-06T01:01:30Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "latest"
+            },
+            {
+              "name": "p1",
+              "value": false
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "baseFeePerGas": "0x0",
+              "difficulty": "0x0",
+              "extraData": "0x",
+              "gasLimit": "0x1c9c380",
+              "gasUsed": "0x0",
+              "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "miner": "0x0000000000000000000000000000000000000000",
+              "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "nonce": "0x0000000000000000",
+              "number": "0x6b14b3ea",
+              "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "receiptsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+              "size": "0x0",
+              "stateRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "0x6b14b3eb",
+              "totalDifficulty": "0x0",
+              "transactions": [],
+              "transactionsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "uncles": []
+            }
+          }
+        }
+      ],
+      "name": "eth_getBlockByNumber",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "block_number",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "full_transactions",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          },
+          "x-python-annotation": "bool"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "required": [
+                "number",
+                "hash",
+                "transactions"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_block_by_number)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L664"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 5 (2026-12-06T01:01:27Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "0x0"
+          }
+        }
+      ],
+      "name": "eth_gasPrice",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_gas_price)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L677"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_estimateGas",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "shared.schema.json#/$defs/hexQuantity"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (endpoints.get_gas_estimate)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L682"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_getTransactionReceipt",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "$ref": "shared.schema.json#/$defs/hash32"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x-python-annotation": "dict | None"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L689"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_getBlockByHash",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "block_hash",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "full_transactions",
+          "required": true,
+          "schema": {
+            "type": "boolean"
+          },
+          "x-python-annotation": "bool"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x-python-annotation": "dict | None"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L700"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_feeHistory",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "block_count",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "x-python-annotation": "int"
+        },
+        {
+          "name": "newest_block",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "latest",
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "reward_percentiles",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x-python-annotation": "list | None"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "Return empty fee history — Studio transactions are gasless.",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L713"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 6 (2026-12-06T01:01:28Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": "0x0"
+          }
+        }
+      ],
+      "name": "eth_maxPriorityFeePerGas",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "const": "0x0"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "Studio transactions are gasless.",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (handler body)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L727"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 7 (2026-12-06T01:01:28Z)",
+          "params": [],
+          "result": {
+            "name": "result",
+            "value": false
+          }
+        }
+      ],
+      "name": "eth_syncing",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "const": false
+        },
+        "x-python-annotation": "bool"
+      },
+      "summary": "Studio is never syncing.",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (handler body)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L733"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "eth_getLogs",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "filter",
+          "required": true,
+          "schema": {
+            "type": "object"
+          },
+          "x-python-annotation": "dict"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array"
+        },
+        "x-python-annotation": "list"
+      },
+      "summary": "Return empty logs — Studio doesn't index EVM logs.",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L739"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [
+        {
+          "name": "studionet call 10 (2026-12-06T01:01:30Z)",
+          "params": [
+            {
+              "name": "p0",
+              "value": "0x88566E608c243C5EF0Fb56208A58670F8cb4486C"
+            },
+            {
+              "name": "p1",
+              "value": "latest"
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "0x"
+          }
+        }
+      ],
+      "name": "eth_getCode",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "address",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "block",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "x-default": "latest",
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "const": "0x"
+        },
+        "x-python-annotation": "str"
+      },
+      "summary": "Return empty code for all addresses — Studio contracts aren't EVM bytecode.",
+      "tags": [
+        {
+          "name": "ethereum-compat"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (handler body)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L745"
+    },
+    {
+      "errors": [
+        {
+          "code": -32602,
+          "message": "Invalid params (binding, validation, or domain error such as CanNotAppeal)"
+        },
+        {
+          "code": -32001,
+          "message": "Not found"
+        },
+        {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        {
+          "code": -32000,
+          "message": "Application error (admin gating, hosted-mode block)"
+        },
+        {
+          "code": -32029,
+          "message": "Rate limit exceeded"
+        }
+      ],
+      "examples": [],
+      "name": "sim_updateTransactionStatus",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "transaction_hash",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        },
+        {
+          "name": "new_status",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "x-python-annotation": "str"
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "object"
+        },
+        "x-python-annotation": "dict"
+      },
+      "summary": "",
+      "tags": [
+        {
+          "name": "simulator"
+        }
+      ],
+      "x-schema-origin": "from code and live responses (registry annotation)",
+      "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L751"
+    }
+  ],
+  "openrpc": "1.3.2",
+  "servers": [
+    {
+      "name": "studionet",
+      "url": "https://studio.genlayer.com/api"
+    },
+    {
+      "name": "localnet",
+      "url": "http://localhost:4000/api"
+    }
+  ],
+  "x-operator-only-methods": {
+    "methods": [
+      {
+        "name": "dev_getPoolStatus",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L769"
+      },
+      {
+        "name": "admin_createTier",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L781"
+      },
+      {
+        "name": "admin_listTiers",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L800"
+      },
+      {
+        "name": "admin_createApiKey",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L808"
+      },
+      {
+        "name": "admin_deactivateApiKey",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L823"
+      },
+      {
+        "name": "admin_getApiKeyUsage",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L838"
+      },
+      {
+        "name": "admin_getApiKeyTransactions",
+        "x-source": "https://github.com/genlayerlabs/genlayer-studio/blob/2d782770d8380fbfa7cb035c07d39228bd2c3bfe/backend/protocol_rpc/rpc_methods.py#L857"
+      }
+    ],
+    "note": "Registered but not specified: admin_* need ADMIN_API_KEY (blocked in hosted mode without it, endpoints.require_admin_access); dev_* is a developer diagnostic."
+  }
+}

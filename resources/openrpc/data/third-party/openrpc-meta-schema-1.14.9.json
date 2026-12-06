@@ -1,0 +1,715 @@
+{
+ "$id": "https://meta.open-rpc.org/",
+ "additionalProperties": false,
+ "definitions": {
+  "JSONSchema": {
+   "description": "JSON Schema object (remote meta-schema reference replaced so the check runs offline)",
+   "type": [
+    "object",
+    "boolean"
+   ]
+  },
+  "contactObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "email": {
+     "title": "contactObjectEmail",
+     "type": "string"
+    },
+    "name": {
+     "title": "contactObjectName",
+     "type": "string"
+    },
+    "url": {
+     "title": "contactObjectUrl",
+     "type": "string"
+    }
+   },
+   "title": "contactObject",
+   "type": "object"
+  },
+  "contentDescriptorObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "deprecated": {
+     "default": false,
+     "title": "contentDescriptorObjectDeprecated",
+     "type": "boolean"
+    },
+    "description": {
+     "title": "contentDescriptorObjectDescription",
+     "type": "string"
+    },
+    "name": {
+     "minLength": 1,
+     "title": "contentDescriptorObjectName",
+     "type": "string"
+    },
+    "required": {
+     "default": false,
+     "title": "contentDescriptorObjectRequired",
+     "type": "boolean"
+    },
+    "schema": {
+     "$ref": "#/definitions/JSONSchema"
+    },
+    "summary": {
+     "title": "contentDescriptorObjectSummary",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "schema"
+   ],
+   "title": "contentDescriptorObject",
+   "type": "object"
+  },
+  "errorObject": {
+   "additionalProperties": false,
+   "description": "Defines an application level error.",
+   "properties": {
+    "code": {
+     "description": "A Number that indicates the error type that occurred. This MUST be an integer. The error codes from and including -32768 to -32000 are reserved for pre-defined errors. These pre-defined errors SHOULD be assumed to be returned from any JSON-RPC api.",
+     "title": "errorObjectCode",
+     "type": "integer"
+    },
+    "data": {
+     "description": "A Primitive or Structured value that contains additional information about the error. This may be omitted. The value of this member is defined by the Server (e.g. detailed error information, nested errors etc.).",
+     "title": "errorObjectData"
+    },
+    "message": {
+     "description": "A String providing a short description of the error. The message SHOULD be limited to a concise single sentence.",
+     "title": "errorObjectMessage",
+     "type": "string"
+    }
+   },
+   "required": [
+    "code",
+    "message"
+   ],
+   "title": "errorObject",
+   "type": "object"
+  },
+  "exampleObject": {
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "description": {
+     "title": "exampleObjectDescription",
+     "type": "string"
+    },
+    "name": {
+     "minLength": 1,
+     "title": "exampleObjectName",
+     "type": "string"
+    },
+    "summary": {
+     "title": "exampleObjectSummary",
+     "type": "string"
+    },
+    "value": {
+     "title": "exampleObjectValue"
+    }
+   },
+   "required": [
+    "name",
+    "value"
+   ],
+   "title": "exampleObject",
+   "type": "object"
+  },
+  "examplePairingObject": {
+   "properties": {
+    "description": {
+     "title": "examplePairingObjectDescription",
+     "type": "string"
+    },
+    "name": {
+     "minLength": 1,
+     "title": "examplePairingObjectName",
+     "type": "string"
+    },
+    "params": {
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/exampleObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "exampleOrReference"
+     },
+     "title": "examplePairingObjectParams",
+     "type": "array"
+    },
+    "result": {
+     "oneOf": [
+      {
+       "$ref": "#/definitions/exampleObject"
+      },
+      {
+       "$ref": "#/definitions/referenceObject"
+      }
+     ],
+     "title": "examplePairingObjectResult"
+    }
+   },
+   "required": [
+    "name",
+    "params"
+   ],
+   "title": "examplePairingObject",
+   "type": "object"
+  },
+  "externalDocumentationObject": {
+   "additionalProperties": false,
+   "description": "information about external documentation",
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "description": {
+     "title": "externalDocumentationObjectDescription",
+     "type": "string"
+    },
+    "url": {
+     "format": "uri",
+     "title": "externalDocumentationObjectUrl",
+     "type": "string"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "externalDocumentationObject",
+   "type": "object"
+  },
+  "infoObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "contact": {
+     "$ref": "#/definitions/contactObject"
+    },
+    "description": {
+     "title": "infoObjectDescription",
+     "type": "string"
+    },
+    "license": {
+     "$ref": "#/definitions/licenseObject"
+    },
+    "termsOfService": {
+     "format": "uri",
+     "title": "infoObjectTermsOfService",
+     "type": "string"
+    },
+    "title": {
+     "title": "infoObjectProperties",
+     "type": "string"
+    },
+    "version": {
+     "title": "infoObjectVersion",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title",
+    "version"
+   ],
+   "title": "infoObject",
+   "type": "object"
+  },
+  "licenseObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "name": {
+     "title": "licenseObjectName",
+     "type": "string"
+    },
+    "url": {
+     "title": "licenseObjectUrl",
+     "type": "string"
+    }
+   },
+   "title": "licenseObject",
+   "type": "object"
+  },
+  "linkObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "description": {
+     "title": "linkObjectDescription",
+     "type": "string"
+    },
+    "method": {
+     "title": "linkObjectMethod",
+     "type": "string"
+    },
+    "name": {
+     "minLength": 1,
+     "title": "linkObjectName",
+     "type": "string"
+    },
+    "params": {
+     "title": "linkObjectParams"
+    },
+    "server": {
+     "$ref": "#/definitions/serverObject",
+     "title": "linkObjectServer"
+    },
+    "summary": {
+     "title": "linkObjectSummary",
+     "type": "string"
+    }
+   },
+   "title": "linkObject",
+   "type": "object"
+  },
+  "methodObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "deprecated": {
+     "default": false,
+     "title": "methodObjectDeprecated",
+     "type": "boolean"
+    },
+    "description": {
+     "description": "A verbose explanation of the method behavior. GitHub Flavored Markdown syntax MAY be used for rich text representation.",
+     "title": "methodObjectDescription",
+     "type": "string"
+    },
+    "errors": {
+     "description": "Defines an application level error.",
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/errorObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "errorOrReference"
+     },
+     "title": "methodObjectErrors",
+     "type": "array"
+    },
+    "examples": {
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/examplePairingObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "examplePairingOrReference"
+     },
+     "title": "methodObjectExamples",
+     "type": "array"
+    },
+    "externalDocs": {
+     "$ref": "#/definitions/externalDocumentationObject"
+    },
+    "links": {
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/linkObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "linkOrReference"
+     },
+     "title": "methodObjectLinks",
+     "type": "array"
+    },
+    "name": {
+     "description": "The cannonical name for the method. The name MUST be unique within the methods array.",
+     "minLength": 1,
+     "title": "methodObjectName",
+     "type": "string"
+    },
+    "paramStructure": {
+     "default": "either",
+     "description": "Format the server expects the params. Defaults to 'either'.",
+     "enum": [
+      "by-position",
+      "by-name",
+      "either"
+     ],
+     "title": "methodObjectParamStructure",
+     "type": "string"
+    },
+    "params": {
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/contentDescriptorObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "contentDescriptorOrReference"
+     },
+     "title": "methodObjectParams",
+     "type": "array"
+    },
+    "result": {
+     "oneOf": [
+      {
+       "$ref": "#/definitions/contentDescriptorObject"
+      },
+      {
+       "$ref": "#/definitions/referenceObject"
+      }
+     ],
+     "title": "methodObjectResult"
+    },
+    "servers": {
+     "additionalItems": false,
+     "items": {
+      "$ref": "#/definitions/serverObject"
+     },
+     "title": "servers",
+     "type": "array"
+    },
+    "summary": {
+     "description": "A short summary of what the method does.",
+     "title": "methodObjectSummary",
+     "type": "string"
+    },
+    "tags": {
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/definitions/tagObject"
+       },
+       {
+        "$ref": "#/definitions/referenceObject"
+       }
+      ],
+      "title": "tagOrReference"
+     },
+     "title": "methodObjectTags",
+     "type": "array"
+    }
+   },
+   "required": [
+    "name",
+    "params"
+   ],
+   "title": "methodObject",
+   "type": "object"
+  },
+  "referenceObject": {
+   "additionalProperties": false,
+   "properties": {
+    "$ref": {
+     "description": "JSON Schema object (remote meta-schema reference replaced so the check runs offline)",
+     "type": [
+      "object",
+      "boolean"
+     ]
+    }
+   },
+   "required": [
+    "$ref"
+   ],
+   "title": "referenceObject",
+   "type": "object"
+  },
+  "serverObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "description": {
+     "title": "serverObjectDescription",
+     "type": "string"
+    },
+    "name": {
+     "title": "serverObjectName",
+     "type": "string"
+    },
+    "summary": {
+     "title": "serverObjectSummary",
+     "type": "string"
+    },
+    "url": {
+     "format": "uri",
+     "title": "serverObjectUrl",
+     "type": "string"
+    },
+    "variables": {
+     "patternProperties": {
+      "[0-z]+": {
+       "properties": {
+        "default": {
+         "title": "serverObjectVariableDefault",
+         "type": "string"
+        },
+        "description": {
+         "title": "serverObjectVariableDescription",
+         "type": "string"
+        },
+        "enum": {
+         "items": {
+          "title": "serverObjectVariableEnumItem",
+          "type": "string"
+         },
+         "title": "serverObjectVariableEnum",
+         "type": "array"
+        }
+       },
+       "required": [
+        "default"
+       ],
+       "title": "serverObjectVariable",
+       "type": "object"
+      }
+     },
+     "title": "serverObjectVariables",
+     "type": "object"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "serverObject",
+   "type": "object"
+  },
+  "specificationExtension": {
+   "title": "specificationExtension"
+  },
+  "tagObject": {
+   "additionalProperties": false,
+   "patternProperties": {
+    "^x-": {
+     "$ref": "#/definitions/specificationExtension"
+    }
+   },
+   "properties": {
+    "description": {
+     "title": "tagObjectDescription",
+     "type": "string"
+    },
+    "externalDocs": {
+     "$ref": "#/definitions/externalDocumentationObject"
+    },
+    "name": {
+     "minLength": 1,
+     "title": "tagObjectName",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "title": "tagObject",
+   "type": "object"
+  }
+ },
+ "patternProperties": {
+  "^x-": {
+   "$ref": "#/definitions/specificationExtension"
+  }
+ },
+ "properties": {
+  "$schema": {
+   "default": "https://meta.open-rpc.org/",
+   "description": "JSON Schema URI (used by some editors)",
+   "title": "metaSchema",
+   "type": "string"
+  },
+  "components": {
+   "properties": {
+    "contentDescriptors": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/contentDescriptorObject"
+      }
+     },
+     "title": "contentDescriptorComponents",
+     "type": "object"
+    },
+    "errors": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/errorObject"
+      }
+     },
+     "title": "errorComponents",
+     "type": "object"
+    },
+    "examplePairings": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/examplePairingObject"
+      }
+     },
+     "title": "examplePairingComponents",
+     "type": "object"
+    },
+    "examples": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/exampleObject"
+      }
+     },
+     "title": "exampleComponents",
+     "type": "object"
+    },
+    "links": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/linkObject"
+      }
+     },
+     "title": "linkComponents",
+     "type": "object"
+    },
+    "schemas": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/JSONSchema"
+      }
+     },
+     "title": "schemaComponents",
+     "type": "object"
+    },
+    "tags": {
+     "patternProperties": {
+      "[0-z]+": {
+       "$ref": "#/definitions/tagObject"
+      }
+     },
+     "title": "tagComponents",
+     "type": "object"
+    }
+   },
+   "title": "components",
+   "type": "object"
+  },
+  "externalDocs": {
+   "$ref": "#/definitions/externalDocumentationObject"
+  },
+  "info": {
+   "$ref": "#/definitions/infoObject"
+  },
+  "methods": {
+   "additionalItems": false,
+   "items": {
+    "oneOf": [
+     {
+      "$ref": "#/definitions/methodObject"
+     },
+     {
+      "$ref": "#/definitions/referenceObject"
+     }
+    ],
+    "title": "methodOrReference"
+   },
+   "title": "methods",
+   "type": "array"
+  },
+  "openrpc": {
+   "enum": [
+    "1.3.2",
+    "1.3.1",
+    "1.3.0",
+    "1.2.6",
+    "1.2.5",
+    "1.2.4",
+    "1.2.3",
+    "1.2.2",
+    "1.2.1",
+    "1.2.0",
+    "1.1.12",
+    "1.1.11",
+    "1.1.10",
+    "1.1.9",
+    "1.1.8",
+    "1.1.7",
+    "1.1.6",
+    "1.1.5",
+    "1.1.4",
+    "1.1.3",
+    "1.1.2",
+    "1.1.1",
+    "1.1.0",
+    "1.0.0",
+    "1.0.0-rc1",
+    "1.0.0-rc0"
+   ],
+   "title": "openrpc",
+   "type": "string"
+  },
+  "servers": {
+   "additionalItems": false,
+   "items": {
+    "$ref": "#/definitions/serverObject"
+   },
+   "title": "servers",
+   "type": "array"
+  }
+ },
+ "required": [
+  "info",
+  "methods",
+  "openrpc"
+ ],
+ "title": "openrpcDocument",
+ "type": "object",
+ "x-provenance": {
+  "change": "object exported by build/index.js; $schema removed and refs to https://meta.json-schema.tools replaced by {type: [object, boolean]}",
+  "integrity": "sha512-2/CbDzOVpcaSnMs28TsRv8MKJwJi0TTYFlQ6q6qobAH26oIuhYgcZooKf4l71emgntU6MMcFQCA0h4mJ4dBCdA==",
+  "license": "Apache-2.0",
+  "package": "@open-rpc/meta-schema@1.14.9",
+  "tarball": "https://registry.npmjs.org/@open-rpc/meta-schema/-/meta-schema-1.14.9.tgz"
+ }
+}

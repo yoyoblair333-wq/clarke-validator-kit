@@ -1,0 +1,322 @@
+{
+  "$defs": {
+    "address": {
+      "description": "20-byte account or contract address, 0x-prefixed, any case.",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "type": "string"
+    },
+    "base64": {
+      "description": "Standard base64.",
+      "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+      "type": "string"
+    },
+    "blockSelector": {
+      "description": "Block number as 0x-hex or decimal string, or \"latest\".",
+      "pattern": "^(0x[0-9a-fA-F]+|[0-9]+|latest)$",
+      "type": "string"
+    },
+    "callType": {
+      "enum": [
+        "read",
+        "write",
+        "deploy"
+      ]
+    },
+    "contractSchema": {
+      "additionalProperties": false,
+      "description": "Contract interface as the node reference sketches it under gen_getContractSchema (every key in the sketch is required).",
+      "properties": {
+        "ctor": {
+          "properties": {
+            "kwparams": {
+              "type": "object"
+            },
+            "params": {
+              "$ref": "#/$defs/schemaParams"
+            }
+          },
+          "required": [
+            "kwparams",
+            "params"
+          ],
+          "type": "object"
+        },
+        "methods": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "kwparams": {
+                "type": "object"
+              },
+              "params": {
+                "$ref": "#/$defs/schemaParams"
+              },
+              "payable": {
+                "type": "boolean"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "ret": {}
+            },
+            "required": [
+              "kwparams",
+              "params",
+              "payable",
+              "readonly",
+              "ret"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "ctor",
+        "methods"
+      ],
+      "type": "object"
+    },
+    "contractSchemaStudio": {
+      "description": "Contract interface as Studio returns it (GenVM output): `payable` is absent on view methods.",
+      "properties": {
+        "ctor": {
+          "properties": {
+            "kwparams": {
+              "type": "object"
+            },
+            "params": {
+              "$ref": "#/$defs/schemaParams"
+            }
+          },
+          "required": [
+            "kwparams",
+            "params"
+          ],
+          "type": "object"
+        },
+        "methods": {
+          "additionalProperties": {
+            "properties": {
+              "kwparams": {
+                "type": "object"
+              },
+              "params": {
+                "$ref": "#/$defs/schemaParams"
+              },
+              "payable": {
+                "type": "boolean"
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "ret": {}
+            },
+            "required": [
+              "kwparams",
+              "params",
+              "readonly",
+              "ret"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "ctor",
+        "methods"
+      ],
+      "type": "object"
+    },
+    "decimalString": {
+      "description": "Unsigned integer as a decimal string (values above 2^53).",
+      "pattern": "^[0-9]+$",
+      "type": "string"
+    },
+    "hash32": {
+      "description": "32-byte hash (transaction ID, block hash, topic), 0x-prefixed.",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "type": "string"
+    },
+    "healthState": {
+      "enum": [
+        "unknown",
+        "healthy",
+        "suspect",
+        "warning",
+        "degraded",
+        "unavailable"
+      ]
+    },
+    "hexData": {
+      "description": "Hex data; the 0x prefix is optional (the reference says only \"hex\").",
+      "pattern": "^(0x)?[0-9a-fA-F]*$",
+      "type": "string"
+    },
+    "hexData0x": {
+      "description": "Hex data with a mandatory 0x prefix; \"0x\" is empty.",
+      "pattern": "^0x[0-9a-fA-F]*$",
+      "type": "string"
+    },
+    "hexQuantity": {
+      "description": "Ethereum-style quantity: 0x-prefixed, no leading zeros.",
+      "pattern": "^0x(0|[1-9a-fA-F][0-9a-fA-F]*)$",
+      "type": "string"
+    },
+    "jsonrpcError": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {},
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "logStatus": {
+      "enum": [
+        "accepted",
+        "finalized",
+        "cancelled"
+      ]
+    },
+    "resolutionActionName": {
+      "enum": [
+        "NoOp",
+        "Cancel",
+        "ReplaceActor",
+        "RotateLeader",
+        "ResolveAppeal",
+        "MaterializeDecision",
+        "Finalize"
+      ]
+    },
+    "resolutionSourceName": {
+      "enum": [
+        "Unspecified",
+        "ActivationInsufficientValidators",
+        "ProposalHanging",
+        "LeaderReceiptTimeout",
+        "CommitHanging",
+        "LeaderRevealHanging",
+        "FullReveal",
+        "RevealDeadline",
+        "AppealCommitHanging",
+        "AppealFullReveal",
+        "AppealRevealDeadline",
+        "SelectionDepleted"
+      ]
+    },
+    "resultName": {
+      "enum": [
+        "Idle",
+        "MajorityAgree",
+        "MajorityDisagree",
+        "MajorityTimeout",
+        "DeterministicViolation",
+        "NoMajority"
+      ]
+    },
+    "schemaParams": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {}
+        ],
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "stateStatus": {
+      "description": "State a read runs against; \"decided\" is the default.",
+      "enum": [
+        "decided",
+        "finalized"
+      ]
+    },
+    "studioTxStatusName": {
+      "description": "Studio's stored status names (TransactionStatus enum, models.py).",
+      "enum": [
+        "PENDING",
+        "ACTIVATED",
+        "CANCELED",
+        "PROPOSING",
+        "COMMITTING",
+        "REVEALING",
+        "ACCEPTED",
+        "FINALIZED",
+        "UNDETERMINED",
+        "LEADER_TIMEOUT",
+        "VALIDATORS_TIMEOUT"
+      ]
+    },
+    "subscriptionStream": {
+      "enum": [
+        "transactions",
+        "leadership",
+        "epochs",
+        "newHeads"
+      ]
+    },
+    "transactionHashVariant": {
+      "description": "Legacy Studio state selector sent by both SDKs.",
+      "enum": [
+        "latest-final",
+        "latest-nonfinal"
+      ]
+    },
+    "txStatusCode": {
+      "maximum": 13,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "txStatusName": {
+      "description": "Consensus ABI transaction status names, codes 0-13 in this order.",
+      "enum": [
+        "Uninitialized",
+        "Pending",
+        "Proposing",
+        "Committing",
+        "Revealing",
+        "Accepted",
+        "Undetermined",
+        "Finalized",
+        "Canceled",
+        "AppealRevealing",
+        "AppealCommitting",
+        "ValidatorsTimeout",
+        "LeaderTimeout",
+        "LeaderRevealing"
+      ]
+    },
+    "uuid": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "voteTypeName": {
+      "enum": [
+        "NotVoted",
+        "FinishedWithReturn",
+        "FinishedWithError",
+        "Timeout",
+        "NondetDisagree",
+        "DeterministicViolation"
+      ]
+    }
+  },
+  "$id": "shared.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Definitions used by genlayer-node.openrpc.json and genlayer-studio.openrpc.json.",
+  "title": "GenLayer JSON-RPC shared definitions"
+}
