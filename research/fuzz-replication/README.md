@@ -41,16 +41,16 @@ pushed before the first hour-long run.
 | `leader-result-structured` | executor | 379 | 1186 | 1605 | 19.05% | 19.19% | 30,330,527 | 8,425 | 0 | MORE_PATHS |
 | `entry-data-raw` | executor | 281 | 826 | 991 | 26.28% | 26.34% | 29,974,632 | 8,326 | 0 | MORE_PATHS |
 | `entry-data-structured` | executor | 335 | 951 | 1345 | 16.77% | 17.24% | 18,587,230 | 5,163 | 0 | MORE_PATHS |
-| `runners-parse-raw` | - | - | - | - | - | - | - | - | - | pending |
-| `runners-parse-structured` | - | - | - | - | - | - | - | - | - | pending |
+| `runners-parse-raw` | executor | 1254 | 2078 | 4024 | 12.61% | 19.41% | 57,346,129 | 15,929 | 0 | MORE_PATHS |
+| `runners-parse-structured` | executor | 529 | 1489 | 2174 | 12.88% | 14.19% | 51,930,718 | 14,425 | 0 | MORE_PATHS |
 | `genvm-storage` | - | - | - | - | - | - | - | - | - | pending |
 | `gvm-tree-map` | - | - | - | - | - | - | - | - | - | pending |
 | `gvm-gl-call-roundtrip` | - | - | - | - | - | - | - | - | - | pending |
 | `genvm-modules-complete-json` | - | - | - | - | - | - | - | - | - | pending |
 | `genvm-modules-normalize-whitespace` | - | - | - | - | - | - | - | - | - | pending |
 
-- Targets completed: 4/11
-- H1 (a target more than doubles its new paths in 1h vs 30s): **not supported**
+- Targets completed: 6/11
+- H1 (a target more than doubles its new paths in 1h vs 30s): **SUPPORTED**
 - H2 (`leader-result-raw` holds for the full hour): **held (0 crashes)**
 - Crashes / hangs / property failures found: **0**, reported privately (none in this folder)
 <!-- GENERATED:END -->
