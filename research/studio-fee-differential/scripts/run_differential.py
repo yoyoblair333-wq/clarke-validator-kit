@@ -67,10 +67,13 @@ def sim_summary(tx, budget, addresses):
             "total_cost": tcost, "total_earned": tearn, "appellant_burned_total": sum(aburn)}
 
 
+MAPPING = os.environ.get("MAPPING", "registered")   # "A2" = amendment A2 (PREREG_AMENDMENTS.md)
+
+
 def run_one(variant, path, addresses, sender, appellants):
-    rec = {"variant": variant, "path": path}
+    rec = {"variant": variant, "path": path, "mapping": MAPPING}
     try:
-        tx, budget, plan = adapter.build(path, addresses, sender=sender, appellants=appellants)
+        tx, budget, plan = adapter.build(path, addresses, sender=sender, appellants=appellants, mapping=MAPPING)
     except Exception as e:  # noqa: BLE001
         rec["sim"] = {"error": f"{type(e).__name__}: {e}"[:300]}
         rec["studio"] = {"error": "not run (adapter/simulator input failed)"}

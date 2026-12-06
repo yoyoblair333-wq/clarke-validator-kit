@@ -28,6 +28,9 @@ from __future__ import annotations
 import collections
 
 SETTLEMENT_FIELDS = ("F1", "F2", "F3", "F4", "F6", "F7")
+# Amendment A3: F7 compares a simulator burn with a Studio refund to the sender. Where both send
+# the remainder to the sender (F4 then agrees) that is not a difference. F7b scores only a burn.
+AMENDED_FIELDS = ("F1", "F2", "F3", "F4", "F6", "F7b")
 ABBR = {"VALIDATOR_APPEAL_SUCCESSFUL": "VA+", "VALIDATOR_APPEAL_UNSUCCESSFUL": "VA-",
         "LEADER_APPEAL_SUCCESSFUL": "LA+", "LEADER_APPEAL_UNSUCCESSFUL": "LA-",
         "LEADER_APPEAL_TIMEOUT_SUCCESSFUL": "LT+", "LEADER_APPEAL_TIMEOUT_UNSUCCESSFUL": "LT-"}
@@ -48,6 +51,27 @@ def bucket(path):
     return "chained (2+ appeals)"
 
 
+def protocol_valid(path):
+    """Copy of the simulator's graph.is_protocol_valid_path (101c31e): after a successful validator
+    appeal exactly one terminal normal round follows, and it cannot be appealed (amendment A4)."""
+    terminal_normal_seen = False
+    expect_terminal_normal = False
+    for node in path:
+        if terminal_normal_seen and node != "END":
+            return False
+        if expect_terminal_normal:
+            if node == "END":
+                return True
+            if "APPEAL" in node or node == "START":
+                return False
+            expect_terminal_normal = False
+            terminal_normal_seen = True
+            continue
+        if node == "VALIDATOR_APPEAL_SUCCESSFUL":
+            expect_terminal_normal = True
+    return True
+
+
 def replay_origin(path):
     """A validator jury whose source decision is a leader-appeal replay (the F-B01 shape)."""
     nodes = path[1:-1]
@@ -60,9 +84,9 @@ def replay_origin(path):
 def compare(rec):
     sim, st = rec["sim"], rec["studio"]
     if "error" in st:
-        return {"outcome": "studio_error", "error": st["error"], "fields": {}}
+        return {"outcome": "studio_error", "outcome_A3": "studio_error", "error": st["error"], "fields": {}}
     if "error" in sim:
-        return {"outcome": "sim_error", "error": sim["error"], "fields": {}}
+        return {"outcome": "sim_error", "outcome_A3": "sim_error", "error": sim["error"], "fields": {}}
     m = {int(k): int(v) for k, v in rec["map"].items()}
     ar = [int(x) for x in rec["appeal_rounds"]]
     nsim = len(sim["paid"])
@@ -101,6 +125,8 @@ def compare(rec):
             diffs["F3"].append({"appeal": k, "sim": sp, "studio": int(b["payout"])})
         if sburn != int(b.get("senderRefund") or 0):
             diffs["F7"].append({"appeal": k, "sim_burned": sburn, "studio_sender_refund": int(b.get("senderRefund") or 0)})
+        if sburn != 0:  # A3: Studio burns nothing; any simulator burn of bond principal differs
+            diffs["F7b"].append({"appeal": k, "sim_burned": sburn, "studio_burned": 0})
     # F4
     sim_sender = int(sim["sender_earned"]) - int(sim["sender_cost"])
     st_sender = int(st["refund"]) - int(st["deposit"])
@@ -119,7 +145,10 @@ def compare(rec):
     f5 = int(sim["sender_cost"]) == int(st["deposit"])
     fields = {f: (not diffs.get(f)) for f in SETTLEMENT_FIELDS}
     fields["F5"] = f5
+    fields["F7b"] = not diffs.get("F7b")
+    amended = all(fields[f] for f in AMENDED_FIELDS)
     return {"outcome": "agree" if all(fields[f] for f in SETTLEMENT_FIELDS) else "diverge",
+            "outcome_A3": "agree" if amended else "diverge",
             "fields": fields, "diffs": dict(diffs),
             "deposit": {"sim": int(sim["sender_cost"]), "studio": int(st["deposit"])},
             "stake": {"burned": int(sim["validator_burned"]), "slashed": int(sim["slashed"])}}
@@ -138,3 +167,73 @@ def studio_conservation(st):
 
 def sim_conservation(sim):
     return int(sim["total_cost"]) == int(sim["total_earned"]) + int(sim["appellant_burned_total"])
+
+
+# ---- root-cause classes (amendment A5: assignment rules written after the first run; see
+# PREREG_AMENDMENTS.md). Every differing element of a path is assigned to one class; an element no
+# rule explains is "UNCLASSIFIED" and is reported as such. Records of paths that touch a class
+# reported privately (amendment A6) are committed as sha256 commitments only, so no rule for that
+# class appears here.
+CLASSES = {
+    "C1": "Chained validator appeal: the simulator pays the second appellant 2.5x the FIRST bond (BR1, simulator)",
+    "C2": "A replay later overturned by an appeal is still paid by Studio; the simulator skips it (BR3 family)",
+    "C0": "Adapter label only (registered mapping): a leader-appeal replay ending in a disagree majority labelled successful; disappears under amendment A2",
+    "C5": "Leader-appeal replay that ends in a validators-timeout majority: Studio pays the leader and the timeout-aligned validators, the simulator pays 50% of the leader",
+    "C6": "Forfeited leader-appeal or leader-timeout-appeal bond: the simulator burns it, Studio pays it out (to the replay committee or 50/50 leader/sender)",
+    "C7": "The simulator labels a leader appeal after a chained leader-timeout appeal as a validator appeal (bond, payout and round pay follow)",
+}
+
+
+def root_classes(rec, cmp):
+    if cmp["outcome"] in ("studio_error", "sim_error"):
+        return {cmp["outcome"]: 1}
+    nodes = rec["path"][1:-1]
+    sim, st = rec["sim"], rec["studio"]
+    labels = sim["labels"]
+    m = {int(k): int(v) for k, v in rec["map"].items()}
+    rule = {int(r["round"]): r["rule"] for r in st["settlement_rounds"]}
+    ar = [int(x) for x in rec["appeal_rounds"]]
+    diffs = cmp["diffs"]
+    out = collections.Counter()
+    burned_outcome_rounds = set()
+    for d in diffs.get("F7b", []):
+        out["C6"] += 1
+        k = d["appeal"]
+        burned_outcome_rounds.update(range(ar[k], ar[k + 1] if k + 1 < len(ar) else len(nodes)))
+    mislabel = {a for a in ar if nodes[a].startswith("LEADER_APPEAL") and labels[a].startswith("APPEAL_VALIDATOR")}
+    for d in diffs.get("F1", []):
+        i = d["sim_round"]
+        if i is None:
+            out["UNCLASSIFIED"] += 1
+            continue
+        r = rule.get(m[i])
+        n = nodes[i]
+        if any(a in mislabel for a in (i, i - 1)):
+            out["C7"] += 1
+        elif r in ("leader_appeal_replay", "post_timeout_appeal_150_percent", "post_timeout_appeal_repeated_timeout") and labels[i] == "SKIP_ROUND":
+            out["C2"] += 1
+        elif r == "leader_appeal_replay" and n == "LEADER_RECEIPT_MAJORITY_TIMEOUT":
+            out["C5"] += 1
+        elif i in burned_outcome_rounds:
+            out["C6"] += 1
+        else:
+            out["UNCLASSIFIED"] += 1
+    for d in diffs.get("F2", []):
+        k = d.get("appeal")
+        out["C7" if k is not None and ar[k] in mislabel else "UNCLASSIFIED"] += 1
+    for d in diffs.get("F3", []):
+        k = d["appeal"]
+        a = ar[k]
+        if a in mislabel:
+            out["C7"] += 1
+        elif nodes[a] == "VALIDATOR_APPEAL_SUCCESSFUL" and a >= 1 and nodes[a - 1] == "VALIDATOR_APPEAL_UNSUCCESSFUL":
+            out["C1"] += 1
+        else:
+            out["UNCLASSIFIED"] += 1
+    if not out and (diffs.get("F4") or diffs.get("F6")):
+        out["UNCLASSIFIED"] += 1
+    if out.get("UNCLASSIFIED") and rec.get("mapping") == "registered" and any(
+            nodes[k] == "LEADER_APPEAL_SUCCESSFUL" and nodes[k + 1] == "LEADER_RECEIPT_MAJORITY_DISAGREE"
+            for k in range(len(nodes) - 1)):
+        out["C0"] = out.pop("UNCLASSIFIED")
+    return dict(out)

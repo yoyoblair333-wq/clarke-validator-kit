@@ -73,6 +73,7 @@ def part_b():
     b_plain = view["admissions"][0]["bond"]
     plan2 = json.loads(json.dumps(plan))
     plan2["sim_to_entry"] = plan["sim_to_entry"]
+    plan2["replay_status"] = plan["replay_status"]
     plan2["fees_distribution"]["rotations"] = [0, 2]
     _, view2 = adapter.run_studio(plan2)
     b_rot = view2["admissions"][0]["bond"]

@@ -52,7 +52,8 @@ line that defines that record shape):
   appeal admission: amount = bond + funding from calculate_appeal_charge (exact, no surplus);
   current_round = completed_consensus_round_index(history so far); status = the status of the
   latest decision (ACCEPTED / UNDETERMINED / LEADER_TIMEOUT / VALIDATORS_TIMEOUT, from the latest
-  entry's label); appealer = the simulator's appellant for that appeal; pool-dependent arguments
+  entry's label; after a leader appeal, the status of its replay -- amendment A1);
+  appealer = the simulator's appellant for that appeal; pool-dependent arguments
   (terminal_committee_upper_bound, available_appeal_validators) left None (the simulator's pool is
   unbounded); leader_timeout_live_seats = the size of the timed-out committee.
 """
@@ -136,7 +137,7 @@ def _rotation_entries(round_obj, final_label):
 
 
 def build(path, addresses, *, sender, appellants, leader_timeout=100, validators_timeout=200,
-          sim_kwargs=None):
+          sim_kwargs=None, mapping="registered"):
     """Return (sim_tx, sim_budget, studio_plan). studio_plan carries everything Studio needs."""
     sim_kwargs = dict(sim_kwargs or {})
     tx, budget = path_to_transaction_results(path=path, addresses=addresses, sender_address=sender,
@@ -153,6 +154,7 @@ def build(path, addresses, *, sender, appellants, leader_timeout=100, validators
     appeals = []          # (history_len_before, sim_round_index, appeal_ordinal, live_seats)
     sim_to_entry = {}     # sim round index -> index into history of its Studio entry (or None for a placeholder)
     i, ordinal, last_normal_label = 0, 0, None
+    replay_status = {}    # history index of a leader-appeal entry -> status of its replay (A1)
     while i < len(nodes):
         node = nodes[i]
         rnd = tx.rounds[i]
@@ -176,6 +178,12 @@ def build(path, addresses, *, sender, appellants, leader_timeout=100, validators
             i += 1
         elif node in LEADER_APPEAL_LABEL:
             label = LEADER_APPEAL_LABEL[node]
+            if (mapping == "A2" and node == "LEADER_APPEAL_SUCCESSFUL"
+                    and nodes[i + 1] == "LEADER_RECEIPT_MAJORITY_DISAGREE"):
+                # Amendment A2: a replay that ends in a disagree majority is Undetermined in
+                # Studio (decisions.py:87 -> "Leader Appeal Failed"), and the simulator's own
+                # round labeling also calls it APPEAL_LEADER_UNSUCCESSFUL.
+                label = "Leader Appeal Failed"
             live = None
             if node.startswith("LEADER_APPEAL_TIMEOUT"):
                 live = len(tx.rounds[i - 1].rotations[-1].votes) if i > 0 else 0
@@ -183,6 +191,7 @@ def build(path, addresses, *, sender, appellants, leader_timeout=100, validators
             ordinal += 1
             replay = tx.rounds[i + 1]
             history.extend(_rotation_entries(replay, label))
+            replay_status[len(history) - 1] = STATUS_OF_LABEL[NORMAL_LABEL[nodes[i + 1]]]
             sim_to_entry[i] = None              # the appeal bookkeeping round (Studio: leader_appeal placeholder)
             sim_to_entry[i + 1] = len(history) - 1
             replay_node = nodes[i + 1]
@@ -199,7 +208,7 @@ def build(path, addresses, *, sender, appellants, leader_timeout=100, validators
         "maxPriceGenPerTimeUnit": 0, "storageFeeMaxGasPrice": 0, "receiptFeeMaxGasPrice": 0,
     }
     plan = {"fees_distribution": fees_distribution, "history": history, "appeals": appeals,
-            "sim_to_entry": sim_to_entry, "sender": sender,
+            "sim_to_entry": sim_to_entry, "replay_status": replay_status, "sender": sender,
             "appellants": [a.appealantAddress for a in budget.appeals]}
     return tx, budget, plan
 
@@ -239,7 +248,10 @@ def run_studio(plan, *, num_of_validators=5, policy=None):
     for a in plan["appeals"]:
         partial = {"consensus_results": copy.deepcopy(plan["history"][: a["history_len"]])}
         completed = [e for e in partial["consensus_results"] if e["consensus_round"] not in ("Leader Rotation", "Leader Rotation Appeal")]
-        status = STATUS_OF_LABEL[completed[-1]["consensus_round"]]
+        last_index = max(k for k, e in enumerate(plan["history"][: a["history_len"]])
+                         if e["consensus_round"] not in ("Leader Rotation", "Leader Rotation Appeal"))
+        # A1: after a leader appeal the decision's status is its replay's status
+        status = plan["replay_status"].get(last_index) or STATUS_OF_LABEL[completed[-1]["consensus_round"]]
         current_round = completed_consensus_round_index(partial)
         charge = admission_charge(acc["fees_distribution"], current_round, status, a["live_seats"], policy)
         amount = int(charge["bond"]) + int(charge["funding"])
