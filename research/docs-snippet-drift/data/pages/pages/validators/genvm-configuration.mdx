@@ -1,0 +1,471 @@
+---
+description: "GenVM Configuration explains how validators configure LLM providers, model routing, web access, hot reloads, and costs."
+---
+import { Callout } from "nextra-theme-docs";
+
+# GenVM Configuration
+
+GenVM Configuration defines the LLM providers and web module settings a validator's GenVM needs to process AI-powered contract logic and fetch live internet data. This page covers how to configure both.
+
+**Why this matters:** The LLM providers you choose directly affect your validator's operating costs and performance. Faster, cheaper models reduce your costs per transaction. Higher-quality models improve your consensus accuracy, which affects your rewards and avoids slashing. By tuning your provider setup — choosing the right models, configuring fallback chains, running local inference, or applying input filters — you can optimize the economics of running your validator.
+
+## LLM Provider Credits
+
+<Callout>
+  GenLayer has partnered with multiple LLM providers to offer free credits for validators:
+
+  **[Heurist](https://www.heurist.ai/)** — free [API credits](https://dev-api-form.heurist.ai) with referral code _"genlayer"_.
+
+  **[Comput3](https://genlayer.comput3.ai/)** — free [API credits](https://genlayer.comput3.ai/) for llama3, hermes3, and qwen3 models.
+
+  **[io.net](/partners/ionet)** — create an account at [id.io.net](https://id.io.net/login) and [request free credits](https://form.typeform.com/to/pDmCCViV).
+
+  **[Chutes](/partners/chutes)** — create an account at [chutes.ai](https://chutes.ai) and generate an API key from settings.
+
+  **[Morpheus](/partners/morpheus)** — obtain a [Morpheus API key](https://mor.org/) for DeepSeek, Llama, Qwen, and more via OpenAI-compatible API.
+</Callout>
+
+## Hot-Reload
+
+You can modify configuration files on the fly and reload without stopping your node. This is important when experimenting with providers or tuning your setup.
+
+```bash
+PORT=3999  # GenVM manager port
+
+# Restart LLM module (reloads Lua script + YAML config)
+curl -X POST "http://127.0.0.1:${PORT}/module/restart" \
+  -H 'Content-Type: application/json' \
+  -d '{"module_type": "Llm", "config": null}'
+```
+
+The manager stops the running module and starts the new one under a single lock. It reads the YAML file first, so a missing file or a YAML syntax error leaves the old module running; an invalid config or a Lua script that fails to load leaves the module stopped, so check the response and fix and restart again. Use `"module_type": "Web"` to reload the web module the same way. Repeat for each GenVM instance if running multiple. A module reload picks up YAML and Lua changes only. A new or changed API key in `.env` needs a full node restart, because a running process cannot see environment changes. For a full restart: `sudo systemctl restart genlayer-node`.
+
+## Configuration Files
+
+All configuration lives in the GenVM tree of the release, at `opt/genvm/current/config/` (in the Docker image: `/app/opt/genvm/current/config/`). `opt/genvm/current` links to the GenVM version the release ships. Three files:
+
+| File | What it controls | Should you modify? |
+|---|---|---|
+| `genvm-module-llm.yaml` | LLM providers, models, prompt templates, Lua script selection | **Yes** — this is your main configuration file |
+| `genvm-module-web.yaml` | Web access, webdriver, URL restrictions | Rarely — only for advanced URL policy changes |
+| `genvm-manager.yaml` | Permit pool (concurrency), executor schedule, log filter | Rarely — the node sets the permit budget from its own `genvm.permits` (see below) |
+
+## Configuring Your LLM Backends
+
+The `backends` section in `genvm-module-llm.yaml` defines which LLMs your validator can use. The Lua script (configured via `lua_script_path`) then selects from these backends at runtime.
+
+### Backend entry format
+
+```yaml
+backends:
+  my-provider:               # Your name for this backend
+    enabled: true             # Set false to disable without removing
+    host: https://api.example.com
+    provider: openai-compatible   # Provider type (see table below)
+    key: ${ENV[MY_API_KEY]}       # API key via environment variable
+    models:
+      model-name:
+        enabled: true
+        supports_json: true       # Can return structured JSON output
+        supports_image: false     # Can process image inputs
+        use_max_completion_tokens: false
+        meta: {}                  # Custom metadata (used by greyboxing strategies)
+```
+
+### Model capabilities
+
+Intelligent Contract LLM requests have two axes:
+
+- **Input:** text only, or text + up to 2 images
+- **Output:** free-form text, or structured JSON
+
+This gives four combinations: text→text, text→JSON, images+text→text, images+text→JSON. The capability flags control which models are eligible:
+
+- `supports_json: true` — model can produce structured JSON output
+- `supports_image: true` — model can accept image inputs
+
+**Your validator must support all combinations across your model set.** Not every model needs to support everything — that's where routing comes in. You can use a cheap text model for simple prompts and a vision-capable model for image requests. But if a contract sends an image prompt and none of your enabled models support images, the request will fail.
+
+The `supports_json` and `supports_image` flags tell the Lua script which models are eligible for each request type. Set them accurately for each model.
+
+### Supported provider types
+
+| Type | Description | Example services |
+|---|---|---|
+| `openai-compatible` | OpenAI-compatible chat/completions API | OpenAI, OpenRouter, Heurist, Comput3, Chutes, Morpheus, X.ai |
+| `ollama` | Ollama's native `/api/generate` endpoint | Local Ollama instance |
+| `anthropic` | Anthropic's Messages API | Claude models |
+| `google` | Google's Generative Language API | Gemini models |
+
+### Example: Adding a local Ollama instance
+
+Add this to the `backends` section. No API key needed — Ollama runs locally. Follow [Ollama's install guide](https://ollama.com) to set up the server and pull a model.
+
+```yaml
+backends:
+  my-ollama:
+    host: http://localhost:11434
+    provider: ollama
+    models:
+      llama3.3:
+        supports_json: true
+        supports_image: false
+```
+
+### Example: Adding OpenRouter
+
+[OpenRouter](https://openrouter.ai) provides access to many models through a single API key:
+
+```yaml
+backends:
+  openrouter:
+    host: https://openrouter.ai/api
+    provider: openai-compatible
+    key: ${ENV[OPENROUTERKEY]}
+    models:
+      deepseek/deepseek-v3.2:
+        supports_json: true
+      anthropic/claude-haiku-4.5:
+        supports_json: true
+        supports_image: true
+      openai/gpt-5.1-mini:
+        supports_json: true
+        supports_image: true
+```
+
+### API key environment variables
+
+The YAML reads each key with `${ENV[VARIABLE_NAME]}`. Set only the keys for the providers you use.
+
+Where to set them:
+
+- **Docker:** in the `.env` file next to `docker-compose.yaml`. The node service loads it.
+- **Binary or systemd:** in the node's process environment. Export them in the shell that starts the node, or load the file from the systemd unit (for example with `EnvironmentFile=`).
+
+Which keys are read depends on the LLM config you run. Two files ship in the GenVM config directory:
+
+- **Default config:** `genvm-module-llm.yaml` as shipped with GenVM. This is what the node loads unless you change it.
+- **Release config:** `genvm-modules-llm-release.yaml`, shipped by the node release next to it. It adds OpenRouter and the partner providers. It takes effect only after you copy it over `genvm-module-llm.yaml` (see step 3 of [Greybox Setup](/validators/greybox-setup)).
+
+| Variable | Provider | Default config | Release config |
+|---|---|---|---|
+| `OPENROUTERKEY` | OpenRouter | Not read | Yes |
+| `HEURISTKEY` | Heurist | Yes | Yes |
+| `COMPUT3KEY` | Comput3 | Not read | Yes |
+| `IOINTELLIGENCEKEY` | io.net | Not read | Yes |
+| `LIBERTAI_API_KEY` | LibertAI | Not read | Yes |
+| `MORPHEUS_API_KEY` | Morpheus | Not read | Yes |
+| `OPENAIKEY` | OpenAI | Yes (also the `dev` backend, which points at OpenRouter) | Backend disabled |
+| `ANTHROPICKEY` | Anthropic | Yes | Backend disabled |
+| `GEMINIKEY` | Google Gemini | Yes | Backend disabled |
+| `XAIKEY` | X.ai (Grok) | Yes | Backend disabled |
+| `ATOMAKEY` | Atoma | Backend disabled | Backend disabled |
+
+"Backend disabled" means the backend is in the file with `enabled: false`. Set it to `true` to use the key.
+
+Chutes has no built-in backend. To use it, add an `openai-compatible` backend with your own key variable (see [Chutes](/partners/chutes)).
+
+<Callout type="info">
+  Enabled backends without a configured API key will log warnings. Either set the key or disable the backend with `enabled: false`.
+</Callout>
+
+
+## Greyboxing: Optimizing Your Validator
+
+Greyboxing is how you configure and optimize your validator's LLM execution. From the network's point of view, each validator is a **grey box** — an attacker can see that LLMs are being used, but cannot know which model will process a given request, how it's configured, or what filters are applied. This per-validator opacity is a security property: it makes prompt injection and manipulation attacks much harder because there's no single configuration to target.
+
+As a validator operator, greyboxing is also your primary lever for **economics** — by choosing the right models, configuring fallback chains, and applying filters, you control your operating costs and consensus quality.
+
+### Choosing models
+
+Start with a capable model and optimize down over time. Your validator needs to produce correct consensus results — using a model that's too weak will hurt your accuracy, leading to missed rewards or slashing. Once you're confident in your setup, you can experiment with cheaper alternatives.
+
+**Recommended starting points:**
+- **Frontier tier:** Claude Sonnet 4.6, GPT-5, Gemini 3 Flash — high accuracy, higher cost
+- **Strong open-source:** DeepSeek V3.2, Qwen3-235B, Llama 4 Maverick — good accuracy, lower cost
+- **Budget tier:** Nemotron, smaller Llama variants — lowest cost, test carefully before relying on these
+
+For image-capable requests, you need at least one vision model (e.g., GPT-5, Gemini Flash, Claude Sonnet).
+
+A practical approach: use a frontier model as your primary, with cheaper models as fallback. The greyboxing ordered fallback strategy (below) makes this easy.
+
+### What you can control
+
+Greyboxing encompasses several layers of configuration, all implemented in the Lua script that `lua_script_path` points to:
+
+**Model selection** — Choose which LLM handles each request. You can route text prompts to a cheap fast model and image prompts to a vision-capable one. This can be random, an ordered fallback chain, or a custom router.
+
+**Input filtering** — Apply filters to prompts before they reach the LLM. Available text filters: `NFKC` (Unicode normalization), `NormalizeWS` (whitespace), `RmZeroWidth` (remove zero-width characters). Available image filters: `Denoise`, `JPEG` (compression), `GuassianNoise`, `Unsharpen`. Filtering normalizes inputs across validators and can improve consensus.
+
+**LLM parameters** — Temperature, max tokens, system prompts. Configured per-model in YAML or overridden in your Lua script.
+
+**Cost management** — The default script charges every successful LLM call by the tokens the provider reports: `total tokens × GEN-wei per time unit × rate / 1000`, rounded up. The GEN-wei per time unit comes from the transaction's gas data; the rate is `1/4` unless the model sets `meta.time_units_per_1k_tokens` (a non-negative rational string such as `"1/2"`). The charge is reported back to GenVM as consumed fuel. The budget is the transaction's initial time-unit allocation converted to GEN-wei (`initial time units × GEN-wei per time unit`). When the total charged in a session reaches it, the budget is exhausted and further prompts in that session fail as out of budget instead of running at a loss. Without gas data there is no budget. Your own script can apply a different rule.
+
+### Built-in strategies
+
+GenVM ships with two Lua scripts. Switch between them by changing `lua_script_path` in `genvm-module-llm.yaml`.
+
+#### Default: Priority chain
+
+**Script:** `genvm-llm-default.lua`
+
+Builds one chain over every enabled model, in a fixed order:
+
+1. Providers by `meta.priority`, highest first. A provider without it counts as `0`. Ties go by provider name, in reverse alphabetical order.
+2. Within a provider, models by name, in alphabetical order.
+
+For each prompt, models without a needed capability (`supports_json`, `supports_image`) are skipped and the rest are tried in order. Any failure moves on to the next model, not only overload errors. If every candidate fails, the prompt fails with `NO_PROVIDER_FOR_PROMPT`.
+
+Set the order with `meta.priority` on the backend:
+
+```yaml
+backends:
+  my-provider:
+    meta:
+      priority: 10   # higher is tried first
+```
+
+`meta.priority` runs in the opposite direction to the `meta.greybox` numbers of the ordered fallback chain below: for priority, higher goes first; for greybox, lower goes first.
+
+This strategy works out of the box with no tuning. It is not curated: it uses every enabled model in one chain.
+
+#### Ordered fallback chain
+
+**Script:** `genvm-llm-greybox.lua`
+
+Uses a fixed priority chain configured via `meta.greybox` fields in the YAML. Each model declares which chain it belongs to (text, image, or both) and its priority. Lower number = tried first.
+
+```yaml
+models:
+  deepseek/deepseek-v3.2:
+    supports_json: true
+    meta:
+      greybox: { text: 1 }           # text chain, priority 1 (tried first)
+  openai/gpt-5.1-mini:
+    supports_json: true
+    supports_image: true
+    meta:
+      greybox: { image: 1 }          # image chain, priority 1
+  anthropic/claude-haiku-4.5:
+    supports_json: true
+    supports_image: true
+    meta:
+      greybox: { text: 3, image: 3 } # both chains, lower priority
+```
+
+**To enable, verify, switch back, or reload it on a running node:** follow the [Greybox Setup](/validators/greybox-setup) guide. It is the node release's own guide, synced from the node repository.
+
+#### Writing a custom strategy
+
+For full control, write your own Lua script. Create a `.lua` file in the config directory and point `lua_script_path` to it.
+
+Your script must export two global functions, `ExecPrompt` and `ExecPromptTemplate`. It may also export `Setup(ctx)` and `Teardown(ctx)`, which run at the start and the end of each execution session. `ctx` is one table that persists across all calls of the session; keep per-session state in it rather than in globals, because sessions are not tied to one Lua VM and several run in parallel. The default script uses `Setup` to initialise its budget and statistics and `Teardown` to persist the statistics to `stats.sqlite` in the GenVM data directory.
+
+```lua
+local lib = require("lib-genvm")
+local llm = require("lib-llm")
+
+function ExecPrompt(ctx, args, remaining_gen)
+    -- args.prompt: the text prompt
+    -- args.response_format: "text" or "json"
+    -- args.images: table of image bytes (may be nil)
+    -- remaining_gen: fuel left for this execution, in GEN-wei
+
+    -- Apply input filters
+    args.prompt = lib.rs.filter_text(args.prompt, {'NFKC', 'NormalizeWS'})
+
+    -- Transform the raw args into internal format
+    local mapped = llm.exec_prompt_transform(args)
+
+    -- Select providers that match requirements
+    local providers = llm.select_providers_for(mapped.prompt, mapped.format)
+
+    -- Execute on a specific provider
+    local result = llm.rs.exec_prompt_in_provider(ctx, {
+        provider = "my-provider",
+        model = "model-name",
+        prompt = mapped.prompt,
+        format = mapped.format,
+    })
+
+    result.consumed_gen = 0  -- GEN-wei to charge for this call
+    return result
+end
+
+function ExecPromptTemplate(ctx, args, remaining_gen)
+    -- Called for Equivalence Principle template prompts
+    -- args.template: "EqComparative", "EqNonComparativeValidator", "EqNonComparativeLeader"
+    -- args.vars: template variable substitutions
+
+    local mapped = llm.exec_prompt_template_transform(args)
+
+    -- ... your provider selection logic ...
+end
+```
+
+## Prompt Templates
+
+The `prompt_templates` section in `genvm-module-llm.yaml` configures how your validator acts as a **judge** in [Equivalence Principle](/developers/intelligent-contracts/features/non-determinism) scenarios. Your validator isn't just running raw LLM calls — in certain consensus situations, it needs to evaluate whether two outputs are equivalent or whether a result meets specified criteria.
+
+Three templates, using `#{variable}` syntax for substitution:
+
+| Template | When it's used | What it returns |
+|---|---|---|
+| `eq_comparative` | Comparing leader vs validator outputs | Boolean: are they equivalent? |
+| `eq_non_comparative_leader` | Leader producing a result | Text output |
+| `eq_non_comparative_validator` | Validator checking leader's result | Boolean + reasoning |
+
+You can tune these prompts to improve your validator's judgment quality. Better prompts → more accurate consensus → higher rewards.
+
+In the two judge templates (`eq_comparative` and `eq_non_comparative_validator`), substituted values are HTML-escaped (`&`, `<`, `>`), so a value cannot close the tags that wrap it. Keep that guard when you edit them: leave each placeholder inside its wrapping section, and keep the template's instruction to treat the escaped input as data. A custom script that builds judge prompts itself should escape values with `lib.rs.escape_html`. `eq_non_comparative_leader` is not escaped. Each value is inserted once and is never re-scanned for `#{variable}`.
+
+## Lua Scripting API
+
+### Core functions (`lib.rs`)
+
+Available in all Lua scripts:
+
+| Function | Description |
+|---|---|
+| `lib.rs.request(ctx, {method, url, headers, body, json, sign, error_on_status, response_body_max_size, timeout, unfiltered})` | HTTP request, returns `{body, status, headers}`. `json: true` returns the parsed body. `error_on_status` raises on any status other than 200. `response_body_max_size` caps the body and `timeout` the call, in seconds. `unfiltered: true` skips the SSRF guard that otherwise drops non-global addresses; use it only for hosts you trust. |
+| `lib.rs.json_parse(str)` | Parse JSON string to Lua table |
+| `lib.rs.json_stringify(value)` | Serialize Lua table to JSON |
+| `lib.rs.base64_encode(data)` / `base64_decode(data)` | Base64 encode/decode |
+| `lib.rs.filter_text(text, filters)` | Text filters: `"NFC"`, `"NFKC"`, `"NormalizeWS"`, `"RmZeroWidth"` |
+| `lib.rs.filter_image(bytes, filters)` | Image filters: `{Denoise=0.5}`, `{JPEG=0.9}`, `{GuassianNoise=0.1}`, `{Unsharpen={0.5, 0.5}}` |
+| `lib.rs.split_url(url)` | Parse URL → `{schema, host, port}` |
+| `lib.rs.url_encode(text)` | URL-encode text |
+| `lib.rs.sleep_seconds(n)` | Async sleep |
+| `lib.rs.random_bytes(n)` / `random_float()` | Random data generation |
+| `lib.rs.escape_html(text)` | Escape `&`, `<`, `>` (used for judge templates) |
+| `lib.rs.sha2_256(data)` / `sha3_256(data)` / `keccak256(data)` | Hash functions |
+| `lib.rs.monotonic_ms()` | Monotonic clock in milliseconds |
+| `lib.rs.data_dir` | Path of the GenVM data directory |
+| `lib.rs.user_error({causes, fatal, ctx})` | Raise a user error |
+| `lib.rs.as_user_error(err)` | Try to convert error to user error (nil if not) |
+| `lib.log({level, message, audience, ...})` | Structured logging (trace, debug, info, warn, error). `audience` is `"user"`, `"operator"` or `"introspector"` (default); see [Manager logs](#manager-logs) |
+| `lib.get_first_from_table(t)` / `get_first_from_table_assert(t)` | First `{key, value}` of a table; `nil` for an empty one, or an error for the `_assert` form |
+| `lib.reraise_with_fatality(err, fatal)` | Re-raise a user error with a different `fatal` flag; other errors are re-raised as is |
+| `lib.finally(body, cleanup)` | Run `body`, always run `cleanup`, then return the result or re-raise the error of `body` |
+| `lib.map_01_to_range(v, min, max)` | Linearly map `v` from `[0, 1]` onto `[min, max]` |
+
+### LLM functions (`llm.rs`)
+
+| Function | Description |
+|---|---|
+| `llm.rs.exec_prompt_in_provider(ctx, request)` | Execute prompt on a specific provider/model. The result carries `data`, `tokens` (`input`, `output`, `total`, `cache_read`, `cache_write`, `image_units`) and `consumed_gen` |
+| `llm.exhaust()` | Signal that the budget is exhausted; raises and never returns |
+| `llm.providers` | Table of all configured backends and models |
+| `llm.providers_with_json_support` / `providers_with_image_support` / `providers_with_image_and_json_support` | `llm.providers` narrowed by capability |
+| `llm.provider_http_error_description(status)` | Map an HTTP status to a failure kind (`rate_limit`, `auth_error`, `server_error`, …; `network_error` for `nil`) |
+| `llm.templates` | Equivalence Principle prompt templates |
+| `llm.select_providers_for(prompt, format)` | Filter backends by capability (JSON, images) |
+| `llm.exec_prompt_transform(args)` | Transform raw prompt args to internal format |
+| `llm.exec_prompt_template_transform(args)` | Transform template args with variable substitution |
+| `llm.overloaded_statuses` | HTTP codes indicating overload: `{408, 429, 503, 504, 529}` |
+
+### Web functions (`web.rs`)
+
+| Function | Description |
+|---|---|
+| `web.rs.config` | Web module configuration (`always_allow_hosts`, `webdriver_host`, …) |
+| `web.rs.allowed_tld` | Set of allowed top-level domains |
+| `web.allowed_schemas` | Set of permitted URL schemas (`http`, `https`) |
+| `web.check_url(url)` | Validate URL against schema, port, and TLD restrictions; returns `true` when the host is in `always_allow_hosts` |
+| `web.reraise_as_webdriver_unavailable(err)` | Re-raise a failure of your own webdriver as a fatal `WEBDRIVER_UNAVAILABLE` error, so the node abstains instead of voting on a page it never saw |
+
+## Advanced: Web Module
+
+The web module (`genvm-module-web.yaml`) enables contracts to fetch web pages, make HTTP requests, and capture screenshots. You generally don't need to modify this.
+
+The Lua script (`genvm-web-default.lua`) implements two functions:
+- `Render(ctx, payload)` — render a page as text, HTML, or screenshot
+- `Request(ctx, payload)` — make HTTP requests (GET, POST, etc.)
+
+**What you might customize:**
+- `extra_tld: ["local"]` — allow additional TLDs beyond the standard set
+- `always_allow_hosts: ["my-api.internal"]` — skip the port and TLD checks for specific hosts
+
+The schema check still applies to every URL, and `extra_tld` only widens the TLD check: it does not open private networks. `Request` calls to hosts that are not in `always_allow_hosts` go through an SSRF guard that drops non-global addresses (loopback, private ranges, link-local), so a contract cannot reach services on your host or LAN. If a contract legitimately needs a private host, list it in `always_allow_hosts`: `Request` calls to those hosts bypass the guard. `Render` always goes through the WebDriver container, which has its own guard and ignores `always_allow_hosts`.
+
+## Advanced: GenVM Manager
+
+The manager (`genvm-manager.yaml`) schedules executions and modules. Its keys:
+
+| Key | Meaning |
+|---|---|
+| `permits.total` | Size of the permit pool. When `null`, it is the free memory (RAM plus swap) in GiB times `permits.per_gib`, measured at startup |
+| `permits.per_gib` | Permits per GiB of free memory, an integer or a ratio (`1/4` is one permit per 4 GiB). Default `1` |
+| `permits.sync` / `permits.nondet` | Permits one sync (replay) or non-deterministic execution costs: `4` and `8` by default. The pool is raised to at least the larger of the two |
+| `allow_two_workers` | Overlap deterministic execution with non-deterministic validation |
+| `chainforks_path` | Schedule of executor lines and runners per network (see [Networks and executor lines](#networks-and-executor-lines)) |
+| `default_network` | Network used for a request that names none; `null` rejects such a request |
+| `manifest_path` | Executor and runner manifest of the GenVM tree |
+| `execution_retention` | How long a finished execution is kept before it is dropped if never acknowledged. Default `5m` |
+| `threads`, `blocking_threads`, `max_message_bytes` | Runtime threads and the websocket message cap |
+| `log_level`, `log_disable` | Log filter (see [Manager logs](#manager-logs)) |
+
+The node sets the permit pool on startup from `genvm.permits` in its `config.yaml`:
+
+```yaml
+genvm:
+  permits: 32 # Leave empty for autodiscovery
+```
+
+`permits` is a permit budget, not an execution count. Each execution costs permits, and one nondeterministic execution costs 8, so `32` admits 4 nondeterministic executions at a time. When it is empty, autodiscovery sizes the budget from the host at startup, counting free (not available) RAM plus free swap at 1 permit per GiB. On a host with large swap most of that budget comes from swap, and a full page cache at startup lowers it; set `permits` explicitly if you want concurrency sized from RAM alone. `sync_permits` uses the same unit; a sync execution costs 4.
+
+<Callout type="info">
+  On macOS (native), auto-detection is not supported: GenVM falls back to a fixed default. Set `genvm.permits` manually (e.g., `32`).
+</Callout>
+
+## Networks and executor lines
+
+A GenVM release ships several executor lines side by side, one directory per version under `opt/genvm/current/executor/` (for example `v0.2.17`, `v0.3.0`). A schedule of forks decides when each line (`genvm/executor/v0.2`, `v0.3`, `v0.4`) is active. The schedule shipped in the GenVM tree (`opt/genvm/current/data/genvm-chainforks.json`) defines only a `dev` network and is not used by the node.
+
+The node computes the schedule itself from its fork rules and the deployment's genesis (`consensus.genesis`), writes it to `<datadir>/chainforks.json` at every start, and starts the manager with `--chainforks-path <that file> --default-network node`. Before running contracts it checks that the manager runs the same schedule; a manager with a different one is refused. `./bin/genlayernode doctor` shows the schedule as `GenVM Network: node and GenVM agree`.
+
+With `genvm.start_manager: false`, run the external manager with the same two flags, pointing at the node's `<datadir>/chainforks.json`, and restart it whenever the node rewrites that file.
+
+Each executor needs its precompile cache; without it replay runs about 5 times slower. `doctor` checks this too.
+
+## Manager logs
+
+The manager and the executors write one JSON object per line. Every record has `level` and `audience` first, then `target`, `message` and `ts`, plus any structured fields of the call site. `audience` says who should act on the line:
+
+| `audience` | Reader |
+|---|---|
+| `user` | The contract developer: the line is a consequence of the contract's own input, code or budget |
+| `operator` | You: configuration, environment, providers, broken internal invariants, panics |
+| `introspector` | Someone debugging GenVM itself (the default for a line that names none) |
+
+When the node starts the manager, it re-logs each of these lines as a node log line with the message `manager log` and the record under `data`, at the record's `level`. To see only what needs your attention, filter on the audience:
+
+```bash
+<node log source> | jq -c 'select(.data.audience? == "operator")'
+```
+
+The starting level is `log_level` in `genvm-manager.yaml`. Change it on a running manager without a restart:
+
+```bash
+curl -X POST "http://127.0.0.1:${PORT}/log/level" \
+  -H 'Content-Type: application/json' \
+  -d '{"level": "debug"}'
+```
+
+The level is one of `trace`, `debug`, `info`, `warn`, `error`.
+
+## Troubleshooting
+
+**Warnings for unconfigured providers:** Enabled backends without API keys log warnings. Set the key in `.env` or disable with `enabled: false`.
+
+**"module_failed_to_start":** Check that the Lua script exists at the path in `lua_script_path`, API keys are set, and YAML syntax is valid.
+
+**"NO_PROVIDER_FOR_PROMPT":** No model could answer the prompt. Either no enabled model has the capability it needs (ensure at least one has `supports_json: true`, and `supports_image: true` for image prompts), or every candidate failed.
+
+**All models exhausted:** Every candidate failed. Check API key validity and provider status pages.
+
+**Check which backends actually answer:** Run `./bin/genlayernode doctor`. Its LLM check probes each enabled backend live, rather than only checking that a key variable is set.
+
+**Configure more than one provider.** A backend only enters the chain if its key is set. With a single provider there is no fallback: when it is down or out of credit, the chain is exhausted at once. The node keeps running, but it votes Timeout on every transaction that needs an LLM, and Timeout votes are penalized. `doctor` warns when only one backend is usable.
+
+**Restart vs. reload:** A key added or changed in `.env` needs a node restart. Edits to `genvm-module-llm.yaml` or the Lua script need only an LLM module reload (see [Hot-Reload](#hot-reload)).
