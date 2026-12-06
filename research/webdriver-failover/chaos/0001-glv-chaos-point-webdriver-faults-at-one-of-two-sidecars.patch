@@ -1,0 +1,248 @@
+diff --git a/tools/chaos/experiments/webdriver-hang-one-of-two.yaml b/tools/chaos/experiments/webdriver-hang-one-of-two.yaml
+new file mode 100644
+index 0000000..b704aec
+--- /dev/null
++++ b/tools/chaos/experiments/webdriver-hang-one-of-two.yaml
+@@ -0,0 +1,30 @@
++name: webdriver-hang-one-of-two
++title: One of two webdrivers hangs but its container keeps running
++description: >
++  For a node that lists two webdriver sidecars in webdriver_host (GenVM v0.6.0-rc19 and later).
++  Freezes every process in the second sidecar, genlayer-node-webdriver-2, with docker pause. GenVM
++  retries a render on the other sidecar only when the first one refuses the connection or answers
++  5xx, not when it times out, so while this one is frozen about half of all renders still abstain.
++  The kit's own watchdog only watches genlayer-node-webdriver; this experiment shows whether
++  something restarts the second one.
++risk: low
++fault:
++  type: webdriver-pause
++  duration_s: 0
++  params: {container: genlayer-node-webdriver-2}
++steady_state:
++  - {probe: node_active}
++  - {probe: webdriver}
++detectors:
++  - watchdog
++expect:
++  recover_within_s: 480
++  detect_within_s: 420
++observe: {interval_s: 10, stable_for_s: 30}
++limits: {hard_limit_s: 780}
++abort_if: {node_down_s: 60, blocks_behind: 100}
++learn: >
++  Whether a watchdog covers the second sidecar. With the kit's single-container watchdog it does
++  not, the rollback unpauses the container at the deadline, and the verdict is FAIL. With a
++  watchdog that checks every listed sidecar (research/webdriver-failover/operator), it is
++  restarted like the first one.
+diff --git a/tools/chaos/glv_chaos.py b/tools/chaos/glv_chaos.py
+index 2eb4c9a..81f96d0 100755
+--- a/tools/chaos/glv_chaos.py
++++ b/tools/chaos/glv_chaos.py
+@@ -2410,6 +2410,11 @@ def main(argv=None, host=None, out=None, watcher_fn=failover_watcher_present):
+     flags = {"allow_clock_skew": getattr(a, "allow_clock_skew", False)}
+     ctx = Ctx(host, st, exp, flags, run_id)
+     fault = FAULTS[exp["fault"]["type"]](exp["fault"]["params"], ctx)
++    # A webdriver fault aimed at another sidecar (fault.params.container, e.g. the second of two
++    # webdrivers listed in `webdriver_host`) is watched on that sidecar: the probes, the detectors and
++    # the clean check all read st.webdriver.
++    if "container" in fault.params and fault.p.get("container") and fault.p["container"] != st.webdriver:
++        st.webdriver = fault.p["container"]
+     if a.cmd == "show":
+         inj, rb = fault.plan(ctx, live=False)
+         print("%s: %s\n\nInject:" % (exp["name"], exp.get("title")), file=out)
+diff --git a/tools/chaos/tests/fakehost.py b/tools/chaos/tests/fakehost.py
+index 329f094..902db93 100644
+--- a/tools/chaos/tests/fakehost.py
++++ b/tools/chaos/tests/fakehost.py
+@@ -98,11 +98,16 @@ class FakeHost(gc.Host):
+                  pause_unhealthy_after=90, node_start_s=20, behind_after_restart=40, prometheus=True,
+                  round_active=False, permits_free=32, selectable=True, epoch=3, epoch_start_ago=5 * 3600,
+                  epoch_min=86400, epoch_end=0, chain_up=True, systemd_run_ok=True, fail_rollback_cmd=None,
+-                 raise_on_probe_at=None, gl_monitor=True, chain_403_agents=(), cli=False, cli_text=None)
++                 raise_on_probe_at=None, gl_monitor=True, chain_403_agents=(), cli=False, cli_text=None,
++                 second_webdriver=False, watchdog_containers=("genlayer-node-webdriver",))
+         b.update(beh)
+         self.b = b
+         self.wd = {"exists": True, "status": "running", "paused": False, "health": "healthy", "restarts": 0,
+                    "started": "2026-12-01T00:00:00Z", "pid": 4242, "paused_since": None, "crashed_at": None}
++        # containers by name; the second sidecar exists only when asked for (webdriver_host lists two)
++        self.wds = {"genlayer-node-webdriver": self.wd}
++        if self.b["second_webdriver"]:
++            self.wds["genlayer-node-webdriver-2"] = dict(self.wd, pid=5252)
+         self.node = {"state": "active", "enabled": "enabled", "nrestarts": 0, "up_at": 0.0, "last_log": 0.0,
+                      "behind": 0, "submits_ok": 100, "submits_bad": 0, "execs": 500}
+         self.transient = {}               # unit -> dict
+@@ -151,21 +156,27 @@ class FakeHost(gc.Host):
+     # ------------------------------------------------------------------ world
+     def tick(self):
+         t = self.t
+-        w = self.wd
+-        if w["exists"] and w["status"] == "exited" and w["crashed_at"] is not None and self.b["restart_policy"] \
+-                and t - w["crashed_at"] >= 1:
+-            self._wd_start(restart=True)
+-        if w["paused"] and w["paused_since"] is not None and t - w["paused_since"] >= self.b["pause_unhealthy_after"]:
+-            w["health"] = "unhealthy"
++        for w in self.wds.values():
++            if w["exists"] and w["status"] == "exited" and w["crashed_at"] is not None \
++                    and self.b["restart_policy"] and t - w["crashed_at"] >= 1:
++                self._wd_start(restart=True, w=w)
++            if w["paused"] and w["paused_since"] is not None \
++                    and t - w["paused_since"] >= self.b["pause_unhealthy_after"]:
++                w["health"] = "unhealthy"
+         if self.b["watchdog"] and t >= self.next_watchdog:
+             self.next_watchdog += 300
+-            s = self._health_status()
+-            if s in ("unhealthy", ""):
+-                self.journal.append((self.true_wall(), "gl-watchdog",
+-                                     "webdriver status=%s, restarting" % (s or "missing")))
+-                if w["exists"] and (not w["paused"] or self.b["watchdog_restarts_paused"]):
+-                    w["paused"] = False
+-                    self._wd_start(restart=True)
++            for name in self.b["watchdog_containers"]:
++                w = self.wds.get(name)
++                if w is None:
++                    continue
++                s = self._health_status(w)
++                if s in ("unhealthy", ""):
++                    prefix = "webdriver" if name == "genlayer-node-webdriver" else "webdriver %s" % name
++                    self.journal.append((self.true_wall(), "gl-watchdog",
++                                         "%s status=%s, restarting" % (prefix, s or "missing")))
++                    if w["exists"] and (not w["paused"] or self.b["watchdog_restarts_paused"]):
++                        w["paused"] = False
++                        self._wd_start(restart=True, w=w)
+         n = self.node
+         if n["state"] == "activating" and t >= n["up_at"]:
+             n["state"] = "active"
+@@ -228,16 +239,16 @@ class FakeHost(gc.Host):
+         return self.disk["size"] - self.disk["used"] - sum(
+             v for k, v in self.files.items() if isinstance(v, int))
+ 
+-    def _health_status(self):
+-        w = self.wd
++    def _health_status(self, w=None):
++        w = self.wd if w is None else w
+         if not w["exists"]:
+             return ""
+         if w["status"] != "running":
+             return self.b["stopped_health"]
+         return w["health"]
+ 
+-    def _wd_start(self, restart=False):
+-        w = self.wd
++    def _wd_start(self, restart=False, w=None):
++        w = self.wd if w is None else w
+         w.update(status="running", paused=False, health="healthy", crashed_at=None, paused_since=None,
+                  pid=w["pid"] + 1, started="2026-12-01T00:%02d:%02dZ" % ((int(self.t) // 60) % 60, int(self.t) % 60))
+         if restart:
+@@ -436,14 +447,15 @@ class FakeHost(gc.Host):
+         return 0, "Running as unit: %s\n" % unit, ""
+ 
+     def _c_docker(self, a):
+-        w = self.wd
++        w = self.wds.get(a[-1], {"exists": False}) if a[0] in ("inspect", "stop", "start", "pause", "unpause") \
++            else self.wd
+         if a[0] == "inspect":
+             if not w["exists"]:
+                 return 1, "", "Error: No such object"
+             fmt = a[2]
+             if fmt == "{{.Id}}":
+                 return 0, "abc123\n", ""
+-            health = self._health_status() or "none"
++            health = self._health_status(w) or "none"
+             return 0, "%s|%s|%s|%d|%s|%d\n" % (w["status"], "true" if w["paused"] else "false", health,
+                                                w["restarts"], w["started"], w["pid"] if w["status"] == "running" else 0), ""
+         if a[0] == "stop":
+@@ -457,7 +469,7 @@ class FakeHost(gc.Host):
+             if w["paused"]:
+                 return 1, "", "cannot start a paused container, try unpause instead"
+             if w["status"] != "running":
+-                self._wd_start()
++                self._wd_start(w=w)
+             return 0, "", ""
+         if a[0] == "pause":
+             if w["status"] != "running" or w["paused"]:
+diff --git a/tools/chaos/tests/test_chaos.py b/tools/chaos/tests/test_chaos.py
+index 73f6f99..afb45b2 100644
+--- a/tools/chaos/tests/test_chaos.py
++++ b/tools/chaos/tests/test_chaos.py
+@@ -15,7 +15,10 @@ from fakehost import (CHAIN, DNS, GB, INSTALL, LLM_LITERAL, LLM_ONE, LLM_PATH, S
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ EXP_DIR = os.path.join(os.path.dirname(HERE), "experiments")
+-ALL = sorted(f[:-5] for f in os.listdir(EXP_DIR) if f.endswith(".yaml"))
++# Experiments for a node with two webdriver sidecars need a host that has the second one;
++# tests/test_two_sidecars.py covers them.
++TWO_SIDECARS = {"webdriver-hang-one-of-two"}
++ALL = sorted(f[:-5] for f in os.listdir(EXP_DIR) if f.endswith(".yaml") and f[:-5] not in TWO_SIDECARS)
+ REPORT = "/tmp/glv-chaos-test-report.json"
+ 
+ # Commands that change something. A dry run must issue none of them.
+diff --git a/tools/chaos/tests/test_two_sidecars.py b/tools/chaos/tests/test_two_sidecars.py
+new file mode 100644
+index 0000000..02fa3c8
+--- /dev/null
++++ b/tools/chaos/tests/test_two_sidecars.py
+@@ -0,0 +1,63 @@
++"""glv-chaos on a node with two webdriver sidecars (webdriver_host lists both; GenVM v0.6.0-rc19+).
++Simulated host only: tests/fakehost.py with second_webdriver=True."""
++import json
++import os
++
++import glv_chaos as gc
++from fakehost import FakeHost
++from test_chaos import EXP_DIR, REPORT, TWO_SIDECARS, cli, live
++
++FIRST, SECOND = "genlayer-node-webdriver", "genlayer-node-webdriver-2"
++
++
++def test_the_two_sidecar_experiments_load_and_are_excluded_from_the_single_sidecar_suite():
++    for name in TWO_SIDECARS:
++        exp = gc.load_experiment(os.path.join(EXP_DIR, name + ".yaml"))
++        assert exp["fault"]["params"] == {"container": SECOND}
++
++
++def test_show_names_the_second_sidecar_in_inject_and_rollback():
++    h = FakeHost(second_webdriver=True)
++    code, out = cli(h, "show", "webdriver-hang-one-of-two")
++    assert code == 0
++    assert "docker pause %s" % SECOND in out and "docker unpause %s" % SECOND in out
++    assert "docker pause %s\n" % FIRST not in out
++
++
++def test_dry_run_changes_nothing():
++    h = FakeHost(second_webdriver=True)
++    cli(h, "run", "webdriver-hang-one-of-two")
++    assert not any(c.startswith(("docker pause", "docker unpause", "docker stop", "docker start"))
++                   for c in h.command_lines())
++
++
++def test_kit_watchdog_does_not_cover_the_second_sidecar_and_rollback_unpauses_it():
++    h = FakeHost(second_webdriver=True)           # the kit's watchdog: genlayer-node-webdriver only
++    code, out, rep = live(h, "webdriver-hang-one-of-two")
++    assert rep["result"]["verdict"] == "FAIL", out
++    assert "watchdog" not in rep["result"]["detected_by"]
++    w1, w2 = h.wds[FIRST], h.wds[SECOND]
++    assert w2["status"] == "running" and not w2["paused"]      # left as found
++    assert not w1["paused"] and w1["restarts"] == 0            # the first sidecar was never touched
++    lines = h.command_lines()
++    assert any(c.startswith("docker pause %s" % SECOND) for c in lines)
++    assert not any(c.startswith("docker pause %s" % FIRST) and not c.startswith("docker pause %s" % SECOND)
++                   for c in lines)
++    assert all(SECOND in c for c in lines if c.startswith("docker inspect"))
++
++
++def test_a_watchdog_that_checks_every_sidecar_restarts_the_second_one():
++    h = FakeHost(second_webdriver=True, watchdog_containers=(FIRST, SECOND))
++    code, out, rep = live(h, "webdriver-hang-one-of-two")
++    assert rep["result"]["verdict"] == "PASS", out
++    assert "watchdog" in rep["result"]["detected_by"]
++    assert rep["result"]["recovered_by"] == "self-heal"
++    assert h.wds[SECOND]["restarts"] == 1 and h.wds[FIRST]["restarts"] == 0
++
++
++def test_the_single_sidecar_experiment_still_targets_the_first_sidecar_only():
++    h = FakeHost(second_webdriver=True)
++    code, out, rep = live(h, "webdriver-hang")
++    assert rep["result"]["verdict"] == "PASS", out
++    assert h.wds[SECOND]["restarts"] == 0 and not h.wds[SECOND]["paused"]
++    assert not any(SECOND in c for c in h.command_lines())

@@ -1,0 +1,16 @@
+# For GenVM v0.6.0-rc19 and later ONLY. Nodes that ship rc17 (genlayer-docs changelog, a171ba9) read
+# one webdriver_host and would ignore the second sidecar.
+#
+# A second webdriver sidecar, identical to the node's own (same image digest, health check, restart
+# policy and shm), published on host port 4445. Put this file next to docker-compose.yaml and add
+#   COMPOSE_FILE=docker-compose.yaml:docker-compose.webdriver-2.yaml
+# to the .env file in the same directory, so every `docker compose` command (and the watchdog's
+# fallback `docker compose up -d`) sees both files. Then: docker compose up -d webdriver-container-2
+services:
+  webdriver-container-2:
+    extends:
+      file: docker-compose.yaml
+      service: webdriver-container
+    container_name: genlayer-node-webdriver-2
+    ports: !override
+      - "${WEBDRIVER_2_PORT:-4445}:4444"

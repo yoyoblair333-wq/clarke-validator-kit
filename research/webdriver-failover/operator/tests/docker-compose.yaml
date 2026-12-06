@@ -1,0 +1,44 @@
+# The webdriver service of the node compose file, copied from genlayer-docs a171ba9
+# pages/validators/setup-guide.mdx:1000-1041 (test fixture only).
+services:
+  webdriver-container:
+    container_name: genlayer-node-webdriver
+    image: yeagerai/genlayer-genvm-webdriver:0.0.12@sha256:2de2cb87c851b9e634535ab94bc3f19202d1b5700f733fb255acd759518f37e8
+    shm_size: 2gb
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: 4444
+      HEALTHCHECK_AUTO_RESTART: "${HEALTHCHECK_AUTO_RESTART:-true}"
+    ports:
+      - "${WEBDRIVER_PORT:-4444}:4444"
+    restart: unless-stopped
+    labels:
+      com.genlayer.health-recovery.logs: "true"
+      com.genlayer.network: "${NETWORK_NAME:-unknown}"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          set -eu
+          boot=$$(awk '{print $$22}' /proc/1/stat)
+          if curl -fsS --max-time 10 "http://localhost:$${PORT:-4444}/healthcheck?mode=text&url=https%3A%2F%2Ftest-server.genlayer.com%2Fstatic%2Fgenvm%2Fhello.html"; then
+            printf '%s 0\n' "$$boot" > /tmp/webdriver-health-failures
+            exit 0
+          fi
+          age=$$(awk -v ticks="$$boot" -v hz="$$(getconf CLK_TCK)" '{print int($$1-ticks/hz)}' /proc/uptime)
+          [ "$$age" -ge 10 ] || exit 1
+          read -r previous failures 2>/dev/null < /tmp/webdriver-health-failures || failures=0
+          [ "$${previous:-}" = "$$boot" ] || failures=0
+          failures=$$((failures + 1))
+          printf '%s %s\n' "$$boot" "$$failures" > /tmp/webdriver-health-failures
+          if [ "$$failures" -ge 4 ] && [ "$${HEALTHCHECK_AUTO_RESTART:-true}" != false ]; then
+            printf 'Container webdriver (%s) found to be unhealthy - Restarting container now\n' "$$(cat /etc/hostname)" > /proc/1/fd/1
+            children=$$(cat /proc/1/task/1/children)
+            for child in $$children; do kill -KILL "$$child"; done
+          fi
+          exit 1
+      interval: 30s
+      timeout: 12s
+      retries: 4
+      start_period: 10s

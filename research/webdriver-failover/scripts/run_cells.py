@@ -301,9 +301,18 @@ def run_cell(cell, plan, a, cpu, outdir, gid0):
         threads = []
         if fault == "F2":
             per = plan["faults"]["F2"]["renders_per_round"]
+            restarts_retried = 0
             for r in range(renders // per):
                 if sidecars[0].proc.poll() is not None:
-                    sidecars[0].start()
+                    for attempt in range(3):   # A3: a restart that does not come up is retried
+                        try:
+                            sidecars[0].start()
+                            break
+                        except RuntimeError:
+                            sidecars[0].stop(graceful=False)
+                            if attempt == 2:
+                                raise
+                    restarts_retried = restarts_retried + attempt
                 round_threads = []
                 t_round = time.monotonic()
                 for k in range(per):
@@ -339,6 +348,8 @@ def run_cell(cell, plan, a, cpu, outdir, gid0):
                 "cpu_busy_pct_max": max(busy) if busy else None,
                 "load1_max": max(load) if load else None,
                 "retry_warnings_in_log": len(retried)}
+        if fault == "F2":
+            meta["sidecar_restarts_retried"] = restarts_retried
         with open(os.path.join(outdir, cell["id"] + ".jsonl"), "w") as fh:
             fh.write(json.dumps({"meta": meta}, sort_keys=True) + "\n")
             for rec in records:

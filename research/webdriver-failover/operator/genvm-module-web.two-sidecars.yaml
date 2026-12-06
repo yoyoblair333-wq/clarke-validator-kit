@@ -1,0 +1,10 @@
+# For GenVM v0.6.0-rc19 and later ONLY. Change this one line in the web module config and leave the
+# rest of the file as shipped.
+#
+# Node in Docker (genvm-module-web-docker.yaml, mounted by the compose file); the sidecars are
+# reached by service name on their container port:
+webdriver_host: ["http://webdriver-container:4444", "http://webdriver-container-2:4444"]
+#
+# Binary/systemd node (opt/genvm/current/config/genvm-module-web.yaml); the sidecars are reached on
+# their published host ports:
+# webdriver_host: ["http://127.0.0.1:4444", "http://127.0.0.1:4445"]
