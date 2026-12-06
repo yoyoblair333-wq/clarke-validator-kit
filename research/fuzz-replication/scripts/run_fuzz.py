@@ -114,6 +114,9 @@ def build_example(name, root, features, afl, td):
     run([afl, "afl", "build", "--target", HOST, "--target-dir", td, "--example",
          f"fuzz-{name}", "--features", features, "--color=never"], root, env_(),
         MGR.parent / f"{td.name}-ex-{name}.log", timeout=3000)
+    if binpath(td, name).exists():
+        # DWARF only; code, instrumentation and coverage map are unchanged (disk)
+        subprocess.run(["strip", "--strip-debug", str(binpath(td, name))], check=False)
     return binpath(td, name).exists()
 
 
@@ -211,6 +214,7 @@ def one(spec):
     if mut == "FAIL": res["status"] = "BUILD_FAIL_MUTATOR"; return res, None
     if not build_example(name, root, feat, afl, td): res["status"] = "BUILD_FAIL_EXAMPLE"; return res, None
     seeds, n, sha = stage_seeds(name, root)
+    res["binary_debuginfo_stripped"] = True
     res["seeds"] = n; res["seed_sha256"] = sha
     log(f"  {name}: {n} seeds; 30s baseline")
     out, logp = fuzz(name, root, td, afl, seeds, BASE_S, "30s")
@@ -239,6 +243,8 @@ def finish(res, ctx, out, logp):
         f"g30={res['baseline_30s']['corpus_growth']} g1h={res['run_1h']['corpus_growth']} "
         f"priv={priv}")
     binpath(td, name).unlink(missing_ok=True)
+    for f in (td / HOST / "debug" / "examples").glob("fuzz_" + name.replace("-", "_") + "-*"):
+        f.unlink(missing_ok=True)
     for tag in ("30s", "1h"):
         q = RUNDIR / name / f"out-{tag}" / "main" / "queue"
         if q.is_dir(): shutil.rmtree(q)
@@ -280,8 +286,8 @@ def main():
     todo = [t for t in TARGETS if t[0] in which and not (DATA / f"{t[0]}.json").exists()]
     i = 0
     while i < len(todo):
-        if shutil.disk_usage("/").free / 1e9 < 3.0:
-            log("PAUSE: free disk < 3G; stopping"); break
+        if shutil.disk_usage("/").free / 1e9 < 1.5:
+            log("PAUSE: free disk < 1.5G; stopping"); break
         if i + 1 < len(todo) and todo[i + 1][4] == todo[i][4]:
             run_pair([todo[i], todo[i + 1]]); i += 2
         else:

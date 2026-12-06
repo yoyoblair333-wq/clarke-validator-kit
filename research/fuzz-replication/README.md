@@ -39,8 +39,8 @@ pushed before the first hour-long run.
 |---|---|---|---|---|---|---|---|---|---|---|
 | `leader-result-raw` | executor | 249 | 717 | 829 | 12.00% | 12.14% | 52,409,373 | 14,558 | 0 | MORE_PATHS |
 | `leader-result-structured` | executor | 379 | 1186 | 1605 | 19.05% | 19.19% | 30,330,527 | 8,425 | 0 | MORE_PATHS |
-| `entry-data-raw` | - | - | - | - | - | - | - | - | - | pending |
-| `entry-data-structured` | - | - | - | - | - | - | - | - | - | pending |
+| `entry-data-raw` | executor | 281 | 826 | 991 | 26.28% | 26.34% | 29,974,632 | 8,326 | 0 | MORE_PATHS |
+| `entry-data-structured` | executor | 335 | 951 | 1345 | 16.77% | 17.24% | 18,587,230 | 5,163 | 0 | MORE_PATHS |
 | `runners-parse-raw` | - | - | - | - | - | - | - | - | - | pending |
 | `runners-parse-structured` | - | - | - | - | - | - | - | - | - | pending |
 | `genvm-storage` | - | - | - | - | - | - | - | - | - | pending |
@@ -49,7 +49,7 @@ pushed before the first hour-long run.
 | `genvm-modules-complete-json` | - | - | - | - | - | - | - | - | - | pending |
 | `genvm-modules-normalize-whitespace` | - | - | - | - | - | - | - | - | - | pending |
 
-- Targets completed: 2/11
+- Targets completed: 4/11
 - H1 (a target more than doubles its new paths in 1h vs 30s): **not supported**
 - H2 (`leader-result-raw` holds for the full hour): **held (0 crashes)**
 - Crashes / hangs / property failures found: **0**, reported privately (none in this folder)
