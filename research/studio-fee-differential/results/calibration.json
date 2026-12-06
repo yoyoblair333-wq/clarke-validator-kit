@@ -1,0 +1,60 @@
+{
+ "studio_tests": [
+  {
+   "test": "test_leader_timeout_settlement_matches_fee_simulator_50_paid_1050_refunded",
+   "line": 5935,
+   "result": "pass"
+  },
+  {
+   "test": "test_leader_timeout_bond_matches_fee_simulator_configured_round_vector",
+   "line": 9538,
+   "result": "pass"
+  },
+  {
+   "test": "test_all_shared_simulator_consensus_appeal_quote_signatures",
+   "line": 9555,
+   "result": "pass"
+  },
+  {
+   "test": "test_successful_appeal_return_matches_fee_simulator_exact_integer_math",
+   "line": 9665,
+   "result": "pass"
+  }
+ ],
+ "adapter_vectors": [
+  {
+   "check": "B1 adapter: leader timeout settles 50 paid / 1050 refunded (test :5935)",
+   "ok": true,
+   "got": {
+    "deposit": 1100,
+    "spent": 50,
+    "refund": 1050
+   }
+  },
+  {
+   "check": "B2 adapter: leader-timeout admission bond 1100, and 3300 with 2 funded rotations (test :9538)",
+   "ok": true,
+   "got": [
+    1100,
+    3300
+   ]
+  },
+  {
+   "check": "B3 adapter: 27 fixture quotes through the adapter's status mapping (test :9555)",
+   "ok": true,
+   "got": {
+    "n": 27,
+    "mismatches": []
+   }
+  },
+  {
+   "check": "B4 adapter: successful appeal with bond 10**30+1 pays bond*5//2 (test :9665)",
+   "ok": true,
+   "got": {
+    "amount": "1000000000000000000000000000001",
+    "payout": "2500000000000000000000000000002"
+   }
+  }
+ ],
+ "gate": "PASS"
+}
