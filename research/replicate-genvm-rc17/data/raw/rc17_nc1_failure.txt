@@ -1,0 +1,28 @@
+[INFO] Service started
+  service_name: 'manager'
+::error file=executors/v0.4.x/tests/integration/nasty-determinism/hash_random/hash_random.jsonnet::Test failed semantics mismatch
+✗ executors/v0.4.x/tests/integration/nasty-determinism/hash_random/hash_random.jsonnet/0l in 0.493s
+  raw_steps:
+    - '<step 0l: hash_random.jsonnet>'
+  steps:
+    - '<step 0l: hash_random.jsonnet>'
+  === raw_result === 
+    passed: False
+    context:
+      reason: 'semantics mismatch'
+      expected_path: 'executors/v0.4.x/tests/integration/nasty-determinism/hash_random/hash_random.0.stdout'
+      got_path: 'build/test-artifacts/cases/executors/v0.4.x/tests/integration/nasty-determinism/hash_random/hash_random.jsonnet/0l/semantics.txt'
+      semantics:
+        executed with `UserError(["PYTHONHASHSEED=NOT_SET","hash_hello=1884976591","hash_world=-1327271975","hash_test=130457613","hash_=0","hash_a=-454176857","hash_determinism=1157601095","hash_bytes_b'hello'=1884976591","hash_bytes_b'test'=130457613","hash_bytes_b''=0","hash_tuple=-490326610","hash_frozenset=-2021384008","hash_int_0=0","hash_int_1=1","hash_int_-1=-2","hash_int_42=42","hash_int_9223372036854775808=2","hash_algorithm=fnv","hash_bits=32","hash_seed_bits=64"])`
+      stderr: ''
+      genvm_log:
+        -
+          level: 'info'
+          audience: 'introspector'
+          ts: '1796519600137'
+          file: 'crates/common/src/lib.rs:66'
+          target: 'genvm_common'
+          message: 'logging initialized'
+          version: 'v0.4.0-rc1-x86_64-linux-release'
+        -
+          level: 'info'

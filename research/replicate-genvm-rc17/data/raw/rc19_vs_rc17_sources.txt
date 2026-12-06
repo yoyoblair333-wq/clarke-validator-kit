@@ -1,0 +1,38 @@
+# git diff --stat v0.6.0-rc17 v0.6.0-rc19 (genvm-manager), test and release files
+ .gitmodules                                                                                                                   |   4 --
+ tests/presets/rust-fuzz.txt                                                                                                   |   2 +-
+ tests/presets/rust.txt                                                                                                        |   2 +-
+ tests/runner/genvm_tool_plugins/integration.py                                                                                |  70 ++++++++++++-------------
+ tests/system/check-install/test.py                                                                                            |   4 +-
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/chain.py                                                         |   6 +--
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/helper.py                                                        |   2 +-
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/observer.py                                                      |   4 +-
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/self_recursion.py                                                |   2 +-
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/trap.py                                                          |   2 +-
+ tests/system/cross-major-observability/assets/{v0.3 => v0.4}/user_error.py                                                    |   2 +-
+ tests/system/cross-major-observability/test.py                                                                                | 132 ++++++++++++++++++++++++-----------------------
+ tests/system/cross-major/assets/{v0.3 => v0.4}/blob.py                                                                        |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/callee.py                                                                      |   4 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/caller.py                                                                      |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/chain.py                                                                       |   6 +--
+ tests/system/cross-major/assets/{v0.3 => v0.4}/loop.py                                                                        |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/signer.py                                                                      |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/state_caller.py                                                                |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/structured_error.py                                                            |   2 +-
+ tests/system/cross-major/assets/{v0.3 => v0.4}/user_error.py                                                                  |   2 +-
+ tests/system/cross-major/cases/routing.jsonnet                                                                                |  54 ++++++++++----------
+ tests/system/cross-major/cases/routing.null-same-caller_null-same-callee_null-same-major.stdout                               |   2 +-
+ tests/system/cross-major/cases/routing.v02-to-v03-caller_v02-to-v03-callee_v02-to-v03.stdout                                  |   2 -
+ tests/system/cross-major/cases/routing.v02-to-v04-caller_v02-to-v04-callee_v02-to-v04.stdout                                  |   2 +
+ ...ng.v03-to-v02-caller_v03-to-v02-callee_v03-to-v02.stdout => routing.v04-to-v02-caller_v04-to-v02-callee_v04-to-v02.stdout} |   0
+ tests/system/cross-major/test.py                                                                                              | 184 +++++++++++++++++++++++++++++++++---------------------------------
+ tests/system/make_zip/test.py                                                                                                 |   2 +-
+ tests/system/manager-socket/test.py                                                                                           |  13 ++++-
+ 29 files changed, 262 insertions(+), 253 deletions(-)
+
+# executor gitlinks at v0.6.0-rc19
+160000 commit c3174ff0227804db5a3e33aa379d1e965dc53ad7	executors/v0.2.x
+160000 commit 15d0f1c92c65f7791665fe0dfad1f363b87a9457	executors/v0.4.x
+
+# tests/presets/release.txt at rc19
+integration & stable & !bench
