@@ -2,7 +2,7 @@
 
 Generated from `data/` by `scripts/render.py`; `verify.py` checks this file is current.
 
-Targets completed: **6/11**. Crashes, hangs and property failures found: **0** (any would be reported privately to GenLayer Labs; none is described here).
+Targets completed: **8/11**. Crashes, hangs and property failures found: **0** (any would be reported privately to GenLayer Labs; none is described here).
 
 ## H1: does an hour reach paths the 30-second CI budget does not?
 
@@ -16,13 +16,13 @@ Pre-registered test: some target saves more than twice as many new corpus items 
 | `entry-data-structured` | 616 | 1010 | 1.64 | no | 16.77% -> 17.24% | MORE_PATHS |
 | `runners-parse-raw` | 824 | 2770 | 3.36 | yes | 12.61% -> 19.41% | MORE_PATHS |
 | `runners-parse-structured` | 960 | 1645 | 1.71 | no | 12.88% -> 14.19% | MORE_PATHS |
-| `genvm-storage` | - | - | - | - | - | pending |
-| `gvm-tree-map` | - | - | - | - | - | pending |
+| `genvm-storage` | 427 | 839 | 1.96 | no | 10.65% -> 11.04% | MORE_PATHS |
+| `gvm-tree-map` | 423 | 690 | 1.63 | no | 50.72% -> 51.39% | MORE_PATHS |
 | `gvm-gl-call-roundtrip` | - | - | - | - | - | pending |
 | `genvm-modules-complete-json` | - | - | - | - | - | pending |
 | `genvm-modules-normalize-whitespace` | - | - | - | - | - | pending |
 
-**H1: SUPPORTED** (1 of 6 completed targets more than doubled).
+**H1: SUPPORTED** (1 of 8 completed targets more than doubled).
 
 ## H2: does `leader-result-raw` hold its properties for the full hour?
 
