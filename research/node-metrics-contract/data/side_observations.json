@@ -1,0 +1,8 @@
+{
+ "about": "Not pre-registered. Query lines quoted from genlayer-foundation/monitoring grafana-alerts/README.md at 3f8ec090, to compare with the alert JSON files' own queries in corpus.json.",
+ "readme_sha256": "5952094dc2b029974e14fbf788f60806d42d6296d913a38395eee5b853fabddb",
+ "readme_queries": [
+  {"alert_file": "grafana-alerts/alert-node-blocks-behind-increasing.json", "readme_line": 15, "query": "count(increase(genlayer_node_blocks_behind[5m]) > 0)", "readme_condition": "has increased over the last 5 minutes", "json_threshold": "last value > 3"},
+  {"alert_file": "grafana-alerts/alert-1gb-memory-threshold.json", "readme_line": 37, "query": "count(go_memstats_alloc_bytes{validator_name!=\"\"} > 1e9)", "readme_condition": "at least 3 validators above 1GB", "json_threshold": "per validator, last value > 1e9"}
+ ]
+}

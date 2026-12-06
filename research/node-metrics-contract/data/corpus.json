@@ -1,0 +1,2808 @@
+{
+ "kit_pack_metrics_json": {
+  "container_cpu_usage_seconds_total": "cadvisor",
+  "container_last_seen": "cadvisor",
+  "container_memory_working_set_bytes": "cadvisor",
+  "container_start_time_seconds": "cadvisor",
+  "genlayer_node_blocks_behind": "foundation_repo",
+  "genlayer_node_consensus_submit_total": "foundation_repo",
+  "genlayer_node_cpu_usage_percent": "foundation_repo",
+  "genlayer_node_disk_usage_percent": "foundation_repo",
+  "genlayer_node_genvm_executions_total": "foundation_repo",
+  "genlayer_node_genvm_permits_current": "foundation_repo",
+  "genlayer_node_health_state": "foundation_repo",
+  "genlayer_node_info": "foundation_repo",
+  "genlayer_node_latest_block": "foundation_repo",
+  "genlayer_node_memory_percent": "foundation_repo",
+  "genlayer_node_operator_condition_state": "foundation_repo",
+  "genlayer_node_synced": "foundation_repo",
+  "genlayer_node_synced_block": "foundation_repo",
+  "genlayer_node_uptime_seconds": "docs",
+  "genlayer_rollup_rpc_errors_total": "foundation_repo",
+  "genlayer_rollup_ws_disconnections_total": "foundation_repo",
+  "node_boot_time_seconds": "node_exporter",
+  "node_cpu_seconds_total": "node_exporter",
+  "node_filesystem_avail_bytes": "node_exporter",
+  "node_filesystem_size_bytes": "node_exporter",
+  "node_load15": "node_exporter",
+  "node_memory_MemAvailable_bytes": "node_exporter",
+  "node_memory_MemTotal_bytes": "node_exporter",
+  "node_memory_SwapFree_bytes": "node_exporter",
+  "node_memory_SwapTotal_bytes": "node_exporter",
+  "node_timex_offset_seconds": "node_exporter",
+  "node_timex_sync_status": "node_exporter",
+  "probe_duration_seconds": "blackbox_exporter",
+  "probe_success": "blackbox_exporter",
+  "up": "prometheus"
+ },
+ "queries": [
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "sum by (method) (rate(genlayer_node_transaction_read_cache_total{outcome=~\"hit|shared\"}[1h])) / sum by (method) (rate(genlayer_node_transaction_read_cache_total[1h]))",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "promql block 1"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_sync_preloads_queued_total - sum(genlayer_node_transaction_read_cache_total{flow=\"sync\",method=\"latest_accepted_with_effect\"})",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "promql block 2"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_sync_fee_state_preloads_queued_total - sum(genlayer_node_transaction_read_cache_total{flow=\"sync\",method=\"fee_state\"})",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "promql block 3"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "sum(genlayer_node_gas_spent_wei_total)",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_transaction_read_cache_total{flow=\"sync\",method=\"latest_accepted_with_effect\"}",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_transaction_read_cache_total{flow=\"sync\",method=\"fee_state\"}",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_transaction_read_cache_total{flow=\"replay\",method=\"fee_state\",outcome=\"hit\"}",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "time() - genlayer_node_streamer_outbox_oldest_timestamp_seconds",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "time() - genlayer_node_buffer_oldest_timestamp_seconds",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_fees_settlement_events_total{severity=\"alarm\"}",
+   "file": "pages/api-references/genlayer-node/ops/metrics.mdx",
+   "file_sha256": "4b0fe986b0fc4aba3d130adf7c0d870eaa2881b2acbb7e2b2709e6b8380fee28",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "D",
+   "expr": "genlayer_node_uptime_seconds{instance=\"0xYourID\"}",
+   "file": "pages/validators/monitoring.mdx",
+   "file_sha256": "7a0a9e86f559133ace698618ed4802807c6f9a4178385e86f182071b44dde35b",
+   "title": "inline"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": ".*",
+   "file": "dashboards/5ElementsNodes/Validator Ops Radar | Errors & Warnings.json",
+   "file_sha256": "471addddf7c17e7d7454c42bdcd046384bb5391000d6d753032b4a03ed4aa972",
+   "title": "Validator Ops Radar | Errors & Warnings"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": ".*",
+   "file": "dashboards/5ElementsNodes/Validator Ops Radar | Errors & Warnings.json",
+   "file_sha256": "471addddf7c17e7d7454c42bdcd046384bb5391000d6d753032b4a03ed4aa972",
+   "title": "Validator Ops Radar | Errors & Warnings"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Prompts"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Prompts"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "100 * sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" | ok=`true` [$__range])) / sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Answered"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "100 * sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" | ok=`true` | attempts=`1` [$__range])) / sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "First try"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Failures"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` | error_kind=~\"timeout|gateway_timeout\" or error=~\"(?i).*time.?out.*\" [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Failures"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" | ok=`false` [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Failures"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap cost_usd [$__range])) or vector(0)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Unhardcoded spend"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "max(max_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_totals\" | unwrap cost_usd [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Unhardcoded spend"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" [$__interval]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Calls per provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider, error_kind) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` [$__interval]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Failures per provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "quantile_over_time(0.95, {validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`true` | unwrap ms [$__interval]) by (provider)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Latency per provider (p95)"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (providers_tried) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" [$__interval]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Fallbacks"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`true` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` | error_kind=~\"timeout|gateway_timeout\" or error=~\"(?i).*time.?out.*\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | attempt=`1` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | fallback=`true` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "avg_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`true` | unwrap ms [$__range]) by (provider)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "quantile_over_time(0.95, {validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`true` | unwrap ms [$__range]) by (provider)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (provider) (sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`true` | unwrap tokens_total [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "By provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (lead, provider, ok) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Rotation lead \u2192 who answered"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"attempt\" | ok=`false` | line_format `{{.provider}} \u00b7 {{.error_kind}} {{.http_status}} \u00b7 {{.ms}}ms \u00b7 attempt {{.attempt}} \u00b7 {{.error}} \u00b7 tx {{.tx_id}}`",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Failed attempts"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-calls.log\"} | json | __error__=\"\" | event=\"prompt\" | line_format `{{if eq .ok \"true\"}}OK{{else}}FAILED{{end}} \u00b7 {{.providers_tried}} \u00b7 {{.ms}}ms \u00b7 {{.format}} \u00b7 lead {{.lead}} \u00b7 tx {{.tx_id}}`",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "All prompts"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (served_model) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (served_model) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | ok=`false` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (served_model) (sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap tokens_total [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (served_model) (sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap cost_usd [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "avg_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap latency_ms [$__range]) by (served_model)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (upstream) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Upstream provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (upstream) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | ok=`false` [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Upstream provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (upstream) (sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap tokens_total [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Upstream provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (upstream) (sum_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap cost_usd [$__range]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Upstream provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "avg_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | unwrap latency_ms [$__range]) by (upstream)",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Upstream provider"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (served_model) (count_over_time({validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" [$__interval]))",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Unhardcoded requests by served model"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{validator_name=\"$validator\", filename=\"/var/log/genlayer/node-llm-unhardcoded.log\"} | json | __error__=\"\" | event=\"router_request\" | line_format `{{.status}} \u00b7 {{.served_model}} via {{.upstream}} \u00b7 {{.latency_ms}}ms \u00b7 {{.tokens_total}} tok \u00b7 USD {{.cost_usd}}{{if .error_kind}} \u00b7 {{.error_kind}}{{end}}`",
+   "file": "dashboards/foundation/llm_providers.json",
+   "file_sha256": "d1360995009730e958b02c9f54e3b2cc25bc5206c12cca01f9210d8a7939e9f4",
+   "title": "Unhardcoded requests"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "100 * count(genlayer_node_synced{network=\"bradbury-phase3\"} == 1) / count(genlayer_node_synced{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_synced{network=\"bradbury-phase3\"} == 1) or on() vector(0)",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Nodes online"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "count(sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase3\" [5m]))) or on() vector(0)",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node) (genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Validators"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase3\" [5m]))",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node, version, validator_name) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) * 0 - 1",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "avg(genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_cpu_usage_percent{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_memory_percent{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count by (version, commit, genvm_version) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network.json",
+   "file_sha256": "e3b8586999134ddebc91bd612b7705c14a20be454be0bcf8085bbba7dd51e704",
+   "title": "Builds in the wild"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"clarke\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "100 * count(genlayer_node_synced{network=\"clarke\"} == 1) / count(genlayer_node_synced{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"clarke\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"clarke\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_synced{network=\"clarke\"} == 1) or on() vector(0)",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Nodes online"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "count(sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"clarke\" [5m]))) or on() vector(0)",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node) (genlayer_node_blocks_behind{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Validators"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"clarke\" [5m]))",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node, version, validator_name) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"clarke\"}) * 0 - 1",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "avg(genlayer_node_blocks_behind{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_cpu_usage_percent{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_memory_percent{network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count by (version, commit, genvm_version) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"clarke\"})",
+   "file": "dashboards/foundation/network_clarke.json",
+   "file_sha256": "0cc9f7378320556aa6e691c9b635097cd94fd87962cbb74eb3cccce493eb426f",
+   "title": "Builds in the wild"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "100 * count(genlayer_node_synced{network=\"bradbury-phase3\"} == 1) / count(genlayer_node_synced{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) or on() vector(0)",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_synced{network=\"bradbury-phase3\"} == 1) or on() vector(0)",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Nodes online"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "count(sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase3\" [5m]))) or on() vector(0)",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node) (genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Validators"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase3\" [5m]))",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node, version, validator_name) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"}) * 0 - 1",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "avg(genlayer_node_blocks_behind{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_cpu_usage_percent{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_memory_percent{network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count by (version, commit, genvm_version) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase3\"})",
+   "file": "dashboards/foundation/network_phase3.json",
+   "file_sha256": "749b6ad0c24674a4fe97723eeed77f7f107c82ef26348e63111fac18baa02763",
+   "title": "Builds in the wild"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Node running for"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state!~\"healthy|unknown\"}) == 1, \"fix\", \"Check the RPC endpoint and key in the node config.\", \"condition\", \"chain[.]rpc\"), \"fix\", \"Node is not syncing: check RPC and disk.\", \"condition\", \"chain[.]sync\"), \"fix\", \"Websocket to the chain keeps dropping: check the WSS endpoint.\", \"condition\", \"chain[.]websocket\"), \"fix\", \"Quarantined/banned: wait for the stated epoch (see the node message below).\", \"condition\", \"consensus[.]ban\"), \"fix\", \"Top up the operator address with GEN for gas.\", \"condition\", \"consensus[.]operator_funds\"), \"fix\", \"Primes are not landing: check operator funds and RPC.\", \"condition\", \"consensus[.]prime\"), \"fix\", \"Self stake is below the minimum: top it up.\", \"condition\", \"consensus[.]stake\"), \"fix\", \"LLM provider calls fail: check the provider key, quota and model.\", \"condition\", \"genvm[.]llm\"), \"fix\", \"Web requests from GenVM fail: check outbound network and the webdriver.\", \"condition\", \"genvm[.]web\"), \"fix\", \"Disk is filling up: free or grow it.\", \"condition\", \"node[.]disk\"), \"fix\", \"Snapshot is old.\", \"condition\", \"node[.]snapshot_age\"), \"fix\", \"Webdriver cannot render pages: restart the webdriver container.\", \"condition\", \"webdriver[.]render\"), \"severity\", \"yellow\", \"state\", \"warning\"), \"severity\", \"orange\", \"state\", \"degraded\"), \"severity\", \"orange\", \"state\", \"suspect\"), \"severity\", \"red\", \"state\", \"unavailable\"), \"problem\", \"Node check: $1\", \"condition\", \"(.*)\"), \"details\", \"The node reports this check as $1.\", \"state\", \"(.*)\"), \"from\", \"Node\", \"\", \"\")",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Things to fix"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\", version=\"$latest_version\"}), \"disp\", \"$1 \u2014 up to date\", \"version\", \"(.*)\") or label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}), \"disp\", \"$1 \u2014 behind ($latest_version)\", \"version\", \"(.*)\")",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Version"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}) or vector(0)",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Metrics"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" [5m])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\"}) == 1",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Node conditions now"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition)((genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"healthy\"} == 1) * 0 + 0 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"warning\"} == 1) * 0 + 1 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"degraded\"} == 1) * 0 + 2 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"suspect\"} == 1) * 0 + 3 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unavailable\"} == 1) * 0 + 4 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unknown\"} == 1) * 0 + -1)",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Condition history"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=\"operator condition requires attention\" | line_format \"[{{.condition}}] {{.reason}} \u2014 impact: {{.impact}} \u2014 action: {{.action}}\"",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "What the node says needs attention"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (condition, reason)(increase(genlayer_node_operator_condition_occurrences_total{network=\"$network\", node=~\"(?i)$node\"}[$__range])) > 0",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Problems seen in range"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(max_over_time(genlayer_node_fees_earned_wei_total{network=\"$network\", node=~\"(?i)$node\", type=\"validator_rewards\"}[$__range])) / 1e18",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Rewards earned (node counter)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method)(increase(genlayer_node_gas_spent_wei_total{network=\"$network\", node=~\"(?i)$node\"}[1h])) / 1e18",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Gas spent per duty (GEN / hour)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_proposed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_revealed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_commit_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_reveal_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_activated_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method, outcome)(increase(genlayer_node_consensus_submit_total{network=\"$network\", node=~\"(?i)$node\", outcome!=\"success\"}[1h])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Submissions that failed"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=~\"Leader is idle.*|Validator\\\\(s\\\\) idle.*|Missed prime.*|Leader rotated.*|Primed for epoch.*\"",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Idle / replaced events seen by the node"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_health_state{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Sync health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "histogram_quantile(0.95, sum by (le, method)(rate(genlayer_rollup_rpc_request_duration_seconds_bucket{network=\"$network\", node=~\"(?i)$node\"}[5m])))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "RPC latency p95 by method"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (fault, error_type)(rate(genlayer_rollup_rpc_errors_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60 or vector(0)",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "RPC errors by fault"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_stuck_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_dropped_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_gap_size{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_desync_delta{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (reason)(increase(genlayer_rollup_ws_disconnections_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Websocket reconnects"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "GenVM executions / min"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_execution_time_seconds_total{network=\"$network\", node=~\"(?i)$node\"}[15m])) / max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[15m]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "GenVM average execution time"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_genvm_permits_current{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "GenVM permits"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | message=~\"GenVM internal error.*|genVM run error.*\"",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "GenVM errors and timeouts"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_cpu_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "CPU % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_memory_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Memory % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (directory)(genlayer_node_disk_usage_bytes{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Disk used by directory"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_disk_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_rx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_tx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Uptime"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (level)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [5m]))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Errors and warnings per 5 min"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "topk(20, sum by (level, message)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [$__range])))",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Most frequent warnings and errors in range"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"error\"",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Recent errors"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"warn\"",
+   "file": "dashboards/foundation/validator_profile.json",
+   "file_sha256": "2d376f68075e2df89d1e834eca199bb3c3a7e6d1b1335d645e781d9c3532cf32",
+   "title": "Recent warnings"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Node running for"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state!~\"healthy|unknown\"}) == 1, \"fix\", \"Check the RPC endpoint and key in the node config.\", \"condition\", \"chain[.]rpc\"), \"fix\", \"Node is not syncing: check RPC and disk.\", \"condition\", \"chain[.]sync\"), \"fix\", \"Websocket to the chain keeps dropping: check the WSS endpoint.\", \"condition\", \"chain[.]websocket\"), \"fix\", \"Quarantined/banned: wait for the stated epoch (see the node message below).\", \"condition\", \"consensus[.]ban\"), \"fix\", \"Top up the operator address with GEN for gas.\", \"condition\", \"consensus[.]operator_funds\"), \"fix\", \"Primes are not landing: check operator funds and RPC.\", \"condition\", \"consensus[.]prime\"), \"fix\", \"Self stake is below the minimum: top it up.\", \"condition\", \"consensus[.]stake\"), \"fix\", \"LLM provider calls fail: check the provider key, quota and model.\", \"condition\", \"genvm[.]llm\"), \"fix\", \"Web requests from GenVM fail: check outbound network and the webdriver.\", \"condition\", \"genvm[.]web\"), \"fix\", \"Disk is filling up: free or grow it.\", \"condition\", \"node[.]disk\"), \"fix\", \"Snapshot is old.\", \"condition\", \"node[.]snapshot_age\"), \"fix\", \"Webdriver cannot render pages: restart the webdriver container.\", \"condition\", \"webdriver[.]render\"), \"severity\", \"yellow\", \"state\", \"warning\"), \"severity\", \"orange\", \"state\", \"degraded\"), \"severity\", \"orange\", \"state\", \"suspect\"), \"severity\", \"red\", \"state\", \"unavailable\"), \"problem\", \"Node check: $1\", \"condition\", \"(.*)\"), \"details\", \"The node reports this check as $1.\", \"state\", \"(.*)\"), \"from\", \"Node\", \"\", \"\")",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Things to fix"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\", version=\"$latest_version\"}), \"disp\", \"$1 \u2014 up to date\", \"version\", \"(.*)\") or label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}), \"disp\", \"$1 \u2014 behind ($latest_version)\", \"version\", \"(.*)\")",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Version"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Metrics"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" [5m])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\"}) == 1",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Node conditions now"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition)((genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"healthy\"} == 1) * 0 + 0 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"warning\"} == 1) * 0 + 1 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"degraded\"} == 1) * 0 + 2 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"suspect\"} == 1) * 0 + 3 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unavailable\"} == 1) * 0 + 4 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unknown\"} == 1) * 0 + -1)",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Condition history"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=\"operator condition requires attention\" | line_format \"[{{.condition}}] {{.reason}} \u2014 impact: {{.impact}} \u2014 action: {{.action}}\"",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "What the node says needs attention"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (condition, reason)(increase(genlayer_node_operator_condition_occurrences_total{network=\"$network\", node=~\"(?i)$node\"}[$__range])) > 0",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Problems seen in range"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(max_over_time(genlayer_node_fees_earned_wei_total{network=\"$network\", node=~\"(?i)$node\", type=\"validator_rewards\"}[$__range])) / 1e18",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Rewards earned (node counter)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method)(increase(genlayer_node_gas_spent_wei_total{network=\"$network\", node=~\"(?i)$node\"}[1h])) / 1e18",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Gas spent per duty (GEN / hour)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_proposed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_revealed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_commit_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_reveal_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_activated_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method, outcome)(increase(genlayer_node_consensus_submit_total{network=\"$network\", node=~\"(?i)$node\", outcome!=\"success\"}[1h])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Submissions that failed"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=~\"Leader is idle.*|Validator\\\\(s\\\\) idle.*|Missed prime.*|Leader rotated.*|Primed for epoch.*\"",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Idle / replaced events seen by the node"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_health_state{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Sync health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "histogram_quantile(0.95, sum by (le, method)(rate(genlayer_rollup_rpc_request_duration_seconds_bucket{network=\"$network\", node=~\"(?i)$node\"}[5m])))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "RPC latency p95 by method"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (fault, error_type)(rate(genlayer_rollup_rpc_errors_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60 or vector(0)",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "RPC errors by fault"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_stuck_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_dropped_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_gap_size{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_desync_delta{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (reason)(increase(genlayer_rollup_ws_disconnections_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Websocket reconnects"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "GenVM executions / min"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_execution_time_seconds_total{network=\"$network\", node=~\"(?i)$node\"}[15m])) / max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[15m]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "GenVM average execution time"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_genvm_permits_current{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "GenVM permits"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | message=~\"GenVM internal error.*|genVM run error.*\"",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "GenVM errors and timeouts"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_cpu_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "CPU % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_memory_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Memory % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (directory)(genlayer_node_disk_usage_bytes{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Disk used by directory"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_disk_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_rx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_tx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Uptime"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (level)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [5m]))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Errors and warnings per 5 min"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "topk(20, sum by (level, message)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [$__range])))",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Most frequent warnings and errors in range"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"error\"",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Recent errors"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"warn\"",
+   "file": "dashboards/foundation/validator_profile_clarke.json",
+   "file_sha256": "f71613072e4d7a309543cc7e46c7e7d4dc091d8365592a6d82f5c1f54d62f32f",
+   "title": "Recent warnings"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Node running for"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state!~\"healthy|unknown\"}) == 1, \"fix\", \"Check the RPC endpoint and key in the node config.\", \"condition\", \"chain[.]rpc\"), \"fix\", \"Node is not syncing: check RPC and disk.\", \"condition\", \"chain[.]sync\"), \"fix\", \"Websocket to the chain keeps dropping: check the WSS endpoint.\", \"condition\", \"chain[.]websocket\"), \"fix\", \"Quarantined/banned: wait for the stated epoch (see the node message below).\", \"condition\", \"consensus[.]ban\"), \"fix\", \"Top up the operator address with GEN for gas.\", \"condition\", \"consensus[.]operator_funds\"), \"fix\", \"Primes are not landing: check operator funds and RPC.\", \"condition\", \"consensus[.]prime\"), \"fix\", \"Self stake is below the minimum: top it up.\", \"condition\", \"consensus[.]stake\"), \"fix\", \"LLM provider calls fail: check the provider key, quota and model.\", \"condition\", \"genvm[.]llm\"), \"fix\", \"Web requests from GenVM fail: check outbound network and the webdriver.\", \"condition\", \"genvm[.]web\"), \"fix\", \"Disk is filling up: free or grow it.\", \"condition\", \"node[.]disk\"), \"fix\", \"Snapshot is old.\", \"condition\", \"node[.]snapshot_age\"), \"fix\", \"Webdriver cannot render pages: restart the webdriver container.\", \"condition\", \"webdriver[.]render\"), \"severity\", \"yellow\", \"state\", \"warning\"), \"severity\", \"orange\", \"state\", \"degraded\"), \"severity\", \"orange\", \"state\", \"suspect\"), \"severity\", \"red\", \"state\", \"unavailable\"), \"problem\", \"Node check: $1\", \"condition\", \"(.*)\"), \"details\", \"The node reports this check as $1.\", \"state\", \"(.*)\"), \"from\", \"Node\", \"\", \"\")",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Things to fix"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\", version=\"$latest_version\"}), \"disp\", \"$1 \u2014 up to date\", \"version\", \"(.*)\") or label_replace(max by (version)(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}), \"disp\", \"$1 \u2014 behind ($latest_version)\", \"version\", \"(.*)\")",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Version"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{network=\"$network\", node=~\"(?i)$node\"}) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Metrics"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" [5m])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition, state)(genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\"}) == 1",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Node conditions now"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (condition)((genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"healthy\"} == 1) * 0 + 0 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"warning\"} == 1) * 0 + 1 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"degraded\"} == 1) * 0 + 2 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"suspect\"} == 1) * 0 + 3 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unavailable\"} == 1) * 0 + 4 or (genlayer_node_operator_condition_state{network=\"$network\", node=~\"(?i)$node\", state=\"unknown\"} == 1) * 0 + -1)",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Condition history"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=\"operator condition requires attention\" | line_format \"[{{.condition}}] {{.reason}} \u2014 impact: {{.impact}} \u2014 action: {{.action}}\"",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "What the node says needs attention"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (condition, reason)(increase(genlayer_node_operator_condition_occurrences_total{network=\"$network\", node=~\"(?i)$node\"}[$__range])) > 0",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Problems seen in range"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(max_over_time(genlayer_node_fees_earned_wei_total{network=\"$network\", node=~\"(?i)$node\", type=\"validator_rewards\"}[$__range])) / 1e18",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Rewards earned (node counter)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method)(increase(genlayer_node_gas_spent_wei_total{network=\"$network\", node=~\"(?i)$node\"}[1h])) / 1e18",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Gas spent per duty (GEN / hour)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_proposed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_leader_revealed_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_commit_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_validator_reveal_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(increase(genlayer_node_transactions_activated_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Duties per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (method, outcome)(increase(genlayer_node_consensus_submit_total{network=\"$network\", node=~\"(?i)$node\", outcome!=\"success\"}[1h])) or vector(0)",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Submissions that failed"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message=~\"Leader is idle.*|Validator\\\\(s\\\\) idle.*|Missed prime.*|Leader rotated.*|Primed for epoch.*\"",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Idle / replaced events seen by the node"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_health_state{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Sync health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "histogram_quantile(0.95, sum by (le, method)(rate(genlayer_rollup_rpc_request_duration_seconds_bucket{network=\"$network\", node=~\"(?i)$node\"}[5m])))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "RPC latency p95 by method"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (fault, error_type)(rate(genlayer_rollup_rpc_errors_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60 or vector(0)",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "RPC errors by fault"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_stuck_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_dropped_nonce_count{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_gap_size{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_transact_nonce_desync_delta{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Nonce manager"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (reason)(increase(genlayer_rollup_ws_disconnections_total{network=\"$network\", node=~\"(?i)$node\"}[1h]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Websocket reconnects"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[5m])) * 60",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "GenVM executions / min"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_genvm_execution_time_seconds_total{network=\"$network\", node=~\"(?i)$node\"}[15m])) / max(rate(genlayer_node_genvm_executions_total{network=\"$network\", node=~\"(?i)$node\"}[15m]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "GenVM average execution time"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_genvm_permits_current{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "GenVM permits"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | message=~\"GenVM internal error.*|genVM run error.*\"",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "GenVM errors and timeouts"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_cpu_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "CPU % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (component)(genlayer_node_memory_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Memory % by component"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (directory)(genlayer_node_disk_usage_bytes{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Disk used by directory"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_disk_usage_percent{network=\"$network\", node=~\"(?i)$node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_rx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(rate(genlayer_node_network_tx_bytes_total{network=\"$network\", node=~\"(?i)$node\", component=\"node\"}[5m]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Disk % and node network"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_uptime_seconds{network=\"$network\", node=~\"(?i)$node\", component=\"node\"})",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Uptime"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (level)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [5m]))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Errors and warnings per 5 min"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "topk(20, sum by (level, message)(count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"$network\" | node=~\"(?i)$node\" | level=~\"error|warn\" [$__range])))",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Most frequent warnings and errors in range"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"error\"",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Recent errors"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "{job=\"genlayer-node\"} | json | network=\"$network\" | node=~\"(?i)$node\" | message!=\"answer from module\" | level=\"warn\"",
+   "file": "dashboards/foundation/validator_profile_phase3.json",
+   "file_sha256": "0f4c4b1071da0c551716d5fa5253020fab4dc210f1dda3f4af09df5d47c4eddd",
+   "title": "Recent warnings"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_genvm_executions",
+   "file": "dashboards/general_monitor.json",
+   "file_sha256": "2c852a0de28e75f2f24d57834770ebda4b16ad72a04f057bdb13cb3e27d4111f",
+   "title": "Genvm executions "
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_transactions_leader_proposed_total",
+   "file": "dashboards/general_monitor.json",
+   "file_sha256": "2c852a0de28e75f2f24d57834770ebda4b16ad72a04f057bdb13cb3e27d4111f",
+   "title": "Leader Proposed total "
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_blocks_behind",
+   "file": "dashboards/general_monitor.json",
+   "file_sha256": "2c852a0de28e75f2f24d57834770ebda4b16ad72a04f057bdb13cb3e27d4111f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_uptime_seconds{component=\"node\"}",
+   "file": "dashboards/general_monitor.json",
+   "file_sha256": "2c852a0de28e75f2f24d57834770ebda4b16ad72a04f057bdb13cb3e27d4111f",
+   "title": "Uptime"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "up{job=\"grafana\"}",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Active instances"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "grafana_stat_totals_dashboard",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Dashboard count"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "grafana_stat_total_users",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "User count"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "grafana_stat_total_playlists",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Playlist count"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "topk(1, grafana_info or grafana_build_info)",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Grafana version"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum by (status_code) (irate(grafana_http_request_duration_seconds_count[5m]))",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "http status codes"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum(irate(grafana_api_response_status_total[5m]))",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Requests by routing group"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum(irate(grafana_proxy_response_status_total[5m]))",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Requests by routing group"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum(irate(grafana_page_response_status_total[5m]))",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Requests by routing group"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sort(topk(8, sum by (handler) (grafana_http_request_duration_seconds_count)))",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Most used handlers"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "increase(grafana_alerting_active_alerts[1m])",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Grafana active alerts"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": " sum (ALERTS)",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Prometheus alerts"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum(go_goroutines{job=\"grafana\"})",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Grafana performance"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "sum(process_resident_memory_bytes{job=\"grafana\"})",
+   "file": "dashboards/grafana_metrics.json",
+   "file_sha256": "bcdfd1ecb715bfb31fc6607f537ea0d0d28debee4f0be8ec5146a1f25e98db39",
+   "title": "Grafana performance"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count by (validator_name) (up)",
+   "file": "dashboards/whoispushing.json",
+   "file_sha256": "470d7c5334200274a30a3f683e778c8d80f46c0f46e2687b13b5494d49cc3c13",
+   "title": "Metrics"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "count by (validator_name, instance) (count_over_time({instance!=\"\"}[5m]))\nor\ncount by (validator_name, instance) (count_over_time({validator_name!=\"\"}[5m]))\n",
+   "file": "dashboards/whoispushing.json",
+   "file_sha256": "470d7c5334200274a30a3f683e778c8d80f46c0f46e2687b13b5494d49cc3c13",
+   "title": "Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"}",
+   "file": "grafana-alerts/alert-1gb-memory-threshold.json",
+   "file_sha256": "ceaf88473ee25d39756e0d289447cee491bb8a587ec23f55c8faf82ffcb895d1",
+   "title": "High Memory Usage (>1GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "MemoryUsage",
+   "file": "grafana-alerts/alert-1gb-memory-threshold.json",
+   "file_sha256": "ceaf88473ee25d39756e0d289447cee491bb8a587ec23f55c8faf82ffcb895d1",
+   "title": "High Memory Usage (>1GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-1gb-memory-threshold.json",
+   "file_sha256": "ceaf88473ee25d39756e0d289447cee491bb8a587ec23f55c8faf82ffcb895d1",
+   "title": "High Memory Usage (>1GB)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"} / 1073741824",
+   "file": "grafana-alerts/alert-1gb-memory-threshold.json",
+   "file_sha256": "ceaf88473ee25d39756e0d289447cee491bb8a587ec23f55c8faf82ffcb895d1",
+   "title": "High Memory Usage (>1GB)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"}",
+   "file": "grafana-alerts/alert-2gb-memory-threshold.json",
+   "file_sha256": "0786fe9832a2c93375c3e72b564e28a7000d653d1d2da08b7147f106448a19e7",
+   "title": "High Memory Usage (>2GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "MemoryUsage",
+   "file": "grafana-alerts/alert-2gb-memory-threshold.json",
+   "file_sha256": "0786fe9832a2c93375c3e72b564e28a7000d653d1d2da08b7147f106448a19e7",
+   "title": "High Memory Usage (>2GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-2gb-memory-threshold.json",
+   "file_sha256": "0786fe9832a2c93375c3e72b564e28a7000d653d1d2da08b7147f106448a19e7",
+   "title": "High Memory Usage (>2GB)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"} / 1073741824",
+   "file": "grafana-alerts/alert-2gb-memory-threshold.json",
+   "file_sha256": "0786fe9832a2c93375c3e72b564e28a7000d653d1d2da08b7147f106448a19e7",
+   "title": "High Memory Usage (>2GB)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"}",
+   "file": "grafana-alerts/alert-3gb-memory-threshold.json",
+   "file_sha256": "364adbddd27fce9793027c0b7b135edf3ef4e8370b50e8e9e320610f76eedd20",
+   "title": "Critical Memory Usage (>3GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "MemoryUsage",
+   "file": "grafana-alerts/alert-3gb-memory-threshold.json",
+   "file_sha256": "364adbddd27fce9793027c0b7b135edf3ef4e8370b50e8e9e320610f76eedd20",
+   "title": "Critical Memory Usage (>3GB)"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-3gb-memory-threshold.json",
+   "file_sha256": "364adbddd27fce9793027c0b7b135edf3ef4e8370b50e8e9e320610f76eedd20",
+   "title": "Critical Memory Usage (>3GB)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "go_memstats_alloc_bytes{validator_name!=\"\"} / 1073741824",
+   "file": "grafana-alerts/alert-3gb-memory-threshold.json",
+   "file_sha256": "364adbddd27fce9793027c0b7b135edf3ef4e8370b50e8e9e320610f76eedd20",
+   "title": "Critical Memory Usage (>3GB)"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by(validator_name, network) (count_over_time({validator_name=~\".+\"} | json | network!=\"\" | level=\"error\" [10m]))",
+   "file": "grafana-alerts/alert-error-burst.json",
+   "file_sha256": "af840b712ed5e0d09ac08526b6bd0d9a5e09aa5325879bb44ff32d7e355f4326",
+   "title": "Error Burst Detected in Logs"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by(validator_name, network) (count_over_time({validator_name=~\".+\"} | json | network!=\"\" | level=\"error\" [10m]))",
+   "file": "grafana-alerts/alert-error-burst.json",
+   "file_sha256": "af840b712ed5e0d09ac08526b6bd0d9a5e09aa5325879bb44ff32d7e355f4326",
+   "title": "Error Burst Detected in Logs"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "$CurrentErrors > ($BaselineErrors * 10)",
+   "file": "grafana-alerts/alert-error-burst.json",
+   "file_sha256": "af840b712ed5e0d09ac08526b6bd0d9a5e09aa5325879bb44ff32d7e355f4326",
+   "title": "Error Burst Detected in Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_genvm_permits_current{validator_name!=\"\"}",
+   "file": "grafana-alerts/alert-genvm-permits-exhausted.json",
+   "file_sha256": "37c9a2fd94843276eab9308089102ac08784c9dd6c0d3101db90a67625d5d04e",
+   "title": "GenVM Permits Exhausted"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Permits",
+   "file": "grafana-alerts/alert-genvm-permits-exhausted.json",
+   "file_sha256": "37c9a2fd94843276eab9308089102ac08784c9dd6c0d3101db90a67625d5d04e",
+   "title": "GenVM Permits Exhausted"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-genvm-permits-exhausted.json",
+   "file_sha256": "37c9a2fd94843276eab9308089102ac08784c9dd6c0d3101db90a67625d5d04e",
+   "title": "GenVM Permits Exhausted"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "genlayer_node_blocks_behind{validator_name!=\"\"}",
+   "file": "grafana-alerts/alert-node-blocks-behind-increasing.json",
+   "file_sha256": "739c526bf46e5ca182ea4395c3f1f7fbb6651020d6ace9fde161931a2deee4c2",
+   "title": "Node Falling Behind"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "BlocksBehind",
+   "file": "grafana-alerts/alert-node-blocks-behind-increasing.json",
+   "file_sha256": "739c526bf46e5ca182ea4395c3f1f7fbb6651020d6ace9fde161931a2deee4c2",
+   "title": "Node Falling Behind"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-node-blocks-behind-increasing.json",
+   "file_sha256": "739c526bf46e5ca182ea4395c3f1f7fbb6651020d6ace9fde161931a2deee4c2",
+   "title": "Node Falling Behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "(up{validator_name!=\"\"} == 0 and on(instance, job, validator_name) max_over_time(up{validator_name!=\"\"}[24h]) == 1) * on(validator_name) group_left(network) (max by(validator_name, network)(genlayer_node_info) * 0 + 1)",
+   "file": "grafana-alerts/alert-validator-down.json",
+   "file_sha256": "8241229fd0743bdbd83bf380ab7a7130ef5d93f1e00624a98203149c2a27d3c8",
+   "title": "Validator Down"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "UpStatus",
+   "file": "grafana-alerts/alert-validator-down.json",
+   "file_sha256": "8241229fd0743bdbd83bf380ab7a7130ef5d93f1e00624a98203149c2a27d3c8",
+   "title": "Validator Down"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "Reduce",
+   "file": "grafana-alerts/alert-validator-down.json",
+   "file_sha256": "8241229fd0743bdbd83bf380ab7a7130ef5d93f1e00624a98203149c2a27d3c8",
+   "title": "Validator Down"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "resets(genlayer_node_uptime_seconds[2m])",
+   "file": "grafana-alerts/alert-validator-restart.json",
+   "file_sha256": "87e465d49a6d16a1fde1942930913a650b4a33e50777f49bc24f48200d4e987b",
+   "title": "Validator Restart Detected"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "RestartCount",
+   "file": "grafana-alerts/alert-validator-restart.json",
+   "file_sha256": "87e465d49a6d16a1fde1942930913a650b4a33e50777f49bc24f48200d4e987b",
+   "title": "Validator Restart Detected"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "resets(genlayer_node_uptime_seconds[2m]) > 0",
+   "file": "grafana-alerts/alert-validator-restart.json",
+   "file_sha256": "87e465d49a6d16a1fde1942930913a650b4a33e50777f49bc24f48200d4e987b",
+   "title": "Validator Restart Detected"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by(validator_name, network) (count_over_time({validator_name=~\".+\"} | json | network!=\"\" | level=\"warning\" [10m]))",
+   "file": "grafana-alerts/alert-warning-burst.json",
+   "file_sha256": "ed6a2627f28faaab6ee12c356e7c873465aefa41deac91f6c412aac64e19b48f",
+   "title": "Warning Burst Detected in Logs"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by(validator_name, network) (count_over_time({validator_name=~\".+\"} | json | network!=\"\" | level=\"warning\" [10m]))",
+   "file": "grafana-alerts/alert-warning-burst.json",
+   "file_sha256": "ed6a2627f28faaab6ee12c356e7c873465aefa41deac91f6c412aac64e19b48f",
+   "title": "Warning Burst Detected in Logs"
+  },
+  {
+   "class": "other",
+   "corpus": "F",
+   "expr": "$CurrentWarnings > ($BaselineWarnings * 10)",
+   "file": "grafana-alerts/alert-warning-burst.json",
+   "file_sha256": "ed6a2627f28faaab6ee12c356e7c873465aefa41deac91f6c412aac64e19b48f",
+   "title": "Warning Burst Detected in Logs"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase2\"}) or on() vector(0)",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "100 * count(genlayer_node_synced{network=\"bradbury-phase2\"} == 1) / count(genlayer_node_synced{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase2\"}) or on() vector(0)",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Node health"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase2\"}) or on() vector(0)",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count(genlayer_node_synced{network=\"bradbury-phase2\"} == 1) or on() vector(0)",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Nodes online"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "count(sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase2\" [5m]))) or on() vector(0)",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Nodes online"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node) (genlayer_node_blocks_behind{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Validators"
+  },
+  {
+   "class": "logql",
+   "corpus": "F",
+   "expr": "sum by (node) (count_over_time({job=\"genlayer-node\"} | json | __error__=\"\" | network=\"bradbury-phase2\" [5m]))",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max by (node, version, validator_name) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase2\"}) * 0 - 1",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Validators"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "max(genlayer_node_blocks_behind{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "avg(genlayer_node_blocks_behind{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_cpu_usage_percent{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "quantile(0.95, genlayer_node_memory_percent{network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "CPU / memory (p95 across nodes)"
+  },
+  {
+   "class": "promql",
+   "corpus": "F",
+   "expr": "count by (version, commit, genvm_version) (genlayer_node_info{job=\"prometheus.scrape.genlayer_node\", network=\"bradbury-phase2\"})",
+   "file": "scripts/network.template.json",
+   "file_sha256": "e76e5c6ddac17e2a7de9c7faf1cffc399e84b62977c7fbc2059b95223e62edde",
+   "title": "Builds in the wild"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "up{job=\"genlayer-node\"} == 1 unless on(instance) genlayer_node_blocks_behind",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeMetricsMissing"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_synced == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeNotSynced"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_blocks_behind >= 5",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeBlocksBehind"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_blocks_behind >= 100",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeBlocksBehindCritical"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_health_state >= 1",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeHealthDegraded"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_health_state == 3",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeHopelesslyBehind"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_genvm_permits_current == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenVMPermitsExhausted"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "resets(genlayer_node_uptime_seconds{component=\"node\"}[1h]) >= 3",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerNodeRestartingOften"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum by (host, instance) (increase(genlayer_node_consensus_submit_total{outcome!=\"success\"}[30m])) > 0",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerConsensusSubmitFailing"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "max by (host, instance, condition, state) (genlayer_node_operator_condition_state{state!~\"healthy|unknown\"}) == 1",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerOperatorConditionUnhealthy"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum by (host, instance) (increase(genlayer_rollup_ws_disconnections_total[15m])) > 5",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerRollupWebsocketFlapping"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum by (host, instance) (rate(genlayer_rollup_rpc_errors_total[10m])) > 0.1",
+   "file": "tools/monitoring-pack/prometheus/rules/genlayer-node.rules.yml",
+   "file_sha256": "b8f0180de86a32487d53695d7de40878a6d933271c4e6c3bc79004b4919814bd",
+   "title": "GenLayerRollupRPCErrors"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "up{job=\"genlayer-node\"} == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerMetricsEndpointDown"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-health\"} == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerHealthProbeFailing"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-rpc\"} == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerRPCProbeFailing"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-sync\"} == 0 and on(host) probe_success{job=\"genlayer-rpc\"} == 1",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerNodeFarBehind"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-chain-rpc\"} == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerChainRPCUnreachable"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_duration_seconds{job=\"genlayer-rpc\"} > 2",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "GenLayerRPCSlow"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "up{job=~\"node-exporter|cadvisor|blackbox\"} == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "MonitoringTargetDown"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"} < 0.20",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostDiskSpaceLow"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"} < 0.10",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostDiskSpaceCritical"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "predict_linear(node_filesystem_avail_bytes{mountpoint=\"/\"}[6h], 86400) < 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostDiskWillFillIn24h"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostMemoryLow"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "(1 - node_memory_SwapFree_bytes / node_memory_SwapTotal_bytes) > 0.50 and node_memory_SwapTotal_bytes > 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostSwapHeavy"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_load15 / on(host, instance) count by (host, instance) (node_cpu_seconds_total{mode=\"idle\"}) > 1.5",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostCPUOverloaded"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_timex_sync_status == 0",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostClockNotSynchronised"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "abs(node_timex_offset_seconds) > 0.5",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostClockDrift"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "time() - node_boot_time_seconds < 600",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "HostRebooted"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "absent(container_last_seen{name=\"genlayer-node-webdriver\"}) and on() up{job=\"cadvisor\"} == 1",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "WebdriverContainerMissing"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "changes(container_start_time_seconds{name=\"genlayer-node-webdriver\"}[1h]) >= 3",
+   "file": "tools/monitoring-pack/prometheus/rules/host.rules.yml",
+   "file_sha256": "a9ff6aa05c0f18222225e299f4f3a39f094a3e09585da61a820f4ecbf2bb49fd",
+   "title": "WebdriverContainerRestartingOften"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "up{job=\"genlayer-node\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Metrics endpoint"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-health\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Health probe"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-rpc\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "RPC probe"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_success{job=\"genlayer-sync\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Within 99 blocks (RPC)"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "max(genlayer_node_blocks_behind{host=~\"$host\"})",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Blocks behind"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "max by (version) (genlayer_node_info{host=~\"$host\"})",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Node version"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_blocks_behind{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Blocks behind the chain tip"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_latest_block{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Latest block vs synced block"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_synced_block{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Latest block vs synced block"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_health_state{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Node health state"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_uptime_seconds{component=\"node\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Node uptime"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_genvm_permits_current{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "GenVM free permits"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum(rate(genlayer_node_genvm_executions_total{host=~\"$host\"}[$__rate_interval])) * 60",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "GenVM executions per minute"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum by (outcome) (increase(genlayer_node_consensus_submit_total{host=~\"$host\"}[1h]))",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Consensus submissions per hour, by outcome"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "max by (condition, state) (genlayer_node_operator_condition_state{state!~\"healthy|unknown\",host=~\"$host\"}) == 1",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Node conditions that are not healthy"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum by (fault) (rate(genlayer_rollup_rpc_errors_total{host=~\"$host\"}[$__rate_interval]))",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Chain RPC errors per second, by fault"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "sum(increase(genlayer_rollup_ws_disconnections_total{host=~\"$host\"}[1h]))",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Chain WebSocket disconnects per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_duration_seconds{job=\"genlayer-rpc\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Probe time"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "probe_duration_seconds{job=\"genlayer-chain-rpc\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Probe time"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "100 * (1 - avg by (host) (rate(node_cpu_seconds_total{mode=\"idle\",host=~\"$host\"}[$__rate_interval])))",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "CPU busy"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "100 * (1 - node_memory_MemAvailable_bytes{host=~\"$host\"} / node_memory_MemTotal_bytes{host=~\"$host\"})",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Memory and swap used"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "100 * (1 - node_memory_SwapFree_bytes{host=~\"$host\"} / node_memory_SwapTotal_bytes{host=~\"$host\"})",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Memory and swap used"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "100 * node_filesystem_avail_bytes{mountpoint=\"/\",host=~\"$host\"} / node_filesystem_size_bytes{mountpoint=\"/\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Disk free on /"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_load15{host=~\"$host\"} / on(host, instance) count by (host, instance) (node_cpu_seconds_total{mode=\"idle\",host=~\"$host\"})",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Load (15 min) per core"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "node_timex_offset_seconds{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Clock offset"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "rate(container_cpu_usage_seconds_total{name=\"genlayer-node-webdriver\",host=~\"$host\"}[$__rate_interval])",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Webdriver CPU (cores)"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "container_memory_working_set_bytes{name=\"genlayer-node-webdriver\",host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Webdriver memory"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "changes(container_start_time_seconds{name=\"genlayer-node-webdriver\",host=~\"$host\"}[1h])",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Webdriver restarts per hour"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_cpu_usage_percent{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "CPU"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_memory_percent{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Memory"
+  },
+  {
+   "class": "promql",
+   "corpus": "K",
+   "expr": "genlayer_node_disk_usage_percent{host=~\"$host\"}",
+   "file": "tools/monitoring-pack/grafana/genlayer-validator.json",
+   "file_sha256": "f0150aa1991a189378967f584787244eeb1197f3fff08d4be4906497a57e9a1f",
+   "title": "Disk"
+  }
+ ]
+}
