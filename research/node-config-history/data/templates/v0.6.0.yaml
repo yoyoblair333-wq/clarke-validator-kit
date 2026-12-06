@@ -1,0 +1,301 @@
+# rollup configuration
+rollup:
+  genlayerchainrpcurl: "TODO: Set your GenLayer Chain HTTP RPC URL here" # GenLayer Chain RPC URL
+  genlayerchainwebsocketurl: "TODO: Set your GenLayer Chain WebSocket RPC URL here" # GenLayer Chain WebSocket URL
+  # An API key of the RPC provider never goes in these URLs or in this file:
+  # set it in the environment as GENLAYERNODE_ROLLUP_GENLAYERCHAINRPCKEY,
+  # or, for a key that changes while the node runs, in a file named here:
+  # genlayerchainrpckeyfile: "/run/secrets/genlayer-rpc/key"
+  # The node sends it in this header (default X-AccessKey):
+  # genlayerchainrpckeyheader: "X-AccessKey"
+  provider: "TODO: Set your GenLayer Chain provider" # Rollup operator name; surfaces as the "provider" label on RPC-driven metrics. Set explicitly per deployment.
+# consensus contracts configuration
+consensus:
+  # The deployment-specific fields are empty: take them from your network's documentation.
+  consensusaddress: "" # AddressManager contract address for this deployment.
+  manifestpath: "configs/node/protocol-manifest.json" # Trusted producer protocol manifest for this deployment: save your network's manifest (from its documentation) at this path; a dev-env deploy places its own here too. Relative paths resolve against the node root. A mismatch with consensusaddress is refused at startup.
+  chainid: "" # DECIMAL chain id this deployment was made on (not hex, no leading zeros). Held independently of the manifest so a manifest describing another deployment is caught.
+  # genesis: 47930 # (Optional) The block that deployed the AddressManager (consensusaddress). The node checks it with two eth_getCode calls and keys GenVM's forks on its timestamp; without it the node searches for that block (about 20 eth_getCode calls, an RPC endpoint that serves old state) and replay starts at the first ConsensusMain log.
+  # sync_halt_block: 20000 # Node-local, full mode only; stop replay exactly here and keep RPC/ops serving. Zero disables.
+  # log_read_interval: "1s" # (Optional) Shortest time between two log reads of the sync filter and of the event router. Heads inside it only move the target; the next read covers every block since the last one, so the reads follow time, not the chain's block rate (which another network on the same chain can raise). "0s" reads at every head. Default 1s.
+  # chain_submit_buffer: "30s" # (Optional) Slack reserved at the end of each consensus step to submit the resulting on-chain tx (commit vote, reveal vote, proposed receipt) before the slot closes. Tune to underlying settlement chain latency. Default 30s.
+  # admissiontimeout: "15s" # (Optional) Bound on the startup deployment admission check. Never unbounded. Default 15s.
+  # Cache of repeated transaction reads; on by default. A value read at a finalized
+  # block cannot change; one read above it can be replaced by a reorg, so it is kept
+  # shorter, and a detected reorg empties the cache. Tune with the
+  # genlayer_node_transaction_read_cache_* metrics.
+  # transaction_cache:
+  #   enabled: true
+  #   settled_ttl: 15m          # values read at or below the finalized block
+  #   unsettled_ttl: 30s        # snapshots read above it
+  #   unsettled_long_ttl: 10m   # fee states and history answers read above it
+  #   max_snapshots: 256
+  #   max_fee_states: 256
+  #   max_history: 128
+  #   preload_workers: 5        # sync filter history preloads reading the chain at a time
+# data directory
+datadir: "./data/node"
+# logging configuration
+logging:
+  level: "INFO"
+  # json: `true` for json output to console, false for human readable log formatting
+  json: false
+  # Configuration for https://github.com/natefinch/lumberjack
+  file:
+    # enabled: set to `true` to save logs to a folder
+    enabled: true
+    # The console and this file carry different levels on purpose: INFO to the
+    # terminal, DEBUG here. That split is why the file sink exists — INFO is what
+    # an operator watches live and has to stay readable, DEBUG is the complete
+    # record kept for investigation. Set this to INFO and the two collapse: the
+    # file becomes a copy of the console and stops being a record.
+    #
+    # It has to be on permanently. An incident is over by the time anyone could
+    # raise the level, and the detail cannot be reconstructed after the fact.
+    #
+    # What it accepts: every debug line lands on disk, including RPC and GenVM
+    # payloads chosen by the caller. The level bounds nothing —
+    # maxsize/maxage/maxbackups below are what limit the volume.
+    level: "DEBUG"
+    # folder: path to the folder where to store logs. Relative paths go under `datadir`.
+    folder: logs
+    # maxsize: maximum size in megabytes of the log file before it gets rotated.
+    maxsize: 10
+    # maxage: maximum number of days to retain old log files based on the timestamp encoded in their filename.
+    maxage: 7
+    # maxbackups: maximum number of old log files to retain. Set to 0 for no limit
+    maxbackups: 100
+    # localtime: determines if the time used for formatting the timestamps in backup files is the computer's local time. Set to `false` to use UTC time.
+    localtime: false
+    # compress: determines if the rotated log files should be compressed using gzip
+    compress: true
+# node configuration
+node:
+  # Uncomment if the ID of the node is different from the validator wallet address.
+  # It is used to identify the node in the network.
+  # id: "node"
+  # Mode can be "validator" or "full".
+  # Default value is "validator".
+  mode: "validator"
+  # Network name for logs and metrics, detected from consensus.consensusaddress for a
+  # known deployment. GenVM's forks do not depend on it: they follow the deployment's genesis.
+  # network: "custom"
+  # Address of the ValidatorWallet contract (required for validator mode)
+  validatorWalletAddress: ""
+  # Address of the operator that performs consensus duties for the ValidatorWallet
+  operatorAddress: ""
+  admin:
+    port: 9155
+    # snapshot_dir: bounding directory for POST /snapshot write-to-path mode.
+    # A caller-supplied destDir must resolve inside this directory, else the
+    # request is rejected with 400. Relative paths go under `datadir`; an
+    # absolute path is used as-is (e.g. to target a dedicated disk).
+    # Default: snapshots  (i.e. <datadir>/snapshots)
+    # snapshot_dir: snapshots
+  rpc:
+    # host: 0.0.0.0 # bind address for the HTTP listener (default: all interfaces)
+    port: 9151 # RPC server port
+    # allowed_origins: unified browser-origin allowlist applied to BOTH
+    # the HTTP transport (CORS) and the WS upgrade (gorilla CheckOrigin).
+    # Exact-match URLs only — no wildcard syntax beyond "*". Omit or
+    # leave empty to keep the permissive default ["*"]. Operators can
+    # override per-transport for WS via rpc.websocket.origins (rare).
+    # allowed_origins:
+    #   - "https://wallet.example.com"
+    #   - "https://app.example.com"
+    # websocket: inbound JSON-RPC WS endpoint for eth_subscribe /
+    # zks_subscribe plus all non-subscribe passthrough. Omit this whole
+    # block (the default) to keep WS disabled.
+    #
+    # When enabled, the default is single-listener mode: WS upgrades are
+    # served on the existing RPC listener (port above) — one port, one
+    # firewall entry, one reverse-proxy upstream. To run a dedicated WS
+    # listener instead (Geth-conventional dual-port pattern), set `port`
+    # to a value other than 0 and other than rpc.port (e.g. 9152) and
+    # set `host` for that listener.
+    # websocket:
+    #   enabled: true
+    #   # port: 0            # 0 or unset → single-listener on rpc.port (default)
+    #   # host: 0.0.0.0      # only used in dual-listener mode
+    #   path: "/ws"          # ws upgrade path — disambiguates HTTP RPC (POST /)
+    #                        # from WS upgrade (GET /ws) at the URL level.
+    #                        # Set to "/" for legacy behaviour (root path).
+    #   origins:             # WS-only override of rpc.allowed_origins (rare;
+    #                        # leave unset to inherit the unified allowlist)
+    #     - "*"              # permissive default — tighten via rpc.allowed_origins
+    #   max_conns: 1024
+    #   max_conns_per_ip: 16
+    #   max_subs_per_conn: 32
+    #   outbox_size: 256     # per-connection bounded queue; full → connection dropped
+    #   write_timeout: 10s
+    #   ping_interval: 30s
+    #   max_message_bytes: 10485760   # 10 MB cap on a single inbound frame (parity with rpc.max_request_body_bytes)
+    # ratelimit_whitelist: IPs or CIDRs that bypass rate limiting entirely
+    # ratelimit_whitelist:
+    #   - "127.0.0.1"
+    #   - "::1"              # IPv6 loopback (localhost on macOS)
+    #   - "10.0.0.0/8"
+    endpoints:
+      # RPC method groups, keyed directly under `endpoints`. Each group toggles a
+      # family of methods and may nest per-method overrides and rate limits.
+      # Default rate limits (req/s per IP) apply even when unset:
+      #   genlayer: 20, genlayer_debug: 2, ethereum: 50, zksync: 50
+      #   gen_call: 2, gen_getContractSchema: 2 (method-level defaults)
+      genlayer:
+        enabled: true # gen_* methods
+      # gen_dbg_* methods (trie dump, transaction trace). OFF by default: these
+      # replay a transaction through GenVM and return internal execution output,
+      # so they are debug tooling, not a public API. Enable deliberately, and
+      # only on an RPC bind that untrusted callers cannot reach. Matches the
+      # node's own code default and the go-ethereum debug-namespace convention.
+      genlayer_debug:
+        enabled: false # gen_dbg_* methods
+      ethereum:
+        enabled: true # eth_* proxy methods (eth_blockNumber, eth_call, ...)
+      zksync:
+        enabled: false # zks_* proxy methods (zks_getBlockDetails, ...)
+        #
+        # A group with no overrides may use the bool shorthand (`ethereum: true`).
+        #
+        # Custom per-group rate limit + per-method overrides (object form):
+        #   genlayer:
+        #     enabled: true
+        #     ratelimit: 100              # 100 req/s per IP instead of the default 20
+        #     methods:
+        #       gen_call:
+        #         enabled: true
+        #         ratelimit: 5            # 5 req/s per IP instead of the default 2
+        #       gen_getContractSchema:
+        #         enabled: false          # disable a single method within an enabled group
+        #
+        # Proxy allowlist (opt-in): disable a proxy group, then re-enable only a
+        # vetted set under its `methods`. Every other eth_*/zks_* is then rejected
+        # with -32601 (method not found) and not forwarded upstream. Leave the
+        # groups enabled (the default) to forward all eth_*/zks_* (passthrough).
+        #   ethereum:
+        #     enabled: false
+        #     methods:
+        #       eth_getBalance: true
+        #       eth_getTransactionCount: true
+        #       eth_getCode: true
+        #       eth_getStorageAt: true
+        #       eth_call: true
+        #       eth_estimateGas: true
+        #       eth_gasPrice: true
+        #       eth_blockNumber: true
+        #       eth_getBlockByHash: true
+        #       eth_getBlockByNumber: true
+        #       eth_getTransactionByHash: true
+        #       eth_getTransactionReceipt: true
+        #       eth_getLogs: true
+        #       eth_chainId: true
+        #       eth_syncing: true
+        #       eth_accounts: true
+        #       eth_sendRawTransaction: true   # write — enable only if clients submit raw txs
+        #   zksync:
+        #     enabled: false                   # zks_* left fully disabled (no vetted client use)
+  ops:
+    port: 9153 # Ops server port (/health, /metrics, /balance, /snapshot)
+    endpoints:
+      # Compatibility metadata. The current Ops server registers /metrics,
+      # /health, /balance, and /snapshot regardless of these values. `doctor`
+      # consults `health` to decide whether to run its HTTP health probe.
+      metrics: true
+      health: true
+  # Execution-trace store and debug-trace reply bounds. All optional; the
+  # values below are the built-in defaults. Uncomment to tune at runtime — no
+  # rebuild needed.
+  # trace:
+  #   retention_blocks: 1000000       # keep traces this many blocks behind the tip (0 disables retention)
+  #   max_trace_bytes: 33554432       # 32 MB: a single trace larger than this is never stored
+  #   # Per-field cap on the public gen_dbg_traceTransaction reply. Each free-form
+  #   # field (return_data, stdout, stderr, genvm_log) carries contract-emitted
+  #   # output, so its size is contract-controlled. Over the cap, the field is
+  #   # truncated and the cut is marked in-band. 0 takes the default.
+  #   max_debug_field_bytes: 262144   # 256 KB per field
+  # Contract-state history pruning; off by default (archive node). Past the
+  # window (chain time) the node keeps only the finalized state, so reads at
+  # older blocks fail. The window is raised at run time to the sum of
+  # the phase timeouts times the maximum rounds. Irreversible: read
+  # docs/deploy/state-pruning.md before enabling.
+  # state:
+  #   enabled: false
+  #   retention: 336h                 # two weeks
+  #   sweep_interval: 10m             # how often aged-out history is scheduled for pruning
+# genvm configuration
+genvm:
+  root_dir: ./opt/genvm/v0.6.0-rc17
+  start_manager: true # if true node will start genvm manager itself
+  manager_url: http://127.0.0.1:3999
+  # The node writes the GenVM chainforks schedule it runs to <datadir>/chainforks.json at every start. An external manager
+  # (start_manager: false) must run a copy of it: --chainforks-path <that file> --default-network node.
+  # GenVM permits are a budget, not a run count: a duty (nondeterministic) run
+  # costs 8 permits and a sync replay run 4, so 32 permits admit 4 duty runs.
+  #
+  # `permits` and `sync_permits` are UPPER LIMITS. The node uses
+  # min(value, what the host or the container (pod) holds), from the cgroup
+  # memory and CPU limits when they are tighter than the host:
+  # - `permits` holds max(2, min(CPUs x 8, memory GiB - 2)).
+  # - `sync_permits` holds max(16, 8 x that).
+  # A value above that is lowered, with WARN "configured GenVM permits exceeds
+  # capacity; clamping" (configured and capacity). So 32 / 256 run as 2 / 16 on
+  # a 4 GiB / 1 CPU pod and as 32 / 256 on a host that holds them.
+  # Empty, absent or 0 means the node uses that capacity. The node logs the
+  # values it uses and where each came from at startup ("resolved GenVM permits").
+  #
+  # The GenVM manager's own pool is never below 8 (one duty run): on a smaller
+  # budget the node sets the manager to 8 and schedules its own budget itself.
+  permits: 32 # Upper limit; lowered to what the host or pod holds (see above).
+  sync_permits: 256 # Upper limit, used while more than sync_permits_lag_threshold blocks behind; lowered like permits.
+  # sync_permits_lag_threshold: blocks-behind above which the node runs the replay
+  # budget (sync_permits) instead of the live budget (permits); at or below it the
+  # node is treated as caught up. Keyed on the actual sync lag, not the health
+  # gradient. Uncomment to tune; default 1000.
+  # sync_permits_lag_threshold: 1000
+  # sync_wait_timeout bounds the gen_* READ path — not GenVM execution: a read
+  # (gen_call / gen_getContractState / gen_getContractCode /
+  # gen_dbg_traceTransaction) waits up to this long for the node to sync the
+  # requested block and index the record, then returns a not-synced error.
+  sync_wait_timeout: "20s"
+  # sync_wait_poll_interval is the re-check cadence those same reads use while they
+  # poll for an artifact that lands just after its block is synced, bounded overall
+  # by sync_wait_timeout. Uncomment to tune; default 100ms. An absent key and a
+  # non-positive value both mean "use the default": 0s would otherwise be a wait
+  # that never ticks.
+  # sync_wait_poll_interval: "100ms"
+  replay:
+    scheduler: "lanes" # "lanes": replay accepted transactions in parallel by recipient across blocks, commit blocks in chain order. "block": one block at a time
+    # lane_workers: 0 # Lane executions at the same time under "lanes"; 0 derives it from the GenVM permit budget and the host CPUs
+    # lend_duty_reserve: true # Under "lanes", with a GenVM budget under 12 permits: replay may use the permits kept for a duty run while no duty needs them; a duty then waits at most one replay run, as it already did. false keeps them free whenever duties are on
+    # The four keys below apply under scheduler "block" only
+    parallel_enabled: false # Opt in to bounded parallel replay of independent accepted transactions in the same block
+    workers: 4 # Maximum concurrent replay executions
+    consensus_reserve_permits: 2 # Kept free for live validator duties unless a duty is waiting on replayed state
+    replay_floor_permits: 1 # Minimum replay capacity while replay work is queued
+    max_journal_bytes: 268435456 # 256 MiB block-wide cap; overflow falls back to serial replay
+    reorg_history_blocks: 4096 # Number of hash-identified replay checkpoints retained for exact canonical rollback
+    max_reorg_journal_bytes: 268435456 # 256 MiB inverse-journal cap per block; overflow commits a non-reversible baseline
+# Advanced configuration
+merkleforest:
+  maxdepth: 16
+  dbpath: "./data/node/merkle/forest/data.db"
+  indexdbpath: "./data/node/merkle/index.db"
+merkletree:
+  maxdepth: 16
+  dbpath: "./data/node/merkle/tree/"
+# metrics configuration
+metrics:
+  interval: "15s" # Default interval for all collectors (can be overridden per collector)
+  collectors:
+    node:
+      enabled: true
+      # interval: "30s"  # Optional: Override default interval for this collector
+    genvm:
+      enabled: true
+      # interval: "20s"  # Optional: Override default interval for this collector
+      # enable_simulated_traffic: false  # Optional: Enable simulated network traffic metrics for GenVM processes (default: false)
+      # simulated_rx_bytes_per_process: 1024  # Optional: Simulated received bytes per process per interval (default: 1024)
+      # simulated_tx_bytes_per_process: 512   # Optional: Simulated transmitted bytes per process per interval (default: 512)
+    webdriver:
+      enabled: true
+      # interval: "60s"  # Optional: Override default interval for this collector
