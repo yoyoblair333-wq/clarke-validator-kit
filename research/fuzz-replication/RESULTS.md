@@ -19,8 +19,8 @@ Pre-registered test: some target saves more than twice as many new corpus items 
 | `genvm-storage` | 427 | 839 | 1.96 | no | 10.65% -> 11.04% | MORE_PATHS |
 | `gvm-tree-map` | 423 | 690 | 1.63 | no | 50.72% -> 51.39% | MORE_PATHS |
 | `gvm-gl-call-roundtrip` | - | - | - | - | - | pending |
-| `genvm-modules-complete-json` | - | - | - | - | - | pending |
-| `genvm-modules-normalize-whitespace` | - | - | - | - | - | pending |
+| `genvm-modules-complete-json` | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
+| `genvm-modules-normalize-whitespace` | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 
 **H1: SUPPORTED** (1 of 8 completed targets more than doubled).
 

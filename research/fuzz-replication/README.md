@@ -25,7 +25,8 @@ Eleven targets, grouped by the component they parse:
 
 The two calldata targets are out of scope (the kit's `calldata-difffuzz` already covers that decoder).
 
-Each target was built with the project's own preload shim (`AFL_PRELOAD`, fake entropy so a crash
+Nine targets were built and run (the two manager targets could not be built here; see
+"Deviations"). Each was built with the project's own preload shim (`AFL_PRELOAD`, fake entropy so a crash
 replays) and, where one ships, its structural custom mutator (`AFL_CUSTOM_MUTATOR_LIBRARY`, with AFL's
 own havoc left on). The fuzzer command, the `AFL_*` environment and the per-core instance count are
 copied from `tests/runner/genvm_tool_plugins/afl.py` and `cargo.py`. Pinned sources, tool versions and
@@ -46,8 +47,8 @@ pushed before the first hour-long run.
 | `genvm-storage` | executor | 207 | 634 | 1046 | 10.65% | 11.04% | 7,707,973 | 2,141 | 0 | MORE_PATHS |
 | `gvm-tree-map` | sdk | 207 | 630 | 897 | 50.72% | 51.39% | 21,560,869 | 5,989 | 0 | MORE_PATHS |
 | `gvm-gl-call-roundtrip` | - | - | - | - | - | - | - | - | - | pending |
-| `genvm-modules-complete-json` | - | - | - | - | - | - | - | - | - | pending |
-| `genvm-modules-normalize-whitespace` | - | - | - | - | - | - | - | - | - | pending |
+| `genvm-modules-complete-json` | - | - | - | - | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
+| `genvm-modules-normalize-whitespace` | - | - | - | - | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 
 - Targets completed: 8/11
 - H1 (a target more than doubles its new paths in 1h vs 30s): **SUPPORTED**
@@ -86,6 +87,21 @@ The study is void unless these pass (see `data/negative_controls.json`, recomput
 The planted-fault crash input lives only in the private workspace, never here.
 
 ## Deviations from the runner
+
+- **Two of the eleven targets were not run.** `genvm-modules-complete-json` and
+  `genvm-modules-normalize-whitespace` (the manager line) need three source archives at build time
+  (lsqlite3 0.9.6, the SQLite 3.54.1 amalgamation and Lua 5.3.6), which the project's nix shell fetches
+  from hosts this offline sandbox cannot reach. No substitute copy was used. Their rows say
+  `NOT_RUN_BUILD_INPUTS_BLOCKED`; `data/<name>.json` lists the three inputs with the project's pinned
+  hashes, and `scripts/run_fuzz.py` runs them unchanged once the three trees are present. The study
+  therefore covers **9 of 11 targets** (all seven executor targets and both SDK targets).
+- **cargo-afl version.** The pre-registration pinned cargo-afl 0.15.24 (AFL++ 4.34c) for the executor
+  and SDK, matched to the `afl` 0.15 runtime those crates depend on. The project's own dev shell
+  (`flake.nix`, `custom-cargo-afl`) builds **cargo-afl 0.17.1** for every target; that was found only
+  after the runs. Preload shim, custom mutators, build features, fuzzer flags and the `AFL_*` environment
+  all match the runner; the AFL++ release driving the search does not. Absolute exec rates and path
+  counts may therefore differ somewhat from what Labs' CI would show, while the 30 s-vs-1 h comparison is
+  unaffected, because both budgets of each target used the same build.
 
 - **PREREG.md wording, after registration.** The registered version is commit `71367f89`
   (`PREREG.md` sha256 `41b8518a05359cfb6126ed036dcdb92ab95118553ba89f24cea1fe35ce1d8cdb`). Two phrases

@@ -12,6 +12,7 @@ Environment (all optional except MANAGER_ROOT):
     TD_MGR         target-dir for manager builds         (default $MANAGER_ROOT/../td-mgr)
     AFL_EXEC       cargo-afl 0.15.x binary for executor+SDK   (default: cargo-afl on PATH)
     AFL_MGR        cargo-afl 0.18.x binary for manager         (default: cargo-afl on PATH)
+    MGR_XDG        XDG_DATA_HOME holding cargo-afl 0.18's runtime (set by setup.sh)
     PRIVATE_DIR    where any crash/hang input is written       (default $MANAGER_ROOT/../private)
     W79_BASE_S     baseline seconds (default 30)
     W79_LONG_S     long-run seconds (default 3600)
@@ -33,6 +34,7 @@ TD_EXEC = Path(os.environ.get("TD_EXEC", MGR.parent / "td-exec"))
 TD_MGR = Path(os.environ.get("TD_MGR", MGR.parent / "td-mgr"))
 AFL_EXEC = os.environ.get("AFL_EXEC", "cargo-afl")
 AFL_MGR = os.environ.get("AFL_MGR", "cargo-afl")
+MGR_XDG = os.environ.get("MGR_XDG", "")
 PRIV = Path(os.environ.get("PRIVATE_DIR", MGR.parent / "private"))
 HERE = Path(__file__).resolve().parent.parent
 DATA = HERE / "data"
@@ -78,8 +80,10 @@ def mutator_so(td, name): return td / HOST / "debug" / ("libfuzz_mutator_" + nam
 def binpath(td, name): return td / HOST / "debug" / "examples" / ("fuzz-" + name)
 
 
-def env_(extra=None):
+def env_(extra=None, afl=None):
     e = dict(os.environ); e.update(AFL_ENV)
+    if afl == AFL_MGR and MGR_XDG:
+        e["XDG_DATA_HOME"] = MGR_XDG
     if extra: e.update(extra)
     return e
 
@@ -112,7 +116,7 @@ def build_mutator(root, name, td):
 def build_example(name, root, features, afl, td):
     log(f"  build example fuzz-{name}")
     run([afl, "afl", "build", "--target", HOST, "--target-dir", td, "--example",
-         f"fuzz-{name}", "--features", features, "--color=never"], root, env_(),
+         f"fuzz-{name}", "--features", features, "--color=never"], root, env_(afl=afl),
         MGR.parent / f"{td.name}-ex-{name}.log", timeout=3000)
     if binpath(td, name).exists():
         # DWARF only; code, instrumentation and coverage map are unchanged (disk)
@@ -150,7 +154,7 @@ def fuzz(name, root, td, afl, seeds, secs, tag, background=False):
     out = RUNDIR / name / f"out-{tag}"
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
-    env = env_({"AFL_PRELOAD": str(preload_so(td))})
+    env = env_({"AFL_PRELOAD": str(preload_so(td))}, afl=afl)
     if mutator_so(td, name).exists():
         env["AFL_CUSTOM_MUTATOR_LIBRARY"] = str(mutator_so(td, name))
     logp = RUNDIR / name / f"fuzz-{tag}.log"

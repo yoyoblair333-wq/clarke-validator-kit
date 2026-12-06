@@ -1,0 +1,32 @@
+{
+  "name": "genvm-modules-complete-json",
+  "line": "manager",
+  "features": "vendored-lua,fuzzing",
+  "status": "NOT_RUN_BUILD_INPUTS_BLOCKED",
+  "reason": "The manager's build script (implementation/build.rs) requires LSQLITE3_SRC, SQLITE_SRC and LUA_INCLUDE, which the project's nix shell supplies from three pinned archives (libs/deps/dependency-urls.json). The hosts serving them are not reachable from this offline sandbox (egress policy answers 403), and no copy exists locally. No substitute source was used; the target was not built or run.",
+  "needed_inputs": [
+    {
+      "name": "lsqlite3-0.9.6",
+      "hosts": [
+        "lua.sqlite.org",
+        "storage.googleapis.com"
+      ],
+      "nix_sri": "sha256-1bb0hy5Tp2ULUGL9/AnMLZz7XrP+Jh9KCh1o4094RFw="
+    },
+    {
+      "name": "sqlite-amalgamation-3.54.1",
+      "hosts": [
+        "www.sqlite.org"
+      ],
+      "nix_sri": "sha256-NFLUmOWa5iXvBsM98QW3nw/PulG9H3iI6V9vMnpcBK4="
+    },
+    {
+      "name": "lua-5.3.6 (lua/lua 75ea9cc archive)",
+      "hosts": [
+        "codeload.github.com"
+      ],
+      "nix_sri": "sha256-5pIGFXxDh7/kYZjz4PNP6icAULit6ufqig+IvaLxYCU="
+    }
+  ],
+  "rerun": "With those three trees available, set LSQLITE3_SRC, SQLITE_SRC and LUA_INCLUDE and run scripts/run_fuzz.py <target>; nothing else changes."
+}

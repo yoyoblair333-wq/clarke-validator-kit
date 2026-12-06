@@ -51,9 +51,15 @@ echo "== install matching cargo-afl versions =="
 # executor + SDK pin afl runtime 0.15.18 ; manager pins 0.18.0
 cargo install cargo-afl --version '=0.15.24' --root "$WORK/afl015"
 cargo install cargo-afl --version '>=0.18.0, <0.19.0' --root "$WORK/afl018"
+# Build 0.18's AFL++ runtime in its own data dir: the default shared dir
+# (~/.local/share/afl.rs/AFLplusplus) is reused across cargo-afl versions and a
+# leftover source file from another version breaks its make step.
+mkdir -p "$WORK/xdg018"
+XDG_DATA_HOME="$WORK/xdg018" "$WORK/afl018/bin/cargo-afl" afl config --build
 
 echo
 echo "DONE. Now run, from a clean shell:"
 echo "  MANAGER_ROOT=$WORK/genvm-manager \\"
 echo "  AFL_EXEC=$WORK/afl015/bin/cargo-afl AFL_MGR=$WORK/afl018/bin/cargo-afl \\"
+echo "  MGR_XDG=$WORK/xdg018 \\"
 echo "  python3 scripts/run_fuzz.py"
