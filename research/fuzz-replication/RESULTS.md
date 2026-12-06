@@ -2,7 +2,7 @@
 
 Generated from `data/` by `scripts/render.py`; `verify.py` checks this file is current.
 
-Targets completed: **8/11**. Crashes, hangs and property failures found: **0** (any would be reported privately to GenLayer Labs; none is described here).
+Targets completed: **9/11**. Crashes, hangs and property failures found: **0** (any would be reported privately to GenLayer Labs; none is described here).
 
 ## H1: does an hour reach paths the 30-second CI budget does not?
 
@@ -18,11 +18,11 @@ Pre-registered test: some target saves more than twice as many new corpus items 
 | `runners-parse-structured` | 960 | 1645 | 1.71 | no | 12.88% -> 14.19% | MORE_PATHS |
 | `genvm-storage` | 427 | 839 | 1.96 | no | 10.65% -> 11.04% | MORE_PATHS |
 | `gvm-tree-map` | 423 | 690 | 1.63 | no | 50.72% -> 51.39% | MORE_PATHS |
-| `gvm-gl-call-roundtrip` | - | - | - | - | - | pending |
+| `gvm-gl-call-roundtrip` | 698 | 1674 | 2.40 | yes | 25.34% -> 25.98% | MORE_PATHS |
 | `genvm-modules-complete-json` | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 | `genvm-modules-normalize-whitespace` | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 
-**H1: SUPPORTED** (1 of 8 completed targets more than doubled).
+**H1: SUPPORTED** (2 of 9 completed targets more than doubled).
 
 ## H2: does `leader-result-raw` hold its properties for the full hour?
 

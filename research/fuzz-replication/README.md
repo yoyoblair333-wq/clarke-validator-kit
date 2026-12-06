@@ -36,6 +36,8 @@ pushed before the first hour-long run.
 ## Results
 
 <!-- GENERATED:START -->
+**Bottom line.** 9 of 11 harnesses ran a full hour each (280,388,041 executions in total). Every one kept finding new paths after the 30-second CI mark, and 2 more than doubled their new paths (`runners-parse-raw` 3.36x, `gvm-gl-call-roundtrip` 2.40x). No crash, hang or property failure was found, including in `leader-result-raw`, the parser of what validators receive from other nodes. Two manager harnesses could not be built in this sandbox (see Deviations).
+
 | Target | Line | Seeds | Paths 30s | Paths 1h | Cvg 30s | Cvg 1h | Execs 1h | Exec/s 1h | Crashes | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `leader-result-raw` | executor | 249 | 717 | 829 | 12.00% | 12.14% | 52,409,373 | 14,558 | 0 | MORE_PATHS |
@@ -46,14 +48,14 @@ pushed before the first hour-long run.
 | `runners-parse-structured` | executor | 529 | 1489 | 2174 | 12.88% | 14.19% | 51,930,718 | 14,425 | 0 | MORE_PATHS |
 | `genvm-storage` | executor | 207 | 634 | 1046 | 10.65% | 11.04% | 7,707,973 | 2,141 | 0 | MORE_PATHS |
 | `gvm-tree-map` | sdk | 207 | 630 | 897 | 50.72% | 51.39% | 21,560,869 | 5,989 | 0 | MORE_PATHS |
-| `gvm-gl-call-roundtrip` | - | - | - | - | - | - | - | - | - | pending |
+| `gvm-gl-call-roundtrip` | sdk | 425 | 1123 | 2099 | 25.34% | 25.98% | 6,522,448 | 1,812 | 0 | MORE_PATHS |
 | `genvm-modules-complete-json` | - | - | - | - | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 | `genvm-modules-normalize-whitespace` | - | - | - | - | - | - | - | - | - | NOT_RUN_BUILD_INPUTS_BLOCKED |
 
-- Targets completed: 8/11
+- Targets completed: 9/11
 - H1 (a target more than doubles its new paths in 1h vs 30s): **SUPPORTED**
 - H2 (`leader-result-raw` holds for the full hour): **held (0 crashes)**
-- Crashes / hangs / property failures found: **0**, reported privately (none in this folder)
+- Crashes / hangs / property failures found: **0** (any would have gone to Labs privately first)
 <!-- GENERATED:END -->
 
 "Paths" is AFL's `corpus_count` (seeds plus new corpus items it saved); "Cvg" is `bitmap_cvg`, the
@@ -127,6 +129,15 @@ The planted-fault crash input lives only in the private workspace, never here.
   demand from the pinned checkout. If Labs want the grown inputs, they can be produced from `scripts/`.
 - Where the build or a run could not complete in the sandbox, the target's row says so rather than
   showing a number; nothing here is fabricated.
+
+## Re-check
+
+From a fresh shell, in this folder (standard library only, no toolchain needed):
+
+    python3 -I verify.py
+
+It prints PASS/FAIL/SKIP per check and exits 1 on any FAIL. Checks whose inputs are absent on
+your machine SKIP rather than fail, so it also passes from a clean `git archive` of the repository.
 
 ## Files
 

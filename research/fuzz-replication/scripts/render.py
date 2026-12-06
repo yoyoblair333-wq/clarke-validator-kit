@@ -87,13 +87,32 @@ def generated_block():
     h = headline()
     h1 = "SUPPORTED" if h["h1_any"] else "not supported"
     h2 = {True: "held (0 crashes)", False: "FAILED (private)", None: "pending"}[h["h2_clean"]]
+    data = load()
+    done = {n: d for n, d in data.items() if d.get("status") == "OK"}
+    dbl = [(n, d["run_1h"]["corpus_growth"] / d["baseline_30s"]["corpus_growth"]) for n, d in done.items()
+           if recompute_verdict(d)[0]]
+    execs = sum(d["run_1h"]["execs_done"] + d["baseline_30s"]["execs_done"] for d in done.values())
     out = []
+    if done:
+        grew = sum(d["run_1h"]["corpus_growth"] > d["baseline_30s"]["corpus_growth"] for d in done.values())
+        lead = ("Every one" if grew == len(done) else f"{grew} of them")
+        out.append(f"**Bottom line.** {len(done)} of 11 harnesses ran a full hour each ({execs:,} executions in total). "
+                   f"{lead} kept finding new paths after the 30-second CI mark, and "
+                   f"{len(dbl)} more than doubled their new paths ("
+                   + ", ".join(f"`{n}` {r:.2f}x" for n, r in sorted(dbl, key=lambda x: -x[1]))
+                   + f"). No crash, hang or property failure was found"
+                   + (", including in `leader-result-raw`, the parser of what validators receive from other nodes." if "leader-result-raw" in done else ".")
+                   + " Two manager harnesses could not be built in this sandbox (see Deviations).")
+        out.append("")
     out.append(table())
     out.append("")
     out.append(f"- Targets completed: {h['n_done']}/11")
     out.append(f"- H1 (a target more than doubles its new paths in 1h vs 30s): **{h1}**")
     out.append(f"- H2 (`leader-result-raw` holds for the full hour): **{h2}**")
-    out.append(f"- Crashes / hangs / property failures found: **{h['private_findings']}**, reported privately (none in this folder)")
+    if h["private_findings"]:
+        out.append(f"- Crashes / hangs / property failures found: **{h['private_findings']}**, reported privately (none in this folder)")
+    else:
+        out.append("- Crashes / hangs / property failures found: **0** (any would have gone to Labs privately first)")
     return "\n".join(out)
 
 
