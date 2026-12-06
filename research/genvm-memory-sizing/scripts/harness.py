@@ -216,10 +216,13 @@ def cg_make(name: str, limit: int | None = None, memsw: int | None = None) -> st
 
 
 class Manager:
-	def __init__(self, release: Path, work: Path, total: int | None, cg: str | None, two_workers=True, mgr_adj: int | None = None):
+	def __init__(self, release: Path, work: Path, total: int | None, cg: str | None, two_workers=True, mgr_adj: int | None = None, per_gib: int | None = None):
 		self.release, self.work, self.total, self.cg = release, work, total, cg
 		work.mkdir(parents=True, exist_ok=True)
 		src = (release / 'config/genvm-manager.yaml').read_text()
+		if per_gib is not None:
+			src = src.replace('  per_gib: 1 ', f'  per_gib: {per_gib} ')
+			assert f'  per_gib: {per_gib} ' in src
 		if total is not None:
 			src = src.replace('  total: null', f'  total: {total}')
 			assert f'  total: {total}' in src
@@ -500,7 +503,7 @@ async def phase_conc(a):
 	cg = cg_make(f'conc-{a.arm}', limit, memsw)
 	cg_write(cg, 'memory.swappiness', 60)
 	steps = [int(x) for x in a.steps.split(',')]
-	mgr = Manager(Path(a.release), work, total=8 * max(steps), cg=cg, mgr_adj=-500)
+	mgr = Manager(Path(a.release), work, total=8 * max(steps), cg=cg, mgr_adj=None)
 	try:
 		mgr.start_modules(Path(a.stack))
 		mpid = mgr.proc.pid
@@ -568,7 +571,7 @@ async def phase_admit(a):
 	work = Path(a.work) / f'admit-{a.formula}'
 	work.mkdir(parents=True, exist_ok=True)
 	cg = cg_make('admit', int(a.limit), int(a.limit) + int(a.swap))
-	mgr = Manager(Path(a.release), work, total=int(a.total), cg=cg, mgr_adj=-500)
+	mgr = Manager(Path(a.release), work, total=int(a.total), cg=cg, mgr_adj=None)
 	try:
 		mgr.start_modules(Path(a.stack))
 		st = mgr.status()
@@ -611,7 +614,7 @@ async def phase_autoperm(a):
 	work.mkdir(parents=True)
 	for rnd in range(1, a.reps + 1):
 		m0 = meminfo()
-		mgr = Manager(Path(a.release), work, total=None, cg=None)
+		mgr = Manager(Path(a.release), work, total=None, cg=None, per_gib=a.per_gib)
 		m1 = meminfo()
 		st = mgr.status()
 		mgr.stop()
@@ -625,7 +628,7 @@ async def phase_autoperm(a):
 				if j.get('message') == 'memory status':
 					mem_status = j
 		keep = ('MemTotal', 'MemFree', 'MemAvailable', 'SwapTotal', 'SwapFree')
-		rec = {'phase': 'autoperm', 'release': a.label, 'round': rnd,
+		rec = {'phase': 'autoperm', 'release': a.label, 'round': rnd, 'per_gib': a.per_gib or 1,
 		       'meminfo_before': {k: m0[k] for k in keep}, 'meminfo_after': {k: m1[k] for k in keep},
 		       'status_permits': st['permits'],
 		       'log_estimated': {k: est.get(k) for k in ('permits', 'permits_sync', 'permits_nondet', 'per_gib')} if est else None,
@@ -657,6 +660,7 @@ def main():
 	p.add_argument('--total', default='8')
 	p.add_argument('--k', default='2')
 	p.add_argument('--formula', default='nc3')
+	p.add_argument('--per-gib', type=int, default=None)
 	a = p.parse_args()
 	with open('/proc/self/cgroup') as f:
 		mem = [ln.split(':')[2].strip() for ln in f if ':memory:' in ln][0]
