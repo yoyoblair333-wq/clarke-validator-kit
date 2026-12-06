@@ -1,0 +1,23 @@
+# Part of a genvm-module-llm.yaml: an operator trying to switch one backend off.
+threads: 4
+blocking_threads: 32
+log_disable: ''
+lua_script_path: ${exeDir}/../config/genvm-llm-default.lua
+vm_count: 6
+lua_path: ${exeDir}/../lib/genvm-lua/?.lua
+data_dir: ${exeDir}/../data
+signer_url: '#{signerUrl}'
+signer_headers: {}
+backends:
+  first:
+    enbled: false            # typo: the backend stays enabled
+    host: https://example.invalid
+    provider: simulator      # allowed by the JSON schema, refused by the loader
+    key: ${ENV[FIRSTKEY]}
+    models:
+      some-model:
+        supports_json: true
+prompt_templates:
+  eq_comparative: {}
+  eq_non_comparative_leader: {}
+  eq_non_comparative_validator: {}

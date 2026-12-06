@@ -1,0 +1,11 @@
+# A genvm-manager.yaml with two typos an operator could make.
+threads: 4
+blocking_threads: 48
+log_disable: tracing*,polling*
+log_levle: debug            # typo: GenVM keeps the default level
+manifest_path: ${exeDir}/../data/manifest.yaml
+chainforks_path: ${exeDir}/../data/genvm-chainforks.json
+default_network: null
+permit:                     # typo: the whole block is ignored, so total stays null (free memory decides)
+  total: 16
+execution_retention: 5m

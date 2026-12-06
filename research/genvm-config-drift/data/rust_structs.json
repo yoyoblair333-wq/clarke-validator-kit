@@ -1,0 +1,678 @@
+{
+ "structs": {
+  "llm.Config": {
+   "file": "implementation/src/llm/config.rs",
+   "line": 83,
+   "container_attrs": [
+    "#[derive(Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "backends",
+     "type": "BTreeMap<String, BackendConfig>",
+     "attrs": [],
+     "line": 84
+    },
+    {
+     "name": "prompt_templates",
+     "type": "PromptTemplates",
+     "attrs": [],
+     "line": 85
+    },
+    {
+     "name": "meta",
+     "type": "serde_json::Value",
+     "attrs": [
+      "#[serde(default = \"default_json_null\")]"
+     ],
+     "line": 88
+    },
+    {
+     "name": "base",
+     "type": "genvm_common::BaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 91
+    },
+    {
+     "name": "mod_base",
+     "type": "common::ModuleBaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 94
+    },
+    {
+     "name": "timeout",
+     "type": "Option<common::Timeout>",
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "line": 97
+    }
+   ]
+  },
+  "llm.BackendConfig": {
+   "file": "implementation/src/llm/config.rs",
+   "line": 63,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize, Debug, Clone)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"enabled_true\")]"
+     ],
+     "line": 65
+    },
+    {
+     "name": "host",
+     "type": "String",
+     "attrs": [],
+     "line": 66
+    },
+    {
+     "name": "provider",
+     "type": "Provider",
+     "attrs": [],
+     "line": 67
+    },
+    {
+     "name": "key",
+     "type": "String",
+     "attrs": [],
+     "line": 68
+    },
+    {
+     "name": "script_config",
+     "type": "ScriptBackendConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 71
+    }
+   ]
+  },
+  "llm.ScriptBackendConfig": {
+   "file": "implementation/src/llm/config.rs",
+   "line": 51,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize, Debug, Clone)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "models",
+     "type": "BTreeMap<String, ModelConfig>",
+     "attrs": [],
+     "line": 52
+    },
+    {
+     "name": "meta",
+     "type": "serde_json::Value",
+     "attrs": [
+      "#[serde(default = \"default_json_null\")]"
+     ],
+     "line": 55
+    },
+    {
+     "name": "timeout",
+     "type": "Option<common::Timeout>",
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "line": 58
+    }
+   ]
+  },
+  "llm.ModelConfig": {
+   "file": "implementation/src/llm/config.rs",
+   "line": 32,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize, Debug, Clone)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"enabled_true\")]"
+     ],
+     "line": 34
+    },
+    {
+     "name": "supports_json",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"default_false\")]"
+     ],
+     "line": 36
+    },
+    {
+     "name": "supports_image",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"default_false\")]"
+     ],
+     "line": 38
+    },
+    {
+     "name": "use_max_completion_tokens",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"default_false\")]"
+     ],
+     "line": 40
+    },
+    {
+     "name": "meta",
+     "type": "serde_json::Value",
+     "attrs": [
+      "#[serde(default = \"default_json_null\")]"
+     ],
+     "line": 43
+    },
+    {
+     "name": "timeout",
+     "type": "Option<common::Timeout>",
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "line": 46
+    }
+   ]
+  },
+  "llm.PromptTemplates": {
+   "file": "implementation/src/llm/config.rs",
+   "line": 75,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "eq_comparative",
+     "type": "serde_json::Value",
+     "attrs": [],
+     "line": 76
+    },
+    {
+     "name": "eq_non_comparative_leader",
+     "type": "serde_json::Value",
+     "attrs": [],
+     "line": 77
+    },
+    {
+     "name": "eq_non_comparative_validator",
+     "type": "serde_json::Value",
+     "attrs": [],
+     "line": 78
+    }
+   ]
+  },
+  "web.Config": {
+   "file": "implementation/src/web/config.rs",
+   "line": 16,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "webdriver_host",
+     "type": "String",
+     "attrs": [],
+     "line": 17
+    },
+    {
+     "name": "extra_tld",
+     "type": "Vec<Box<str>>",
+     "attrs": [],
+     "line": 19
+    },
+    {
+     "name": "always_allow_hosts",
+     "type": "Vec<Box<str>>",
+     "attrs": [],
+     "line": 20
+    },
+    {
+     "name": "meta",
+     "type": "serde_json::Value",
+     "attrs": [
+      "#[serde(default = \"default_json_null\")]"
+     ],
+     "line": 23
+    },
+    {
+     "name": "max_wait_after_loaded",
+     "type": "common::Timeout",
+     "attrs": [
+      "#[serde(default = \"default_max_wait_after_loaded\")]"
+     ],
+     "line": 28
+    },
+    {
+     "name": "base",
+     "type": "genvm_common::BaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 31
+    },
+    {
+     "name": "mod_base",
+     "type": "common::ModuleBaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 34
+    }
+   ]
+  },
+  "manager.Config": {
+   "file": "implementation/src/manager/mod.rs",
+   "line": 28,
+   "container_attrs": [
+    "#[derive(serde::Serialize, serde::Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "base",
+     "type": "genvm_common::BaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 30
+    },
+    {
+     "name": "manifest_path",
+     "type": "String",
+     "attrs": [],
+     "line": 31
+    },
+    {
+     "name": "chainforks_path",
+     "type": "String",
+     "attrs": [],
+     "line": 32
+    },
+    {
+     "name": "default_network",
+     "type": "Option<String>",
+     "attrs": [
+      "#[serde(deserialize_with = \"serde::Deserialize::deserialize\")]"
+     ],
+     "line": 35
+    },
+    {
+     "name": "permits",
+     "type": "Option<PermitsConfig>",
+     "attrs": [],
+     "line": 38
+    },
+    {
+     "name": "execution_retention",
+     "type": "run::ManagerDuration",
+     "attrs": [
+      "#[serde(default = \"default_execution_retention\")]"
+     ],
+     "line": 40
+    },
+    {
+     "name": "max_message_bytes",
+     "type": "usize",
+     "attrs": [
+      "#[serde(default = \"default_max_message_bytes\")]"
+     ],
+     "line": 42
+    },
+    {
+     "name": "allow_two_workers",
+     "type": "bool",
+     "attrs": [
+      "#[serde(default = \"default_allow_two_workers\")]"
+     ],
+     "line": 44
+    }
+   ]
+  },
+  "manager.PermitsConfig": {
+   "file": "implementation/src/manager/mod.rs",
+   "line": 66,
+   "container_attrs": [
+    "#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "total",
+     "type": "Option<usize>",
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "line": 69
+    },
+    {
+     "name": "per_gib",
+     "type": "PermitsPerGig",
+     "attrs": [
+      "#[serde(default = \"default_permits_per_gib\")]"
+     ],
+     "line": 71
+    },
+    {
+     "name": "sync",
+     "type": "usize",
+     "attrs": [
+      "#[serde(default = \"default_permits_sync\")]"
+     ],
+     "line": 73
+    },
+    {
+     "name": "nondet",
+     "type": "usize",
+     "attrs": [
+      "#[serde(default = \"default_permits_nondet\")]"
+     ],
+     "line": 75
+    }
+   ]
+  },
+  "common.ModuleBaseConfig": {
+   "file": "implementation/src/common/mod.rs",
+   "line": 80,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "bind_address",
+     "type": "Option<String>",
+     "attrs": [
+      "#[serde(default)]"
+     ],
+     "line": 82
+    },
+    {
+     "name": "lua_script_path",
+     "type": "String",
+     "attrs": [],
+     "line": 84
+    },
+    {
+     "name": "vm_count",
+     "type": "usize",
+     "attrs": [],
+     "line": 85
+    },
+    {
+     "name": "lua_path",
+     "type": "String",
+     "attrs": [],
+     "line": 86
+    },
+    {
+     "name": "signer_url",
+     "type": "Arc<str>",
+     "attrs": [],
+     "line": 88
+    },
+    {
+     "name": "signer_headers",
+     "type": "Arc<BTreeMap<String, String>>",
+     "attrs": [],
+     "line": 89
+    },
+    {
+     "name": "data_dir",
+     "type": "String",
+     "attrs": [],
+     "line": 91
+    }
+   ]
+  },
+  "common.BaseConfig": {
+   "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+   "line": 39,
+   "container_attrs": [
+    "#[derive(Serialize, Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "threads",
+     "type": "usize",
+     "attrs": [],
+     "line": 40
+    },
+    {
+     "name": "blocking_threads",
+     "type": "usize",
+     "attrs": [],
+     "line": 41
+    },
+    {
+     "name": "log_level",
+     "type": "logger::Level",
+     "attrs": [
+      "#[serde(default = \"default_log_level\")]"
+     ],
+     "line": 44
+    },
+    {
+     "name": "log_disable",
+     "type": "String",
+     "attrs": [],
+     "line": 45
+    }
+   ]
+  },
+  "executor.Config": {
+   "file": "executors/v0.4.x/executor/src/config.rs",
+   "line": 96,
+   "container_attrs": [
+    "#[derive(Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "modules",
+     "type": "Modules",
+     "attrs": [],
+     "line": 97
+    },
+    {
+     "name": "fees",
+     "type": "FeesConfig",
+     "attrs": [],
+     "line": 98
+    },
+    {
+     "name": "cache_dir",
+     "type": "String",
+     "attrs": [],
+     "line": 99
+    },
+    {
+     "name": "runners_dir",
+     "type": "String",
+     "attrs": [],
+     "line": 100
+    },
+    {
+     "name": "registry_dir",
+     "type": "String",
+     "attrs": [],
+     "line": 101
+    },
+    {
+     "name": "base",
+     "type": "genvm_common::BaseConfig",
+     "attrs": [
+      "#[serde(flatten)]"
+     ],
+     "line": 104
+    }
+   ]
+  },
+  "executor.Modules": {
+   "file": "executors/v0.4.x/executor/src/config.rs",
+   "line": 9,
+   "container_attrs": [
+    "#[derive(Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "llm",
+     "type": "Module",
+     "attrs": [],
+     "line": 10
+    },
+    {
+     "name": "web",
+     "type": "Module",
+     "attrs": [],
+     "line": 11
+    }
+   ]
+  },
+  "executor.Module": {
+   "file": "executors/v0.4.x/executor/src/config.rs",
+   "line": 4,
+   "container_attrs": [
+    "#[derive(Deserialize)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "address",
+     "type": "String",
+     "attrs": [],
+     "line": 5
+    }
+   ]
+  },
+  "executor.FeesConfig": {
+   "file": "executors/v0.4.x/executor/src/config.rs",
+   "line": 85,
+   "container_attrs": [
+    "#[derive(Clone, Deserialize, Debug)]"
+   ],
+   "deny_unknown_fields": false,
+   "fields": [
+    {
+     "name": "expr_prelude",
+     "type": "String",
+     "attrs": [],
+     "line": 86
+    },
+    {
+     "name": "storage",
+     "type": "FeesBucketConfig",
+     "attrs": [],
+     "line": 87
+    },
+    {
+     "name": "message_receipt",
+     "type": "FeesBucketConfig",
+     "attrs": [
+      "#[serde(deserialize_with = \"deserialize_message_receipt\")]"
+     ],
+     "line": 89
+    },
+    {
+     "name": "nondet_output",
+     "type": "FeesBucketConfig",
+     "attrs": [],
+     "line": 90
+    },
+    {
+     "name": "message_fee",
+     "type": "FeesBucketConfig",
+     "attrs": [],
+     "line": 91
+    },
+    {
+     "name": "event",
+     "type": "FeesBucketConfig",
+     "attrs": [],
+     "line": 92
+    }
+   ]
+  },
+  "executor.FeesBucketConfig": {
+   "file": "executors/v0.4.x/executor/src/config.rs",
+   "line": 55,
+   "container_attrs": [
+    "#[serde(deny_unknown_fields)]",
+    "#[derive(Clone, Deserialize, Debug)]"
+   ],
+   "deny_unknown_fields": true,
+   "fields": [
+    {
+     "name": "buckets",
+     "type": "Vec<symbol_table::GlobalSymbol>",
+     "attrs": [
+      "#[serde(deserialize_with = \"deserialize_bucket_names\")]"
+     ],
+     "line": 57
+    },
+    {
+     "name": "subtract_on_start_expr",
+     "type": "String",
+     "attrs": [
+      "#[serde(default = \"default_fee_expr_zero\")]"
+     ],
+     "line": 61
+    },
+    {
+     "name": "delta_expr",
+     "type": "String",
+     "attrs": [],
+     "line": 63
+    }
+   ]
+  }
+ },
+ "enums": {
+  "llm.Provider": {
+   "file": "implementation/src/llm/config.rs",
+   "variants": [
+    "ollama",
+    "openai-compatible",
+    "anthropic",
+    "google"
+   ],
+   "line": 11,
+   "container_attrs": [
+    "#[serde(rename_all = \"kebab-case\")]",
+    "#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, clap::ValueEnum)]"
+   ]
+  },
+  "logger.Level": {
+   "file": "executors/v0.4.x/executor/crates/common/src/logger/mod.rs",
+   "variants": [
+    "trace",
+    "debug",
+    "info",
+    "warn",
+    "warning",
+    "error"
+   ],
+   "line": 33,
+   "container_attrs": [
+    "FromStr via custom Deserialize"
+   ]
+  }
+ }
+}

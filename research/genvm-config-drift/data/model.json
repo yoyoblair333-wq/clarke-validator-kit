@@ -1,0 +1,4532 @@
+{
+ "sources": {
+  "genvm-manager": "v0.6.0-rc17 56341a442a7d2926b54650389f6288768b5d45fb",
+  "executors/v0.4.x": "441e574520f7a179048293f93e90be90f62168bf",
+  "schema_sha256": "a225991c6b39c5d13ce5c3e37cb0f0e55da00978a351b47d20c9df600f793a64",
+  "schema_id": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/heads/main/doc/schemas/default-config.json"
+ },
+ "schema": {
+  "llm": {
+   "threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "log_disable": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "log_level": {
+    "required": false,
+    "parent_closed": false,
+    "types": [],
+    "enum": [
+     "trace",
+     "debug",
+     "info",
+     "warning",
+     "error",
+     "off"
+    ]
+   },
+   "bind_address": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "string"
+    ],
+    "enum": null
+   },
+   "lua_script_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "vm_count": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "integer"
+    ],
+    "enum": null
+   },
+   "lua_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "signer_url": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "signer_headers": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "signer_headers.*": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "data_dir": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "backends": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*.enabled": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "backends.*.host": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "backends.*.key": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "backends.*.provider": {
+    "required": true,
+    "parent_closed": true,
+    "types": [],
+    "enum": [
+     "openai-compatible",
+     "ollama",
+     "simulator",
+     "anthropic",
+     "google"
+    ]
+   },
+   "backends.*.models": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.enabled": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.supports_json": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.supports_image": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.use_max_completion_tokens": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.meta": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "null",
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*.models.*.timeout": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "number",
+     "string"
+    ],
+    "enum": null
+   },
+   "backends.*.meta": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "null",
+     "object"
+    ],
+    "enum": null
+   },
+   "backends.*.timeout": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "number",
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_comparative": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_comparative.system": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_comparative.user": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_leader": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_leader.system": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_leader.user": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_validator": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_validator.system": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "prompt_templates.eq_non_comparative_validator.user": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "meta": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "object"
+    ],
+    "enum": null
+   },
+   "timeout": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "number",
+     "string"
+    ],
+    "enum": null
+   }
+  },
+  "web": {
+   "threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "log_disable": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "log_level": {
+    "required": false,
+    "parent_closed": false,
+    "types": [],
+    "enum": [
+     "trace",
+     "debug",
+     "info",
+     "warning",
+     "error",
+     "off"
+    ]
+   },
+   "bind_address": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "string"
+    ],
+    "enum": null
+   },
+   "lua_script_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "vm_count": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "integer"
+    ],
+    "enum": null
+   },
+   "lua_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "signer_url": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "signer_headers": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "signer_headers.*": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "data_dir": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "webdriver_host": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "extra_tld": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "array"
+    ],
+    "enum": null
+   },
+   "always_allow_hosts": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "array"
+    ],
+    "enum": null
+   },
+   "max_wait_after_loaded": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "number",
+     "string"
+    ],
+    "enum": null
+   },
+   "meta": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "object"
+    ],
+    "enum": null
+   }
+  },
+  "manager": {
+   "threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "log_disable": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "log_level": {
+    "required": false,
+    "parent_closed": false,
+    "types": [],
+    "enum": [
+     "trace",
+     "debug",
+     "info",
+     "warning",
+     "error",
+     "off"
+    ]
+   },
+   "manifest_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "chainforks_path": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "default_network": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "string"
+    ],
+    "enum": null
+   },
+   "allow_two_workers": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "boolean"
+    ],
+    "enum": null
+   },
+   "permits": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "null",
+     "object"
+    ],
+    "enum": null
+   },
+   "permits.total": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "integer",
+     "null"
+    ],
+    "enum": null
+   },
+   "permits.per_gib": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "integer",
+     "string"
+    ],
+    "enum": null
+   },
+   "permits.sync": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "integer"
+    ],
+    "enum": null
+   },
+   "permits.nondet": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "integer"
+    ],
+    "enum": null
+   }
+  },
+  "genvm": {
+   "threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "number"
+    ],
+    "enum": null
+   },
+   "log_disable": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "log_level": {
+    "required": false,
+    "parent_closed": false,
+    "types": [],
+    "enum": [
+     "trace",
+     "debug",
+     "info",
+     "warning",
+     "error",
+     "off"
+    ]
+   },
+   "modules": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "modules.web": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "modules.web.address": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "modules.llm": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "modules.llm.address": {
+    "required": true,
+    "parent_closed": false,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees": {
+    "required": false,
+    "parent_closed": false,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.expr_prelude": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.storage": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.storage.buckets": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "array",
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.storage.subtract_on_start_expr": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.storage.delta_expr": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_receipt": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.message_receipt.buckets": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "array",
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_receipt.subtract_on_start_expr": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_receipt.delta_expr": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.nondet_output": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.nondet_output.buckets": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "array",
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.nondet_output.subtract_on_start_expr": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.nondet_output.delta_expr": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_fee": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.message_fee.buckets": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "array",
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_fee.subtract_on_start_expr": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.message_fee.delta_expr": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.event": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "object"
+    ],
+    "enum": null
+   },
+   "fees.event.buckets": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "array",
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.event.subtract_on_start_expr": {
+    "required": false,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   },
+   "fees.event.delta_expr": {
+    "required": true,
+    "parent_closed": true,
+    "types": [
+     "string"
+    ],
+    "enum": null
+   }
+  }
+ },
+ "rust": {
+  "llm": {
+   "backends": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "BTreeMap<String, BackendConfig>",
+    "line": 84,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "map"
+   },
+   "backends.*.enabled": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "bool",
+    "line": 65,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.host": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "String",
+    "line": 66,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.provider": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "Provider",
+    "line": 67,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.key": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "String",
+    "line": 68,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "BTreeMap<String, ModelConfig>",
+    "line": 52,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "map"
+   },
+   "backends.*.models.*.enabled": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "bool",
+    "line": 34,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models.*.supports_json": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "bool",
+    "line": 36,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models.*.supports_image": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "bool",
+    "line": 38,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models.*.use_max_completion_tokens": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "bool",
+    "line": 40,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models.*.meta": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "serde_json::Value",
+    "line": 43,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "backends.*.models.*.timeout": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ModelConfig",
+    "type": "Option<common::Timeout>",
+    "line": 46,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*.models.*": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.ScriptBackendConfig",
+    "type": "ModelConfig",
+    "kind": "struct",
+    "line": 52,
+    "file": "implementation/src/llm/config.rs"
+   },
+   "backends.*.meta": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "serde_json::Value",
+    "line": 55,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "backends.*.timeout": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.BackendConfig",
+    "type": "Option<common::Timeout>",
+    "line": 58,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   },
+   "backends.*": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "BackendConfig",
+    "kind": "struct",
+    "line": 84,
+    "file": "implementation/src/llm/config.rs"
+   },
+   "prompt_templates": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "PromptTemplates",
+    "line": 85,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "struct"
+   },
+   "prompt_templates.eq_comparative": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.PromptTemplates",
+    "type": "serde_json::Value",
+    "line": 76,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "prompt_templates.eq_non_comparative_leader": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.PromptTemplates",
+    "type": "serde_json::Value",
+    "line": 77,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "prompt_templates.eq_non_comparative_validator": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.PromptTemplates",
+    "type": "serde_json::Value",
+    "line": 78,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "meta": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "serde_json::Value",
+    "line": 88,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "any"
+   },
+   "threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "usize",
+    "line": 40,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "usize",
+    "line": 41,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_level": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "logger::Level",
+    "line": 44,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_disable": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "String",
+    "line": 45,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "bind_address": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "Option<String>",
+    "line": 82,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "lua_script_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "String",
+    "line": 84,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "vm_count": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "usize",
+    "line": 85,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "lua_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "String",
+    "line": 86,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "signer_url": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "Arc<str>",
+    "line": 88,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "signer_headers": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "Arc<BTreeMap<String, String>>",
+    "line": 89,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "map"
+   },
+   "signer_headers.*": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "common.ModuleBaseConfig",
+    "type": "String",
+    "kind": "leaf",
+    "line": 89,
+    "file": "implementation/src/common/mod.rs"
+   },
+   "data_dir": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "String",
+    "line": 91,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "timeout": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "llm.Config",
+    "type": "Option<common::Timeout>",
+    "line": 97,
+    "file": "implementation/src/llm/config.rs",
+    "kind": "leaf"
+   }
+  },
+  "web": {
+   "webdriver_host": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "String",
+    "line": 17,
+    "file": "implementation/src/web/config.rs",
+    "kind": "leaf"
+   },
+   "extra_tld": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "Vec<Box<str>>",
+    "line": 19,
+    "file": "implementation/src/web/config.rs",
+    "kind": "leaf"
+   },
+   "always_allow_hosts": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "Vec<Box<str>>",
+    "line": 20,
+    "file": "implementation/src/web/config.rs",
+    "kind": "leaf"
+   },
+   "meta": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "serde_json::Value",
+    "line": 23,
+    "file": "implementation/src/web/config.rs",
+    "kind": "any"
+   },
+   "max_wait_after_loaded": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "common::Timeout",
+    "line": 28,
+    "file": "implementation/src/web/config.rs",
+    "kind": "leaf"
+   },
+   "threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "usize",
+    "line": 40,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "usize",
+    "line": 41,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_level": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "logger::Level",
+    "line": 44,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_disable": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "String",
+    "line": 45,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "bind_address": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "Option<String>",
+    "line": 82,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "lua_script_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "String",
+    "line": 84,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "vm_count": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "usize",
+    "line": 85,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "lua_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "String",
+    "line": 86,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "signer_url": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "Arc<str>",
+    "line": 88,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   },
+   "signer_headers": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "Arc<BTreeMap<String, String>>",
+    "line": 89,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "map"
+   },
+   "signer_headers.*": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "common.ModuleBaseConfig",
+    "type": "String",
+    "kind": "leaf",
+    "line": 89,
+    "file": "implementation/src/common/mod.rs"
+   },
+   "data_dir": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "web.Config",
+    "type": "String",
+    "line": 91,
+    "file": "implementation/src/common/mod.rs",
+    "kind": "leaf"
+   }
+  },
+  "manager": {
+   "threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "usize",
+    "line": 40,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "usize",
+    "line": 41,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_level": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "logger::Level",
+    "line": 44,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_disable": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "String",
+    "line": 45,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "manifest_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "String",
+    "line": 31,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "chainforks_path": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "String",
+    "line": 32,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "default_network": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "Option<String>",
+    "line": 35,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "permits": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "Option<PermitsConfig>",
+    "line": 38,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "struct"
+   },
+   "permits.total": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.PermitsConfig",
+    "type": "Option<usize>",
+    "line": 69,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "permits.per_gib": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.PermitsConfig",
+    "type": "PermitsPerGig",
+    "line": 71,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "permits.sync": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.PermitsConfig",
+    "type": "usize",
+    "line": 73,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "permits.nondet": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.PermitsConfig",
+    "type": "usize",
+    "line": 75,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "execution_retention": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "run::ManagerDuration",
+    "line": 40,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "max_message_bytes": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "usize",
+    "line": 42,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   },
+   "allow_two_workers": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "manager.Config",
+    "type": "bool",
+    "line": 44,
+    "file": "implementation/src/manager/mod.rs",
+    "kind": "leaf"
+   }
+  },
+  "genvm": {
+   "modules": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "Modules",
+    "line": 97,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "modules.llm": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Modules",
+    "type": "Module",
+    "line": 10,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "modules.llm.address": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Module",
+    "type": "String",
+    "line": 5,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "modules.web": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Modules",
+    "type": "Module",
+    "line": 11,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "modules.web.address": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Module",
+    "type": "String",
+    "line": 5,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "FeesConfig",
+    "line": 98,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.expr_prelude": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "String",
+    "line": 86,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.storage": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "FeesBucketConfig",
+    "line": 87,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.storage.buckets": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "Vec<symbol_table::GlobalSymbol>",
+    "line": 57,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.storage.subtract_on_start_expr": {
+    "required": false,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 61,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.storage.delta_expr": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 63,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_receipt": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "FeesBucketConfig",
+    "line": 89,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.message_receipt.buckets": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "Vec<symbol_table::GlobalSymbol>",
+    "line": 57,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_receipt.subtract_on_start_expr": {
+    "required": false,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 61,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_receipt.delta_expr": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 63,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.nondet_output": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "FeesBucketConfig",
+    "line": 90,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.nondet_output.buckets": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "Vec<symbol_table::GlobalSymbol>",
+    "line": 57,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.nondet_output.subtract_on_start_expr": {
+    "required": false,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 61,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.nondet_output.delta_expr": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 63,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_fee": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "FeesBucketConfig",
+    "line": 91,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.message_fee.buckets": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "Vec<symbol_table::GlobalSymbol>",
+    "line": 57,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_fee.subtract_on_start_expr": {
+    "required": false,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 61,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.message_fee.delta_expr": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 63,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.event": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.FeesConfig",
+    "type": "FeesBucketConfig",
+    "line": 92,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "struct"
+   },
+   "fees.event.buckets": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "Vec<symbol_table::GlobalSymbol>",
+    "line": 57,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.event.subtract_on_start_expr": {
+    "required": false,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 61,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "fees.event.delta_expr": {
+    "required": true,
+    "parent_denies_unknown": true,
+    "struct": "executor.FeesBucketConfig",
+    "type": "String",
+    "line": 63,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "cache_dir": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "String",
+    "line": 99,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "runners_dir": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "String",
+    "line": 100,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "registry_dir": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "String",
+    "line": 101,
+    "file": "executors/v0.4.x/executor/src/config.rs",
+    "kind": "leaf"
+   },
+   "threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "usize",
+    "line": 40,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "blocking_threads": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "usize",
+    "line": 41,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_level": {
+    "required": false,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "logger::Level",
+    "line": 44,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   },
+   "log_disable": {
+    "required": true,
+    "parent_denies_unknown": false,
+    "struct": "executor.Config",
+    "type": "String",
+    "line": 45,
+    "file": "executors/v0.4.x/executor/crates/common/src/lib.rs",
+    "kind": "leaf"
+   }
+  }
+ },
+ "shipped": {
+  "rc17": {
+   "llm": {
+    "file": "config/genvm-module-llm.yaml",
+    "sha256": "79943af45ffcf4f58e0d910c885741ccadb26d81c1d0f6c71b8c333f48417ea4",
+    "sha256_without_first_line": "4af535b12c93c72f2a5a72ac7cd7d76c1afebaa2ab67c7a6cfdb8d68a5ac2a64",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc17/docs/schemas/default-config.json#/llm",
+    "keys": [
+     [
+      [
+       "bind_address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "lua_script_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "vm_count"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "lua_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "data_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_url"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_headers"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "signer_headers",
+       "x-admin-auth"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "timeout"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "meta",
+       "priority"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "anthropic"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "meta",
+       "priority"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "google"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models",
+       "meta-llama/Llama-3.3-70B-Instruct"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models",
+       "meta-llama/Llama-3.3-70B-Instruct",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "prompt_templates"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ]
+    ]
+   },
+   "web": {
+    "file": "config/genvm-module-web.yaml",
+    "sha256": "f1972c80bd46e3138d20daf70e1062bc52837a68584795636fbcff26435030a4",
+    "sha256_without_first_line": "e9d909c73bea6b0a7476df67e9fff2bebb1daefd1ceed1c5990f2836ad6dbe35",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc17/docs/schemas/default-config.json#/web",
+    "keys": [
+     [
+      [
+       "bind_address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "webdriver_host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "lua_script_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "vm_count"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "lua_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "data_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_url"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_headers"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "extra_tld"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "always_allow_hosts"
+      ],
+      {
+       "kind": "array"
+      }
+     ]
+    ]
+   },
+   "manager": {
+    "file": "config/genvm-manager.yaml",
+    "sha256": "bc8861cbb9baf8e155bef7050123d3cee2736884c0619606f6eda5eac922fe03",
+    "sha256_without_first_line": "ac2131f5a4f32abbdfdd2f1314e2f2a58067432098b3299039608ca6cf30520b",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc17/docs/schemas/default-config.json#/manager",
+    "keys": [
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "log_level"
+      ],
+      {
+       "kind": "string",
+       "value": "info"
+      }
+     ],
+     [
+      [
+       "manifest_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "chainforks_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "default_network"
+      ],
+      {
+       "kind": "null"
+      }
+     ],
+     [
+      [
+       "allow_two_workers"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "permits"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "permits",
+       "total"
+      ],
+      {
+       "kind": "null"
+      }
+     ],
+     [
+      [
+       "permits",
+       "per_gib"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "permits",
+       "sync"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "permits",
+       "nondet"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "execution_retention"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "max_message_bytes"
+      ],
+      {
+       "kind": "integer"
+      }
+     ]
+    ]
+   },
+   "genvm": {
+    "file": "executor/v0.4.0-rc1/config/genvm.yaml",
+    "sha256": "7244463b4448537f329294ed7fc06600cabd9a443a9a8cae0082dc0559176078",
+    "sha256_without_first_line": "a02f355b2d94130de36924dd58d2ee46e4f5448c77d42de7ab3f86ce19d380d3",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.4.0-rc1/doc/schemas/default-config.json#genvm",
+    "keys": [
+     [
+      [
+       "modules"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "llm"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "llm",
+       "address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "modules",
+       "web"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "web",
+       "address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "log_level"
+      ],
+      {
+       "kind": "string",
+       "value": "info"
+      }
+     ],
+     [
+      [
+       "fees"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "expr_prelude"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "buckets"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "buckets"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "cache_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "runners_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "registry_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ]
+    ]
+   }
+  },
+  "rc19": {
+   "llm": {
+    "file": "config/genvm-module-llm.yaml",
+    "sha256": "59c8707ef7d587f587b4939c93d4474a1a01028592f31a445a17e111cc1fe086",
+    "sha256_without_first_line": "4af535b12c93c72f2a5a72ac7cd7d76c1afebaa2ab67c7a6cfdb8d68a5ac2a64",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc19/docs/schemas/default-config.json#/llm",
+    "keys": [
+     [
+      [
+       "bind_address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "lua_script_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "vm_count"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "lua_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "data_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_url"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_headers"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "signer_headers",
+       "x-admin-auth"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "timeout"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "models",
+       "gpt-4o",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "openai",
+       "meta",
+       "priority"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "heurist",
+       "models",
+       "meta-llama/llama-3.3-70b-instruct",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "anthropic"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "anthropic",
+       "models",
+       "claude-haiku-4-5-20251001",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "models",
+       "grok-3",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "meta"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "xai",
+       "meta",
+       "priority"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "google"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "google",
+       "models",
+       "gemini-2.5-flash",
+       "supports_image"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "enabled"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "provider"
+      ],
+      {
+       "kind": "string",
+       "value": "openai-compatible"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "key"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models",
+       "meta-llama/Llama-3.3-70B-Instruct"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "backends",
+       "atoma",
+       "models",
+       "meta-llama/Llama-3.3-70B-Instruct",
+       "supports_json"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "prompt_templates"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_comparative",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_leader",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator",
+       "system"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "prompt_templates",
+       "eq_non_comparative_validator",
+       "user"
+      ],
+      {
+       "kind": "string"
+      }
+     ]
+    ]
+   },
+   "web": {
+    "file": "config/genvm-module-web.yaml",
+    "sha256": "c38c65224fe97dae3cd546e52587e7a8afccd1cd098da9799fc17f9d0a2b7c4f",
+    "sha256_without_first_line": "e9d909c73bea6b0a7476df67e9fff2bebb1daefd1ceed1c5990f2836ad6dbe35",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc19/docs/schemas/default-config.json#/web",
+    "keys": [
+     [
+      [
+       "bind_address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "webdriver_host"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "lua_script_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "vm_count"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "lua_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "data_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_url"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "signer_headers"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "extra_tld"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "always_allow_hosts"
+      ],
+      {
+       "kind": "array"
+      }
+     ]
+    ]
+   },
+   "manager": {
+    "file": "config/genvm-manager.yaml",
+    "sha256": "53778834a87478db2c50a14ab56e763a9be9ac6fc9505d5d724dc9885b0617aa",
+    "sha256_without_first_line": "ac2131f5a4f32abbdfdd2f1314e2f2a58067432098b3299039608ca6cf30520b",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.6.0-rc19/docs/schemas/default-config.json#/manager",
+    "keys": [
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "log_level"
+      ],
+      {
+       "kind": "string",
+       "value": "info"
+      }
+     ],
+     [
+      [
+       "manifest_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "chainforks_path"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "default_network"
+      ],
+      {
+       "kind": "null"
+      }
+     ],
+     [
+      [
+       "allow_two_workers"
+      ],
+      {
+       "kind": "boolean"
+      }
+     ],
+     [
+      [
+       "permits"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "permits",
+       "total"
+      ],
+      {
+       "kind": "null"
+      }
+     ],
+     [
+      [
+       "permits",
+       "per_gib"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "permits",
+       "sync"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "permits",
+       "nondet"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "execution_retention"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "max_message_bytes"
+      ],
+      {
+       "kind": "integer"
+      }
+     ]
+    ]
+   },
+   "genvm": {
+    "file": "executor/v0.4.0/config/genvm.yaml",
+    "sha256": "aa14e294b058f711771d4c9fd9d1fc134d406d90b9e40a1d240d41da59351e8b",
+    "sha256_without_first_line": "a02f355b2d94130de36924dd58d2ee46e4f5448c77d42de7ab3f86ce19d380d3",
+    "schema_url": "https://raw.githubusercontent.com/genlayerlabs/genvm/refs/tags/v0.4.0/doc/schemas/default-config.json#genvm",
+    "keys": [
+     [
+      [
+       "modules"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "llm"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "llm",
+       "address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "modules",
+       "web"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "modules",
+       "web",
+       "address"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "log_level"
+      ],
+      {
+       "kind": "string",
+       "value": "info"
+      }
+     ],
+     [
+      [
+       "fees"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "expr_prelude"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "storage",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "buckets"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_receipt",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "buckets"
+      ],
+      {
+       "kind": "array"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "nondet_output",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "message_fee",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event"
+      ],
+      {
+       "kind": "object"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "buckets"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "subtract_on_start_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "fees",
+       "event",
+       "delta_expr"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "blocking_threads"
+      ],
+      {
+       "kind": "integer"
+      }
+     ],
+     [
+      [
+       "log_disable"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "cache_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "runners_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ],
+     [
+      [
+       "registry_dir"
+      ],
+      {
+       "kind": "string"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "enums": {
+  "llm.Provider": {
+   "file": "implementation/src/llm/config.rs",
+   "variants": [
+    "ollama",
+    "openai-compatible",
+    "anthropic",
+    "google"
+   ],
+   "line": 11,
+   "container_attrs": [
+    "#[serde(rename_all = \"kebab-case\")]",
+    "#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, clap::ValueEnum)]"
+   ]
+  },
+  "logger.Level": {
+   "file": "executors/v0.4.x/executor/crates/common/src/logger/mod.rs",
+   "variants": [
+    "trace",
+    "debug",
+    "info",
+    "warn",
+    "warning",
+    "error"
+   ],
+   "line": 33,
+   "container_attrs": [
+    "FromStr via custom Deserialize"
+   ]
+  }
+ }
+}
