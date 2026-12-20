@@ -20,7 +20,7 @@ genvm abb71bf, genlayer-js 1b7f50a, genlayer-py 49d0ef7, genlayer-cli 3396474, g
 ## Findings
 
 - **F1. Two BSL texts, not one.** Three of the four BSL files in genvm are byte-identical (Licensor GenLayer Labs Corp., Change Date "Four years from the date the Licensed Work is published"). The fourth, `runners/genlayer-py-std/LICENSE`, names YeagerAI Corp. as Licensor, gives the Change Date as "The earlier of: 2028-11-25 or if specified, the date in the 'change-date' record on genlayer.com/license", and lists a different contact address. The text that says the Change Date "may vary for each version" is in both. This is the library every Python contract imports.
-- **F2. Seven holder strings in nine licence files.** 2024 GenLayer Labs; 2024 GenLayer Labs Corp.; 2024-present GenLayer Labs; GenLayer Labs Corp.; 2024 YeagerAI; 2024-present YeagerAI LLC; YeagerAI Corp.
+- **F2. Seven holder strings in twelve licence files.** 2024 GenLayer Labs; 2024 GenLayer Labs Corp.; 2024-present GenLayer Labs; GenLayer Labs Corp.; 2024 YeagerAI; 2024-present YeagerAI LLC; YeagerAI Corp.
 - **F3. Two repositories have no licence file:** genlayer-consensus-governance (65 source files) and research (1).
 - **F4. SPDX headers are nearly absent in GenVM:** 2 of 643 source files carry one, and both are vendored onnx files marked Apache-2.0.
 - **F5. Studio:** 33 of 611 source files carry an SPDX header; 32 say MIT and one (`hardhat/contracts/GhostContract.sol`) says UNLICENSED, inside an MIT repository.
